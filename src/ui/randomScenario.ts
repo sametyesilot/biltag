@@ -1,0 +1,461 @@
+import type { AreaDef, DuelRound, Reward, ScenarioDef, TaskDef } from '../types/index.ts'
+
+export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2'
+
+export interface LevelVocabWord {
+  en: string
+  pos?: string
+  level: CefrLevel
+  tr: string
+  example: string
+  exampleTr?: string
+  voa?: { line: string; lesson: string; url: string }
+}
+
+export interface GeneratedScenario extends ScenarioDef {
+  isGenerated: true
+  generatedAt: number
+}
+
+export interface ShuffledOptions {
+  options: string[]
+  answer: number
+  originalIndices: number[]
+}
+
+export interface GenerateRandomScenarioInput {
+  areaDef: AreaDef
+  levelWords?: readonly LevelVocabWord[]
+  duelRounds?: readonly DuelRound[]
+  userLevel?: CefrLevel
+  usedKeys?: Set<string>
+  taskCount?: number
+  setNumber?: number
+  rng?: () => number
+}
+
+interface UnifiedVocab {
+  key: string
+  en: string
+  tr: string
+  level: CefrLevel
+  example: string
+  exampleTr?: string
+  voaLine?: string
+}
+
+const RANDOM_TITLES = [
+  'Rastgele Pratik',
+  'Kelime & Kalıp Karışımı',
+  'Günlük Hayat Turu',
+  'Hızlı Dil Egzersizi',
+  'Canlı Kelime Avı',
+] as const
+
+const BASE_REWARDS: Record<TaskDef['type'], Reward> = {
+  choice: { coin: 12, areaToken: 5 },
+  listening: { coin: 14, areaToken: 6 },
+  fillBlank: { coin: 15, areaToken: 6 },
+  objectName: { coin: 14, areaToken: 6 },
+  dialogue: { coin: 18, areaToken: 8 },
+}
+
+export function shuffleArray<T>(items: readonly T[], rng: () => number = Math.random): T[] {
+  const copy = [...items]
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1))
+    const tmp = copy[i]
+    copy[i] = copy[j]
+    copy[j] = tmp
+  }
+  return copy
+}
+
+export function shuffleOptions(
+  options: readonly string[],
+  correctIndex: number,
+  rng: () => number = Math.random,
+): ShuffledOptions {
+  const indexed = options.map((text, originalIdx) => ({ text, originalIdx }))
+  const shuffled = shuffleArray(indexed, rng)
+  const answer = shuffled.findIndex((entry) => entry.originalIdx === correctIndex)
+  return {
+    options: shuffled.map((entry) => entry.text),
+    answer: answer >= 0 ? answer : 0,
+    originalIndices: shuffled.map((entry) => entry.originalIdx),
+  }
+}
+
+export function pickInitialScenarioIndex(
+  scenarios: readonly ScenarioDef[],
+  completedIds: readonly string[],
+  preferEasy: boolean,
+  rng: () => number = Math.random,
+): number {
+  if (scenarios.length === 0) return 0
+  const completed = new Set(completedIds)
+  const indices = scenarios.map((_, idx) => idx)
+
+  if (preferEasy) {
+    const easyUncompleted = indices.filter(
+      (idx) => scenarios[idx].level === 'A1' && !completed.has(scenarios[idx].id),
+    )
+    if (easyUncompleted.length > 0) {
+      return easyUncompleted[Math.floor(rng() * easyUncompleted.length)]
+    }
+    const easyAll = indices.filter((idx) => scenarios[idx].level === 'A1')
+    if (easyAll.length > 0) {
+      return easyAll[Math.floor(rng() * easyAll.length)]
+    }
+  }
+
+  const uncompleted = indices.filter((idx) => !completed.has(scenarios[idx].id))
+  const pool = uncompleted.length > 0 ? uncompleted : indices
+  return pool[Math.floor(rng() * pool.length)]
+}
+
+export function pickNextScenarioIndex(
+  scenarios: readonly ScenarioDef[],
+  currentIdx: number,
+  completedIds: readonly string[],
+  rng: () => number = Math.random,
+): number {
+  if (scenarios.length <= 1) return 0
+  const completed = new Set(completedIds)
+  const others = scenarios
+    .map((_, idx) => idx)
+    .filter((idx) => idx !== currentIdx)
+  const uncompletedOthers = others.filter((idx) => !completed.has(scenarios[idx].id))
+  const pool = uncompletedOthers.length > 0 ? uncompletedOthers : others
+  return pool[Math.floor(rng() * pool.length)]
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+function buildUnifiedVocab(
+  areaDef: AreaDef,
+  levelWords: readonly LevelVocabWord[],
+): UnifiedVocab[] {
+  const map = new Map<string, UnifiedVocab>()
+
+  for (const w of levelWords) {
+    const norm = w.en.trim().toLowerCase()
+    if (!norm || !w.tr.trim()) continue
+    map.set(norm, {
+      key: `vocab:${norm}`,
+      en: w.en.trim(),
+      tr: w.tr.trim(),
+      level: w.level,
+      example: w.example?.trim() || '',
+      exampleTr: w.exampleTr?.trim() || undefined,
+      voaLine: w.voa?.line?.trim() || undefined,
+    })
+  }
+
+  for (const w of areaDef.vocabulary) {
+    const norm = w.en.trim().toLowerCase()
+    if (!norm || !w.tr.trim()) continue
+    if (!map.has(norm)) {
+      map.set(norm, {
+        key: `vocab:${norm}`,
+        en: w.en.trim(),
+        tr: w.tr.trim(),
+        level: 'A1',
+        example: w.example?.trim() || '',
+      })
+    }
+  }
+
+  return Array.from(map.values())
+}
+
+function pickUniqueDistractors<T>(
+  pool: readonly T[],
+  excludeValue: string,
+  getText: (item: T) => string,
+  count: number,
+  rng: () => number,
+): string[] {
+  const seen = new Set<string>([excludeValue.trim().toLowerCase()])
+  const distractors: string[] = []
+  for (const item of shuffleArray(pool, rng)) {
+    const text = getText(item).trim()
+    const key = text.toLowerCase()
+    if (!text || seen.has(key)) continue
+    seen.add(key)
+    distractors.push(text)
+    if (distractors.length >= count) break
+  }
+  return distractors
+}
+
+function takeFresh<T>(
+  candidates: readonly T[],
+  getKey: (item: T) => string,
+  usedKeys: Set<string>,
+  rng: () => number,
+): T | null {
+  if (candidates.length === 0) return null
+  const fresh = candidates.filter((c) => !usedKeys.has(getKey(c)))
+  const pool = fresh.length > 0 ? fresh : candidates
+  const chosen = pool[Math.floor(rng() * pool.length)]
+  usedKeys.add(getKey(chosen))
+  return chosen
+}
+
+function makeVocabEnToTrTask(
+  vocabPool: readonly UnifiedVocab[],
+  usedKeys: Set<string>,
+  rng: () => number,
+): TaskDef | null {
+  if (vocabPool.length < 4) return null
+  const target = takeFresh(vocabPool, (v) => `en2tr:${v.key}`, usedKeys, rng)
+  if (!target) return null
+  const distractors = pickUniqueDistractors(vocabPool, target.tr, (v) => v.tr, 3, rng)
+  if (distractors.length < 3) return null
+  const shuffled = shuffleOptions([target.tr, ...distractors], 0, rng)
+  const exampleNote = target.example
+    ? ` Örnek: "${target.example}"${target.exampleTr ? ` (${target.exampleTr})` : ''}`
+    : ''
+  return {
+    type: 'choice',
+    question: `"${target.en}" kelimesinin Türkçesi nedir?`,
+    options: shuffled.options,
+    answer: shuffled.answer,
+    explanation: `"${target.en}" = ${target.tr}.${exampleNote}`,
+    reward: BASE_REWARDS.choice,
+  }
+}
+
+function makeVocabTrToEnTask(
+  vocabPool: readonly UnifiedVocab[],
+  usedKeys: Set<string>,
+  rng: () => number,
+): TaskDef | null {
+  if (vocabPool.length < 4) return null
+  const target = takeFresh(vocabPool, (v) => `tr2en:${v.key}`, usedKeys, rng)
+  if (!target) return null
+  const distractors = pickUniqueDistractors(vocabPool, target.en, (v) => v.en, 3, rng)
+  if (distractors.length < 3) return null
+  const shuffled = shuffleOptions([target.en, ...distractors], 0, rng)
+  const exampleNote = target.example ? ` Örnek: "${target.example}"` : ''
+  return {
+    type: 'choice',
+    question: `"${target.tr}" anlamındaki İngilizce kelime hangisidir?`,
+    options: shuffled.options,
+    answer: shuffled.answer,
+    explanation: `${target.tr} → "${target.en}".${exampleNote}`,
+    reward: BASE_REWARDS.choice,
+  }
+}
+
+function makeFillBlankTask(
+  vocabPool: readonly UnifiedVocab[],
+  usedKeys: Set<string>,
+  rng: () => number,
+): TaskDef | null {
+  const usable = vocabPool.filter((v) => {
+    if (!v.example || v.en.length < 3 || v.en.includes(' ')) return false
+    const regex = new RegExp(`\\b${escapeRegExp(v.en)}\\b`, 'i')
+    return regex.test(v.example)
+  })
+  const target = takeFresh(usable, (v) => `blank:${v.key}`, usedKeys, rng)
+  if (!target) return null
+  const regex = new RegExp(`\\b${escapeRegExp(target.en)}\\b`, 'i')
+  const blanked = target.example.replace(regex, '___')
+  const sentence = target.exampleTr
+    ? `${blanked} (${target.exampleTr})`
+    : `${blanked} (İpucu: ${target.tr})`
+  return {
+    type: 'fillBlank',
+    sentence,
+    answer: [target.en],
+    reward: BASE_REWARDS.fillBlank,
+  }
+}
+
+function makeListeningTask(
+  areaDef: AreaDef,
+  vocabPool: readonly UnifiedVocab[],
+  usedKeys: Set<string>,
+  rng: () => number,
+): TaskDef | null {
+  interface ListenEntry {
+    key: string
+    audioText: string
+    tr: string
+  }
+
+  const entries: ListenEntry[] = []
+  for (const p of areaDef.phrases) {
+    if (p.en.trim() && p.tr.trim()) {
+      entries.push({ key: `listen:phrase:${p.en.toLowerCase()}`, audioText: p.en.trim(), tr: p.tr.trim() })
+    }
+  }
+  for (const v of vocabPool) {
+    if (v.example && v.exampleTr) {
+      entries.push({ key: `listen:ex:${v.key}`, audioText: v.example, tr: v.exampleTr })
+    }
+  }
+  if (entries.length < 4) return null
+
+  const target = takeFresh(entries, (e) => e.key, usedKeys, rng)
+  if (!target) return null
+  const distractors = pickUniqueDistractors(entries, target.tr, (e) => e.tr, 3, rng)
+  if (distractors.length < 3) return null
+  const shuffled = shuffleOptions([target.tr, ...distractors], 0, rng)
+
+  return {
+    type: 'listening',
+    audioText: target.audioText,
+    question: 'Dinlediğin İngilizce ifadenin anlamı nedir?',
+    options: shuffled.options,
+    answer: shuffled.answer,
+    reward: BASE_REWARDS.listening,
+  }
+}
+
+function makeSituationTask(
+  areaDef: AreaDef,
+  duelRounds: readonly DuelRound[],
+  usedKeys: Set<string>,
+  rng: () => number,
+): TaskDef | null {
+  if (duelRounds.length > 0) {
+    const round = takeFresh(duelRounds, (r) => `duel:${r.id}`, usedKeys, rng)
+    if (round && round.options.length >= 2) {
+      const bestIdx = round.options.findIndex((opt) => opt.quality === 3)
+      const correctIdx = bestIdx >= 0 ? bestIdx : 0
+      const shuffled = shuffleOptions(
+        round.options.map((opt) => opt.text),
+        correctIdx,
+        rng,
+      )
+      return {
+        type: 'choice',
+        question: `${round.situation.tr} — "${round.npc}"`,
+        options: shuffled.options,
+        answer: shuffled.answer,
+        explanation: round.options[correctIdx]?.feedback || 'En doğal ifade!',
+        reward: BASE_REWARDS.choice,
+      }
+    }
+  }
+
+  if (areaDef.phrases.length >= 4) {
+    const target = takeFresh(areaDef.phrases, (p) => `phrase:${p.en.toLowerCase()}`, usedKeys, rng)
+    if (target) {
+      const distractors = pickUniqueDistractors(areaDef.phrases, target.en, (p) => p.en, 3, rng)
+      if (distractors.length >= 3) {
+        const shuffled = shuffleOptions([target.en, ...distractors], 0, rng)
+        return {
+          type: 'choice',
+          question: `Durum: ${target.context}. Ne dersin?`,
+          options: shuffled.options,
+          answer: shuffled.answer,
+          explanation: `"${target.en}" (${target.tr})`,
+          reward: BASE_REWARDS.choice,
+        }
+      }
+    }
+  }
+
+  return null
+}
+
+function makeObjectNameTask(
+  areaDef: AreaDef,
+  usedKeys: Set<string>,
+  rng: () => number,
+): TaskDef | null {
+  if (areaDef.items.length === 0) return null
+  const item = takeFresh(areaDef.items, (it) => `obj:${it.id}`, usedKeys, rng)
+  if (!item) return null
+  const answers = [item.nameEn]
+  const simplified = item.nameEn.replace(/\([^)]*\)/g, '').trim()
+  if (simplified && simplified.toLowerCase() !== item.nameEn.toLowerCase()) {
+    answers.push(simplified)
+  }
+  return {
+    type: 'objectName',
+    itemId: item.id,
+    answer: answers,
+    reward: BASE_REWARDS.objectName,
+  }
+}
+
+export function generateRandomScenario({
+  areaDef,
+  levelWords = [],
+  duelRounds = [],
+  userLevel = 'A1',
+  usedKeys = new Set<string>(),
+  taskCount = 5,
+  setNumber = 1,
+  rng = Math.random,
+}: GenerateRandomScenarioInput): GeneratedScenario {
+  const allVocab = buildUnifiedVocab(areaDef, levelWords)
+  // Prefer words near user's level (or mix all so there's always plenty of variety)
+  const levelMatched = allVocab.filter((w) => w.level === userLevel)
+  const vocabPool = levelMatched.length >= 8 ? levelMatched : allVocab
+
+  // Reset history gently if almost everything has been seen so endless play never stalls
+  const totalPoolSize = allVocab.length * 2 + areaDef.phrases.length + areaDef.items.length + duelRounds.length
+  if (totalPoolSize > 0 && usedKeys.size >= Math.max(12, Math.floor(totalPoolSize * 0.75))) {
+    usedKeys.clear()
+  }
+
+  const builders: Array<() => TaskDef | null> = shuffleArray(
+    [
+      () => makeSituationTask(areaDef, duelRounds, usedKeys, rng),
+      () => makeVocabEnToTrTask(vocabPool, usedKeys, rng),
+      () => makeListeningTask(areaDef, allVocab, usedKeys, rng),
+      () => makeFillBlankTask(allVocab, usedKeys, rng),
+      () => makeObjectNameTask(areaDef, usedKeys, rng),
+      () => makeVocabTrToEnTask(vocabPool, usedKeys, rng),
+    ],
+    rng,
+  )
+
+  const tasks: TaskDef[] = []
+  for (const build of builders) {
+    if (tasks.length >= taskCount) break
+    const task = build()
+    if (task) tasks.push(task)
+  }
+
+  // Fill any remaining slots if a builder returned null
+  let safety = 0
+  while (tasks.length < taskCount && safety < 12) {
+    safety += 1
+    const fallback =
+      makeVocabEnToTrTask(allVocab, usedKeys, rng) ??
+      makeVocabTrToEnTask(allVocab, usedKeys, rng) ??
+      makeObjectNameTask(areaDef, usedKeys, rng)
+    if (!fallback) break
+    tasks.push(fallback)
+  }
+
+  const fallbackNpc = areaDef.scenarios[Math.floor(rng() * Math.max(1, areaDef.scenarios.length))]?.npc ?? {
+    role: 'Rehber',
+    name: 'BilTAG Mentor',
+    persona: 'Destekleyici İngilizce pratik rehberi',
+  }
+
+  const titlePrefix = RANDOM_TITLES[(setNumber - 1) % RANDOM_TITLES.length]
+  const stamp = Math.floor(rng() * 1_000_000)
+
+  return {
+    id: `random-${areaDef.id}-${setNumber}-${stamp}`,
+    areaId: areaDef.id,
+    level: userLevel,
+    title: `${titlePrefix} #${setNumber}`,
+    npc: fallbackNpc,
+    goal: `${areaDef.name} alanında rastgele seçilen yeni kelimeler, dinleme ve gerçek hayat durumlarını çöz!`,
+    tasks,
+    isGenerated: true,
+    generatedAt: Date.now(),
+  }
+}

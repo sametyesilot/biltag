@@ -66,3 +66,6 @@
   > Model: Gemini Pro (düşük düşünme) — Liderlik tablosuna yeni düello sekmesi ve rozet ilerleme kartı eklenmesi standart geliştirme kademesinde.
 - [x] **T-34 (4 Dil Denetimi + Gemini Serbest Diyalog UI):** `src/ui/i18n/{tr,en,ar,uk}.json` sözlükleri 99 ortak anahtara genişletildi (`MapPage`, `WardrobePage`, `ShopDrawer`, `LeaderboardPage` 4 dilde + AR RTL tam bağlı); `FreeDialogueBox` üzerinden `yunuscodex` `@/ai` `useFreeDialogue(task, scenario)` (2 sn timeout + PII koruması + çevrimdışı/hata fallback) `TaskPanel`'e bağlandı.
   > Model: Gemini Pro (düşük düşünme) — 4 dilli i18n kapsam genişletmesi ve mevcut `useFreeDialogue` hook'una UI entegrasyonu standart geliştirme kademesinde.
+
+- [x] **T-35 (Rastgele Senaryo & Dinamik Kelime/Görev Üretici):** Alan içi senaryoların her girişte ve geçişte rastgele sırayla ve karıştırılmış seçeneklerle gelmesi; ayrıca `content/vocabulary/*.json`, `areaDef.vocabulary`, `areaDef.phrases`, `areaDef.items` ve `content/duels/*.json` havuzundan tekrar etmeyen dinamik rastgele senaryolar üreten "🎲 Rastgele" modu (`src/ui/randomScenario.ts` + `TaskPanel.tsx`).
+  > Model: Gemini Pro (düşük düşünme) — Mevcut içerik havuzlarından rastgele senaryo/kelime görevi üretimi ve TaskPanel entegrasyonu standart özellik geliştirme kademesinde.

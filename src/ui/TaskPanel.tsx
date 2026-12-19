@@ -7,10 +7,11 @@ import {
   Headphones,
   Info,
   Lightbulb,
+  Shuffle,
   Volume2,
   XCircle,
 } from 'lucide-react'
-import type { AreaDef, Reward, ScenarioDef, TaskDef, UserArea } from '@/types'
+import type { AreaDef, DuelRound, Reward, ScenarioDef, TaskDef, UserArea } from '@/types'
 import { applyBonuses, explainReward, MAX_AREA_TOKEN_BOOST } from '@/game/economy'
 import { checkAnswer } from '@/game/tasks'
 import { useHint } from '@/multiplayer/safety'
@@ -18,6 +19,14 @@ import { appActions, computeAreaBonuses, useAppStore } from './appStore'
 import { accessibilityActions } from './accessibility'
 import { FreeDialogueBox } from './FreeDialogueBox'
 import { useI18n } from './i18n'
+import {
+  generateRandomScenario,
+  pickNextScenarioIndex,
+  shuffleOptions,
+  type GeneratedScenario,
+  type LevelVocabWord,
+} from './randomScenario'
+import { loadAreaRandomPool } from './randomScenarioLoader'
 
 interface TaskPanelProps {
   areaDef: AreaDef
@@ -56,8 +65,28 @@ export function TaskPanel({
 
   const scenarios = areaDef.scenarios
   const [scenarioIdx, setScenarioIdx] = useState(0)
+  const [mode, setMode] = useState<'random' | 'static'>('random')
+  const [randomSetNumber, setRandomSetNumber] = useState(1)
+  const usedRandomKeysRef = useRef<Set<string>>(new Set())
+  const [randomPool, setRandomPool] = useState<{
+    areaId: AreaDef['id']
+    levelWords: LevelVocabWord[]
+    duelRounds: DuelRound[]
+  }>({ areaId: areaDef.id, levelWords: [], duelRounds: [] })
+  const [randomScenario, setRandomScenario] = useState<GeneratedScenario>(() =>
+    generateRandomScenario({
+      areaDef,
+      userLevel: preferEasy ? 'A1' : (state.user.level ?? 'A1'),
+      usedKeys: usedRandomKeysRef.current,
+      setNumber: 1,
+    }),
+  )
   const [taskIdx, setTaskIdx] = useState(0)
   const [taskCompleted, setTaskCompleted] = useState(false)
+  const taskIdxRef = useRef(0)
+  const taskCompletedRef = useRef(false)
+  taskIdxRef.current = taskIdx
+  taskCompletedRef.current = taskCompleted
   const [scenarioFinished, setScenarioFinished] = useState(false)
   const [showWhyScore, setShowWhyScore] = useState(false)
 
@@ -71,10 +100,19 @@ export function TaskPanel({
   const [textInput, setTextInput] = useState('')
   const [hintVisible, setHintVisible] = useState(false)
 
-  const activeScenario: ScenarioDef | undefined = scenarios[scenarioIdx]
+  const activeScenario: ScenarioDef | undefined =
+    mode === 'random' ? randomScenario : scenarios[scenarioIdx]
+  const isGeneratedActive = mode === 'random'
   const activeTask: TaskDef | undefined = activeScenario?.tasks[taskIdx]
   const activeTaskKey = activeScenario ? `${activeScenario.id}_${taskIdx}` : undefined
   const peerHint = useHint(activeTaskKey)
+
+  const shuffledChoice = useMemo(() => {
+    if (!activeTask || (activeTask.type !== 'choice' && activeTask.type !== 'listening')) {
+      return null
+    }
+    return shuffleOptions(activeTask.options, activeTask.answer)
+  }, [activeTask])
 
   const whyScoreLines = useMemo(() => {
     if (!activeTask) return []
@@ -101,13 +139,65 @@ export function TaskPanel({
     })
   }, [activeTask, areaDef.items, areaDef.tokenName, userArea])
 
-  // Reset per-area when areaDef changes (pick A1 first if preferEasy)
+  // Load rich vocabulary + duel pool per area and start with a fresh random scenario
   useEffect(() => {
-    const easyIdx = preferEasy ? scenarios.findIndex((s) => s.level === 'A1') : 0
-    setScenarioIdx(easyIdx >= 0 ? easyIdx : 0)
+    let alive = true
+    usedRandomKeysRef.current = new Set()
+    const level = preferEasy ? 'A1' : (state.user.level ?? 'A1')
+    setMode('random')
+    setRandomSetNumber(1)
     setTaskIdx(0)
     setScenarioFinished(false)
-  }, [areaDef.id, preferEasy, scenarios])
+    setRandomScenario(
+      generateRandomScenario({
+        areaDef,
+        userLevel: level,
+        usedKeys: usedRandomKeysRef.current,
+        setNumber: 1,
+      }),
+    )
+
+    void loadAreaRandomPool(areaDef.id).then((pool) => {
+      if (!alive) return
+      setRandomPool({ areaId: areaDef.id, ...pool })
+      // Upgrade initial untouched random set with full CEFR vocabulary & duel situations
+      if (taskIdxRef.current === 0 && !taskCompletedRef.current) {
+        usedRandomKeysRef.current = new Set()
+        setRandomScenario(
+          generateRandomScenario({
+            areaDef,
+            levelWords: pool.levelWords,
+            duelRounds: pool.duelRounds,
+            userLevel: level,
+            usedKeys: usedRandomKeysRef.current,
+            setNumber: 1,
+          }),
+        )
+      }
+    })
+
+    return () => {
+      alive = false
+    }
+  }, [areaDef, preferEasy, state.user.level])
+
+  function startNewRandomScenario(nextNumber?: number) {
+    const setNum = nextNumber ?? randomSetNumber + 1
+    const pool = randomPool.areaId === areaDef.id ? randomPool : { levelWords: [], duelRounds: [] }
+    const nextScenario = generateRandomScenario({
+      areaDef,
+      levelWords: pool.levelWords,
+      duelRounds: pool.duelRounds,
+      userLevel: preferEasy ? 'A1' : (state.user.level ?? 'A1'),
+      usedKeys: usedRandomKeysRef.current,
+      setNumber: setNum,
+    })
+    setRandomSetNumber(setNum)
+    setRandomScenario(nextScenario)
+    setMode('random')
+    setTaskIdx(0)
+    setScenarioFinished(false)
+  }
 
   const onStatusChangeRef = useRef(onStatusChange)
   onStatusChangeRef.current = onStatusChange
@@ -142,7 +232,7 @@ export function TaskPanel({
   function grantReward(reward: Reward) {
     if (taskCompleted) return
     setTaskCompleted(true)
-    if (onCompleteTask && activeScenario) {
+    if (!isGeneratedActive && onCompleteTask && activeScenario) {
       void Promise.resolve(onCompleteTask(activeScenario.id, taskIdx, reward)).catch(() => {})
       onRewardEarned(reward)
       return
@@ -156,22 +246,24 @@ export function TaskPanel({
     if (taskIdx + 1 < activeScenario.tasks.length) {
       setTaskIdx((prev) => prev + 1)
     } else {
-      appActions.completeScenario(areaDef.id, activeScenario.id)
+      if (!isGeneratedActive) {
+        appActions.completeScenario(areaDef.id, activeScenario.id)
+      }
       setScenarioFinished(true)
       onHighlightItem(null)
     }
   }
 
   function handleOptionAnswer(
-    idx: number,
-    _correctIdx: number,
+    displayIdx: number,
+    originalIdx: number,
     explanation: string,
     reward: Reward,
     taskType: TaskDef['type'],
   ) {
     if (taskCompleted || !activeTask) return
-    setSelectedOption(idx)
-    const isCorrect = checkAnswer(activeTask, idx)
+    setSelectedOption(displayIdx)
+    const isCorrect = checkAnswer(activeTask, originalIdx)
     appActions.recordTaskOutcome(taskType, isCorrect)
     if (isCorrect) {
       setFeedback({ ok: true, text: explanation || t('task.correct') })
@@ -237,14 +329,28 @@ export function TaskPanel({
         </div>
 
         <div className="flex gap-1.5 overflow-x-auto pb-0.5">
+          <button
+            type="button"
+            onClick={() => startNewRandomScenario()}
+            title="Yeni rastgele kelime ve senaryo seti oluştur"
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+              mode === 'random'
+                ? 'bg-emerald-400 text-[#0c1a14]'
+                : 'border border-emerald-400/35 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
+            }`}
+          >
+            <Shuffle className="h-3 w-3" strokeWidth={2} />
+            <span>{mode === 'random' ? 'Yeni Rastgele' : 'Rastgele'}</span>
+          </button>
           {scenarios.map((sc, idx) => {
             const done = userArea.completedScenarios.includes(sc.id)
-            const active = idx === scenarioIdx
+            const active = mode === 'static' && idx === scenarioIdx
             return (
               <button
                 key={sc.id}
                 type="button"
                 onClick={() => {
+                  setMode('static')
                   setScenarioIdx(idx)
                   setTaskIdx(0)
                   setScenarioFinished(false)
@@ -290,22 +396,35 @@ export function TaskPanel({
               <div className="flex flex-wrap justify-center gap-2 pt-2">
                 <button
                   type="button"
+                  onClick={() => startNewRandomScenario()}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400 px-5 py-2 text-xs font-semibold text-[#0c1a14] hover:bg-emerald-300 cursor-pointer"
+                >
+                  <Shuffle className="h-3.5 w-3.5" strokeWidth={2} />
+                  <span>Yeni Rastgele Senaryo</span>
+                </button>
+                <button
+                  type="button"
                   onClick={onOpenShop}
-                  className="rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#14102a] hover:bg-white/85 cursor-pointer"
+                  className="rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#14102a] hover:bg-white/85 cursor-pointer"
                 >
                   Mağazayı Aç
                 </button>
                 <button
                   type="button"
                   onClick={() => {
-                    const nextSc = (scenarioIdx + 1) % scenarios.length
+                    const nextSc = pickNextScenarioIndex(
+                      scenarios,
+                      mode === 'static' ? scenarioIdx : -1,
+                      userArea.completedScenarios,
+                    )
+                    setMode('static')
                     setScenarioIdx(nextSc)
                     setTaskIdx(0)
                     setScenarioFinished(false)
                   }}
                   className="rounded-full border border-white/14 bg-white/[0.05] px-4 py-2 text-xs font-medium text-slate-200 hover:bg-white/10 cursor-pointer"
                 >
-                  Sonraki Senaryo
+                  Hikaye Senaryosu
                 </button>
               </div>
             </motion.div>
@@ -370,9 +489,10 @@ export function TaskPanel({
                     {activeTask.question}
                   </p>
                   <div className="flex flex-col gap-2">
-                    {activeTask.options.map((opt, idx) => {
+                    {(shuffledChoice?.options ?? activeTask.options).map((opt, idx) => {
+                      const originalIdx = shuffledChoice?.originalIndices[idx] ?? idx
                       const isChosen = selectedOption === idx
-                      const isRight = idx === activeTask.answer
+                      const isRight = originalIdx === activeTask.answer
                       let cls =
                         'border-white/12 bg-white/[0.04] text-slate-100 hover:border-white/20 hover:bg-white/15'
                       if (taskCompleted && isRight) {
@@ -381,13 +501,13 @@ export function TaskPanel({
                         cls = 'border-rose-400/60 bg-rose-500/16 text-rose-100'
                       }
                       return (
-                        <div key={opt} className="flex items-center gap-1.5">
+                        <div key={`${idx}-${opt}`} className="flex items-center gap-1.5">
                           <button
                             type="button"
                             onClick={() =>
                               handleOptionAnswer(
                                 idx,
-                                activeTask.answer,
+                                originalIdx,
                                 activeTask.explanation,
                                 activeTask.reward,
                                 'choice',
@@ -598,9 +718,10 @@ export function TaskPanel({
 
                   <p className="text-lg font-semibold leading-snug text-white">{activeTask.question}</p>
                   <div className="flex flex-col gap-2">
-                    {activeTask.options.map((opt, idx) => {
+                    {(shuffledChoice?.options ?? activeTask.options).map((opt, idx) => {
+                      const originalIdx = shuffledChoice?.originalIndices[idx] ?? idx
                       const isChosen = selectedOption === idx
-                      const isRight = idx === activeTask.answer
+                      const isRight = originalIdx === activeTask.answer
                       let cls =
                         'border-white/12 bg-white/[0.04] text-slate-100 hover:border-white/20 hover:bg-white/15'
                       if (taskCompleted && isRight) {
@@ -610,12 +731,12 @@ export function TaskPanel({
                       }
                       return (
                         <button
-                          key={opt}
+                          key={`${idx}-${opt}`}
                           type="button"
                           onClick={() =>
                             handleOptionAnswer(
                               idx,
-                              activeTask.answer,
+                              originalIdx,
                               'Doğru duydun! Tebrikler.',
                               activeTask.reward,
                               'listening',
