@@ -1,3 +1,4 @@
+import { useBlocked } from './safety.ts'
 import { useEffect, useState } from 'react'
 import { limitToLast, onValue, push, query, ref, serverTimestamp, set, update } from 'firebase/database'
 import { services } from '../firebase/index.ts'
@@ -54,5 +55,9 @@ function useFeed<T>(kind: 'chat'|'reactions', count: number) {
   }, [session, kind, count])
   return rows
 }
-export const useChat = () => useFeed<ChatMessage>('chat',50)
+export function useChat() {
+  const blocked = useBlocked()
+  const messages = useFeed<ChatMessage>('chat',50)
+  return blocked ? messages.filter(message=>!blocked.has(message.uid)) : []
+}
 export const useReactions = () => useFeed<Reaction>('reactions',20)

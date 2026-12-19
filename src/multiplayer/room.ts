@@ -1,3 +1,4 @@
+import { privateRoomId } from './safety.ts'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { beforeAuthStateChanged } from 'firebase/auth'
 import { doc, getDoc } from 'firebase/firestore'
@@ -13,16 +14,19 @@ type Session = { uid: string; areaId: AreaId; roomId: string; path: string; seat
 
 // A seat and player are written together. Rules reject an occupied seat even
 // when two clients read the same snapshot. Only a collision is retried.
-export async function claimSeat(db: Database, areaId: AreaId, uid: string, player: Presence): Promise<Session> {
+export async function claimSeat(db: Database, areaId: AreaId, uid: string, player: Presence, invite?:string): Promise<Session> {
   for (let index = 1; ; index++) {
-    const roomId = 'room-' + index
+    const roomId = invite === undefined ? 'room-' + index : privateRoomId(invite)
     const path = 'rooms/' + areaId + '/' + roomId
     const room = ref(db,path)
     const slots = ref(db,path + '/seats')
     for (let attempt = 0; attempt < 6; attempt++) {
       const taken = (await get(slots)).val() ?? {}
       const seat = seats.find(i => taken[i] === uid) ?? freeSeat(taken)
-      if (seat === undefined) break
+      if (seat === undefined) {
+        if (invite !== undefined) throw new Error('Özel oda dolu.')
+        break
+      }
       const slot = 'seats/' + seat
       const key = 'players/' + uid
       const cleanup = { [slot]: null, [key]: null }
@@ -73,12 +77,14 @@ async function clearRoom(disconnected = false) {
   if (old && !disconnected) await old.leave()
 }
 export const leaveRoom = () => serialize(clearRoom)
-export function joinRoom(areaId: AreaId) {
+export function joinRoom(areaId: AreaId, invite?:string) {
   return serialize(async () => {
     const { auth, db, realtime } = services()
     const user = auth.currentUser
     if (!user) throw new Error('Giriş gerekli.')
-    if (current?.areaId === areaId && current.uid === user.uid) return current
+    const desired = invite===undefined ? null : privateRoomId(invite)
+    if (current?.areaId === areaId && current.uid === user.uid &&
+      (desired ? current.roomId===desired : current.roomId.startsWith('room-'))) return current
     await clearRoom()
     const profileRef = doc(db,'users',user.uid)
     let profile = (await getDoc(profileRef)).data() as UserProfile | undefined
@@ -89,19 +95,19 @@ export function joinRoom(areaId: AreaId) {
     const area = (await getDoc(doc(profileRef,'areas',areaId))).data() as UserArea | undefined
     const session = await claimSeat(realtime, areaId, user.uid, {
       displayName: profile.displayName, avatar: profile.avatar, power: area?.power ?? 0,
-      placed: area?.placed ?? {}, status: 'idle', online: true,
-    })
+      placed: area?.placed ?? {}, status: 'idle', online: true, level:profile.level,
+    },invite)
     publish(session)
     unsubscribe = beforeAuthStateChanged(auth, next => next?.uid === user.uid ? undefined : leaveRoom())
     return session
   })
 }
-export function updateMyPresence(partial: Partial<Pick<Presence,'avatar'|'placed'|'power'|'status'|'displayName'>>) {
+export function updateMyPresence(partial: Partial<Pick<Presence,'avatar'|'placed'|'power'|'status'|'displayName'|'taskId'|'level'>>) {
   const { path, uid } = requireSession()
   return update(ref(services().realtime,path + '/players/' + uid),partial)
 }
 
-export function useRoom(areaId: AreaId) {
+export function useRoom(areaId: AreaId, invite?:string) {
   const { user } = useAuth()
   const session = useSession()
   const [players,setPlayers] = useState<Member[]>([])
@@ -112,10 +118,10 @@ export function useRoom(areaId: AreaId) {
     const stop = onValue(ref(services().realtime,'.info/connected'), snap => {
       if (!snap.val()) { void serialize(() => clearRoom(true)); return }
       setError(null)
-      void joinRoom(areaId).catch(e => { if (active) setError(e) })
+      void joinRoom(areaId,invite).catch(e => { if (active) setError(e) })
     })
     return () => { active = false; stop(); void leaveRoom().catch(console.error) }
-  }, [user,areaId])
+  }, [user,areaId,invite])
   useEffect(() => {
     setPlayers([])
     if (!session || session.areaId !== areaId) return

@@ -74,6 +74,8 @@ export interface LeaderboardEntry {
 }
 
 export interface RoomPlayer {
+  level?: UserProfile['level']
+  taskId?: string
   seat: 0 | 1 | 2 | 3 | 4
   displayName: string
   avatar: Avatar

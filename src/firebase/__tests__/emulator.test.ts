@@ -1,3 +1,4 @@
+import { blockPlayer, reportMessage, sendHint, inviteCode, updateMyPresence } from '../../multiplayer/index.ts'
 import { createClass,joinClass,getClassSummary,recordMistake,shareWeeklyReport,getParentReport } from '../../teacher/index.ts'
 import { commitProgress } from '../../game/progress.ts'
 import test from 'node:test'
@@ -57,6 +58,29 @@ test('Firebase ownership, concurrent seats, disconnect, chat and totals', {skip:
   }))
   await sendReaction(user.uid,'👍')
   await assert.rejects(set(ref(a.rt,session.path+'/chat/forged'),{uid:user.uid,text:'test',ts:1}))
+  const message = Object.keys((await get(ref(a.rt,session.path+'/chat'))).val())[0]
+  await reportMessage(message,'test')
+  await assert.rejects(get(ref(a.rt,session.path+'/reports')))
+  const buddy=b.auth.currentUser!.uid
+  await blockPlayer(buddy)
+  assert.ok((await get(ref(a.rt,'blocks/'+user.uid+'/'+buddy))).val())
+  await assert.rejects(get(ref(b.rt,'blocks/'+user.uid)))
+  await blockPlayer(buddy,false)
+  await leaveRoom()
+  const codeRoom=inviteCode()
+  const priv=await joinRoom('school',codeRoom)
+  const learner=await claimSeat(b.rt,'school',buddy,{...player,level:'A1',status:'solving',taskId:'q1'},codeRoom)
+  assert.equal(learner.roomId,priv.roomId)
+  await updateMyPresence({level:'A1'})
+  await assert.rejects(sendHint(buddy,'try again'))
+  await updateMyPresence({level:'A2'})
+  await sendHint(buddy,'Think about morning routines.')
+  await assert.rejects(sendHint(buddy,'Repeated'))
+  assert.equal((await getDoc(profile)).get('coin'),97)
+  assert.equal((await getDoc(doc(profile,'badges','mentor'))).get('count'),1)
+  const hint=ref(b.rt,priv.path+'/hints/'+buddy+'/q1')
+  assert.equal((await get(hint)).val().from,user.uid)
+  await learner.leave()
   await leaveRoom()
 
   // Only the local Auth emulator accepts this synthetic Google identity.

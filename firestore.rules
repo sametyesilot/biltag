@@ -20,6 +20,14 @@ service cloud.firestore {
           && d.level in [null,'A1','A2','B1','B2'] && d.lastActiveAt is timestamp
           && d.avatar.hair is string && d.avatar.outfitIds is list;
       }
+      match /hintBonuses/{id} {
+        allow get, create: if own(uid);
+      }
+      match /badges/mentor {
+        allow get: if own(uid);
+        allow create: if own(uid) && request.resource.data.count == 1;
+        allow update: if own(uid) && request.resource.data.count == resource.data.count + 1;
+      }
       match /events/{id} {
         allow read: if own(uid);
         allow create: if own(uid) && request.resource.data.ts == request.time
