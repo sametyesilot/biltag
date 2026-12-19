@@ -19,3 +19,13 @@ test('solve, buy, place, and reject duplicate purchase', () => {
   assert.throws(() => advance(def, bought, { type: 'place', slot: 'b', item: 'lamp' }))
   assert.equal(advance(def, bought, { type: 'place', slot: 'a', item: 'lamp' }).area.power, 8)
 })
+
+test('first reward after three inactive days doubles and clears dust', () => {
+  const state = { coin: 0, streak: 0, area: { ...emptyArea(), dusty: true }, comebackFrom: new Date(0) }
+  const action = { type: 'solve', scenario: 's', index: 0 }
+  const first = advance(def, state, action, 3 * 86400000)
+  assert.equal(first.coin, 20)
+  assert.equal(first.earned, 4)
+  assert.equal(first.area.dusty, false)
+  assert.equal(advance(def, first, action, 3 * 86400000).coin, 30)
+})

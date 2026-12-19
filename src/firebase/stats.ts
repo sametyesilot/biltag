@@ -1,3 +1,4 @@
+import { recordTaskAttempt, type AdaptiveUser } from '../game/adaptive.ts'
 import { useEffect, useState } from 'react'
 import {
   doc,
@@ -70,9 +71,32 @@ export function addResult(stats: UserStats, result: TaskResult, at: number): Use
 export async function writeStats(tx: Transaction, uid: string, result: TaskResult, at: number) {
   const user = doc(services().db, 'users', uid)
   const ref = doc(user, 'stats', 'summary')
-  const prior = (await tx.get(ref)).data() as UserStats | undefined
-  tx.set(ref, addResult(prior ?? emptyStats(), result, at))
+  const adaptive = doc(user, 'stats', 'adaptive')
+  const [before, history] = await Promise.all([tx.get(ref), tx.get(adaptive)])
+  const prior = before.data() as UserStats | undefined
   const word = cleanWord(result.word)
+  const taskType =
+    result.taskType === 'vocabulary'
+      ? 'objectName'
+      : result.taskType === 'reading'
+        ? 'choice'
+        : result.taskType
+  const next = recordTaskAttempt(
+    { level: null, ...history.data() },
+    {
+      taskType,
+      correct: result.correct,
+      at,
+      ...(result.scenarioId ? { scenarioId: result.scenarioId } : {}),
+      ...(result.taskIndex !== undefined ? { taskIndex: result.taskIndex } : {}),
+      ...(word ? (result.correct ? { reviewedWord: word } : { wrongWords: [word] }) : {}),
+    },
+  )
+  tx.set(adaptive, {
+    attempts: next.attempts?.slice(-250) ?? [],
+    reviewQueue: next.reviewQueue?.slice(-1000) ?? [],
+  })
+  tx.set(ref, addResult(prior ?? emptyStats(), result, at))
   if (!result.correct && word) {
     tx.set(
       doc(user, 'summary', 'current'),
@@ -121,4 +145,27 @@ export function useUserStats(): UserStats {
     )
   }, [uid])
   return snapshot && snapshot.uid === uid ? snapshot.stats : emptyStats()
+}
+
+export function useAdaptiveUser(): AdaptiveUser {
+  const uid = useAuth().user?.uid
+  const [current, setCurrent] = useState<{ uid: string; data: AdaptiveUser }>()
+  useEffect(() => {
+    if (!uid) return
+    const user = doc(services().db, 'users', uid)
+    let data: AdaptiveUser = { level: null, attempts: [], reviewQueue: [] }
+    const publish = (patch: Partial<AdaptiveUser>) => {
+      data = { ...data, ...patch }
+      setCurrent({ uid, data })
+    }
+    const stop = onSnapshot(user, (s) => publish({ level: s.data()?.level ?? null }))
+    const unsubscribe = onSnapshot(doc(user, 'stats', 'adaptive'), (s) =>
+      publish(s.data() ?? { attempts: [], reviewQueue: [] }),
+    )
+    return () => {
+      stop()
+      unsubscribe()
+    }
+  }, [uid])
+  return current && current.uid === uid ? current.data : { level: null, attempts: [], reviewQueue: [] }
 }

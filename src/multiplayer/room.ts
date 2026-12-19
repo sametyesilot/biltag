@@ -1,3 +1,4 @@
+import {visitArea} from '../firebase/visit.ts'
 import { privateRoomId } from './safety.ts'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { beforeAuthStateChanged } from 'firebase/auth'
@@ -98,6 +99,7 @@ export function joinRoom(areaId: AreaId, invite?:string) {
       placed: area?.placed ?? {}, status: 'idle', online: true, level:profile.level,
     },invite)
     publish(session)
+    void visitArea(user.uid,areaId).catch(error=>console.warn('Alan ziyareti kaydedilemedi',error.code))
     unsubscribe = beforeAuthStateChanged(auth, next => next?.uid === user.uid ? undefined : leaveRoom())
     return session
   })

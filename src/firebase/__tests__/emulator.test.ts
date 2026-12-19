@@ -1,3 +1,4 @@
+import { visitArea } from '../visit.ts'
 import { outbox } from '../../offline/index.ts'
 import { commitResult } from '../stats.ts'
 import {
@@ -29,6 +30,7 @@ import {
   signOut,
 } from 'firebase/auth'
 import {
+  Timestamp,
   getFirestore,
   connectFirestoreEmulator,
   doc,
@@ -115,7 +117,20 @@ test(
     const { goOnline } = await import('firebase/database')
     goOnline(a.rt)
     const session = await joinRoom('cafe')
+    const peer = b.auth.currentUser!.uid
+    const other = await claimSeat(b.rt, 'cafe', peer, player)
+    assert.equal(other.roomId, session.roomId)
+    assert.notEqual(other.seat, session.seat)
     await sendChat('hello')
+    const incoming = (await get(ref(b.rt, other.path + '/chat'))).val()
+    assert.equal(Object.values(incoming)[0].text, 'hello')
+    const reply = { uid: peer, text: 'hello back', ts: serverTimestamp() }
+    await update(ref(b.rt), {
+      ['chatLimits/' + peer]: { id: 'reply', area: 'cafe', room: other.roomId, ts: reply.ts },
+      [other.path + '/chat/reply']: reply,
+    })
+    assert.equal((await get(ref(a.rt, session.path + '/chat/reply'))).val().text, 'hello back')
+    await other.leave()
     await assert.rejects(sendChat('again'))
     const ts = serverTimestamp()
     await assert.rejects(
@@ -248,11 +263,34 @@ test(
     await commitProgress(student.uid, def, { type: 'place', item: 'lamp', slot: 'desk' }, 'placement')
     assert.equal((await getDoc(doc(a.db, 'leaderboard/global/entries', student.uid))).get('score'), 9)
     assert.equal((await getDoc(doc(a.db, 'users', student.uid))).get('coin'), 104)
+    const accountRef = doc(a.db, 'users', student.uid)
+    const history = doc(accountRef, 'stats', 'adaptive')
+    const saved = (await getDoc(history)).data()
+    assert.equal(saved.attempts.length, 3)
+    assert.equal(saved.attempts[1].scenarioId, 'intro')
+    assert.equal(saved.reviewQueue[0].term, 'lamp')
+    assert.equal(saved.reviewQueue[0].step, 1)
+    await assert.rejects(getDoc(doc(b.db, 'users', student.uid, 'stats', 'adaptive')))
+    const roomRef = doc(accountRef, 'areas', 'room')
+    const earlier = Timestamp.fromMillis(Date.now() - 4 * 86400000)
+    await updateDoc(roomRef, { lastVisitedAt: earlier })
+    await visitArea(student.uid, 'room')
+    await visitArea(student.uid, 'room')
+    assert.equal((await getDoc(roomRef)).get('dusty'), true)
+    await updateDoc(accountRef, { lastActiveAt: earlier })
+    await ensureProfile(student)
+    await ensureProfile(student)
+    assert.ok((await getDoc(accountRef)).get('comebackFrom'))
+    await Promise.all(['return-a', 'return-b'].map((id) => commitProgress(student.uid, def, action, id)))
+    const returned = await getDoc(accountRef)
+    assert.equal(returned.get('coin'), 119)
+    assert.equal(returned.get('comebackFrom'), null)
+    assert.equal((await getDoc(roomRef)).get('dusty'), false)
     const token = await shareWeeklyReport()
     await assert.rejects(updateDoc(doc(a.db, 'reports', token), { tasks: 100 }))
     await signOut(a.auth)
     const report = await getParentReport(token)
-    assert.equal(report?.tasks, 1)
+    assert.equal(report?.tasks, 3)
     assert.deepEqual(report?.words, ['lamp'])
     await signInWithCredential(a.auth, credential)
     const summary = await getClassSummary(code)

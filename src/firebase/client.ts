@@ -1,3 +1,4 @@
+import { shouldShowInactivityReminder } from '../game/streak.ts'
 import { getApps, initializeApp } from 'firebase/app'
 import { getAI, GoogleAIBackend } from 'firebase/ai'
 import { connectAuthEmulator, getAuth, GoogleAuthProvider, onAuthStateChanged, signInAnonymously, signInWithPopup, signOut, type User } from 'firebase/auth'
@@ -50,7 +51,11 @@ export async function ensureProfile(user: User) {
   await runTransaction(db, async tx => {
     const snapshot = await tx.get(target)
     const lastActiveAt = serverTimestamp()
-    if (snapshot.exists()) tx.update(target, { lastActiveAt })
+    if (snapshot.exists()) {
+      const prior = snapshot.data() as UserProfile
+      const returning = shouldShowInactivityReminder(prior.lastActiveAt)
+      tx.update(target, returning ? {lastActiveAt, comebackFrom:prior.lastActiveAt} : {lastActiveAt})
+    }
     else tx.set(target, { ...initialProfile(user.displayName), lastActiveAt })
   })
   // Summary permissions may lag behind Auth while local rules are being tested.

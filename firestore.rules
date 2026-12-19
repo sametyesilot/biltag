@@ -15,7 +15,8 @@ service cloud.firestore {
         && (resource != null || (request.resource.data.coin == 100 && request.resource.data.level == null
           && request.resource.data.streak == 0));
       function validProfile(d) {
-        return d.keys().hasOnly(['displayName','coin','level','streak','lastActiveAt','avatar'])
+        return d.keys().hasOnly(['displayName','coin','level','streak','lastActiveAt','avatar','comebackFrom'])
+          && (d.get('comebackFrom',null) == null || d.comebackFrom is timestamp)
           && named(d) && amount(d.coin) && amount(d.streak)
           && d.level in [null,'A1','A2','B1','B2'] && d.lastActiveAt is timestamp
           && d.avatar.hair is string && d.avatar.outfitIds is list;
@@ -32,6 +33,12 @@ service cloud.firestore {
         allow get: if own(uid);
         allow create: if own(uid) && area(request.resource.data.areaId)
           && request.resource.data.ts == request.time;
+      }
+      match /stats/adaptive {
+        allow get: if own(uid);
+        allow create, update: if own(uid) && request.resource.data.keys().hasOnly(['attempts','reviewQueue'])
+          && request.resource.data.attempts is list && request.resource.data.attempts.size() <= 250
+          && request.resource.data.reviewQueue is list && request.resource.data.reviewQueue.size() <= 1000;
       }
       match /stats/summary {
         function counter(c) {
@@ -76,7 +83,8 @@ service cloud.firestore {
         allow read: if own(uid);
         allow create, update: if own(uid) && area(id) && validArea(request.resource.data);
         function validArea(d) {
-          return d.keys().hasOnly(['tokens','power','placed','owned','completedScenarios'])
+          return d.keys().hasOnly(['tokens','power','placed','owned','completedScenarios','dusty','lastVisitedAt'])
+            && d.get('dusty',false) is bool && d.get('lastVisitedAt',request.time) is timestamp
             && amount(d.tokens) && amount(d.power) && d.placed is map
             && d.owned is list && d.completedScenarios is list;
         }

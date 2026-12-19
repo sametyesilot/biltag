@@ -1,3 +1,10 @@
+import {
+  applyComebackBonus,
+  clearAreaDustAfterTask,
+  shouldShowInactivityReminder,
+  type ActivityTimestamp,
+} from './streak.ts'
+import { visitArea } from '../firebase/visit.ts'
 import { writeStats, commitResult, recordTaskResult, type PendingResult } from '../firebase/stats.ts'
 import { buyItem, placeItem, computePower } from './economy.ts'
 import { useEffect, useState } from 'react'
@@ -13,7 +20,7 @@ type Action =
   | { type: 'solve'; scenario: string; index: number }
   | { type: 'buy'; item: string }
   | { type: 'place'; item: string; slot: string }
-type State = { coin: number; streak: number; area: UserArea }
+type State = { comebackFrom?: ActivityTimestamp | null; coin: number; streak: number; area: UserArea }
 type Pending = { areaId: AreaId; action: Action }
 export const emptyArea = (): UserArea => ({
   tokens: 0,
@@ -23,15 +30,18 @@ export const emptyArea = (): UserArea => ({
   completedScenarios: [],
 })
 
-export function advance(def: AreaDef, state: State, action: Action) {
-  let area = structuredClone(state.area)
+export function advance(def: AreaDef, state: State, action: Action, now = Date.now()) {
+  let area = { ...state.area, completedScenarios: [...state.area.completedScenarios] }
   let coin = state.coin
   let earned = 0
   if (action.type === 'solve') {
     const scenario = def.scenarios.find((s) => s.id === action.scenario)
     const task = scenario?.tasks[action.index]
     if (!scenario || !task) throw new Error('Görev bulunamadı.')
-    const reward = taskReward(task.reward, area, def.items)
+    area = clearAreaDustAfterTask(area)
+    const base = taskReward(task.reward, area, def.items)
+    const reward =
+      state.comebackFrom != null ? applyComebackBonus(base, state.comebackFrom, true, now) : base
     coin += reward.coin
     earned = reward.areaToken
     area.tokens += earned
@@ -86,16 +96,34 @@ export async function commitProgress(uid: string, def: AreaDef, action: Action, 
       await writeStats(
         tx,
         uid,
-        { areaId: def.id, taskType: task.type, correct: true, word: word ?? undefined },
+        {
+          areaId: def.id,
+          scenarioId: action.scenario,
+          taskIndex: action.index,
+          taskType: task.type,
+          correct: true,
+          word: word ?? undefined,
+        },
         at,
       )
       tx.set(run, { next: action.index + 1 === count ? 0 : action.index + 1 })
     }
-    const next = advance(def, { ...profile, area: (a.data() as UserArea) ?? emptyArea() }, action)
+    const priorActivity =
+      profile.comebackFrom ??
+      (shouldShowInactivityReminder(profile.lastActiveAt) ? profile.lastActiveAt : null)
+    const next = advance(
+      def,
+      { ...profile, comebackFrom: priorActivity, area: (a.data() as UserArea) ?? emptyArea() },
+      action,
+    )
     const points = { power: next.area.power, earned: previous.earned + next.earned }
     const displayName = profile.displayName
-    tx.update(user, { coin: next.coin, lastActiveAt: serverTimestamp() })
-    tx.set(area, next.area)
+    tx.update(user, {
+      coin: next.coin,
+      lastActiveAt: serverTimestamp(),
+      comebackFrom: action.type === 'solve' ? null : priorActivity,
+    })
+    tx.set(area, { ...next.area, lastVisitedAt: serverTimestamp() })
     tx.set(board, { ...points, score: points.power + points.earned, displayName })
     const total = totals(aggregate, previous, points)
     tx.set(global, { ...total, displayName })
@@ -152,6 +180,11 @@ export function useAreaProgress(areaId: AreaId) {
     setArea(emptyArea())
     if (!uid) return
     const ref = doc(services().db, 'users', uid)
+    const visit = () => {
+      if (navigator.onLine) void visitArea(uid, areaId).catch(setError)
+    }
+    visit()
+    window.addEventListener('online', visit)
     const stop = onSnapshot(ref, (s) => setProfile(s.data() as UserProfile), setError)
     const stopArea = onSnapshot(
       doc(ref, 'areas', areaId),
@@ -161,6 +194,7 @@ export function useAreaProgress(areaId: AreaId) {
     return () => {
       stop()
       stopArea()
+      window.removeEventListener('online', visit)
     }
   }, [uid, areaId])
   useEffect(() => {
@@ -185,6 +219,10 @@ export function useAreaProgress(areaId: AreaId) {
   return {
     area,
     coin: profile?.coin ?? 0,
+    showInactivityReminder:
+      !!profile &&
+      (!!profile.comebackFrom ||
+        (!!profile.lastActiveAt && shouldShowInactivityReminder(profile.lastActiveAt))),
     loading: !profile,
     error,
     recordError: (taskType: PendingResult['result']['taskType'], word?: string) =>

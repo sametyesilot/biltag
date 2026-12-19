@@ -65,3 +65,7 @@
   > Model: GPT-6 Codex — Yerel emülatör ve tarayıcı kontrolleri için orta düzey yeterli.
 - [x] **T-17:** Performans: route bazlı lazy-load (three/R3F ayrı chunk), bundle analizi, ilk yükleme bütçesi; sametanti `performanceUtils` ile çakışma yok.
   > Model: GPT-6 Codex — Paket boyutu ve yükleme analizi için orta düzey yeterli.
+
+### Sprint 2 — İstekler (yunuscodex T-06/07/08)
+- [x] Alan ziyaretlerini, tozu, uyarlamalı tekrar geçmişini ve ilk geri dönüş ödülünü ilerleme servisine bağla.
+  > Model: GPT-6 Codex — Eşzamanlı ödül ve kayıt testleri için orta düzey yeterli.

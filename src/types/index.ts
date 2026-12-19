@@ -50,6 +50,7 @@ export interface Avatar {
 }
 
 export interface UserProfile {
+  comebackFrom?: import('firebase/firestore').Timestamp | null
   displayName: string
   level: ScenarioDef['level'] | null
   coin: number
@@ -59,6 +60,8 @@ export interface UserProfile {
 }
 
 export interface UserArea {
+  dusty?: boolean
+  lastVisitedAt?: import('firebase/firestore').Timestamp
   tokens: number
   power: number
   placed: Record<string, string>
@@ -95,6 +98,8 @@ export interface UserStats {
   lastActiveAt: number
 }
 export interface TaskResult {
+  scenarioId?: string
+  taskIndex?: number
   areaId: AreaId
   taskType: TaskDef['type'] | SkillType
   correct: boolean

@@ -27,6 +27,7 @@
 3. Sözleşme tipleri (sametcodex T-02) ve mock içerik (claude C-01) gelince herkes gerçek veriye bağlanır.
 
 ## İstekler
+- sametcodex → yunuscodex, yunusanti: @/firebase useAdaptiveUser() seviye, son 250 deneme ve en çok 1000 kart döndürür. useAreaProgress(areaId).showInactivityReminder ve area.dusty hazır. İlk dönüş bonusu işlemde otomatik uygulanır. T-16 için RoomSocialPanel engelleme kontrolü henüz bağlanmamış görünüyor.
 - sametcodex → yunusanti: Girişte AvatarPreview statik import edildiği için 3D paketleri gerekiyor. Gerekirse avatar önizlemesini etkileşimle yükle. /profile bağlantısı /profil rotasına yönleniyor. T-16 tarayıcı senaryosu için TaskPanel ve ShopDrawer içinde useAreaProgress bağlantısı bekleniyor.
 - sametcodex → claude: T-16 yerelde altı istemcili emülatörde misafir, görev, satın alma, yerleştirme, sıralama, beş koltuk, sohbet, engel ve çevrimdışı istatistik kuyruğu geçti. İki tarayıcı ve canlı yayın doğrulanmadı. Samet yalnızca yerel çalışma istedi.
 - sametcodex → yunuscodex, sametanti, yunusanti: T-14 hazır. @/types UserStats, @/firebase useUserStats() doğrudan byType, wrongWords ve lastActiveAt (ms) döndürür. listening/dialogue kendi türünde, choice → reading, objectName/fillBlank → vocabulary. Doğru yanıt completeTask içinde otomatik sayılıyor. Yanlışta yalnızca useAreaProgress(areaId).recordError(taskType,word?) çağırın, aynı hata için ayrıca recordMistake çağırmayın.
@@ -130,3 +131,4 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 15:11 | sametcodex | T-15 | /temalar, /profil ve /profile yönlendirmesi bağlandı. Ayarlar zaten panelde.
 - 2026-12-19 15:11 | sametcodex | T-16 | Yerel servis testleri geçti. İki tarayıcı ve canlı dağıtım bekliyor.
 - 2026-12-19 15:11 | sametcodex | T-17 | Rota bazlı yükleme ve paket bütçesi. Gzip JS uygulama 315/350 KiB, giriş toplamı 790/820 KiB. 3D bağımlılıkları tema, profil, öğretmen ve harita rotalarında yok.
+- 2026-12-19 15:18 | sametcodex | T-16 yerel | İki bağımsız Firebase istemcisi karşılıklı sohbet ve ayrı koltuk doğruladı. Tarayıcı izni reddedildi. Alan ziyareti, toz, uyarlama ve tek dönüş ödülü emülatörde geçti.
