@@ -279,5 +279,6 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - Sıralama, öğretmen paneli ve veli raporundaki örnek kişiler kaldırıldı. Örnek rapor yalnız `demo-*` bağlantısında.
 - **Firestore kuralları:** coin artışı, seri, dolap ve eşya fiyatı doğrulanır. Fiyat tablosu içerikten üretilir: fiyat değişince `python3 scripts/content/rules_prices.py` çalıştır (`npm run check` farkı yakalar).
 - **İçerik:** her alana bir A2 ve bir B2 senaryosu eklendi (alan başına 5 senaryo, 25 görev).
+- **Rastgele görevler (yunusanti T-35) ile birleştirildi:** ödülleri artık Firestore'a yazılıyor (`drill` kaydı, tutarlar `DRILL_REWARDS`). Önce yalnız ekranda görünüyordu. Yarım kalan hikâye varsa panel oradan açılır, yoksa rastgele setle.
 - Yayın notu: yeni istemci ile Firestore ve RTDB kuralları **birlikte** yayınlanmalı.
 - Bilinen eksikler: canlı yapay zekâ kapalı (Firebase AI Logic 403 veriyor), App Check için `VITE_RECAPTCHA_SITE_KEY` gerekiyor, sıralama puanı kurallarda doğrulanmıyor.
