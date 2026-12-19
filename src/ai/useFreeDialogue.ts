@@ -1,136 +1,125 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { ScenarioDef, TaskDef } from '../types/index.ts'
+import type { ScenarioDef } from '../types/index.ts'
 import { createDialogueRunner } from '../game/tasks.ts'
-import {
-  gradeDialogue,
-  mayContainPersonalData,
-  npcReply,
-  type DialogueGrade,
-  type DialogueTurn,
-} from './index.ts'
+import { MAX_LEARNER_LINES, checkDialogue, dialogueReady, hasContactDetails, openingTurns, sendDialogue } from './dialogue.ts'
+import type { DialogueTask, DialogueTurn } from './dialogue.ts'
 
-type DialogueTask = Extract<TaskDef, { type: 'dialogue' }>
 export type FreeDialogueMode = 'ai' | 'scripted'
 
 export interface FreeDialogueState {
   mode: FreeDialogueMode
+  /** The learner can switch to writing: an AI server answers here. */
+  canWrite: boolean
   pending: boolean
   history: readonly DialogueTurn[]
-  npcLine: string
   choices: DialogueTask['script'][number]['choices']
-  grade: DialogueGrade | null
+  /** One entry per success criterion. */
+  met: readonly boolean[]
+  done: boolean
   error: string | null
+  setMode: (mode: FreeDialogueMode) => void
+  /** Resolves to false when the line was not sent and should stay in the field. */
   submit: (text: string) => Promise<boolean>
   chooseFallback: (index: number) => ReturnType<ReturnType<typeof createDialogueRunner>['choose']>
 }
 
-const env = import.meta.env ?? {}
-const AI_ENABLED = env.VITE_AI_ENABLED === 'true'
-const ANSWER_TIMEOUT_MS = 15_000
-
-function initialHistory(task: DialogueTask): DialogueTurn[] {
-  const firstLine = task.script[0]?.npc || task.prompt
-  return firstLine ? [{ role: 'npc', text: firstLine }] : []
-}
-
-/** Uses Gemini only when enabled, online, and the learner text passes the local PII guard. */
+/** The learner talks with the character (server/dialogueApi.ts) or, without it, picks ready-made answers. */
 export function useFreeDialogue(task: DialogueTask, scenario: ScenarioDef): FreeDialogueState {
   const runner = useMemo(() => createDialogueRunner(task), [task])
-  const [history, setHistory] = useState<DialogueTurn[]>(() => initialHistory(task))
-  const historyRef = useRef(history)
-  const requestIdRef = useRef(0)
-  const [mode, setMode] = useState<FreeDialogueMode>(() =>
-    AI_ENABLED && (typeof navigator === 'undefined' || navigator.onLine) ? 'ai' : 'scripted')
+  const criteria = task.successCriteria.length
+  const [canWrite, setCanWrite] = useState(dialogueReady() ?? false)
+  const [mode, setMode] = useState<FreeDialogueMode>(canWrite ? 'ai' : 'scripted')
+  // The two ways keep their own conversation; switching never mixes them.
+  const [talk, setTalk] = useState<DialogueTurn[]>(() => openingTurns(task))
+  const [script, setScript] = useState<DialogueTurn[]>(() => openingTurns(task))
+  const [met, setMet] = useState<boolean[]>(() => task.successCriteria.map(() => false))
   const [pending, setPending] = useState(false)
-  const [grade, setGrade] = useState<DialogueGrade | null>(null)
   const [error, setError] = useState<string | null>(null)
-
-  const setTurns = useCallback((turns: DialogueTurn[]) => {
-    historyRef.current = turns
-    setHistory(turns)
-  }, [])
+  const request = useRef(0)
 
   useEffect(() => {
-    setTurns(initialHistory(task))
-    setMode(AI_ENABLED && navigator.onLine ? 'ai' : 'scripted')
+    let alive = true
+    request.current += 1
+    setTalk(openingTurns(task))
+    setScript(openingTurns(task))
+    setMet(task.successCriteria.map(() => false))
     setPending(false)
-    setGrade(null)
     setError(null)
-  }, [scenario, setTurns, task])
-
-  useEffect(() => {
-    const goOffline = () => {
-      requestIdRef.current += 1
-      setMode('scripted')
-      setPending(false)
-      setError('Çevrimdışısın; hazır diyalog seçeneklerine geçildi.')
+    void checkDialogue().then((ready) => {
+      if (!alive) return
+      setCanWrite(ready)
+      setMode(ready && navigator.onLine ? 'ai' : 'scripted')
+    })
+    return () => {
+      alive = false
+      request.current += 1
     }
-    window.addEventListener('offline', goOffline)
-    return () => window.removeEventListener('offline', goOffline)
-  }, [])
+  }, [task])
 
-  const submit = useCallback(async (rawText: string): Promise<boolean> => {
-    const text = rawText.trim().slice(0, 500)
-    if (!text || mode !== 'ai' || pending || !AI_ENABLED) return false
-    if (!navigator.onLine || mayContainPersonalData([{ speaker: 'self', text }])) {
-      setMode('scripted')
-      setError('Bu yanıt güvenli biçimde yapay zekâya gönderilemiyor; hazır diyalog seçeneklerine geçildi.')
-      return false
-    }
+  const submit = useCallback(
+    async (raw: string) => {
+      const text = raw.trim()
+      if (!text || pending) return false
+      if (hasContactDetails(text)) {
+        setError('Telefon, e-posta ya da bağlantı yazma. Cümleni onlarsız kur.')
+        return false
+      }
+      const id = (request.current += 1)
+      const turns: DialogueTurn[] = [...talk, { role: 'user', text }]
+      setTalk(turns)
+      setPending(true)
+      setError(null)
+      try {
+        const answer = await sendDialogue({ areaId: scenario.areaId, scenarioId: scenario.id, turns }, criteria)
+        if (id !== request.current) return true
+        const { reply, better, whyTr, accepted } = answer
+        setTalk([...talk, { role: 'user', text, better, whyTr, accepted }, { role: 'npc', text: reply }])
+        setMet((before) => before.map((reached, i) => reached || answer.met.includes(i)))
+        if (turns.length >= MAX_LEARNER_LINES * 2) {
+          setMode('scripted')
+          setError('Konuşma uzadı. Görevi hazır cevaplarla bitirebilirsin.')
+        }
+        return true
+      } catch {
+        if (id !== request.current) return true
+        setTalk(talk)
+        setMode('scripted')
+        setError('Karaktere şu an ulaşılamadı. Hazır cevaplarla devam et ya da biraz sonra yeniden yaz.')
+        return false
+      } finally {
+        if (id === request.current) setPending(false)
+      }
+    },
+    [criteria, pending, scenario.areaId, scenario.id, talk],
+  )
 
-    setPending(true)
-    setError(null)
-    const requestId = ++requestIdRef.current
-    let timer: ReturnType<typeof setTimeout> | undefined
-    try {
-      const operation = (async () => {
-        const before = historyRef.current
-        const reply = await npcReply(scenario, before, text)
-        const turns = [...before, { role: 'user' as const, text }, { role: 'npc' as const, text: reply }]
-        const result = await gradeDialogue(scenario, turns)
-        return { turns, result }
-      })()
-      const response = await Promise.race([
-        operation,
-        new Promise<never>((_, reject) => {
-          timer = setTimeout(() => reject(new Error('AI dialogue timeout')), ANSWER_TIMEOUT_MS)
-        }),
+  const chooseFallback = useCallback(
+    (index: number) => {
+      const selected = runner.choices[index]
+      const result = runner.choose(index)
+      setScript((turns) => [
+        ...turns,
+        ...(selected ? [{ role: 'user' as const, text: selected.text }] : []),
+        ...(result.correct && runner.npcLine ? [{ role: 'npc' as const, text: runner.npcLine }] : []),
       ])
-      if (requestId !== requestIdRef.current || !navigator.onLine) return false
-      setTurns([...response.turns])
-      setGrade(response.result)
-      return true
-    } catch {
-      setMode('scripted')
-      setError('Yapay zekâ şu an kullanılamıyor; hazır diyalog seçeneklerine geçildi.')
-      return false
-    } finally {
-      if (timer !== undefined) clearTimeout(timer)
-      setPending(false)
-    }
-  }, [mode, pending, scenario, setTurns])
-
-  const chooseFallback = useCallback((index: number) => {
-    requestIdRef.current += 1
-    setPending(false)
-    setMode('scripted')
-    const selected = runner.choices[index]
-    const result = runner.choose(index)
-    const turns = [...historyRef.current]
-    if (selected) turns.push({ role: 'user', text: selected.text })
-    if (result.correct && runner.npcLine) turns.push({ role: 'npc', text: runner.npcLine })
-    setTurns(turns)
-    return result
-  }, [runner, setTurns])
+      return result
+    },
+    [runner],
+  )
 
   return {
     mode,
+    canWrite: canWrite && talk.length < MAX_LEARNER_LINES * 2,
     pending,
-    history,
-    npcLine: runner.npcLine,
+    history: mode === 'ai' ? talk : script,
     choices: runner.choices,
-    grade,
+    met,
+    done: met.length > 0 && met.every(Boolean),
     error,
+    setMode: (next) => {
+      setError(null)
+      setMode(next)
+    },
     submit,
     chooseFallback,
   }
