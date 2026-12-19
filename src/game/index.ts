@@ -32,6 +32,8 @@ export {
   emptyDuelStats,
 } from './duelStats.ts'
 export type { DuelBadge } from './duelStats.ts'
+export { recordDuelChatLearning } from './duelChat.ts'
+export type { DuelChatLearningInput } from './duelChat.ts'
 export type { ActivityTimestamp, DustyAreaState } from './streak.ts'
 export {
   clearAreaDustAfterTask,

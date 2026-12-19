@@ -7,6 +7,7 @@ import {
   type AdaptiveRecommendation,
   type AdaptiveUser,
 } from '../game/adaptive.ts'
+import { normalizeAnswer } from '../game/tasks.ts'
 
 const MODEL = 'gemini-3.8-flash'
 
@@ -232,6 +233,145 @@ const NEXT_SCENARIO_SCHEMA = {
   type: 'OBJECT',
   properties: { scenarioId: { type: 'STRING' } },
   required: ['scenarioId'],
+}
+
+export interface DuelChatMessage {
+  speaker: 'self' | 'opponent'
+  text: string
+}
+
+export interface DuelChatVotes {
+  naturalVotes: number
+  totalVotes: number
+}
+
+export interface DuelChatScore {
+  score: number
+  phrasePoints: number
+  naturalVotePoints: number
+  matchedPhrases: string[]
+  missedPhrases: string[]
+}
+
+const MAX_PHRASE_POINTS = 80
+const MAX_NATURAL_VOTE_POINTS = 20
+
+/** Deterministic role-play score: unique target phrases earn most points; peer votes cap at 20%. */
+export function scoreChat(
+  messages: readonly DuelChatMessage[],
+  targetPhrases: readonly string[],
+  votes: DuelChatVotes = { naturalVotes: 0, totalVotes: 0 },
+): DuelChatScore {
+  const phrases = [...new Set(targetPhrases.map(normalizeAnswer).filter((phrase) => phrase.length >= 3))]
+  const usedCounts = new Map<string, number>()
+  const seenMessages = new Set<string>()
+
+  for (const message of messages) {
+    if (message.speaker !== 'self' || typeof message.text !== 'string') continue
+    const normalized = normalizeAnswer(message.text)
+    if (!normalized || seenMessages.has(normalized)) continue
+    seenMessages.add(normalized)
+    for (const phrase of phrases) {
+      const paddedMessage = ` ${normalized} `
+      const paddedPhrase = ` ${phrase} `
+      if (!paddedMessage.includes(paddedPhrase)) continue
+      usedCounts.set(phrase, (usedCounts.get(phrase) ?? 0) + 1)
+    }
+  }
+
+  const matchedPhrases = phrases.filter((phrase) => usedCounts.has(phrase))
+  const missedPhrases = phrases.filter((phrase) => !usedCounts.has(phrase))
+  let rawPhrasePoints = 0
+  for (const count of usedCounts.values()) {
+    rawPhrasePoints += 10 + Math.min(2, Math.max(0, count - 1))
+  }
+  const phrasePoints = Math.min(MAX_PHRASE_POINTS, rawPhrasePoints)
+  const validVotes = Number.isSafeInteger(votes.naturalVotes) && votes.naturalVotes > 0
+    ? votes.naturalVotes
+    : 0
+  const validTotal = Number.isSafeInteger(votes.totalVotes) && votes.totalVotes > 0
+    ? votes.totalVotes
+    : 0
+  const naturalVotePoints = validTotal
+    ? Math.min(MAX_NATURAL_VOTE_POINTS, Math.round(MAX_NATURAL_VOTE_POINTS * Math.min(validVotes, validTotal) / validTotal))
+    : 0
+
+  return {
+    score: Math.min(100, phrasePoints + naturalVotePoints),
+    phrasePoints,
+    naturalVotePoints,
+    matchedPhrases,
+    missedPhrases,
+  }
+}
+
+export interface DuelChatGrade extends DuelChatScore {
+  feedback: string
+}
+
+const DUEL_CHAT_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    score: { type: 'INTEGER' },
+    feedback: { type: 'STRING' },
+  },
+  required: ['score', 'feedback'],
+}
+
+function mayContainPersonalData(messages: readonly DuelChatMessage[]): boolean {
+  return messages.some(({ text }) =>
+    /(?:\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b|https?:\/\/|www\.|(?:\+?\d[\d\s().-]{7,}\d)|\b(?:my name is|i am called|my phone|my address|my school is|my email is)\b)/iu
+      .test(text),
+  )
+}
+
+/** Gemini can adjust the local result; invalid, unavailable, or personal-data-bearing chats use the local score. */
+export async function gradeDuelChat(
+  messages: readonly DuelChatMessage[],
+  targetPhrases: readonly string[],
+  votes: DuelChatVotes = { naturalVotes: 0, totalVotes: 0 },
+): Promise<DuelChatGrade> {
+  const fallback = scoreChat(messages, targetPhrases, votes)
+  const localGrade: DuelChatGrade = { ...fallback, feedback: 'Hedef ifadeleri kullanarak sohbeti sürdürdün.' }
+  if (mayContainPersonalData(messages)) return localGrade
+
+  try {
+    const model = getModel(
+      'Grade this English role-play fairly for meaning, clarity, and use of the supplied target phrases. Do not infer personal details. Return a short supportive Turkish feedback sentence and a score from 0 to 100.',
+      DUEL_CHAT_SCHEMA,
+    )
+    let timeout: ReturnType<typeof setTimeout> | undefined
+    let result
+    try {
+      result = await Promise.race([
+        model.generateContent(JSON.stringify({
+        messages: messages.filter(({ text }) => typeof text === 'string').slice(-20)
+          .map(({ speaker, text }) => ({ speaker, text: text.slice(0, 300) })),
+        targetPhrases: [...new Set(targetPhrases)].slice(0, 20),
+        locallyMatchedPhrases: fallback.matchedPhrases,
+        phraseScore: fallback.phrasePoints,
+        })),
+        new Promise<never>((_, reject) => {
+          timeout = setTimeout(() => reject(new Error('AI grading timeout')), 2000)
+        }),
+      ])
+    } finally {
+      if (timeout !== undefined) clearTimeout(timeout)
+    }
+    const parsed: unknown = JSON.parse(result.response.text())
+    if (!parsed || typeof parsed !== 'object') return localGrade
+    const value = parsed as { score?: unknown; feedback?: unknown }
+    if (!Number.isFinite(value.score) || typeof value.feedback !== 'string') return localGrade
+    const geminiScore = Math.max(0, Math.min(100, Math.round(Number(value.score))))
+    const phraseGrade = Math.max(0, Math.min(MAX_PHRASE_POINTS, geminiScore * MAX_PHRASE_POINTS / 100))
+    return {
+      ...fallback,
+      score: Math.min(100, Math.round(phraseGrade + fallback.naturalVotePoints)),
+      feedback: value.feedback.slice(0, 240),
+    }
+  } catch {
+    return localGrade
+  }
 }
 
 /** Uses Gemini to pick among the user's level-eligible scenarios; deterministic review/fallback remains local. */

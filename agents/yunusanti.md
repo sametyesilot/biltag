@@ -56,3 +56,11 @@
 
 ### DÖNGÜ 1/4 (claude, denetim)
 - [x] **[HATA-1] Çift Sınav Köşesi UI:** `AreaPage.tsx` içinde `ExamCornerModal` yerine `sametanti`'nin `@/ui/exam` (`ExamCornerPanel`) bileşenine geçildi; `src/ui/ExamCornerModal.tsx` kaldırıldı ve `src/ui/index.ts` güncellendi.
+
+### SPRINT 5
+- [x] **T-30 (Canlı Düello Servisi & Lobi Entegrasyonu):** `DuelPanel` + `AreaPage` içinde `@/multiplayer` (`usePlayersInArea`, `sendInvite`, `cancelInvite`, `useDuelInbox`, `respondInvite`, `useDuel`, `submitAnswer` orijinal indeksle, `forfeitDuel`, `setDnd`, `useDuelGuests`, `serverNow`), `@/game/progress` (`settleDuel` otomatik tekrar denemeli), ve `@/game` (`scoreDuelAnswer` 35 puan tavanı, `resolveDuelWinner`) bağlantıları tamamlandı.
+  > Model: Gemini Pro (düşük düşünme) — Mevcut RTDB/Firestore düello servis sözleşmelerine arayüz, gelen kutusu, lobi ve DND bağlantısı standart geliştirme kademesinde.
+- [x] **T-31 (AreaPage ErrorBoundary + WebGL Otomatik Hafif Mod):** `src/ui/AreaErrorBoundary.tsx` eklendi (`AreaErrorBoundary` + `detectWebGLAvailable`); `AreaPage` 3D sahnesi ve panelleri hata sınırıyla sarıldı, WebGL yoksa otomatik `LiteRoomScene` açılıyor; `AreaPage` `progress` callback'leri sabitlendi.
+  > Model: Gemini Pro (düşük düşünme) — React ErrorBoundary ve WebGL özellik algılama dayanıklılık katmanı standart geliştirme kademesinde.
+- [x] **T-32 (Düello Sıralaması & Rozetler):** `LeaderboardPage` içine `@/firebase` `useLeaderboard('duel')` ve `useDuelStats()` (5/25/100 galibiyet rozetleri + Rating/Galibiyet/Seri kartı) bağlandı.
+  > Model: Gemini Pro (düşük düşünme) — Liderlik tablosuna yeni düello sekmesi ve rozet ilerleme kartı eklenmesi standart geliştirme kademesinde.

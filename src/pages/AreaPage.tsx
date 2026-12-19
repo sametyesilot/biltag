@@ -3,10 +3,12 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
   Accessibility,
   ArrowLeft,
+  BellOff,
   Camera,
   ChevronLeft,
   ChevronRight,
   Coins,
+  DoorOpen,
   Eye,
   Flame,
   GraduationCap,
@@ -24,6 +26,7 @@ import {
   X,
 } from 'lucide-react'
 import type { AreaId, ItemDef, Reward, RoomPlayer, TaskDef } from '@/types'
+import type { DuelCandidate, DuelInvite } from '@/types/duel'
 import {
   LiteRoomScene,
   RoomScene,
@@ -38,10 +41,15 @@ import { firebaseConfigured, useAuth } from '@/firebase'
 import { useAreaProgress } from '@/game/progress'
 import { useOnlineStatus } from '@/offline'
 import {
+  respondInvite,
   sendChat,
   sendReaction,
+  setDnd,
   updateMyPresence,
   useChat,
+  useDuelGuests,
+  useDuelInbox,
+  usePlayersInArea,
   useReactions,
   useRoom,
 } from '@/multiplayer'
@@ -49,6 +57,7 @@ import { getAreaById, isValidAreaId } from '@/ui/contentLoader'
 import { appActions, useAppStore } from '@/ui/appStore'
 import { accessibilityActions } from '@/ui/accessibility'
 import { useI18n } from '@/ui/i18n'
+import { AreaErrorBoundary, detectWebGLAvailable } from '@/ui/AreaErrorBoundary'
 import { TaskPanel } from '@/ui/TaskPanel'
 import { ShopDrawer } from '@/ui/ShopDrawer'
 import { RoomSocialPanel } from '@/ui/RoomSocialPanel'
@@ -97,18 +106,28 @@ export function AreaPage() {
   const liveRoom = useRoom(areaId, inviteRoomCode)
   const liveChat = useChat()
   const liveReactions = useReactions()
+  const duelInbox = useDuelInbox()
+  const duelGuests = useDuelGuests()
+  const duelCandidates = usePlayersInArea()
   const isLiveConnected = Boolean(firebaseConfigured && authUser && liveRoom.roomId)
+
+  const [webglAvailable] = useState(() => detectWebGLAvailable())
+  const shouldUseLiteScene = lite.enabled || !webglAvailable
 
   const { mode, focusedSeat, setCameraMode, focusSeat, stepSeat } = useCameraMode()
 
   const [taskPanelOpen, setTaskPanelOpen] = useState(true)
   const [shopOpen, setShopOpen] = useState(false)
+  const [duelLobbyOpen, setDuelLobbyOpen] = useState(false)
+  const [dndEnabled, setDndEnabled] = useState(false)
   const [mentorOpen, setMentorOpen] = useState(searchParams.get('mentor') === '1')
   const [examOpen, setExamOpen] = useState(
     areaId === 'library' && searchParams.get('exam') === '1',
   )
   const [compareNeighbor, setCompareNeighbor] = useState<RoomPlayer | null>(null)
-  const [duelOpponent, setDuelOpponent] = useState<RoomPlayer | null>(null)
+  const [duelOpponent, setDuelOpponent] = useState<RoomMemberView | null>(null)
+  const [activeLiveDuelId, setActiveLiveDuelId] = useState<string | null>(null)
+  const [inboxBusyId, setInboxBusyId] = useState<string | null>(null)
   const [highlightedItemId, setHighlightedItemId] = useState<string | null>(null)
   const [clicked3DItemId, setClicked3DItemId] = useState<string | null>(null)
   const [recentlyPlacedItemId, setRecentlyPlacedItemId] = useState<string | null>(null)
@@ -128,6 +147,7 @@ export function AreaPage() {
     setTryOnPreview(null)
     setTryOnError(null)
     setDuelOpponent(null)
+    setActiveLiveDuelId(null)
     triggerDoorEntry(mySeat)
   }, [areaId, mySeat])
 
@@ -212,13 +232,21 @@ export function AreaPage() {
     [focusSeat, mySeat, setCameraMode],
   )
 
+  const {
+    buyItem: progressBuyItem,
+    placeItem: progressPlaceItem,
+    completeTask: progressCompleteTask,
+    recordError: progressRecordError,
+    setStatus: progressSetStatus,
+  } = progress
+
   const handleBuyFromTryOn = useCallback(async () => {
     if (!tryOnPreview) return
     const { item, slotId } = tryOnPreview
     if (useLiveProgress) {
       try {
-        await progress.buyItem(item.id)
-        await progress.placeItem(slotId, item.id)
+        await progressBuyItem(item.id)
+        await progressPlaceItem(slotId, item.id)
       } catch (err) {
         setTryOnError(err instanceof Error ? err.message : 'Satın alınamadı.')
         return
@@ -234,43 +262,42 @@ export function AreaPage() {
     setTryOnPreview(null)
     setTryOnError(null)
     handleItemPlaced(item.id)
-  }, [areaId, handleItemPlaced, progress, tryOnPreview, useLiveProgress])
+  }, [areaId, handleItemPlaced, progressBuyItem, progressPlaceItem, tryOnPreview, useLiveProgress])
 
   const handleCompleteTask = useCallback(
     async (scenarioId: string, taskIndex: number, reward: Reward) => {
       if (useLiveProgress) {
-        await progress.completeTask(scenarioId, taskIndex)
+        await progressCompleteTask(scenarioId, taskIndex)
         return
       }
       appActions.awardTaskReward(areaId, reward)
     },
-    [areaId, progress, useLiveProgress],
+    [areaId, progressCompleteTask, useLiveProgress],
   )
 
   const handleRecordError = useCallback(
     async (taskType: TaskDef['type'], word?: string) => {
       if (useLiveProgress) {
-        await progress.recordError(taskType, word)
+        await progressRecordError(taskType, word)
       }
     },
-    [progress, useLiveProgress],
+    [progressRecordError, useLiveProgress],
   )
 
-  const setProgressStatus = progress.setStatus
   const handleTaskStatusChange = useCallback(
     (status: 'idle' | 'solving', taskId?: string) => {
       if (useLiveProgress) {
-        void setProgressStatus(status, taskId).catch(() => {})
+        void progressSetStatus(status, taskId).catch(() => {})
       }
     },
-    [setProgressStatus, useLiveProgress],
+    [progressSetStatus, useLiveProgress],
   )
 
   const handleShopBuy = useCallback(
     async (item: ItemDef): Promise<{ ok: boolean; error?: string }> => {
       if (useLiveProgress) {
         try {
-          await progress.buyItem(item.id)
+          await progressBuyItem(item.id)
           return { ok: true }
         } catch (err) {
           return { ok: false, error: err instanceof Error ? err.message : 'Satın alınamadı.' }
@@ -278,14 +305,14 @@ export function AreaPage() {
       }
       return appActions.buyAreaItem(areaId, item)
     },
-    [areaId, progress, useLiveProgress],
+    [areaId, progressBuyItem, useLiveProgress],
   )
 
   const handleShopPlace = useCallback(
     async (slotId: string, item: ItemDef): Promise<{ ok: boolean; error?: string }> => {
       if (useLiveProgress) {
         try {
-          await progress.placeItem(slotId, item.id)
+          await progressPlaceItem(slotId, item.id)
           return { ok: true }
         } catch (err) {
           return { ok: false, error: err instanceof Error ? err.message : 'Yerleştirilemedi.' }
@@ -294,7 +321,7 @@ export function AreaPage() {
       appActions.placeAreaItem(areaId, slotId, item.id)
       return { ok: true }
     },
-    [areaId, progress, useLiveProgress],
+    [areaId, progressPlaceItem, useLiveProgress],
   )
 
   const activePlayers: RoomMemberView[] = useMemo(() => {
@@ -303,6 +330,75 @@ export function AreaPage() {
     }
     return localRoom.players
   }, [isLiveConnected, liveRoom.players, localRoom.players])
+
+  const handleToggleDnd = useCallback(async () => {
+    const next = !dndEnabled
+    setDndEnabled(next)
+    if (isLiveConnected) {
+      await setDnd(next).catch(() => {})
+    }
+  }, [dndEnabled, isLiveConnected])
+
+  const handleAcceptDuelInvite = useCallback(
+    async (invite: DuelInvite) => {
+      setInboxBusyId(invite.id)
+      try {
+        await respondInvite(invite.id, true)
+        const matchingMember = activePlayers.find((p) => p.uid === invite.from)
+        setDuelOpponent(
+          matchingMember ?? {
+            uid: invite.from,
+            seat: ((mySeat + 1) % 5) as RoomPlayer['seat'],
+            displayName: invite.name,
+            avatar: state.user.avatar,
+            power: 0,
+            placed: {},
+            status: 'duel',
+            online: true,
+          },
+        )
+        setActiveLiveDuelId(invite.id)
+      } catch {
+        // Invite may have expired before acceptance
+      } finally {
+        setInboxBusyId(null)
+      }
+    },
+    [activePlayers, mySeat, state.user.avatar],
+  )
+
+  const handleDeclineDuelInvite = useCallback(async (invite: DuelInvite) => {
+    setInboxBusyId(invite.id)
+    try {
+      await respondInvite(invite.id, false)
+    } catch {
+      // Ignore already-expired invite
+    } finally {
+      setInboxBusyId(null)
+    }
+  }, [])
+
+  const handleChallengeCandidate = useCallback(
+    (candidate: DuelCandidate) => {
+      const matchingMember = activePlayers.find((p) => p.uid === candidate.uid)
+      setDuelOpponent(
+        matchingMember ?? {
+          uid: candidate.uid,
+          seat: ((mySeat + 1) % 5) as RoomPlayer['seat'],
+          displayName: candidate.displayName,
+          avatar: state.user.avatar,
+          power: 0,
+          placed: {},
+          status: candidate.status,
+          online: true,
+          level: candidate.level ?? undefined,
+        },
+      )
+      setActiveLiveDuelId(null)
+      setDuelLobbyOpen(false)
+    },
+    [activePlayers, mySeat, state.user.avatar],
+  )
 
   // Merge local try-on preview ONLY for our own rendered seat (never mutating presence/store)
   const scenePlayers: RoomPlayer[] = useMemo(() => {
@@ -379,9 +475,9 @@ export function AreaPage() {
 
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-[#0b101b] text-slate-50">
-      {/* Live 3D or Lite 2D Multi-Seat Room Canvas */}
+      {/* Live 3D or Lite 2D Multi-Seat Room Canvas (T-31 ErrorBoundary + WebGL fallback) */}
       <div className="absolute inset-0" style={{ zIndex: 'var(--z-canvas)' }}>
-        {lite.enabled ? (
+        {shouldUseLiteScene ? (
           <LiteRoomScene
             areaId={areaId}
             areaDef={areaDef}
@@ -396,19 +492,39 @@ export function AreaPage() {
             className="h-full w-full"
           />
         ) : (
-          <RoomScene
-            areaId={areaId}
-            areaDef={areaDef}
-            seats={5}
-            players={scenePlayers}
-            activeSeat={mySeat}
-            kidsMode={kids.kidsMode}
-            highlightedItemId={highlightedItemId}
-            recentlyPlacedItemId={recentlyPlacedItemId}
-            onItemClick={(itemId) => setClicked3DItemId(itemId)}
-            onKidsSpeak={(word) => accessibilityActions.speak(word, { force: true })}
-            className="h-full w-full"
-          />
+          <AreaErrorBoundary
+            label="3D Sahne"
+            onFallbackToLite={() => lite.setPreference('lite')}
+            fallback={
+              <LiteRoomScene
+                areaId={areaId}
+                areaDef={areaDef}
+                seats={5}
+                players={scenePlayers}
+                activeSeat={mySeat}
+                kidsMode={kids.kidsMode}
+                highlightedItemId={highlightedItemId}
+                recentlyPlacedItemId={recentlyPlacedItemId}
+                onItemClick={(itemId) => setClicked3DItemId(itemId)}
+                onKidsSpeak={(word) => accessibilityActions.speak(word, { force: true })}
+                className="h-full w-full"
+              />
+            }
+          >
+            <RoomScene
+              areaId={areaId}
+              areaDef={areaDef}
+              seats={5}
+              players={scenePlayers}
+              activeSeat={mySeat}
+              kidsMode={kids.kidsMode}
+              highlightedItemId={highlightedItemId}
+              recentlyPlacedItemId={recentlyPlacedItemId}
+              onItemClick={(itemId) => setClicked3DItemId(itemId)}
+              onKidsSpeak={(word) => accessibilityActions.speak(word, { force: true })}
+              className="h-full w-full"
+            />
+          </AreaErrorBoundary>
         )}
       </div>
 
@@ -486,15 +602,51 @@ export function AreaPage() {
             </button>
           )}
 
-          {!kids.kidsMode && firstNeighbor && (
-            <button
-              type="button"
-              onClick={() => setDuelOpponent(firstNeighbor)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-500/20 px-3 py-2 text-xs font-semibold text-amber-100 hover:bg-amber-500/30 cursor-pointer"
-            >
-              <Swords className="h-3.5 w-3.5 text-amber-300" strokeWidth={1.5} />
-              <span className="hidden md:inline">VS Düello</span>
-            </button>
+          {!kids.kidsMode && (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  if (isLiveConnected && duelCandidates.length > 0) {
+                    setDuelLobbyOpen(true)
+                  } else if (firstNeighbor) {
+                    setActiveLiveDuelId(null)
+                    setDuelOpponent(firstNeighbor)
+                  } else {
+                    setDuelLobbyOpen(true)
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-500/20 px-3 py-2 text-xs font-semibold text-amber-100 hover:bg-amber-500/30 cursor-pointer"
+              >
+                <Swords className="h-3.5 w-3.5 text-amber-300" strokeWidth={1.5} />
+                <span className="hidden md:inline">VS Düello</span>
+                {isLiveConnected && duelCandidates.length > 0 && (
+                  <span className="rounded-full bg-amber-400/25 px-1.5 py-0.2 text-[10px] font-mono text-amber-100">
+                    {duelCandidates.length}
+                  </span>
+                )}
+              </button>
+
+              {isLiveConnected && (
+                <button
+                  type="button"
+                  onClick={() => void handleToggleDnd()}
+                  title={
+                    dndEnabled
+                      ? 'Rahatsız Etme açık — düello davetleri kapalı'
+                      : 'Rahatsız Etme modunu aç'
+                  }
+                  aria-pressed={dndEnabled}
+                  className={`hud-glass inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer ${
+                    dndEnabled
+                      ? 'border border-rose-400/50 bg-rose-500/20 text-rose-200'
+                      : 'text-slate-300 hover:bg-white/15'
+                  }`}
+                >
+                  <BellOff className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </button>
+              )}
+            </>
           )}
 
           <button
@@ -663,24 +815,86 @@ export function AreaPage() {
         </div>
       )}
 
-      {/* RIGHT FLOATING TASK PANEL (T-05) — hidden while VS Duel is active */}
-      {taskPanelOpen && !duelOpponent && (
+      {/* RIGHT FLOATING TASK PANEL (T-05 + T-31 ErrorBoundary) — hidden while VS Duel is active */}
+      {taskPanelOpen && !duelOpponent && !activeLiveDuelId && (
         <div
           className="fixed right-3 top-16 w-[min(23rem,calc(100vw-1.5rem))] sm:right-5 sm:top-20"
           style={{ zIndex: 'var(--z-panel)' }}
         >
-          <TaskPanel
-            areaDef={areaDef}
-            userArea={userArea}
-            clicked3DItemId={clicked3DItemId}
-            preferEasy={preferEasy}
-            onHighlightItem={setHighlightedItemId}
-            onRewardEarned={handleRewardEarned}
-            onCompleteTask={useLiveProgress ? handleCompleteTask : undefined}
-            onRecordError={handleRecordError}
-            onStatusChange={handleTaskStatusChange}
-            onOpenShop={() => setShopOpen(true)}
-          />
+          <AreaErrorBoundary label="Görev Paneli">
+            <TaskPanel
+              areaDef={areaDef}
+              userArea={userArea}
+              clicked3DItemId={clicked3DItemId}
+              preferEasy={preferEasy}
+              onHighlightItem={setHighlightedItemId}
+              onRewardEarned={handleRewardEarned}
+              onCompleteTask={useLiveProgress ? handleCompleteTask : undefined}
+              onRecordError={handleRecordError}
+              onStatusChange={handleTaskStatusChange}
+              onOpenShop={() => setShopOpen(true)}
+            />
+          </AreaErrorBoundary>
+        </div>
+      )}
+
+      {/* INCOMING DUEL INBOX BANNER (T-30 — useDuelInbox) */}
+      {!kids.kidsMode && !activeLiveDuelId && duelInbox.length > 0 && (
+        <div
+          className="pointer-events-none fixed inset-x-0 top-16 flex flex-col items-center gap-2 px-3 sm:top-20"
+          style={{ zIndex: 'var(--z-modal)' }}
+        >
+          {duelInbox.slice(0, 2).map((invite) => (
+            <div
+              key={invite.id}
+              className="pointer-events-auto hud-glass-strong flex flex-wrap items-center gap-3 rounded-2xl border border-amber-400/50 px-4 py-2.5 text-xs text-white shadow-2xl"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-500/20 text-amber-300">
+                <DoorOpen className="h-4 w-4" strokeWidth={1.5} />
+              </span>
+              <div>
+                <p className="font-bold text-white">
+                  {invite.name} kapını çalıyor!
+                </p>
+                <p className="text-[11px] text-amber-200/90">
+                  {invite.mode === 'chat' ? 'Rol Kartı Pratiği' : '5 Turluk Hızlı VS Düello'}
+                </p>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={inboxBusyId === invite.id}
+                  onClick={() => void handleAcceptDuelInvite(invite)}
+                  className="rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-emerald-500 disabled:opacity-50 cursor-pointer"
+                >
+                  Kabul Et
+                </button>
+                <button
+                  type="button"
+                  disabled={inboxBusyId === invite.id}
+                  onClick={() => void handleDeclineDuelInvite(invite)}
+                  className="rounded-full border border-white/15 bg-white/8 px-3 py-1.5 text-xs text-slate-200 hover:bg-white/15 disabled:opacity-50 cursor-pointer"
+                >
+                  Reddet
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* VISITING CROSS-AREA DUEL GUESTS PILL (useDuelGuests) */}
+      {duelGuests.length > 0 && (
+        <div
+          className="fixed left-3 top-16 sm:left-5 sm:top-20"
+          style={{ zIndex: 'var(--z-hud)' }}
+        >
+          <div className="hud-glass inline-flex items-center gap-2 rounded-full border border-violet-400/40 px-3 py-1.5 text-[11px] text-violet-100">
+            <Swords className="h-3.5 w-3.5 text-violet-300" strokeWidth={1.5} />
+            <span>
+              Misafir Düellocu: {duelGuests.map((g) => g.displayName).join(', ')}
+            </span>
+          </div>
         </div>
       )}
 
@@ -821,24 +1035,132 @@ export function AreaPage() {
         </div>
       )}
 
-      {/* VS DUEL PANEL (Sprint 4 T-17 — hidden in Kids Mode) */}
-      {!kids.kidsMode && duelOpponent && (
+      {/* DUEL LOBBY MODAL (T-30 — usePlayersInArea across same & all areas) */}
+      {!kids.kidsMode && duelLobbyOpen && (
+        <div
+          className="fixed inset-0 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+          style={{ zIndex: 'var(--z-modal)' }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Düello Lobisi"
+          onClick={() => setDuelLobbyOpen(false)}
+        >
+          <div
+            className="hud-glass-strong w-full max-w-md rounded-3xl border border-amber-400/35 p-5 text-slate-100"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Swords className="h-4 w-4 text-amber-300" strokeWidth={1.5} />
+                <h3 className="text-sm font-bold text-white font-[var(--font-heading)]">
+                  Düello Lobisi · Müsait Oyuncular
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDuelLobbyOpen(false)}
+                aria-label="Lobiyi kapat"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-slate-300 hover:bg-white/15 cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" strokeWidth={1.5} />
+              </button>
+            </div>
+
+            {duelCandidates.length > 0 ? (
+              <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
+                {duelCandidates.map((cand) => (
+                  <div
+                    key={cand.uid}
+                    className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs"
+                  >
+                    <div>
+                      <p className="font-semibold text-white">
+                        {cand.displayName}{' '}
+                        {cand.level ? (
+                          <span className="ml-1 rounded bg-indigo-500/25 px-1.5 py-0.5 text-[10px] font-mono text-indigo-200">
+                            {cand.level}
+                          </span>
+                        ) : null}
+                      </p>
+                      <p className="text-[11px] text-slate-400">
+                        {getAreaById(cand.areaId).name}
+                        {cand.areaId !== areaId ? ' · Farklı Alan' : ' · Bu Alan'}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={!cand.invitable}
+                      onClick={() => handleChallengeCandidate(cand)}
+                      className="rounded-full bg-amber-500/20 border border-amber-400/45 px-3 py-1.5 text-[11px] font-semibold text-amber-100 hover:bg-amber-500/30 disabled:opacity-40 cursor-pointer"
+                    >
+                      {cand.invitable ? 'Kapıyı Çal' : 'Meşgul'}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="space-y-3 py-4 text-center text-xs text-slate-300">
+                <p>Şu an açık odalarda müsait canlı oyuncu görünmüyor.</p>
+                {firstNeighbor && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDuelLobbyOpen(false)
+                      setActiveLiveDuelId(null)
+                      setDuelOpponent(firstNeighbor)
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
+                  >
+                    <Swords className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>{firstNeighbor.displayName} ile Pratik Düello Başlat</span>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* VS DUEL PANEL (Sprint 4/5 T-17/T-30 — live multiplayer + demo fallback, hidden in Kids Mode) */}
+      {!kids.kidsMode && (duelOpponent || activeLiveDuelId) && (
         <div
           className="pointer-events-none fixed inset-x-0 bottom-20 flex justify-center px-3"
           style={{ zIndex: 'var(--z-panel)' }}
         >
-          <DuelPanel
-            areaDef={areaDef}
-            userArea={userArea}
-            selfPlayer={selfPlayer}
-            opponent={duelOpponent}
-            mySeat={mySeat}
-            onFinishReward={(coin, areaToken) => {
-              const applied = appActions.awardTaskReward(areaId, { coin, areaToken })
-              handleRewardEarned(applied)
-            }}
-            onClose={() => setDuelOpponent(null)}
-          />
+          <AreaErrorBoundary label="VS Düello Paneli">
+            <DuelPanel
+              areaDef={areaDef}
+              userArea={userArea}
+              selfPlayer={selfPlayer}
+              opponent={
+                duelOpponent ?? {
+                  seat: ((mySeat + 1) % 5) as RoomPlayer['seat'],
+                  displayName: 'Rakip',
+                  avatar: state.user.avatar,
+                  power: 0,
+                  placed: {},
+                  status: 'duel',
+                  online: true,
+                }
+              }
+              mySeat={mySeat}
+              initialLiveDuelId={activeLiveDuelId}
+              canUseLiveDuel={Boolean(isLiveConnected && duelOpponent?.uid)}
+              onFinishReward={(coin, areaToken) => {
+                if (activeLiveDuelId || (isLiveConnected && duelOpponent?.uid)) {
+                  // Live settleDuel already committed rewards in Firestore; only trigger visual coin burst!
+                  handleRewardEarned({ coin, areaToken })
+                } else {
+                  const applied = appActions.awardTaskReward(areaId, { coin, areaToken })
+                  handleRewardEarned(applied)
+                }
+              }}
+              onClose={() => {
+                setDuelOpponent(null)
+                setActiveLiveDuelId(null)
+              }}
+            />
+          </AreaErrorBoundary>
         </div>
       )}
 
