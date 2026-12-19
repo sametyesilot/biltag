@@ -14,3 +14,4 @@
 
 ## Log
 - 2026-12-19 | claude | Repo ve ajan dosyaları kuruldu |
+- 2026-12-19 | claude | PROJE.md konsept ve ana yapı yazıldı |
