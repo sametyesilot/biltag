@@ -11,7 +11,7 @@ walnut = mat("walnut", rough=.42, tex=tex_wood("#4a2b18", "#8a5a36", 31), scale=
 iron = mat("cast_iron", "#1d1d1f", .55, .85)
 view = mat("window_view", tex=tex_sky("#27306b", "#f08a4b", "#3a3350", 9), emit=1.0, rough=1)
 
-W = (-.75, 1.75, 1.0, 2.1)
+W = (.1, 1.75, 1.0, 2.1)
 shell(floor, plaster, plaster, hole=W)
 window(*W, green, view, bars=2)
 # tuğla lambri + ahşap bordür
@@ -22,10 +22,10 @@ for y in (-1.4, 0, 1.4):                                  # tavan kirişleri
 
 # müşteri masası: üst yüzey 0.75 m
 n = mark()
-box((.95, .95, .035), (0, 0, .7325), walnut, bevel=.008)
-cyl(.035, .68, (0, 0, .035), iron); cyl(.1, .03, (0, 0, .685), iron)
-for a in range(4):
-    box((.36, .06, .03), (.17 * math.cos(a * PI / 2 + PI / 4), .17 * math.sin(a * PI / 2 + PI / 4), .02), iron, rot=(0, 0, a * PI / 2 + PI / 4), bevel=.01)
+box((1.3, .9, .035), (0, 0, .7325), walnut, bevel=.008)
+for x in (-.36, .36):
+    cyl(.032, .68, (x, 0, .035), iron); cyl(.09, .03, (x, 0, .685), iron)
+    box((.06, .6, .03), (x, 0, .02), iron, bevel=.01); box((.3, .06, .03), (x, 0, .02), iron, bevel=.01)
 merge("table", n)
 
 
@@ -43,15 +43,17 @@ def chair(cy, d):
 n = mark(); chair(-.78, -1); merge("chair_player", n)
 n = mark(); chair(.78, 1); merge("chair_guest", n)
 
-slot("table-top", (0, 0, .75), ["tableware"])
+# kimlikler content/areas/pizzeria.json ile aynı; wall-side ve floor-right ek
+slot("table-cloth", (0, 0, .75), ["table-linen"])
 slot("table-center", (0, 0, .755), ["food"])
-slot("table-left", (-.32, .02, .755), ["drink"])
-slot("table-right", (.33, .1, .755), ["condiment"])
-slot("wall-left", (-1.4, 2.0, 1.6), ["wall-decor"])
-slot("wall-top", (.5, 2.0, 2.4), ["sign"])
-slot("wall-side", (-2.0, .1, 1.65), ["wall-decor"], yaw=PI / 2)
-slot("floor-right", (1.45, 1.4, 0), ["plant", "furniture"])
-slot("floor-left", (-1.4, 1.65, 0), ["furniture", "plant"])
+slot("table-left", (-.44, .06, .755), ["condiment", "menu"])
+slot("table-right", (.43, .04, .755), ["food", "menu"])
+slot("seat-front", (0, -.78, 0), ["seat"], yaw=PI, replaces="chair_player")
+slot("seat-side", (0, .82, 0), ["seat"], replaces="chair_guest")
+slot("wall-back", (-.6, 2.0, 1.8), ["wall-decor"])
 slot("ceiling", (0, 0, 2.66), ["lighting"])
+slot("floor-left", (-1.5, 1.6, 0), ["gadget", "furniture"])
+slot("wall-side", (-2.0, -.1, 1.65), ["wall-decor"], yaw=PI / 2)
+slot("floor-right", (1.45, 1.4, 0), ["plant", "furniture"])
 marker("seat", (0, -.78, .47)); marker("camera1p", (0, -.75, 1.2))
 export_area("pizzeria")

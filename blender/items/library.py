@@ -3,6 +3,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib import *
 
 from shared import *
+import lib
 
 WOOD = lambda: mat("mahogany", rough=.38, tex=tex_wood("#45210f", "#7e4526", 43, n=256), scale=.7)
 BRASS = lambda: mat("brass", "#c79a4b", .28, 1)
@@ -72,7 +73,7 @@ def library_clock():
 
 
 def armchair():
-    f, w = mat("velvet", rough=.8, tex=tex_fabric("#8a3b2e"), scale=.15), WOOD()
+    f, w = mat("leather", "#7a3a22", .38, coat=.3), WOOD()
     for x in (-.28, .28):
         for y in (-.26, .28):
             lathe([(0, 0), (.015, 0), (.026, .14), (0, .14)], (x, y, 0), w, 12)
@@ -130,11 +131,120 @@ def persian_rug():
             box((.05, .006, .004), (s * 1.222, -.78 + i * .04, .003), mat("fringe", "#e5d6b4", 1), bevel=0)
 
 
+def library_chair():
+    w, g = mat("oak", rough=.45, tex=tex_wood("#8a5a32", "#c08e5a", 71, n=256), scale=.6), mat("chair_green", "#2f5a48", .5)
+    box((.45, .43, .035), (0, 0, .44), w, bevel=.012, seg=3); box((.4, .38, .03), (0, -.005, .468), g, bevel=.014, seg=3)
+    for s in (-1, 1):
+        box((.035, .035, .43), (s * .19, -.18, .215), w); box((.035, .035, .9), (s * .19, .2, .45), w); box((.02, .36, .025), (s * .19, .01, .18), w)
+    for z, h in ((.86, .08), (.62, .04)):
+        box((.36, .022, h), (0, .2, z), w, bevel=.008)
+    for x in (-.11, -.037, .037, .11):
+        box((.022, .012, .2), (x, .2, .73), w)
+
+
+def book_stack():
+    page, foil, z = mat("pages", "#e9dfc6", .9), BRASS(), 0
+    for i, (c, t, a) in enumerate((("#23304f", .042, .1), ("#8a3326", .034, -.22), ("#3d6b4f", .03, .3), ("#d6a441", .026, -.05))):
+        w, d = .24 - i * .012, .17 - i * .008; n = mark(); m = mat(f"stack{i}", c, .5)
+        for k in (.0025, t - .0025):
+            box((w, d, .005), (0, 0, k), m, bevel=.0015, seg=1)
+        box((w, .006, t), (0, -d / 2, t / 2), m, bevel=.002, seg=1); box((w - .012, d - .01, t - .01), (0, .003, t / 2), page, bevel=0)
+        for x in (-.35, .35):
+            box((.005, .0015, t * .8), (x * w, -d / 2 - .0032, t / 2), foil, bevel=0)
+        spin(a, n)
+        for ob in lib._parts[n:]:
+            ob.data.transform(Matrix.Translation((0, 0, z)))
+        z += t
+
+
+def notebook_pen():
+    im = canvas(384, 288, "#fbf7ea"); im[20::22] = rgb("#a9c3dd"); im[:, 44:46] = rgb("#e08a8a"); rng = np.random.default_rng(2)
+    for r in range(4, 15):
+        x = 56
+        while x < 190 + rng.integers(0, 60):
+            w = int(rng.integers(8, 26)); im[24 + r * 22:27 + r * 22, x:x + w] = rgb("#2c3a66"); x += w + 7
+    box((.152, .212, .008), (0, 0, .004), mat("cover", "#2f6f73", .55), bevel=.002, seg=1); box((.146, .206, .004), (.001, 0, .0095), mat("pages", "#f1ead8", .9), bevel=0)
+    panel(.146, .206, (.001, 0, .0118), mat("notes", tex=im, rough=.9), rot=FLAT)
+    for i in range(14):
+        tube(arc((-.073, -.095 + i * .0146, .008), .006, 0, 330, 8), .0009, mat("wire", "#c9ccd2", .25, 1), seg=4, closed=True)
+    p, n = mat("pen", "#d0432f", .3, coat=.6), mark()
+    cyl(.0045, .115, (0, 0, 0), p, seg=12, rot=(0, PI / 2, 0)); cyl(.0045, .014, (0, 0, 0), BRASS(), r2=.001, seg=12, rot=(0, -PI / 2, 0)); box((.035, .002, .002), (.095, 0, .0058), BRASS(), bevel=0)
+    spin(1.2, n)
+    for ob in lib._parts[n:]:
+        ob.data.transform(Matrix.Translation((.095, -.07, .0046)))
+
+
+def fern():
+    pot(.06, .1, mat("ceramic", "#d9cdb8", .4, coat=.3)); g = mat("fern", "#3f7d3f", .6)
+    for i in range(15):
+        a = i * 2.4; L = random.uniform(.17, .23); p0 = random.uniform(.7, 1.35); p, pts = Vector((.015 * math.cos(a), .015 * math.sin(a), .088)), []
+        for k in range(8):
+            pts.append(p.copy()); p = p + Vector((math.cos(a) * math.cos(p0), math.sin(a) * math.cos(p0), math.sin(p0))) * L / 7; p0 -= .26
+        tube(pts, .0014, g, seg=4)
+        for k in range(1, 8):
+            for s in (-1, 1):
+                leaf(.042 * (1.15 - k * .1), .015, pts[k], g, yaw=a + s * 1.15, pitch=.1, droop=.4, seg=2)
+
+
+def bookcase():
+    w = WOOD()
+    for s in (-1, 1):
+        box((.03, .32, 1.95), (s * .46, 0, .975), w)
+    box((.9, .012, 1.9), (0, .154, .975), w, bevel=0); box((.98, .35, .04), (0, -.005, 1.96), w, bevel=.01)
+    pal = ["#5a1f1f", "#1f3a2c", "#23304f", "#b5542f", "#d6a441", "#6b4a1f"]
+    for r in range(5):
+        z = .07 + r * .375; box((.9, .31, .025), (0, 0, z), w); x, i = -.44, r * 2; end = .43 - (r % 3) * .13
+        while True:
+            t, h = random.uniform(.032, .055), random.uniform(.22, .31)
+            if x + t > end:
+                break
+            box((t - .001, .2, h), (x + t / 2, -.03, z + .0125 + h / 2), mat(f"cover{i % 6}", pal[i % 6], .55), bevel=.003, seg=1); x += t; i += 1
+
+
+def e_reader():
+    b = mat("er_body", "#26282d", .5); im = canvas(400, 300, "#e6e4da"); rng = np.random.default_rng(9)
+    im[345:358, 60:240] = rgb("#2b2b2b")
+    for r in range(19):
+        x = 24
+        while x < 270:
+            w = int(rng.integers(8, 30)); im[30 + r * 15:34 + r * 15, x:min(x + w, 276)] = rgb("#55534c"); x += w + 6
+    t = .38; n = mark()
+    box((.128, .009, .175), (0, 0, .0875), b, bevel=.004, seg=3); panel(.108, .142, (0, -.0048, .096), mat("eink", tex=im, rough=.8, emit=.25))
+    for ob in lib._parts[n:]:
+        ob.data.transform(Matrix.Translation((0, -.03, .012)) @ Matrix.Rotation(-t, 4, "X"))
+    w = WOOD(); box((.15, .12, .012), (0, .01, .006), w, bevel=.004); box((.13, .012, .022), (0, -.044, .014), w, bevel=.003); box((.05, .012, .12), (0, .045, .062), w, rot=(-t, 0, 0), bevel=.003)
+
+
+def stained_glass():
+    n = 512; y, x = np.mgrid[0:n, 0:n]; u, v = (x - n / 2) / (n / 2), y / n
+    cx, cy = u, (v - .62) * 1.5; r, a = np.hypot(cx, cy), np.arctan2(cy, cx)
+    pal = np.array([rgb(c) for c in ("#c8322b", "#2f62b8", "#e8b53a", "#2f9660", "#7c42a0", "#e67a32")])
+    petal = ((a + PI) / (2 * PI) * 12).astype(int) % 12; im = pal[(np.floor(v * 7).astype(int) * 2 + np.floor((u + 1) * 3).astype(int)) % 6] * .85
+    im = np.where((r < .7)[..., None], pal[petal % 6], im); im = np.where((r < .42)[..., None], pal[(petal + 2) % 6], im); im = np.where((r < .16)[..., None], rgb("#ffe08a"), im)
+    f = (a + PI) / (2 * PI) * 12 % 1; lead = np.zeros((n, n), bool)
+    for k in (.7, .42, .16):
+        lead |= np.abs(r - k) < .012
+    lead |= (r < .7) & (r > .16) & (np.minimum(f, 1 - f) * r < .022)
+    lead |= (r > .7) & ((v * 7 % 1 < .06) | ((u + 1) * 3 % 1 < .045))
+    im = im * (.82 + .3 * noise(n, 1.3, 6)[..., None]); im[lead] = rgb("#17171a")
+    m, W = mat("glass_art", tex=np.clip(im, 0, 1), emit=1.1, rough=.2), WOOD()
+    w, h, R = .8, .75, .4; bm = bmesh.new(); L = bm.loops.layers.uv.verify()          # kemerli cam
+    pts = [(-w / 2, -h / 2 - .2), (w / 2, -h / 2 - .2)] + [(R * math.cos(PI * i / 20), h / 2 - .2 + R * math.sin(PI * i / 20)) for i in range(21)]
+    f = bm.faces.new([bm.verts.new((px, -.012, pz)) for px, pz in pts])
+    for l in f.loops:
+        l[L].uv = (l.vert.co.x / w + .5, (l.vert.co.z + h / 2 + .2) / (h + R))
+    from lib import _finish
+    _finish(bm, m, (0, 0, 0), (0, 0, 0), uv=None)
+    tube([(px, -.022, pz) for px, pz in pts], .022, W, seg=8, closed=True); box((w + .1, .06, .04), (0, -.03, -h / 2 - .2), W)
+
+
 export_items("library", [
-    ("persian-rug", "rug", "floor", persian_rug),
-    ("classic-books", "books", "floor", lambda: books(.8, ["#5a1f1f", "#1f3a2c", "#23304f", "#6b4a1f"], .25, .33, gold=True, lean=False)),
-    ("colorful-books", "books", "floor", lambda: books(.8, ["#e2603f", "#2f8f9d", "#f0b93a", "#5aa469", "#8f5aa8", "#f2ead8"], .2, .31)),
-    ("encyclopedia-set", "books", "floor", lambda: books(.8, ["#1f2f55"], .3, .301, gold=True, lean=False)),
-    ("reading-lamp", "reading-lamp", "floor", reading_lamp), ("open-book", "open-book", "floor", open_book), ("globe", "desk-decor", "floor", globe),
-    ("world-map", "wall-decor", "wall", world_map), ("library-clock", "wall-decor", "wall", library_clock), ("armchair", "armchair", "floor", armchair),
-    ("library-ladder", "furniture", "floor", ladder), ("book-cart", "furniture", "floor", book_cart)])
+    ("library-chair", "seat", "floor", library_chair), ("book-stack", "books", "floor", book_stack), ("notebook-pen", "stationery", "floor", notebook_pen),
+    ("potted-fern", "plant", "floor", fern), ("reading-lamp", "lighting", "floor", reading_lamp), ("globe", "decor", "floor", globe),
+    ("wall-clock", "wall-decor", "wall", library_clock), ("bookcase", "furniture", "floor", bookcase), ("library-ladder", "furniture", "floor", ladder),
+    ("e-reader", "gadget", "floor", e_reader), ("leather-armchair", "seat", "floor", armchair), ("stained-glass-window", "wall-decor", "wall", stained_glass),
+    # içerikte henüz olmayan hazır ekler
+    ("classic-books", "shelf-books", "floor", lambda: books(.8, ["#5a1f1f", "#1f3a2c", "#23304f", "#6b4a1f"], .25, .33, gold=True, lean=False)),
+    ("colorful-books", "shelf-books", "floor", lambda: books(.8, ["#e2603f", "#2f8f9d", "#f0b93a", "#5aa469", "#8f5aa8", "#f2ead8"], .2, .31)),
+    ("persian-rug", "rug", "floor", persian_rug), ("open-book", "stationery", "floor", open_book), ("world-map", "wall-decor", "wall", world_map),
+    ("book-cart", "furniture", "floor", book_cart)])

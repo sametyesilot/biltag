@@ -272,6 +272,11 @@ def merge(name, since=0):
     return obs[0]
 
 
+def spin(yaw, since=0):
+    for ob in _parts[since:]:
+        ob.data.transform(Matrix.Rotation(yaw, 4, "Z"))
+
+
 def mark():
     return len(_parts)
 

@@ -2,14 +2,14 @@
   "areaId": "pizzeria",
   "slots": [
     {
-      "id": "table-top",
+      "id": "table-cloth",
       "position": [
         0.0,
         0.75,
         0.0
       ],
       "accepts": [
-        "tableware"
+        "table-linen"
       ]
     },
     {
@@ -26,30 +26,61 @@
     {
       "id": "table-left",
       "position": [
-        -0.32,
+        -0.44,
         0.755,
-        -0.02
+        -0.06
       ],
       "accepts": [
-        "drink"
+        "condiment",
+        "menu"
       ]
     },
     {
       "id": "table-right",
       "position": [
-        0.33,
+        0.43,
         0.755,
-        -0.1
+        -0.04
       ],
       "accepts": [
-        "condiment"
+        "food",
+        "menu"
       ]
     },
     {
-      "id": "wall-left",
+      "id": "seat-front",
       "position": [
-        -1.4,
-        1.6,
+        0.0,
+        0.0,
+        0.78
+      ],
+      "rotation": [
+        0,
+        3.1416,
+        0
+      ],
+      "accepts": [
+        "seat"
+      ],
+      "replaces": "chair_player"
+    },
+    {
+      "id": "seat-side",
+      "position": [
+        0.0,
+        0.0,
+        -0.82
+      ],
+      "accepts": [
+        "seat"
+      ],
+      "replaces": "chair_guest"
+    },
+    {
+      "id": "wall-back",
+      "position": [
+        -0.6,
+        1.8,
         -2.0
       ],
       "accepts": [
@@ -57,14 +88,26 @@
       ]
     },
     {
-      "id": "wall-top",
+      "id": "ceiling",
       "position": [
-        0.5,
-        2.4,
-        -2.0
+        0.0,
+        2.66,
+        0.0
       ],
       "accepts": [
-        "sign"
+        "lighting"
+      ]
+    },
+    {
+      "id": "floor-left",
+      "position": [
+        -1.5,
+        0.0,
+        -1.6
+      ],
+      "accepts": [
+        "gadget",
+        "furniture"
       ]
     },
     {
@@ -72,7 +115,7 @@
       "position": [
         -2.0,
         1.65,
-        -0.1
+        0.1
       ],
       "rotation": [
         0,
@@ -94,29 +137,6 @@
         "plant",
         "furniture"
       ]
-    },
-    {
-      "id": "floor-left",
-      "position": [
-        -1.4,
-        0.0,
-        -1.65
-      ],
-      "accepts": [
-        "furniture",
-        "plant"
-      ]
-    },
-    {
-      "id": "ceiling",
-      "position": [
-        0.0,
-        2.66,
-        0.0
-      ],
-      "accepts": [
-        "lighting"
-      ]
     }
   ],
   "markers": {
@@ -133,14 +153,47 @@
   },
   "items": [
     {
-      "id": "checkered-cloth",
-      "category": "tableware",
-      "anchor": "cloth",
-      "model": "/models/items/pizzeria/checkered-cloth.glb",
+      "id": "pizzeria-chair",
+      "category": "seat",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/pizzeria-chair.glb",
       "size": [
-        1.028,
+        0.41,
+        0.916,
+        0.449
+      ]
+    },
+    {
+      "id": "pizza-menu",
+      "category": "menu",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/pizza-menu.glb",
+      "size": [
+        0.17,
+        0.231,
+        0.136
+      ]
+    },
+    {
+      "id": "checkered-tablecloth",
+      "category": "table-linen",
+      "anchor": "cloth",
+      "model": "/models/items/pizzeria/checkered-tablecloth.glb",
+      "size": [
+        1.428,
         0.16,
         1.028
+      ]
+    },
+    {
+      "id": "olive-oil",
+      "category": "condiment",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/olive-oil.glb",
+      "size": [
+        0.065,
+        0.245,
+        0.067
       ]
     },
     {
@@ -155,25 +208,80 @@
       ]
     },
     {
-      "id": "pepperoni-pizza",
+      "id": "garlic-bread",
       "category": "food",
       "anchor": "floor",
-      "model": "/models/items/pizzeria/pepperoni-pizza.glb",
+      "model": "/models/items/pizzeria/garlic-bread.glb",
       "size": [
-        0.38,
-        0.036,
-        0.38
+        0.3,
+        0.112,
+        0.17
       ]
     },
     {
-      "id": "soda-glass",
-      "category": "drink",
-      "anchor": "floor",
-      "model": "/models/items/pizzeria/soda-glass.glb",
+      "id": "hanging-lamp",
+      "category": "lighting",
+      "anchor": "ceiling",
+      "model": "/models/items/pizzeria/hanging-lamp.glb",
       "size": [
-        0.089,
-        0.208,
-        0.074
+        0.386,
+        0.933,
+        0.386
+      ]
+    },
+    {
+      "id": "italy-poster",
+      "category": "wall-decor",
+      "anchor": "wall",
+      "model": "/models/items/pizzeria/italy-poster.glb",
+      "size": [
+        0.53,
+        0.73,
+        0.026
+      ]
+    },
+    {
+      "id": "red-booth",
+      "category": "seat",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/red-booth.glb",
+      "size": [
+        1.12,
+        1.047,
+        0.555
+      ]
+    },
+    {
+      "id": "neon-sign",
+      "category": "wall-decor",
+      "anchor": "wall",
+      "model": "/models/items/pizzeria/neon-sign.glb",
+      "size": [
+        0.86,
+        0.46,
+        0.042
+      ]
+    },
+    {
+      "id": "pizza-board",
+      "category": "food",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/pizza-board.glb",
+      "size": [
+        0.388,
+        0.069,
+        0.495
+      ]
+    },
+    {
+      "id": "jukebox",
+      "category": "gadget",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/jukebox.glb",
+      "size": [
+        0.8,
+        1.33,
+        0.502
       ]
     },
     {
@@ -185,28 +293,6 @@
         0.076,
         0.356,
         0.076
-      ]
-    },
-    {
-      "id": "oil-and-vinegar",
-      "category": "condiment",
-      "anchor": "floor",
-      "model": "/models/items/pizzeria/oil-and-vinegar.glb",
-      "size": [
-        0.15,
-        0.159,
-        0.075
-      ]
-    },
-    {
-      "id": "italian-poster",
-      "category": "wall-decor",
-      "anchor": "wall",
-      "model": "/models/items/pizzeria/italian-poster.glb",
-      "size": [
-        0.53,
-        0.73,
-        0.026
       ]
     },
     {
@@ -222,7 +308,7 @@
     },
     {
       "id": "golden-oven-sign",
-      "category": "sign",
+      "category": "wall-decor",
       "anchor": "wall",
       "model": "/models/items/pizzeria/golden-oven-sign.glb",
       "size": [
@@ -251,17 +337,6 @@
         0.87,
         1.2,
         0.305
-      ]
-    },
-    {
-      "id": "pendant-lamp",
-      "category": "lighting",
-      "anchor": "ceiling",
-      "model": "/models/items/pizzeria/pendant-lamp.glb",
-      "size": [
-        0.386,
-        0.933,
-        0.386
       ]
     }
   ]

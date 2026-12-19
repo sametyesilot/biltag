@@ -19,7 +19,7 @@
   > Model: Claude Opus 5.5 — oturum zaten bu modelde açık; tüm alanların dayanacağı 3D araç mimarisi ilk seferde doğru olmalı.
 - [x] **T-02:** Öncelikli 3 alan (demo vitrini): **room** (boş masa + sandalye + oda kabuğu), **pizzeria** (müşteri masası, duvar, pencere), **library** (çalışma masası, raf duvarı). Her birinde 6–10 slot.
   > Model: Claude Opus 5.5 — demo vitrini, karmaşık prosedürel 3D.
-- [ ] **T-03:** Bu 3 alanın mağaza eşyaları (alan başına 8–12): ör. room → monitör, klavye, lamba, bitki, poster, kulaklık...
+- [x] **T-03:** Bu 3 alanın mağaza eşyaları (alan başına 8–12): ör. room → monitör, klavye, lamba, bitki, poster, kulaklık...
   > Model: Claude Opus 5.5 — T-02 ile aynı bağlam, vitrin eşyaları.
 - [ ] **T-04:** Kalan 7 alanın base modeli + slotları (kitchen, transit, school, cafe, market, gym, pharmacy).
 - [ ] **T-05:** Kalan 7 alanın eşyaları (alan başına en az 6).

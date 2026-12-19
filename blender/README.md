@@ -11,6 +11,7 @@ blender -b --python blender/preview.py -- <areaId> <cikti.png> [--empty]
 - Birim metre, glTF ekseni: **+Y yukarı**, arka duvar **-Z** yönünde (z = -2), ön taraf (+Z) açık. Alan 4 x 4 m, merkez (0,0,0) zeminde.
 - Sol duvar (x = -2) var, sağ taraf açık: alanlar yan yana dizilince komşunun sol duvarı ayırıcı olur.
 - Eşyaların önü **+Z**'ye bakar. Eşyayı slot `position` + `rotation` (radyan, XYZ) ile koymak yeterli.
+- Koltukların (`seat`) da önü +Z'dir; oyuncu koltuğu slotları `rotation` ile π döner (oyuncu -Z'ye bakar).
 - Eşya orijini: zemin/masa eşyası → tabanın ortası; duvar eşyası → arka yüzün ortası; tavan eşyası → üst nokta.
 - `blender/slots/<areaId>.json`: `slots`, `markers` (`seat`: avatar kalça noktası, `camera1p`: göz noktası) ve `items` (id, kategori, anchor, boyut).
 - Slotta `replaces` varsa, eşya takılınca base.glb içindeki o isimli node gizlenmeli (ör. `chair_default`).

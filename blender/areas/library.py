@@ -11,18 +11,18 @@ brass = mat("brass", "#c79a4b", .28, 1)
 leather = mat("green_leather", "#27463a", .45)
 
 shell(floor, wall, wall, wood)
-# raf duvarı: 4 kolon, boş
+# raf duvarı: solda 2 kolon, boş (sağ yarı duvar slotuna kalır)
 n = mark()
 X0, CW, H = -1.8, .9, 2.35
 Z = (.12, .56, 1.0, 1.44, 1.88)
-box((3.6, .02, H), (0, 1.985, H / 2), back, bevel=0)
-for i in range(5):
+box((1.8, .02, H), (-.9, 1.985, H / 2), back, bevel=0)
+for i in range(3):
     box((.04, .34, H), (X0 + i * CW, 1.82, H / 2), wood)
 for z in Z:
-    box((3.6, .32, .03), (0, 1.825, z - .015), wood)
-box((3.72, .4, .07), (0, 1.8, H + .035), wood, bevel=.015); box((3.66, .37, .04), (0, 1.81, H - .03), wood, bevel=.01)
-box((3.6, .33, .1), (0, 1.82, .045), wood)
-for i in range(4):
+    box((1.8, .32, .03), (-.9, 1.825, z - .015), wood)
+box((1.92, .4, .07), (-.9, 1.8, H + .035), wood, bevel=.015); box((1.86, .37, .04), (-.9, 1.81, H - .03), wood, bevel=.01)
+box((1.8, .33, .1), (-.9, 1.82, .045), wood)
+for i in range(2):
     box((.16, .006, .04), (X0 + (i + .5) * CW, 1.618, H - .03), brass)
 merge("bookshelf_wall", n)
 
@@ -50,15 +50,17 @@ for x in (-.12, -.04, .04, .12):
     box((.025, .015, .32), (x, cy - .21, .76), wood)
 merge("chair_default", n)
 
+# kimlikler content/areas/library.json ile aynı; shelf ve rug ek
+slot("table-center", (0, .26, .762), ["gadget"])
+slot("table-front", (0, -.08, .762), ["stationery"])
+slot("table-left", (-.62, .26, .76), ["lighting", "plant"])
+slot("table-right", (.6, .2, .76), ["books", "decor"])
+slot("chair", (0, cy, 0), ["seat"], yaw=PI, replaces="chair_default")
+slot("wall-back", (.62, 2.0, 1.7), ["wall-decor"])
+slot("wall-side", (-2.0, -1.05, 1.7), ["wall-decor"], yaw=PI / 2)
+slot("floor-left", (-1.75, .35, 0), ["furniture"], yaw=PI / 2)
+slot("floor-right", (1.5, 1.55, 0), ["furniture", "seat"], yaw=-.35)
+slot("shelf", (-1.35, 1.8, 1.44), ["shelf-books"])
 slot("rug", (0, -.2, 0), ["rug"])
-slot("shelf-left", (-1.35, 1.8, 1.44), ["books"])
-slot("shelf-center", (-.45, 1.8, 1.44), ["books"])
-slot("shelf-right", (.45, 1.8, 1.0), ["books"])
-slot("table-left", (-.6, .26, .76), ["reading-lamp"])
-slot("table-center", (0, -.02, .762), ["open-book"])
-slot("table-right", (.58, .22, .76), ["desk-decor"])
-slot("wall-side", (-2.0, .1, 1.7), ["wall-decor"], yaw=PI / 2)
-slot("floor-left", (-1.4, .75, 0), ["armchair"], yaw=.7)
-slot("floor-right", (1.4, 1.25, 0), ["furniture"])
 marker("seat", (0, cy, .48)); marker("camera1p", (0, cy + .04, 1.2))
 export_area("library")

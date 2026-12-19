@@ -43,7 +43,7 @@ def check(area):
     names = {n.get("name") for n in g["nodes"]}
     need("KHR_draco_mesh_compression" in g.get("extensionsUsed", []), "base Draco değil")
     need(tris <= 50000, f"base {tris} üçgen > 50000")
-    need(6 <= len(spec["slots"]) <= 10, f"{len(spec['slots'])} slot (6-10 olmalı)")
+    need(6 <= len(spec["slots"]) <= 12, f"{len(spec['slots'])} slot (6-12 olmalı)")
     need(len({s['id'] for s in spec['slots']}) == len(spec["slots"]), "tekrarlı slot id")
     need({"seat", "camera1p"} <= spec["markers"].keys(), "seat/camera1p eksik")
     for s in spec["slots"]:

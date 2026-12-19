@@ -3,6 +3,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib import *
 
 from shared import *
+import lib
 
 WOOD = lambda: mat("walnut", rough=.42, tex=tex_wood("#4a2b18", "#8a5a36", 31, n=256), scale=.6)
 GOLD = lambda: mat("gold", "#e2ad45", .22, 1)
@@ -14,16 +15,16 @@ def cloth():
     im[(x + y) % 2 == 1] = im[(x + y) % 2 == 1]
     half = ((x % 2) != (y % 2)) & (y % 2 == 0); im[half] = im[half] * .55 + rgb("#f5efe3") * .45
     m = mat("gingham", tex=np.clip(im, 0, 1), rough=.95, scale=.8)
-    n, half_w, bm = 32, .48, bmesh.new(); S = .64; g = {}  # .04 m adım, kat çizgisi ızgarada
+    n, HX, HY, bm = 40, .68, .48, bmesh.new(); D = .16; g = {}
     L = bm.loops.layers.uv.verify(); uv = {}
     for i in range(n + 1):
         for j in range(n + 1):
-            u, v = (i / n * 2 - 1) * S, (j / n * 2 - 1) * S
-            ox, oy = max(0, abs(u) - half_w), max(0, abs(v) - half_w)
+            u, v = (i - n / 2) * (HX + D) / (n / 2), (j - n / 2) * (HY + D) / (n / 2)
+            ox, oy = max(0, abs(u) - HX), max(0, abs(v) - HY)
             wave = .012 * math.sin(v * 34) * min(1, ox * 10), .012 * math.sin(u * 34) * min(1, oy * 10)
             flare = .006 + .1 * max(ox, oy)
-            x = math.copysign(min(abs(u), half_w + (flare + wave[0] if ox else 0)), u)
-            y = math.copysign(min(abs(v), half_w + (flare + wave[1] if oy else 0)), v)
+            x = math.copysign(min(abs(u), HX + (flare + wave[0] if ox else 0)), u)
+            y = math.copysign(min(abs(v), HY + (flare + wave[1] if oy else 0)), v)
             g[i, j] = bm.verts.new((x, y, .004 - max(ox, oy))); uv[g[i, j]] = (u / .8, v / .8)
     for i in range(n):
         for j in range(n):
@@ -62,25 +63,6 @@ def pizza(kind):
                 leaf(.034, .02, (p[0], p[1], .023), mat("basil", "#3f8a35", .5), yaw=a + j, pitch=.35, droop=.6, seg=3)
         else:
             cyl(.017, .004, p, mat("tomato", "#dd3b22", .3), seg=16, bevel=.0015)
-
-
-def soda():
-    glass, cola = mat("glass", "#cfe6ea", .04, alpha=.16), mat("cola", "#3a140a", .15)
-    lathe([(0, 0), (.028, 0), (.03, .004), (.037, .135)], (0, 0, 0), glass, 28)
-    lathe([(0, .011), (.0275, .011), (.0333, .112), (0, .112)], (0, 0, 0), cola, 28)
-    for p, r in (((.008, .006, .108), .3), ((-.012, -.008, .11), 1.)):
-        box((.02, .02, .02), p, mat("ice", "#dff0f6", .1, alpha=.55), rot=(r, r, .4), bevel=.003)
-    tube([(-.008, 0, .02), (.018, .006, .15), (.026, .008, .19), (.05, .01, .205)], .0032, mat("straw", "#d8392b", .4))
-    cyl(.02, .004, (.037, 0, .128), mat("lemon", "#f2cf3d", .5), seg=20, rot=(0, PI / 2, .3))
-
-
-def oil():
-    box((.15, .075, .012), (0, 0, .006), WOOD()); tube(arc((0, 0, .07), .05, 0, 180, 12), .004, mat("wire", "#2b2b2e", .5, .8))
-    for s in (-1, 1):
-        tube([(s * .05, 0, .01), (s * .05, 0, .07)], .004, mat("wire"))
-    for x, c in ((-.04, "#b9a024"), (.04, "#4b1713")):
-        lathe([(0, .0), (.026, 0), (.027, .07), (.012, .1), (.011, .125), (0, .125)], (x, 0, .012), mat("liq" + c, c, .08, coat=1), 20)
-        cyl(.009, .022, (x, 0, .137), mat("cork", "#b98d5c", .9), seg=14)
 
 
 def candle():
@@ -168,10 +150,112 @@ def pendant():
     sphere(.04, (0, 0, -.85), mat("bulb", "#ffd890", .4, emit=6), seg=16, rings=10)
 
 
+def bread():
+    b = mat("board", rough=.6, tex=tex_wood("#a8794a", "#d9b27c", 61, n=256), scale=.3)
+    box((.3, .17, .016), (0, 0, .008), b, bevel=.006, seg=3)
+    crust, crumb, herb = mat("crust", "#b8742f", .7), mat("crumb", "#f3d58c", .75), mat("herb", "#4d8a35", .7)
+    for i in range(5):
+        x = -.11 + i * .05; R = (0, .5, 0)
+        lathe([(0, -.011), (.05, -.011), (.054, 0), (.05, .011), (0, .011)], (x, 0, .062), crust, 18, (0, PI / 2 - .45, 0))
+        n = Vector((math.cos(.45), 0, math.sin(.45)))
+        cyl(.045, .002, Vector((x, 0, .062)) + n * .0105, crumb, seg=18, rot=(0, PI / 2 - .45, 0), bevel=0)
+        for k in range(7):
+            a, r = k * 2.4, .012 + .004 * k
+            p = Vector((x, 0, .062)) + n * .0135 + Vector((-math.sin(.45), 0, math.cos(.45))) * r * math.cos(a) + Vector((0, 1, 0)) * r * math.sin(a)
+            box((.005, .004, .002), p, herb, rot=(a, .4, a), bevel=0)
+
+
+def pizza_board():
+    """Uzun saplı tahtada yarım yarım pizza."""
+    m = mark(); pizza("pepperoni"); 
+    for ob in lib._parts[m:]:
+        ob.data.transform(Matrix.Translation((0, 0, .012)) @ Matrix.Diagonal((.82, .82, 1, 1)))
+    b = mat("board", rough=.55, tex=tex_wood("#7a4d2a", "#b98552", 62, n=256), scale=.4)
+    cyl(.18, .016, (0, 0, 0), b, seg=40, bevel=.005); box((.06, .16, .016), (0, -.235, .008), b, bevel=.006, seg=3)
+    cyl(.012, .002, (0, -.29, .0155), mat("hole", "#2a1a10", .9), seg=14, bevel=0)
+    tube([(.15, -.16, .022), (.2, -.26, .022)], .009, mat("cutter", "#b5301f", .4)); cyl(.035, .003, (.14, -.14, .03), mat("steel", "#c9ccd2", .25, 1), seg=22, rot=(PI / 2, 0, .5), bevel=0)
+
+
+def menu_card():
+    """Masada ayakta duran katlı menü."""
+    red, cream = mat("menu_red", "#9c2a22", .5), mat("menu_cream", "#f5ecd6", .8)
+    t = .28; h = .24
+    for s in (-1, 1):
+        box((.17, .004, h), (0, s * math.sin(t) * h / 2, math.cos(t) * h / 2 + .001), red, rot=(s * t, 0, 0), bevel=.0015, seg=1)
+    f = lambda v, d=.0035: (0, -math.sin(t) * (h - v) - d * math.cos(t), math.cos(t) * v - d * math.sin(t) + .001)
+    box((.15, .001, .21), f(.12, .0025), cream, rot=(-t, 0, 0), bevel=0)
+    R = (PI / 2 - t, 0, 0)
+    text("MENU", .042, f(.195), red, R, .001, res=1); dark = mat("ink", "#3a2c22", .8)
+    for i, w in enumerate(("PIZZA", "PASTA", "SALAD", "DRINKS")):
+        text(w, .021, f(.15 - i * .031), dark, R, .001, res=1)
+
+
+def olive_oil():
+    g = mat("oil_glass", "#8f9a1e", .08, coat=1)
+    lathe([(0, 0), (.03, 0), (.032, .006), (.032, .13), (.013, .17), (.012, .2), (.015, .203), (0, .203)], (0, 0, 0), g, 24)
+    cyl(.0325, .06, (0, 0, .045), mat("label", "#f3ead2", .8), seg=24, bevel=0)
+    text("OLIVE OIL", .0115, (0, -.0335, .085), mat("ink", "#2f5a41", .8), depth=.001, res=1); sphere(.006, (0, -.032, .065), mat("olive", "#4d6b2a", .4), scale=(1, .3, 1.4), seg=10, rings=6)
+    cyl(.009, .018, (0, 0, .2), mat("cork", "#b98d5c", .9), seg=14); tube([(0, 0, .215), (0, 0, .23), (.018, 0, .243)], .003, mat("spout", "#c9ccd2", .25, 1), seg=8)
+
+
+def pizzeria_chair():
+    """Bentwood bistro sandalyesi, önü -Y."""
+    w = mat("bentwood", "#6b2f1c", .35, coat=.4)
+    cyl(.205, .03, (0, 0, .44), w, seg=32, bevel=.01); cyl(.17, .006, (0, 0, .467), mat("cane", rough=.9, tex=tex_fabric("#d9b67c"), scale=.06), seg=32)
+    tube(arc((0, 0, .25), .165, 0, 345, 24, "xy"), .008, w, closed=True, seg=6)
+    for sx in (-1, 1):
+        tube([(sx * .18, -.17, 0), (sx * .14, -.13, .44)], .014, w)
+    for r, top, k in ((.17, .9, .014), (.1, .78, .009)):
+        pts = [(-r, .15, .44), (-r, .19, .6)] + [(-r * math.cos(PI * i / 12), .2 + .03 * math.sin(PI * i / 12), .68 + (top - .68) * math.sin(PI * i / 12)) for i in range(13)] + [(r, .19, .6), (r, .15, .44)]
+        tube(pts, k, w)
+    for sx in (-1, 1):
+        tube([(sx * .17, .2, 0), (sx * .17, .15, .44)], .014, w)
+
+
+def red_booth():
+    r, c = mat("booth_red", "#b3261e", .32, coat=.5), mat("chrome", "#d5d8dd", .15, 1)
+    box((1.1, .5, .33), (0, 0, .165), mat("booth_base", "#231a18", .6), bevel=.01)
+    box((1.12, .012, .03), (0, -.252, .3), c); box((1.12, .5, .13), (0, -.01, .385), r, bevel=.05, seg=4)
+    box((1.12, .12, .62), (0, .235, .72), r, bevel=.045, seg=4)
+    for i in range(7):
+        box((.135, .07, .5), (-.48 + i * .16, .175, .72), r, rot=(-.06, 0, 0), bevel=.033, seg=3)
+    tube([(-.56, .235, 1.035), (.56, .235, 1.035)], .012, c)
+
+
+def neon():
+    box((.86, .012, .46), (0, -.006, 0), mat("acrylic", "#1a1414", .15, coat=1), bevel=.005)
+    r, g, y = mat("neon_red", "#ff3b3b", .4, emit=5), mat("neon_green", "#4dff9a", .4, emit=5), mat("neon_yellow", "#ffd24a", .4, emit=5)
+    text("PIZZA", .2, (.08, -.03, -.02), r, depth=.012, res=1)
+    tube([(-.38, -.03, .1), (-.24, -.03, .1), (-.31, -.03, -.12)], .007, y, closed=True)
+    for x, z in ((-.335, .06), (-.29, .05), (-.312, .0)):
+        sphere(.012, (x, -.03, z), r, seg=10, rings=6)
+    tube([(-.39, -.03, -.17), (.39, -.03, -.17)], .006, g); tube([(-.39, -.03, .18), (.39, -.03, .18)], .006, g)
+
+
+def jukebox():
+    body, c = mat("juke_wood", rough=.35, tex=tex_wood("#5a2413", "#93452a", 63, n=256), scale=.8), mat("chrome", "#d5d8dd", .15, 1)
+    glow = [mat(f"glow{i}", k, .4, emit=2.5) for i, k in enumerate(("#ff8a3c", "#ff4f6d", "#ffd24a"))]
+    box((.76, .46, .95), (0, 0, .475), body, bevel=.03, seg=3)
+    lathe([(0, 0), (.38, 0), (.38, .46), (0, .46)], (0, .23, .95), body, 40, (PI / 2, 0, 0))
+    for i, r in enumerate((.35, .31, .27)):
+        tube([(-r, -.235, .12)] + [(r * math.cos(PI - PI * k / 18), -.235, .95 + r * math.sin(PI * k / 18)) for k in range(19)] + [(r, -.235, .12)], .015, glow[i], seg=6)
+    n = 256; y, x = np.mgrid[0:n, 0:n]; im = mix("#3a1420", "#f0a060", y / n); rr = np.hypot(x - 128, y - 120)
+    im[rr < 88] = rgb("#141416"); im[(rr < 88) & (rr.astype(int) % 9 < 1)] = rgb("#34343a"); im[rr < 30] = rgb("#d8392b"); im[rr < 5] = rgb("#eeeeee")
+    panel(.46, .34, (0, -.236, .93), mat("juke_window", tex=im, emit=.8, rough=.15)); box((.5, .02, .02), (0, -.24, .75), c); box((.5, .02, .02), (0, -.24, 1.11), c)
+    for r in range(2):
+        for k in range(8):
+            box((.045, .02, .022), (-.196 + k * .056, -.242, .7 - r * .034), mat("key", "#f5ecd6", .4), bevel=.003, seg=1)
+    for k in range(9):
+        box((.02, .02, .4), (-.2 + k * .05, -.238, .38), c, bevel=.006)
+    box((.46, .01, .42), (0, -.232, .38), mat("grille", "#3a1a12", .8), bevel=0)
+    box((.8, .5, .07), (0, 0, .035), c, bevel=.015)
+
+
 export_items("pizzeria", [
-    ("checkered-cloth", "tableware", "cloth", cloth), ("margherita-pizza", "food", "floor", lambda: pizza("margherita")),
-    ("pepperoni-pizza", "food", "floor", lambda: pizza("pepperoni")), ("soda-glass", "drink", "floor", soda),
-    ("candle-bottle", "condiment", "floor", candle), ("oil-and-vinegar", "condiment", "floor", oil),
-    ("italian-poster", "wall-decor", "wall", poster), ("menu-board", "wall-decor", "wall", menu_board),
-    ("golden-oven-sign", "sign", "wall", sign), ("olive-tree", "plant", "floor", olive),
-    ("wine-rack", "furniture", "floor", wine_rack), ("pendant-lamp", "lighting", "ceiling", pendant)])
+    ("pizzeria-chair", "seat", "floor", pizzeria_chair), ("pizza-menu", "menu", "floor", menu_card), ("checkered-tablecloth", "table-linen", "cloth", cloth),
+    ("olive-oil", "condiment", "floor", olive_oil), ("margherita-pizza", "food", "floor", lambda: pizza("margherita")), ("garlic-bread", "food", "floor", bread),
+    ("hanging-lamp", "lighting", "ceiling", pendant), ("italy-poster", "wall-decor", "wall", poster), ("red-booth", "seat", "floor", red_booth),
+    ("neon-sign", "wall-decor", "wall", neon), ("pizza-board", "food", "floor", pizza_board), ("jukebox", "gadget", "floor", jukebox),
+    # içerikte henüz olmayan hazır ekler
+    ("candle-bottle", "condiment", "floor", candle), ("menu-board", "wall-decor", "wall", menu_board), ("golden-oven-sign", "wall-decor", "wall", sign),
+    ("olive-tree", "plant", "floor", olive), ("wine-rack", "furniture", "floor", wine_rack)])
