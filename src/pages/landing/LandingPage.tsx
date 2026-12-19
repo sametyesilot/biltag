@@ -37,6 +37,13 @@ function updateOdaCaptions(p: number) {
   const rank = document.getElementById('my-rank')
   if (rank) rank.textContent = p >= 0.93 ? '3' : '4'
 }
+// Trafik sahnesi yazıları (LandingScene DRIVE zamanlamasıyla uyumlu).
+const TRAFIK_CAPTIONS: [string, number, number][] = [
+  ['trafik-0', -1, 0.22],
+  ['trafik-1', 0.26, 0.52],
+  ['trafik-2', 0.56, 0.8],
+  ['trafik-3', 0.84, 2],
+]
 function fadeCaptions(list: [string, number, number][], p: number) {
   for (const [id, a, b] of list) {
     const el = document.getElementById(id)
@@ -110,7 +117,7 @@ export function LandingPage() {
   const location = useLocation()
   const { user } = useAuth()
   const reduced = Boolean(useReducedMotion())
-  const phases = useRef<ScrollPhases>({ story: 0, ring: 0, seats: 0, ringIndex: 0 })
+  const phases = useRef<ScrollPhases>({ story: 0, ring: 0, seats: 0, ringIndex: 0, drive: 0 })
   const lastInteract = useRef(0)
   const [ringIndex, setRingIndex] = useState(0)
   const root = useRef<HTMLDivElement>(null)
@@ -147,6 +154,8 @@ export function LandingPage() {
         onUpdate: (s) => { phases.current.ring = s.progress } })
       ScrollTrigger.create({ trigger: '#oda', start: 'top top', end: 'bottom bottom', scrub: true,
         onUpdate: (s) => { phases.current.seats = s.progress; updateOdaCaptions(s.progress) } })
+      ScrollTrigger.create({ trigger: '#trafik', start: 'top top', end: 'bottom bottom', scrub: true,
+        onUpdate: (s) => { phases.current.drive = s.progress; fadeCaptions(TRAFIK_CAPTIONS, s.progress) } })
 
       if (reduced) return
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((node) => {
@@ -390,6 +399,28 @@ export function LandingPage() {
                 <span className="text-4xl font-bold tabular-nums">#<span id="my-rank">4</span></span>
                 <span className="text-sm text-white/70">Oda / Setup sıralaması<br /><span className="text-emerald-300">+1 sıra · +40 coin</span></span>
               </div>
+            </Caption>
+          </div>
+        </section>
+
+        {/* Trafik sahnesi: yolda da İngilizce, arabada düello */}
+        <section id="trafik" className="relative h-[800dvh]">
+          <div className="sticky top-0 h-[100dvh] overflow-hidden px-6 md:px-14">
+            <Caption id="trafik-0" className="top-[16vh]" hidden>
+              <h2 className="max-w-[13ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Şehirde de İngilizce.</h2>
+              <p className="mt-5 max-w-[30ch] text-lg text-white/75">Arabanla trafiğe çık. Yol tarifi, tabelalar, trafik kelimeleri: hepsi yolda öğrenilir.</p>
+            </Caption>
+            <Caption id="trafik-1" className="top-[16vh]" hidden>
+              <h2 className="max-w-[13ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Bir oyuncu arabana bindi.</h2>
+              <p className="mt-5 max-w-[30ch] text-lg text-white/75">Biri arabana binince düello başlar. Yolculuk boyunca sırayla soru sorarsınız.</p>
+            </Caption>
+            <Caption id="trafik-2" className="top-[16vh]" hidden>
+              <h2 className="max-w-[13ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Yolda düello.</h2>
+              <p className="mt-5 max-w-[30ch] text-lg text-white/75">Doğru cevap veren puanı alır. Hedefe varana kadar en çok puanı toplayan kazanır.</p>
+            </Caption>
+            <Caption id="trafik-3" className="top-[16vh]" hidden>
+              <h2 className="max-w-[13ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Her yolculuk bir ders.</h2>
+              <p className="mt-5 max-w-[30ch] text-lg text-white/75">Kazandığın puanlarla arabanı da yükseltebilirsin.</p>
             </Caption>
           </div>
         </section>

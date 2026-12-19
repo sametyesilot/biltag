@@ -1,6 +1,6 @@
 import { Suspense, useMemo, useRef, type MutableRefObject } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { ContactShadows, Environment, Html, useAnimations, useGLTF } from '@react-three/drei'
+import { ContactShadows, Environment, Html, RoundedBox, useAnimations, useGLTF } from '@react-three/drei'
 import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { applyGltfOutfitVisibility } from '@/three/avatarUtils'
 import { AvatarModel } from '@/three/Avatar'
@@ -14,6 +14,7 @@ export interface ScrollPhases {
   ring: number // 0..1 mekân bölümünün ekrandan geçişi
   seats: number // 0..1 5 kişilik oda
   ringIndex: number // öndeki mekân (sağ/sol ile değişir)
+  drive: number // 0..1 trafik sahnesi
 }
 export type PhasesRef = MutableRefObject<ScrollPhases>
 
@@ -62,6 +63,7 @@ function PhaseSmoother({ target, out, reduced }: { target: PhasesRef; out: Phase
     o.ring = THREE.MathUtils.damp(o.ring, t.ring, 5, d)
     o.seats = THREE.MathUtils.damp(o.seats, t.seats, 5, d)
     o.ringIndex = THREE.MathUtils.damp(o.ringIndex, t.ringIndex, 4, d)
+    o.drive = THREE.MathUtils.damp(o.drive, t.drive, 5, d)
   })
   return null
 }
@@ -116,7 +118,8 @@ interface WalkPlan {
   seatYaw: number // otururken baktığı yön (avatar varsayılan -z'ye bakar)
   enter: readonly [number, number] // story aralığı: [yürümeye başla, oturmuş ol]
   exit?: readonly [number, number] // story aralığı: [kalk, kapıdan çık]
-  seatedClip: 'typing' | 'idle'
+  seatedClip: 'typing' | 'rest'
+  progress?: (p: ScrollPhases) => number // varsayılan: story // rest: modelin kendi oturuş pozu (animasyon karışmasına bağlı değil)
 }
 
 const tmpA = new THREE.Vector3()
@@ -185,7 +188,8 @@ function WalkingAvatar({ phases, avatar, plan }: { phases: PhasesRef; avatar: { 
   useFrame(() => {
     const g = root.current
     if (!g) return
-    const { story, ring } = phases.current
+    const story = plan.progress ? plan.progress(phases.current) : phases.current.story
+    const ring = plan.progress ? 0 : phases.current.ring
     const [a, b] = plan.enter
     const walkEnd = a + (b - a) * 0.62
     const turnEnd = a + (b - a) * 0.78
@@ -225,13 +229,16 @@ function WalkingAvatar({ phases, avatar, plan }: { phases: PhasesRef; avatar: { 
     g.rotation.y = yaw
 
     const sit = !walking && story >= turnEnd && story < (plan.exit ? exitA + (exitB - exitA) * 0.2 : 99)
-    const action = actions[plan.seatedClip] ?? actions.idle ?? actions.sit
-    if (sit !== seated.current && action) {
+    const action = plan.seatedClip === 'typing' ? actions.typing : undefined
+    if (sit !== seated.current) {
       seated.current = sit
-      if (sit) action.reset().fadeIn(0.35).play()
-      else action.stop()
+      if (action) { if (sit) action.reset().fadeIn(0.35).play(); else action.stop() }
     }
-    if (sit) return
+    if (sit) {
+      // Model oturur pozda modellendi: animasyon yoksa doğrudan o poza dön (her karede, kesin).
+      if (!action) { rest.forEach((q, bone) => bone.quaternion.copy(q)); g.position.y = 0 }
+      return
+    }
 
     // Ayakta: oturuş pozundan dik duruşa geç, yürürken adım salınımı ekle.
     rest.forEach((q, bone) => bone.quaternion.copy(q))
@@ -313,7 +320,7 @@ function Characters({ phases }: { phases: PhasesRef }) {
       seatYaw: Math.PI / 2,
       enter: BEATS.friendIn,
       exit: BEATS.friendOut,
-      seatedClip: 'idle',
+      seatedClip: 'rest',
     }
     return { player, friend }
   }, [])
@@ -603,6 +610,207 @@ function AreaRing({ phases }: { phases: PhasesRef }) {
   )
 }
 
+
+/* ───────────────────────── Trafik sahnesi ───────────────────────── */
+
+const TRAFFIC_X = 400 // diğer sahnelerden uzakta kurulur
+const OUR_LANE = 3.5
+export const DRIVE = {
+  stop: [0.24, 0.3] as const, // kaldırıma yanaşıp durur
+  board: [0.32, 0.5] as const, // yolcu yürür ve biner
+  go: [0.52, 0.58] as const, // tekrar yola çıkar
+  bubbles: [0.6, 0.67, 0.74] as const,
+  win: 0.84,
+}
+const ourCarWorld = new THREE.Vector3(TRAFFIC_X + OUR_LANE, 0, 0)
+const drivePresence = (d: number) => smooth(0, 0.05, d)
+
+/** Togg tarzı kompakt SUV: kodla kurulur (dikey krom ızgara, ince farlar, cam tavan). */
+function ToggCar({ color }: { color: string }) {
+  const body = useMemo(() => new THREE.MeshPhysicalMaterial({ color, metalness: 0.6, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08 }), [color])
+  const glass = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#0d1117', metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.22, depthWrite: false }), [])
+  const chrome = useMemo(() => new THREE.MeshStandardMaterial({ color: '#d9dde3', metalness: 1, roughness: 0.15 }), [])
+  const dark = useMemo(() => new THREE.MeshStandardMaterial({ color: '#15171c', roughness: 0.6 }), [])
+  const light = useMemo(() => new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#eaf2ff', emissiveIntensity: 1.6 }), [])
+  const tail = useMemo(() => new THREE.MeshStandardMaterial({ color: '#ff2b2b', emissive: '#ff1a1a', emissiveIntensity: 1.2 }), [])
+  return (
+    <group>
+      {/* Gövde + alt koruma */}
+      <RoundedBox args={[1.9, 0.72, 4.45]} radius={0.22} smoothness={4} position={[0, 0.62, 0]} material={body} castShadow />
+      <RoundedBox args={[1.94, 0.2, 4.3]} radius={0.08} position={[0, 0.32, 0]} material={dark} />
+      {/* Kabin: koyu cam tavan, içi görünür */}
+      <RoundedBox args={[1.72, 0.58, 2.5]} radius={0.2} smoothness={4} position={[0, 1.22, 0.15]} material={glass} />
+      {/* Ön: dikey krom ızgara + ince LED farlar */}
+      {Array.from({ length: 13 }, (_, i) => (
+        <mesh key={i} position={[-0.6 + i * 0.1, 0.6, -2.23]} material={chrome}><boxGeometry args={[0.035, 0.36, 0.04]} /></mesh>
+      ))}
+      <mesh position={[0, 0.6, -2.215]} material={dark}><boxGeometry args={[1.3, 0.4, 0.02]} /></mesh>
+      <mesh position={[-0.72, 0.84, -2.2]} material={light}><boxGeometry args={[0.42, 0.05, 0.04]} /></mesh>
+      <mesh position={[0.72, 0.84, -2.2]} material={light}><boxGeometry args={[0.42, 0.05, 0.04]} /></mesh>
+      <mesh position={[0, 0.84, 2.22]} material={tail}><boxGeometry args={[1.6, 0.06, 0.04]} /></mesh>
+      {/* İç: iki ön koltuk */}
+      {[-0.42, 0.42].map((x) => (
+        <group key={x} position={[x, 0.32, 0.25]}>
+          <mesh position={[0, 0.2, 0]} material={dark}><boxGeometry args={[0.5, 0.12, 0.5]} /></mesh>
+          <mesh position={[0, 0.55, 0.24]} material={dark}><boxGeometry args={[0.5, 0.65, 0.1]} /></mesh>
+        </group>
+      ))}
+      {/* Tekerler */}
+      {[[-0.92, -1.42], [0.92, -1.42], [-0.92, 1.42], [0.92, 1.42]].map(([x, z]) => (
+        <group key={`${x}${z}`} position={[x, 0.38, z]} rotation={[0, 0, Math.PI / 2]}>
+          <mesh material={dark}><cylinderGeometry args={[0.38, 0.38, 0.26, 28]} /></mesh>
+          <mesh position={[0, x > 0 ? 0.135 : -0.135, 0]} material={chrome}><cylinderGeometry args={[0.24, 0.24, 0.01, 24]} /></mesh>
+        </group>
+      ))}
+    </group>
+  )
+}
+
+const OTHER_CARS = [
+  { lane: 0, color: '#f2f2f2', speed: 9, z: -14 },
+  { lane: 0, color: '#1c1f26', speed: 9, z: 6 },
+  { lane: -3.5, color: '#2f6bff', speed: 11, z: -4 },
+  { lane: -3.5, color: '#8a8f98', speed: 11, z: 16 },
+]
+const OUR_SPEED = 9
+const BUILDINGS = Array.from({ length: 28 }, (_, i) => ({
+  side: i % 2 ? 1 : -1,
+  z: -120 + Math.floor(i / 2) * 11,
+  h: 6 + ((i * 7) % 11),
+  w: 6 + ((i * 3) % 4),
+  color: ['#e9e2d6', '#cfd8e3', '#d9c9b6', '#b9c4cf', '#efe9df'][i % 5],
+}))
+
+const PASSENGER = { outfitIds: ['hair-curly', 'top-leather-jacket', 'bottom-jeans', 'shoes-boots'], hair: 'hair-curly' }
+
+function Traffic({ phases }: { phases: PhasesRef }) {
+  const root = useRef<THREE.Group>(null)
+  const others = useRef<THREE.Group>(null)
+  const world = useRef<THREE.Group>(null) // geriye akan şehir (bina + şerit çizgileri)
+  const bubbleEls = useRef<(HTMLDivElement | null)[]>([])
+  const carZ = useMemo(() => OTHER_CARS.map((c) => c.z), [])
+  const offset = useRef(0)
+  const sky = useRef<THREE.HemisphereLight>(null)
+  const sun = useRef<THREE.DirectionalLight>(null)
+  const plan = useMemo<WalkPlan>(() => ({
+    // Kaldırımdan arabanın yolcu kapısına, sonra koltuğa.
+    path: [V3(2.7, -3.2), V3(2.6, 0.2), V3(1.3, 0.25)],
+    seat: () => V3(0.42, 0.25),
+    seatYaw: 0,
+    enter: DRIVE.board,
+    seatedClip: 'rest',
+    progress: (p) => p.drive,
+  }), [])
+  useFrame((_, dt) => {
+    const d = phases.current.drive
+    const g = root.current
+    if (!g) return
+    g.visible = drivePresence(d) > 0.01 && d < 0.999
+    if (sky.current) sky.current.intensity = 0.9 * drivePresence(d)
+    if (sun.current) sun.current.intensity = 1.6 * drivePresence(d)
+    // Bizim hızımız: durakta durur, binince tekrar hızlanır.
+    const sp = 1 - smooth(DRIVE.stop[0], DRIVE.stop[1], d) * (1 - smooth(DRIVE.go[0], DRIVE.go[1], d))
+    const step = Math.min(dt, 0.05)
+    offset.current += OUR_SPEED * sp * step
+    if (world.current) {
+      world.current.children.forEach((c) => {
+        const base = c.userData.z0 as number
+        let z = base + (offset.current % 132)
+        if (z > 40) z -= 132
+        c.position.z = z
+      })
+    }
+    others.current?.children.forEach((c, i) => {
+      carZ[i] += (OUR_SPEED * sp - OTHER_CARS[i].speed) * step
+      if (carZ[i] < -70) carZ[i] += 100
+      if (carZ[i] > 30) carZ[i] -= 100
+      c.position.z = carZ[i]
+    })
+    BUBBLES_CAR.forEach((b, i) => {
+      const el = bubbleEls.current[i]
+      if (!el) return
+      const v = smooth(b.at, b.at + 0.025, d) * (1 - smooth(DRIVE.win - 0.02, DRIVE.win + 0.01, d))
+      el.style.opacity = String(v)
+      el.style.transform = `translate(-50%, -100%) translateY(${(1 - v) * 14}px)`
+    })
+  })
+  return (
+    <group ref={root} position={[TRAFFIC_X, 0, 0]}>
+      {/* Sadece trafik sahnesindeyken yanar (ışıklar tüm sahneyi etkiler). */}
+      <hemisphereLight ref={sky} args={['#dfe8ff', '#3a3530', 0]} />
+      <directionalLight ref={sun} position={[6, 12, 4]} intensity={0} />
+      {/* Yol, kaldırımlar */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, -40]} receiveShadow>
+        <planeGeometry args={[11, 260]} />
+        <meshStandardMaterial color="#2c2d33" roughness={0.9} />
+      </mesh>
+      {[-1, 1].map((sd) => (
+        <mesh key={sd} position={[sd * 7.5, 0.1, -40]} receiveShadow>
+          <boxGeometry args={[4, 0.2, 260]} />
+          <meshStandardMaterial color="#b9b6b0" roughness={0.95} />
+        </mesh>
+      ))}
+      {/* Geriye akan şehir: şerit çizgileri ve binalar */}
+      <group ref={world}>
+        {Array.from({ length: 22 }, (_, i) => [-1.75, 1.75].map((x) => (
+          <mesh key={`${i}${x}`} position={[x, 0.02, 0]} userData={{ z0: -92 + i * 6 }} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[0.15, 2.6]} />
+            <meshBasicMaterial color="#e8e8e8" />
+          </mesh>
+        )))}
+        {BUILDINGS.map((b, i) => (
+          <mesh key={i} position={[b.side * (12 + b.w / 2), b.h / 2, 0]} userData={{ z0: b.z }} castShadow>
+            <boxGeometry args={[b.w, b.h, 9]} />
+            <meshStandardMaterial color={b.color} roughness={0.85} />
+          </mesh>
+        ))}
+      </group>
+      {/* Diğer 4 araç: kendi hızlarında anlık akar */}
+      <group ref={others}>
+        {OTHER_CARS.map((c, i) => (
+          <group key={i} position={[c.lane, 0, c.z]}><ToggCar color={c.color} /></group>
+        ))}
+      </group>
+      {/* Bizim Togg: şoför sensin, yolcu kaldırımdan biner */}
+      <group position={[OUR_LANE, 0, 0]}>
+        <ToggCar color="#c8102e" />
+        <AvatarModel avatar={PLAYER_AVATAR} status="solving" position={[-0.42, 0.25, 0.25]} rotation={[0, 0, 0]} />
+        <WalkingAvatar phases={phases} avatar={PASSENGER} plan={plan} />
+        {BUBBLES_CAR.map((b, i) => (
+          <Html key={i} position={b.pos} zIndexRange={[20, 10]} style={{ pointerEvents: 'none' }}>
+            <div ref={(el) => { bubbleEls.current[i] = el }} style={{ opacity: 0, width: 'max-content', maxWidth: 260, padding: '10px 16px', fontSize: 15, lineHeight: 1.35, borderRadius: 20, boxShadow: '0 12px 40px -12px rgba(0,0,0,.5)', fontFamily: '"Geist Variable", system-ui, sans-serif', background: b.me ? 'var(--glow,#4f8dff)' : '#fff', color: b.me ? '#fff' : '#14102a', fontWeight: b.me ? 600 : 400 }}>
+              <div style={{ fontSize: 11, opacity: 0.65, marginBottom: 2 }}>{b.who}</div>{b.text}
+            </div>
+          </Html>
+        ))}
+      </group>
+    </group>
+  )
+}
+const BUBBLES_CAR = [
+  { at: DRIVE.bubbles[0], who: 'Deniz', me: false, text: 'Quick! How do you say "sağa dön"?', pos: [0.6, 2.3, 0] as [number, number, number] },
+  { at: DRIVE.bubbles[1], who: 'Sen', me: true, text: 'Turn right at the next light!', pos: [-0.6, 2.3, 0] as [number, number, number] },
+  { at: DRIVE.bubbles[2], who: 'Deniz', me: false, text: 'Correct! 1 – 0 for you 🏁', pos: [0.6, 2.3, 0] as [number, number, number] },
+]
+
+/** Trafik sahnesinde kamera bizim arabayı izler. */
+const DRIVE_SHOTS: [number, THREE.Vector3, THREE.Vector3][] = [
+  [0, new THREE.Vector3(3.2, 3.2, 8), new THREE.Vector3(0, 0.9, -4)], // arkadan takip
+  [0.28, new THREE.Vector3(5.5, 2.2, 2.5), new THREE.Vector3(0.6, 0.9, -0.5)], // durakta yandan
+  [0.52, new THREE.Vector3(5.5, 2.2, 2.5), new THREE.Vector3(0.6, 0.9, -0.5)],
+  [0.6, new THREE.Vector3(2.2, 5.2, 4.6), new THREE.Vector3(0, 0.9, -0.6)], // cam tavandan içerisi
+  [0.82, new THREE.Vector3(2.2, 5.2, 4.6), new THREE.Vector3(0, 0.9, -0.6)],
+  [1, new THREE.Vector3(2.6, 3.6, 9), new THREE.Vector3(0, 0.9, -6)], // uzaklaşırken
+]
+const drivePos = new THREE.Vector3(), driveLook = new THREE.Vector3()
+function driveCamera(d: number) {
+  let i = 0
+  while (i < DRIVE_SHOTS.length - 2 && d > DRIVE_SHOTS[i + 1][0]) i++
+  const t = smooth(DRIVE_SHOTS[i][0], DRIVE_SHOTS[i + 1][0], d)
+  drivePos.lerpVectors(DRIVE_SHOTS[i][1], DRIVE_SHOTS[i + 1][1], t).add(ourCarWorld)
+  driveLook.lerpVectors(DRIVE_SHOTS[i][2], DRIVE_SHOTS[i + 1][2], t).add(ourCarWorld)
+}
+
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
 // Hikâye kamerası: oda ekranın sağında kalır, metin sola nefes alır.
 const STORY: [number, THREE.Vector3, THREE.Vector3][] = [
@@ -631,7 +839,7 @@ function CameraRig({ phases }: { phases: PhasesRef }) {
   const look = useMemo(() => new THREE.Vector3(), [])
   const cur = useMemo(() => V(-1.15, 1.0, -1.15), [])
   useFrame(({ camera, pointer }, dt) => {
-    const { story, ring, seats } = phases.current
+    const { story, ring, seats, drive } = phases.current
     let i = 0
     while (i < STORY.length - 2 && story > STORY[i + 1][0]) i++
     const st = smooth(STORY[i][0], STORY[i + 1][0], story)
@@ -652,6 +860,12 @@ function CameraRig({ phases }: { phases: PhasesRef }) {
     const d = smooth(ODA.duel[0], ODA.duel[1], seats)
     pos.lerp(DUEL_CAM.pos, d)
     look.lerp(DUEL_CAM.look, d)
+    const dv = drivePresence(drive)
+    if (dv > 0) {
+      driveCamera(drive)
+      pos.lerp(drivePos, dv)
+      look.lerp(driveLook, dv)
+    }
     pos.x += pointer.x * 0.2
     pos.y += pointer.y * 0.1
     const k = 1 - Math.exp(-Math.min(dt, 0.05) * 4)
@@ -691,6 +905,9 @@ export function LandingScene({ phases, reduced }: { phases: PhasesRef; reduced: 
       </Suspense>
       <Suspense fallback={null}>
         <AreaRing phases={smoothed} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Traffic phases={smoothed} />
       </Suspense>
       <CameraRig phases={smoothed} />
     </Canvas>
