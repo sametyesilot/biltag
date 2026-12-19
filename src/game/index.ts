@@ -14,6 +14,15 @@ export {
   DUEL_PAIR_FULL_REWARD_LIMIT,
 } from './duelRewards.ts'
 export type { DuelOutcome, DuelRewardInput, DuelRewardResult } from './duelRewards.ts'
+export {
+  MAX_DUEL_ROUND_SCORE,
+  DUEL_QUALITY_POINTS,
+  DUEL_MAX_SPEED_BONUS,
+  selectDuelRoundIds,
+  scoreDuelAnswer,
+  resolveDuelWinner,
+} from './duel.ts'
+export type { DuelWinner } from './duel.ts'
 export type { ActivityTimestamp, DustyAreaState } from './streak.ts'
 export {
   clearAreaDustAfterTask,

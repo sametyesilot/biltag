@@ -42,6 +42,12 @@
 ### Düello Oyun Mantığı (Sprint 4)
 - [x] **T-10:** `src/game/duelRewards.ts`: düello sonucuna ve günlük/ikili ödül sayaçlarına göre katılım/kazanan ödülünü belirle; alan eşyalarının jeton bonusunu `applyBonuses()` ile %25 sınırında uygula. Firestore idempotency ve sayaç doğrulaması çağıran serviste kalır.
   > Model: GPT-6 (orta reasoning) — ekonomiyle uyumlu saf ödül hesabı ve limit kenar durumları orta kapsamlıdır.
+- [x] **T-11:** `src/game/duel.ts` içinde seed ile deterministik düello tur kimlikleri seç; aynı seed ve içerik her istemcide aynı `roundIds` sırasını üretmeli.
+  > Model: GPT-6 (orta reasoning) — küçük bir seeded seçim algoritması ve doğrulama saf TypeScript kapsamındadır.
+- [x] **T-12:** Aynı dosyada düello yanıtı puanını hesapla; kalite ve kalan süreden puan ver, tur başına 35 puanı aşma.
+  > Model: GPT-6 (orta reasoning) — mevcut kalite seçeneklerini sınırlandırılmış puanlamaya dönüştüren deterministik kuraldır.
+- [x] **T-13:** Aynı dosyada iki oyuncunun toplam skorundan kazananı veya beraberliği belirle; geçersiz skorları reddet.
+  > Model: GPT-6 (orta reasoning) — karşılaştırma ve sınır kontrolü küçük saf TypeScript işidir.
 
 ### Düello İçerikleri (claude devri; öncelik sırası ILERLEME.md'de)
 - [x] **T-14:** `content/duels/_schema.md` oluştur; veri sözleşmesini `src/types/duel.ts` ile birebir belgeleyip örnek JSON ekle.
