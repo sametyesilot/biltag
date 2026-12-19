@@ -10,6 +10,32 @@ import { LandingScene, RING_AREAS, type ScrollPhases } from './LandingScene'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
+// Her yazının görünür olduğu aralık (story ilerlemesi): [giriş, çıkış]. Aralıklar çakışmaz.
+const CAPTIONS: [string, number, number][] = [
+  ['cap-0', -1, 0.05],
+  ['cap-1', 0.08, 0.22],
+  ['cap-2', 0.26, 0.33],
+  ['cap-3', 0.37, 0.6],
+  ['cap-4', 0.64, 0.73],
+  ['cap-5', 0.77, 0.97],
+]
+const FADE = 0.022 // giriş ve çıkış aynı uzunlukta; aralıklar arasında en az bir FADE boşluk var
+const BUY_AT = 0.82 // mağaza kartında "Satın al" → "Masanda" anı
+function updateCaptions(p: number) {
+  for (const [id, a, b] of CAPTIONS) {
+    const el = document.getElementById(id)
+    if (!el) continue
+    const inT = a < 0 ? 1 : Math.min(1, Math.max(0, (p - a) / FADE))
+    const outT = Math.min(1, Math.max(0, (p - b) / FADE))
+    const v = inT * (1 - outT)
+    el.style.opacity = String(v)
+    el.style.transform = `translateY(${(1 - inT) * 40 - outT * 40}px)`
+    el.style.visibility = v < 0.01 ? 'hidden' : 'visible'
+  }
+  const card = document.getElementById('shop-card')
+  if (card) card.dataset.bought = p >= BUY_AT ? 'yes' : 'no'
+}
+
 // Günün saatleri ↔ gökyüzü rengi. Scroll ilerledikçe sayfa bir günü yaşar.
 const SKY: [number, string, string][] = [
   [0, '#2a1a3e', '#ff8a4c'], // 07:30 gün doğumu
@@ -84,7 +110,7 @@ export function LandingPage() {
 
       // Her bölüm 3D sahnenin kendi aşamasını sürer.
       ScrollTrigger.create({ trigger: '#hikaye', start: 'top top', end: 'bottom bottom', scrub: true,
-        onUpdate: (s) => { phases.current.story = s.progress } })
+        onUpdate: (s) => { phases.current.story = s.progress; updateCaptions(s.progress) } })
       // Mekân bölümü normal scroll ile geçilir; gezinti sağ/sol ile yapılır.
       ScrollTrigger.create({ trigger: '#rota', start: 'top bottom', end: 'bottom top', scrub: true,
         onUpdate: (s) => { phases.current.ring = s.progress } })
@@ -216,52 +242,53 @@ export function LandingPage() {
 
       <main className="relative z-10">
         {/* 07:30 — Hero */}
-        <div id="hikaye">
-        <section className="flex min-h-[100dvh] items-center px-6 pt-20 md:px-14">
-          <div className="max-w-[560px]">
-            <motion.h1
-              initial={reduced ? false : { opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[clamp(2.8rem,6.2vw,6rem)] font-bold leading-[0.95] tracking-[-0.045em]"
-            >
-              Odan boş. Gün yeni başladı.
-            </motion.h1>
-            <motion.p
-              initial={reduced ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6, duration: 1 }}
-              className="mt-6 max-w-[38ch] text-lg text-white/75"
-            >
-              İngilizceyi ezberleme, bir günün içinde yaşa. Her doğru cümle odana bir şey getirir.
-            </motion.p>
-            {needLogin && <p className="mt-6 text-sm text-white/80" role="status">Haritayı açmak için Google hesabınla giriş yap.</p>}
-            <div className="mt-8">{cta}</div>
+        {/* Sinematik hikâye: tek sabit katman, yazılar sırayla geçer (üst üste binmez) */}
+        <div id="hikaye" className="relative h-[1100dvh]">
+          <div className="sticky top-0 h-[100dvh] overflow-hidden px-6 md:px-14">
+            <Caption id="cap-0" className="top-[24vh]">
+              <h1 className="max-w-[11ch] text-[clamp(2.8rem,6.2vw,6rem)] font-bold leading-[0.95] tracking-[-0.045em]">Odan boş. Gün yeni başladı.</h1>
+              <p className="mt-6 max-w-[34ch] text-lg text-white/75">Bir günü baştan sona İngilizce yaşa.</p>
+              {needLogin && <p className="mt-6 text-sm text-white/80" role="status">Haritayı açmak için Google hesabınla giriş yap.</p>}
+              <div className="mt-8">{cta}</div>
+            </Caption>
+            <Caption id="cap-1" className="top-[36vh]">
+              <h2 className="max-w-[13ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Her doğru cevap, masana bir eşya.</h2>
+              <p className="mt-5 max-w-[30ch] text-lg text-white/75">Boş bir odayla başlarsın. Gerisi senin elinde.</p>
+            </Caption>
+            <Caption id="cap-2" className="top-[40vh]">
+              <h2 className="text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Bu sensin.</h2>
+              <p className="mt-5 max-w-[28ch] text-lg text-white/75">Avatarın, kıyafetin, masan. Hepsi senin seçimin.</p>
+            </Caption>
+            <Caption id="cap-3" className="top-[14vh]">
+              <h2 className="max-w-[13ch] text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[0.98] tracking-[-0.035em]">Ezber yok. Konuşma var.</h2>
+              <p className="mt-4 max-w-[28ch] text-base text-white/75">Gerçek bir sohbet. Doğru cevap, sohbeti sürdürür.</p>
+            </Caption>
+            <Caption id="cap-4" className="top-[14vh]">
+              <h2 className="max-w-[13ch] text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[0.98] tracking-[-0.035em]">Doğru cevap, gerçek ödül.</h2>
+              <p className="mt-4 max-w-[28ch] text-base text-white/75">Her görev coin ve mekân jetonu kazandırır.</p>
+            </Caption>
+            <Caption id="cap-5" className="top-[14vh]">
+              <h2 className="max-w-[13ch] text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[0.98] tracking-[-0.035em]">Harca. Yükselt. Göster.</h2>
+              <p className="mt-4 max-w-[30ch] text-base text-white/75">Mağazadaki her eşya, öğrendiğin bir kelime.</p>
+              <div id="shop-card" data-bought="no" className="group absolute left-[calc(100vw-300px-7rem)] top-[10vh] w-[300px] rounded-[28px] border border-white/15 bg-[#120d2a]/85 p-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,.7)] backdrop-blur-xl max-md:static max-md:mt-8">
+                <div className="grid aspect-[4/3] place-items-center rounded-[20px] bg-gradient-to-br from-fuchsia-500/30 to-indigo-500/20">
+                  <img src="/models/thumbs/room/ultrawide-curved-monitor.png" alt="" className="h-[75%] object-contain drop-shadow-2xl" />
+                </div>
+                <div className="mt-4 flex items-start justify-between gap-3">
+                  <div>
+                    <div className="font-semibold">ultrawide curved monitor</div>
+                    <div className="text-sm text-white/60">ultra geniş kavisli monitör · Efsanevi</div>
+                  </div>
+                  <div className="text-right text-sm tabular-nums text-amber-300">340 coin</div>
+                </div>
+                <div className="mt-4 rounded-full bg-white py-2.5 text-center text-sm font-semibold text-[#14102a] transition-all duration-500 group-data-[bought=yes]:bg-emerald-400 group-data-[bought=yes]:text-white">
+                  <span className="group-data-[bought=yes]:hidden">Satın al</span>
+                  <span className="hidden group-data-[bought=yes]:inline">Masanda ✓</span>
+                </div>
+              </div>
+            </Caption>
           </div>
-        </section>
-
-        {/* 08:00 — Eşyalar iner (3D scroll ile) */}
-        <section className="h-[170dvh] px-6 md:px-14">
-          <div data-reveal className="sticky top-[32vh] max-w-[30ch]">
-            <h2 className="text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Her doğru cevap, masana bir eşya.</h2>
-            <p className="mt-5 text-lg text-white/75">Monitör, lamba, bitki… Puanını mağazada harca, alanını kendin kur. Aldığın her eşyanın İngilizcesi artık senin.</p>
-          </div>
-        </section>
-
-        {/* 09:00 — Gerçek diyalog */}
-        <section className="h-[170dvh] px-6 md:px-14">
-          <div className="sticky top-[22vh] w-full max-w-md">
-            <h2 data-reveal className="text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Ezber yok. Konuşma var.</h2>
-            <div className="mt-8 space-y-3" aria-label="Örnek diyalog">
-              <Bubble who="Emma, yeni ev arkadaşın" side="left">Hi! I'm Emma. What's your name?</Bubble>
-              <Choice wrong>Name is good.</Choice>
-              <Choice>Hi Emma, I'm Deniz. Nice to meet you!</Choice>
-              <Bubble side="note">Mükemmel: isim + "Nice to meet you". +25 coin</Bubble>
-            </div>
-          </div>
-        </section>
-
-      </div>
+        </div>
 
         {/* Mekân turu: scroll 3D halkayı çevirir, öndeki mekân anlatılır */}
         <section id="rota" className="relative h-[220dvh] touch-pan-y select-none" onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}>
@@ -330,6 +357,14 @@ export function LandingPage() {
   )
 }
 
+function Caption({ id, className, children }: { id: string; className: string; children: React.ReactNode }) {
+  return (
+    <div id={id} className={`absolute left-6 md:left-14 ${className}`} style={{ opacity: id === 'cap-0' ? 1 : 0, willChange: 'opacity, transform' }}>
+      {children}
+    </div>
+  )
+}
+
 function LiveRow({ who, text, accent }: { who: string; text: string; accent?: boolean }) {
   return (
     <motion.li
@@ -352,35 +387,6 @@ function Stat({ n, label }: { n: number; label: string }) {
       <dd className="text-[clamp(2rem,5vw,3.5rem)] font-bold tabular-nums tracking-tight"><span data-count={n}>0</span></dd>
       <dd className="text-sm text-white/65">{label}</dd>
     </div>
-  )
-}
-
-function Bubble({ children, who, side }: { children: React.ReactNode; who?: string; side: 'left' | 'note' }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.8 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={side === 'note' ? 'text-sm text-white/80' : 'w-fit max-w-[32ch] rounded-3xl rounded-bl-md bg-white px-5 py-3 text-[#14102a]'}
-    >
-      {who && <div className="mb-1 text-xs font-medium text-[#14102a]/55">{who}</div>}
-      {children}
-    </motion.div>
-  )
-}
-
-function Choice({ children, wrong }: { children: React.ReactNode; wrong?: boolean }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: 24 }}
-      whileInView={{ opacity: wrong ? 0.45 : 1, x: 0, scale: wrong ? 0.98 : 1 }}
-      viewport={{ once: true, amount: 0.8 }}
-      transition={{ duration: 0.6, delay: wrong ? 0.1 : 0.45 }}
-      className={`ml-auto w-fit max-w-[34ch] rounded-3xl rounded-br-md px-5 py-3 ${wrong ? 'border border-white/25 line-through decoration-white/50' : 'bg-[var(--glow)] font-medium text-white'}`}
-    >
-      {children}
-    </motion.div>
   )
 }
 

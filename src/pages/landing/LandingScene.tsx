@@ -1,6 +1,9 @@
 import { Suspense, useMemo, useRef, type MutableRefObject } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { ContactShadows, Environment, useGLTF } from '@react-three/drei'
+import { ContactShadows, Environment, Html, useAnimations, useGLTF } from '@react-three/drei'
+import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js'
+import { applyGltfOutfitVisibility } from '@/three/avatarUtils'
+import { AvatarModel } from '@/three/Avatar'
 import * as THREE from 'three'
 import type { AreaId } from '@/types'
 import { resolveAreaDef } from '@/three/areaContent'
@@ -19,15 +22,16 @@ export const RING_AREAS: AreaId[] = [
 ]
 
 const ROOM_BASE = '/models/areas/room/base.glb'
+const UPGRADE_URL = '/models/items/room/ultrawide-curved-monitor.glb'
 const DROPS: [string, [number, number, number], [number, number, number], number][] = [
-  ['/models/items/room/monitor-27.glb', [-0.35, 0.74, -1.76], [0, 0, 0], 0.18],
-  ['/models/items/room/mechanical-keyboard.glb', [-0.35, 0.74, -1.42], [0, 0, 0], 0.22],
-  ['/models/items/room/desk-lamp.glb', [-0.96, 0.74, -1.7], [0, 0, 0], 0.26],
-  ['/models/items/room/succulent.glb', [0.28, 0.74, -1.68], [0, 0, 0], 0.29],
-  ['/models/items/room/gaming-chair.glb', [-0.35, 0, -0.95], [0, Math.PI, 0], 0.32],
-  ['/models/items/room/poster.glb', [-0.35, 1.9, -2.0], [0, 0, 0], 0.36],
-  ['/models/items/room/monstera.glb', [-1.6, 0, -1.78], [0, 0, 0], 0.39],
-  ['/models/items/room/round-rug.glb', [-0.35, 0, -0.2], [0, 0, 0], 0.42],
+  ['/models/items/room/monitor-27.glb', [-0.35, 0.74, -1.76], [0, 0, 0], 0.08],
+  ['/models/items/room/mechanical-keyboard.glb', [-0.35, 0.74, -1.42], [0, 0, 0], 0.1],
+  ['/models/items/room/desk-lamp.glb', [-0.96, 0.74, -1.7], [0, 0, 0], 0.12],
+  ['/models/items/room/succulent.glb', [0.28, 0.74, -1.68], [0, 0, 0], 0.14],
+  ['/models/items/room/gaming-chair.glb', [-0.35, 0, -0.95], [0, Math.PI, 0], 0.16],
+  ['/models/items/room/poster.glb', [-0.35, 1.9, -2.0], [0, 0, 0], 0.18],
+  ['/models/items/room/monstera.glb', [-1.6, 0, -1.78], [0, 0, 0], 0.2],
+  ['/models/items/room/round-rug.glb', [-0.35, 0, -0.2], [0, 0, 0], 0.22],
 ]
 
 const smooth = (a: number, b: number, t: number) => {
@@ -57,14 +61,16 @@ function PhaseSmoother({ target, out, reduced }: { target: PhasesRef; out: Phase
   return null
 }
 
-function DroppingItem({ url, pos, rot, start, phases }: {
-  url: string; pos: [number, number, number]; rot: [number, number, number]; start: number; phases: PhasesRef
+function DroppingItem({ url, pos, rot, start, end, phases }: {
+  url: string; pos: [number, number, number]; rot: [number, number, number]; start: number; end?: number; phases: PhasesRef
 }) {
   const ref = useRef<THREE.Group>(null)
   useFrame(() => {
     const g = ref.current
     if (!g) return
-    const t = smooth(start, start + 0.1, phases.current.story)
+    const story = phases.current.story
+    const t = smooth(start, start + 0.05, story) * (end === undefined ? 1 : 1 - smooth(end, end + 0.025, story))
+    g.visible = t > 0.002
     g.position.set(pos[0], pos[1] + (1 - t) * 1.6, pos[2])
     g.scale.setScalar(Math.max(0.001, t))
     g.rotation.set(rot[0], rot[1] + (1 - t) * 1.2, rot[2])
@@ -80,6 +86,186 @@ function FilledRoom() {
         <group key={url} position={pos} rotation={rot}><Model url={url} /></group>
       ))}
     </group>
+  )
+}
+
+/** Sohbet sahnesi zamanlaması (story ilerlemesi). */
+export const BEATS = {
+  playerIn: [0.26, 0.31] as const,
+  friendIn: [0.34, 0.42] as const,
+  bubbles: [0.43, 0.48, 0.52, 0.57] as const,
+  chatEnd: 0.61,
+  coins: [0.63, 0.72] as const,
+  upgrade: 0.83,
+}
+
+const FRIEND_SEAT = new THREE.Vector3(0.75, 0, -0.75)
+const FRIEND_DOOR = new THREE.Vector3(2.6, 0, -0.3)
+
+/**
+ * Emma kapıdan yürüyerek gelir (bacak/kol salınımı kodla), sandalyesinin önünde döner
+ * ve oturma animasyonuna yumuşakça geçer.
+ */
+function WalkingFriend({ phases }: { phases: PhasesRef }) {
+  const gltf = useGLTF('/models/avatar/avatar.glb')
+  const root = useRef<THREE.Group>(null)
+  const scene = useMemo(() => cloneSkeleton(gltf.scene), [gltf.scene])
+  const { actions } = useAnimations(gltf.animations, root)
+  const bones = useMemo(() => {
+    const get = (n: string) => scene.getObjectByName(n) as THREE.Bone | undefined
+    return { tl: get('thigh_L'), tr: get('thigh_R'), sl: get('shin_L'), sr: get('shin_R'), al: get('upperarm_L'), ar: get('upperarm_R'), hips: get('hips') }
+  }, [scene])
+  const rest = useMemo(() => new Map(Object.values(bones).filter(Boolean).map((b) => [b!, b!.quaternion.clone()])), [bones])
+  const seated = useRef(false)
+  const tmp = useMemo(() => new THREE.Vector3(), [])
+  useMemo(() => applyGltfOutfitVisibility(scene, FRIEND_AVATAR), [scene])
+
+  useFrame(() => {
+    const g = root.current
+    if (!g) return
+    const { story, ring, seats } = phases.current
+    const [a, b] = BEATS.friendIn
+    const hide = (1 - ringPresence(ring)) * (1 - smooth(0, 0.3, seats))
+    g.visible = story > a - 0.005 && hide > 0.02
+    const walkEnd = a + (b - a) * 0.7
+    const w = THREE.MathUtils.clamp((story - a) / (walkEnd - a), 0, 1)
+    tmp.lerpVectors(FRIEND_DOOR, FRIEND_SEAT, w)
+    g.position.copy(tmp)
+    // Yürürken gidiş yönüne, otururken oyuncuya döner.
+    const walkYaw = Math.atan2(FRIEND_SEAT.x - FRIEND_DOOR.x, FRIEND_SEAT.z - FRIEND_DOOR.z)
+    const turn = smooth(walkEnd, b, story)
+    g.rotation.y = THREE.MathUtils.lerp(walkYaw, -Math.PI / 2, turn)
+
+    const sit = story >= walkEnd + (b - walkEnd) * 0.5
+    const action = actions.idle ?? actions.sit
+    if (sit !== seated.current && action) {
+      seated.current = sit
+      if (sit) action.reset().fadeIn(0.45).play()
+      else action.fadeOut(0.25)
+    }
+    if (!sit) {
+      // Adım döngüsü: kat edilen yola bağlı, scroll hızına göre doğal yavaşlar/hızlanır.
+      const phase = w * 9 * Math.PI
+      const amp = 0.5 * (1 - smooth(0.85, 1, w))
+      rest.forEach((q, bone) => bone.quaternion.copy(q))
+      const swing = (bone: THREE.Bone | undefined, x: number) => bone?.rotateX(x)
+      swing(bones.tl, Math.sin(phase) * amp)
+      swing(bones.tr, -Math.sin(phase) * amp)
+      swing(bones.sl, Math.max(0, -Math.sin(phase)) * amp * 1.1)
+      swing(bones.sr, Math.max(0, Math.sin(phase)) * amp * 1.1)
+      swing(bones.al, -Math.sin(phase) * amp * 0.6)
+      swing(bones.ar, Math.sin(phase) * amp * 0.6)
+      if (bones.hips) bones.hips.position.y += Math.abs(Math.cos(phase)) * 0.0
+      g.position.y = Math.abs(Math.cos(phase)) * 0.025 * amp
+    }
+  })
+  return (
+    <group ref={root}>
+      <primitive object={scene} />
+    </group>
+  )
+}
+
+const FRIEND_AVATAR = { outfitIds: ['hair-long', 'top-shirt', 'bottom-cargo', 'shoes-boots', 'acc-glasses'], hair: 'hair-long' }
+const PLAYER_AVATAR = { outfitIds: ['hair-short', 'top-hoodie', 'bottom-jeans', 'shoes-sneakers', 'acc-headphones'], hair: 'hair-short' }
+
+type BubbleKind = 'npc' | 'wrong' | 'me' | 'note'
+const BUBBLES: { at: number; kind: BubbleKind; who?: string; text: string; pos: [number, number, number] }[] = [
+  { at: BEATS.bubbles[0], kind: 'npc', who: 'Emma', text: "Hi! I'm Emma, your new roommate. What's your name?", pos: [0.75, 1.75, -0.75] },
+  { at: BEATS.bubbles[1], kind: 'wrong', text: 'Name is good.', pos: [-0.35, 1.62, -0.95] },
+  { at: BEATS.bubbles[2], kind: 'me', who: 'Sen', text: "Hi Emma, I'm Deniz. Nice to meet you!", pos: [-0.35, 1.62, -0.95] },
+  { at: BEATS.bubbles[3], kind: 'npc', who: 'Emma', text: 'Nice to meet you too! Where are you from?', pos: [0.75, 1.75, -0.75] },
+]
+const BUBBLE_STYLE: Record<BubbleKind, string> = {
+  npc: 'background:#fff;color:#14102a;border-radius:20px 20px 20px 6px',
+  me: 'background:var(--glow,#4f8dff);color:#fff;border-radius:20px 20px 6px 20px;font-weight:600',
+  wrong: 'background:rgba(255,255,255,.12);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.3);border-radius:20px;text-decoration:line-through',
+  note: 'background:#14102a;color:#fff;border-radius:999px;font-size:13px',
+}
+
+/** Oyuncu masasına oturur; ev arkadaşı sandalyesiyle yanına kayar; 3D baloncuklarla konuşurlar. */
+function Characters({ phases }: { phases: PhasesRef }) {
+  const player = useRef<THREE.Group>(null)
+  const friend = useRef<THREE.Group>(null)
+  const bubbleEls = useRef<(HTMLDivElement | null)[]>([])
+  useFrame(() => {
+    const { story, ring, seats } = phases.current
+    const hide = 1 - ringPresence(ring)
+    const p = smooth(BEATS.playerIn[0], BEATS.playerIn[1], story) * hide
+    if (player.current) {
+      player.current.visible = p > 0.01
+      player.current.scale.setScalar(Math.max(0.001, p))
+      player.current.position.y = (1 - p) * 0.4
+    }
+    // Boş sandalye oyuncuyla birlikte belirir; Emma kapıdan yürüyüp ona oturur.
+    if (friend.current) {
+      const c = p * (1 - smooth(0, 0.3, seats))
+      friend.current.visible = c > 0.01
+      friend.current.scale.setScalar(Math.max(0.001, c))
+    }
+    BUBBLES.forEach((b, i) => {
+      const el = bubbleEls.current[i]
+      if (!el) return
+      // Her baloncuk zamanında belirir; sohbet bitince hepsi birlikte söner.
+      const v = smooth(b.at, b.at + 0.025, story) * (1 - smooth(BEATS.chatEnd, BEATS.chatEnd + 0.025, story)) * hide
+      const dim = b.kind === 'wrong' ? 1 - 0.5 * smooth(BEATS.bubbles[2], BEATS.bubbles[2] + 0.02, story) : 1
+      el.style.opacity = String(v * dim)
+      el.style.transform = `translate(-50%, -100%) translateY(${(1 - v) * 14}px) scale(${0.92 + 0.08 * v})`
+    })
+  })
+  return (
+    <group>
+      <group ref={player}>
+        <AvatarModel avatar={PLAYER_AVATAR} status="solving" position={[-0.35, 0, -0.95]} rotation={[0, Math.PI, 0]} />
+      </group>
+      <group ref={friend} position={[0.75, 0, -0.75]} rotation={[0, -Math.PI / 2, 0]}>
+        <Model url="/models/items/room/office-chair.glb" />
+      </group>
+      <WalkingFriend phases={phases} />
+      {BUBBLES.map((b, i) => (
+        <Html key={i} position={b.pos} zIndexRange={[20, 10]} style={{ pointerEvents: 'none' }}>
+          <div
+            ref={(el) => { bubbleEls.current[i] = el }}
+            style={{ opacity: 0, width: 'max-content', maxWidth: 280, padding: '10px 16px', fontSize: 15, lineHeight: 1.35, boxShadow: '0 12px 40px -12px rgba(0,0,0,.5)', fontFamily: '"Geist Variable", system-ui, sans-serif', ...Object.fromEntries(BUBBLE_STYLE[b.kind].split(';').map((kv) => { const [k, v] = kv.split(':'); return [k.replace(/-([a-z])/g, (_m, c: string) => c.toUpperCase()), v] })) }}
+          >
+            {b.who && <div style={{ fontSize: 11, opacity: 0.6, marginBottom: 2 }}>{b.who}</div>}
+            {b.text}
+          </div>
+        </Html>
+      ))}
+    </group>
+  )
+}
+
+/** Doğru cevaptan sonra masadan sarmal çizerek yükselen altın coinler. */
+const COIN_N = 14
+function CoinBurst({ phases }: { phases: PhasesRef }) {
+  const ref = useRef<THREE.InstancedMesh>(null)
+  const m = useMemo(() => new THREE.Object3D(), [])
+  useFrame(({ clock }) => {
+    const mesh = ref.current
+    if (!mesh) return
+    const story = phases.current.story
+    const [a, b] = BEATS.coins
+    mesh.visible = story > a - 0.01 && story < b + 0.04
+    for (let i = 0; i < COIN_N; i++) {
+      const t = smooth(a + i * 0.003, b - 0.02 + i * 0.002, story)
+      const ang = i * 2.4 + t * 5
+      const r = 0.25 + 0.35 * t
+      m.position.set(-0.1 + Math.cos(ang) * r, 0.95 + t * 1.7 + Math.sin(i) * 0.05, -1.3 + Math.sin(ang) * r)
+      m.rotation.set(Math.PI / 2, clock.elapsedTime * 3 + i, 0)
+      const pop = smooth(a + i * 0.003, a + 0.015 + i * 0.003, story) * (1 - smooth(b, b + 0.03, story))
+      m.scale.setScalar(Math.max(0.001, pop))
+      m.updateMatrix()
+      mesh.setMatrixAt(i, m.matrix)
+    }
+    mesh.instanceMatrix.needsUpdate = true
+  })
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, COIN_N]} castShadow>
+      <cylinderGeometry args={[0.07, 0.07, 0.015, 32]} />
+      <meshStandardMaterial color="#f5c14b" metalness={0.9} roughness={0.25} emissive="#7a4b00" emissiveIntensity={0.25} />
+    </instancedMesh>
   )
 }
 
@@ -114,8 +300,9 @@ function StoryRoom({ phases }: { phases: PhasesRef }) {
     <group ref={root}>
       <Model url={ROOM_BASE} />
       {DROPS.map(([url, pos, rot, start]) => (
-        <DroppingItem key={url} url={url} pos={pos} rot={rot} start={start} phases={phases} />
+        <DroppingItem key={url} url={url} pos={pos} rot={rot} start={start} end={url.includes('monitor-27') ? BEATS.upgrade : undefined} phases={phases} />
       ))}
+      <DroppingItem url={UPGRADE_URL} pos={[-0.35, 0.74, -1.76]} rot={[0, 0, 0]} start={BEATS.upgrade + 0.02} phases={phases} />
       <group ref={neighbours}>
         {NEIGHBOUR_SEATS.map((s) => <group key={s}><FilledRoom /></group>)}
       </group>
@@ -184,9 +371,13 @@ const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
 // Hikâye kamerası: oda ekranın sağında kalır, metin sola nefes alır.
 const STORY: [number, THREE.Vector3, THREE.Vector3][] = [
   [0, V(4.4, 3.0, 4.4), V(-1.4, 0.8, -1.0)],
-  [0.45, V(2.4, 2.0, 2.4), V(-1.1, 0.9, -1.5)],
-  [0.8, V(0.9, 1.35, 0.9), V(-0.9, 0.95, -1.8)],
-  [1, V(0.9, 1.35, 0.9), V(-0.9, 0.95, -1.8)],
+  [0.22, V(2.6, 2.1, 2.6), V(-1.1, 0.9, -1.5)],
+  [0.31, V(1.4, 1.6, 1.2), V(-0.6, 0.95, -1.3)],
+  [0.42, V(2.1, 1.7, 1.9), V(0.0, 1.1, -1.0)],
+  [0.6, V(2.0, 1.65, 1.7), V(0.05, 1.15, -1.0)],
+  [0.7, V(2.5, 2.4, 2.3), V(-0.1, 1.5, -1.2)],
+  [0.8, V(1.3, 1.6, 0.7), V(-0.5, 1.05, -1.75)],
+  [1, V(1.15, 1.55, 0.55), V(-0.5, 1.05, -1.75)],
 ]
 const RING_CAM = { pos: V(0, 3.4, 11), look: V(0, 1.4, 0) }
 const SEATS_CAM = { pos: V(0, 10, 17), look: V(0, 2.2, -1.2) }
@@ -237,6 +428,8 @@ export function LandingScene({ phases, reduced }: { phases: PhasesRef; reduced: 
       <Suspense fallback={null}>
         <Environment preset="apartment" />
         <StoryRoom phases={smoothed} />
+        <Characters phases={smoothed} />
+        <CoinBurst phases={smoothed} />
         <ContactShadows position={[0, 0.001, -1]} opacity={0.4} scale={40} blur={2.4} far={4} />
       </Suspense>
       <Suspense fallback={null}>
