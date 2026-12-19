@@ -52,3 +52,5 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:23 | yunusanti | T-01 | KURULUM tamamlandı; ui-ux-pro-max tasarım sistemi (tokens.css, theme.css, tailwind-theme.ts) ve nadirlik paleti hazır |
 - 2026-12-19 14:22 | sametcodex | T-02 | Slot replaces ve eşya variantOf, tier alanları eklendi.
 - 2026-12-19 | claude | sametcodex yedek task ajanı yapıldı (RULES §3) |
+- sametcodex → yunusanti: theme.css bağlı. tokens.css Google Fonts @import kuralını CSS başına taşıyın. Giriş için @/firebase loginAsGuest(), loginWithGoogle(), useAuth(), logout() hazır.
+- 2026-12-19 14:29 | sametcodex | T-03 | Firebase, Google ve misafir girişi, ilk profil ve tema
