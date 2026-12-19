@@ -1,0 +1,223 @@
+{
+  "areaId": "pharmacy",
+  "inviteLines": [
+    { "en": "Want to practise a pharmacy and doctor dialogue together?", "tr": "Birlikte eczane ve doktor diyaloğu pratiği yapmak ister misin?" },
+    { "en": "Ready for a quick health-English duel?", "tr": "Hızlı bir sağlık İngilizcesi düellosuna hazır mısın?" }
+  ],
+  "acceptLines": [
+    { "en": "Yes, that's super useful in real life! Let's go.", "tr": "Evet, gerçek hayatta çok işe yarar! Başlayalım." },
+    { "en": "Sure! Let's practise explaining symptoms clearly.", "tr": "Tabii! Şikâyetleri net anlatma pratiği yapalım." }
+  ],
+  "declineLines": [
+    { "en": "Maybe in a few minutes, thanks for inviting me!", "tr": "Belki birkaç dakika sonra, davet için teşekkürler!" },
+    { "en": "Not right now, let's team up next time.", "tr": "Şu an değil ama bir dahaki sefere birlikte oynayalım." }
+  ],
+  "rounds": [
+    {
+      "id": "pharmacy-a1-describe-headache",
+      "level": "A1",
+      "situation": { "en": "You enter the pharmacy because your head hurts.", "tr": "Başın ağrıdığı için eczaneye giriyorsun." },
+      "npc": "Hello! How can I help you today?",
+      "options": [
+        { "text": "Hello, I have a headache. Do you have anything for it?", "quality": 3, "feedback": "Şikâyetini net söyleyip eczacıdan uygun öneri istiyor." },
+        { "text": "I have a headache, please.", "quality": 2, "feedback": "Anlaşılır; 'Do you have anything for it?' eklersen daha doğal olur." },
+        { "text": "My head is making pain yesterday.", "quality": 1, "feedback": "Baş ağrısını söylemek için 'I have a headache' kalıbını kullan." },
+        { "text": "Nothing, just looking at shelves.", "quality": 0, "feedback": "Eczaneye geliş amacını ve şikâyetini paylaşmıyor." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "pharmacy-a1-sore-throat",
+      "level": "A1",
+      "situation": { "en": "Your throat hurts and you want lozenges or syrup.", "tr": "Boğazın ağrıyor ve pastil ya da şurup soruyorsun." },
+      "npc": "What seems to be the problem?",
+      "options": [
+        { "text": "I have a sore throat. Do you have any lozenges or syrup?", "quality": 3, "feedback": "Belirtiyi doğru adlandırıyor ve uygun ürünleri açıkça soruyor." },
+        { "text": "Do you have anything for a sore throat?", "quality": 2, "feedback": "Kısa, nazik ve doğrudan işe yarayan bir soru." },
+        { "text": "My throat is angry at me.", "quality": 1, "feedback": "Boğaz ağrısı için 'sore throat' ifadesini kullan." },
+        { "text": "Give me the biggest bottle you have.", "quality": 0, "feedback": "Şikâyetini söylemeden rastgele ilaç istemek güvenli değil." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "pharmacy-a1-make-appointment",
+      "level": "A1",
+      "situation": { "en": "You want to book a doctor's visit for tomorrow morning.", "tr": "Yarın sabah için doktor randevusu almak istiyorsun." },
+      "npc": "Good morning, clinic reception. How may I help you?",
+      "options": [
+        { "text": "I'd like to make an appointment with the doctor for tomorrow morning, please.", "quality": 3, "feedback": "Randevu isteğini ve zaman tercihini nazikçe belirtiyor." },
+        { "text": "Can I make an appointment for tomorrow?", "quality": 2, "feedback": "Açık ve doğru; sabah/öğleden sonra tercihini de ekleyebilirsin." },
+        { "text": "I want doctor meeting tomorrow morning.", "quality": 1, "feedback": "Doktor randevusu için 'make an appointment' kalıbı kullanılır." },
+        { "text": "Tell the doctor to wait for me.", "quality": 0, "feedback": "Randevu istemek için kibar bir dil kullanmalısın." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "pharmacy-a2-fever-duration",
+      "level": "A2",
+      "situation": { "en": "The doctor asks how long you have had a fever.", "tr": "Doktor ne zamandır ateşin olduğunu soruyor." },
+      "npc": "How long have you been feeling unwell?",
+      "options": [
+        { "text": "I've had a mild fever and a cough since yesterday evening.", "quality": 3, "feedback": "Hem belirtileri hem başlangıç zamanını 'since' ile doğru anlatıyor." },
+        { "text": "I've had a fever since yesterday.", "quality": 2, "feedback": "Doğru ve net bir zaman ifadesi." },
+        { "text": "My fever is two days ago coming.", "quality": 1, "feedback": "Süren bir durum için 'I've had a fever since ...' kullan." },
+        { "text": "I never check clocks when I'm sick.", "quality": 0, "feedback": "Doktorun teşhis için ihtiyaç duyduğu süreyi vermiyor." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "pharmacy-a2-need-prescription",
+      "level": "A2",
+      "situation": { "en": "You aren't sure whether an allergy medicine requires a doctor's prescription.", "tr": "Bir alerji ilacının reçete gerektirip gerektirmediğinden emin değilsin." },
+      "npc": "We have two options for seasonal allergies.",
+      "options": [
+        { "text": "Thanks! Do I need a prescription for either of them, or are they over-the-counter?", "quality": 3, "feedback": "Hem reçete şartını hem reçetesiz seçeneği doğal sağlık terimiyle soruyor." },
+        { "text": "Do I need a prescription for this medicine?", "quality": 2, "feedback": "Net ve doğru bir soru." },
+        { "text": "Must doctor write paper for this?", "quality": 1, "feedback": "Reçete için 'prescription' kelimesini kullan: 'Do I need a prescription?'" },
+        { "text": "Just give me the stronger one without questions.", "quality": 0, "feedback": "Güvenli ilaç kullanımı için reçete kuralını sormak önemlidir." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "pharmacy-a2-dosage-check",
+      "level": "A2",
+      "situation": { "en": "The pharmacist hands you a medicine box and you want to confirm how to take it.", "tr": "Eczacı sana bir ilaç kutusu veriyor ve nasıl kullanacağını teyit etmek istiyorsun." },
+      "npc": "Here is your medicine. Make sure to read the label carefully.",
+      "options": [
+        { "text": "Thank you! Should I take one tablet twice a day after meals?", "quality": 3, "feedback": "Dozajı ve yemekle ilişkisini tekrar ederek güvenli biçimde teyit ediyor." },
+        { "text": "How many times a day should I take this?", "quality": 2, "feedback": "Doğru ve önemli bir kullanım sorusu." },
+        { "text": "When I eat this pill box?", "quality": 1, "feedback": "İlaç almak için 'take' fiili kullanılır: 'How often should I take this?'" },
+        { "text": "I'll just take three whenever I remember.", "quality": 0, "feedback": "Dozaj talimatını dikkate almadan ilaç kullanmak tehlikelidir." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "pharmacy-b1-side-effects",
+      "level": "B1",
+      "situation": { "en": "You have an exam later today and want to know if the medicine causes drowsiness.", "tr": "Bugün ilerleyen saatlerde sınavın var ve ilacın uyku yapıp yapmadığını öğrenmek istiyorsun." },
+      "npc": "This cold medicine works quickly for congestion and sneezing.",
+      "options": [
+        { "text": "Are there any side effects, like drowsiness? I have an exam this afternoon, so I'd prefer a non-drowsy option.", "quality": 3, "feedback": "Yan etkiyi soruyor ve günlük planına göre uygun alternatif istiyor." },
+        { "text": "Are there any side effects? Will this make me sleepy?", "quality": 2, "feedback": "Açık ve yerinde bir soru; nedenini de eklersen eczacı daha iyi yönlendirir." },
+        { "text": "Does this box make my brain sleep?", "quality": 1, "feedback": "Yan etki için 'side effects' ve uyku hâli için 'drowsiness / sleepy' kullan." },
+        { "text": "Side effects don't happen to me.", "quality": 0, "feedback": "İlaç güvenliğiyle ilgili önemli bir soruyu atlıyor." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "pharmacy-b1-allergy-warning",
+      "level": "B1",
+      "situation": { "en": "You are allergic to penicillin and the doctor is writing a prescription.", "tr": "Penisiline alerjin var ve doktor reçete yazıyor." },
+      "npc": "I'm going to prescribe an antibiotic to clear up the infection.",
+      "options": [
+        { "text": "Before you write it, I should let you know that I'm allergic to penicillin. Could we use a safe alternative?", "quality": 3, "feedback": "Kritik alerji bilgisini zamanında ve net biçimde paylaşıyor." },
+        { "text": "Please note that I'm allergic to penicillin.", "quality": 2, "feedback": "Doğru ve hayati bir bilgi; alternatif sormak da yararlı olur." },
+        { "text": "Penicillin doesn't like my skin.", "quality": 1, "feedback": "Tıbbi bağlamda 'I'm allergic to penicillin' ifadesi çok daha net." },
+        { "text": "I'll mention my allergies next week instead.", "quality": 0, "feedback": "Alerji bilgisi reçete yazılmadan önce mutlaka bildirilmelidir." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "pharmacy-b1-blood-pressure-check",
+      "level": "B1",
+      "situation": { "en": "You are helping an older relative check their blood pressure at the pharmacy.", "tr": "Yaşlı bir yakınının eczanede tansiyonunu ölçtürmesine yardım ediyorsun." },
+      "npc": "Of course, we can check her blood pressure right here. Has she been resting?",
+      "options": [
+        { "text": "We just walked here, so she might need five minutes to sit and rest first for an accurate reading.", "quality": 3, "feedback": "Doğru ölçüm için dinlenme ihtiyacını fark edip açıkça aktarıyor." },
+        { "text": "Not yet, we just arrived. Should she sit down for a few minutes?", "quality": 2, "feedback": "Kibar ve dikkatli bir yanıt." },
+        { "text": "She walked fast, measure quick please.", "quality": 1, "feedback": "Doğru ölçüm için birkaç dakika dinlenmek gerektiğini belirtmek daha iyi." },
+        { "text": "Resting doesn't matter at all.", "quality": 0, "feedback": "Sağlık ölçümünün doğruluğunu göz ardı ediyor." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "pharmacy-b2-drug-interaction",
+      "level": "B2",
+      "situation": { "en": "You already take a daily vitamin and want to make sure a new cold medicine won't interact with it.", "tr": "Zaten günlük bir takviye alıyorsun ve yeni soğuk algınlığı ilacıyla etkileşim olmayacağından emin olmak istiyorsun." },
+      "npc": "Is there anything else you'd like to ask before we wrap up?",
+      "options": [
+        { "text": "Yes—I already take an iron supplement every morning. Could this medicine interact with it, or should I space them a few hours apart?", "quality": 3, "feedback": "İlaç etkileşimini ve zaman aralığını profesyonel ve net bir İngilizceyle soruyor." },
+        { "text": "I take a daily iron supplement. Is it safe to take this medicine at the same time?", "quality": 2, "feedback": "Güvenli ve açık bir soru; saat aralığını da sorabilirsin." },
+        { "text": "Will two bottles fight inside me?", "quality": 1, "feedback": "Etkileşim için 'interact with' kalıbı çok daha doğru ve anlaşılır." },
+        { "text": "No questions, mixing pills is always fine.", "quality": 0, "feedback": "İlaç etkileşimlerini kontrol etmemek risklidir." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "pharmacy-b2-follow-up-plan",
+      "level": "B2",
+      "situation": { "en": "The pharmacist advises rest and fluids, and you want to know when you should see a doctor.", "tr": "Eczacı dinlenme ve sıvı öneriyor; hangi durumda doktora gitmen gerektiğini öğrenmek istiyorsun." },
+      "npc": "With rest, plenty of water, and these tablets, you should start feeling better in a couple of days.",
+      "options": [
+        { "text": "That's reassuring, thank you. What warning signs should I watch for that would mean I need to see a doctor sooner?", "quality": 3, "feedback": "Öneriyi anlayıp hangi belirtilerde doktora başvurması gerektiğini bilinçli biçimde soruyor." },
+        { "text": "If my symptoms don't improve after two days, should I book a doctor's appointment?", "quality": 2, "feedback": "Çok yerinde bir takip sorusu; ek uyarı belirtilerini de sorabilirsin." },
+        { "text": "When is sickness officially over?", "quality": 1, "feedback": "Doktora gitme kriterlerini sormak için 'warning signs' veya 'if symptoms don't improve' kullan." },
+        { "text": "I never go to doctors anyway.", "quality": 0, "feedback": "Sağlık takibini önemsemeyen bir yaklaşım." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "pharmacy-b2-clear-label-request",
+      "level": "B2",
+      "situation": { "en": "You are picking up medicine for a family member who speaks limited English and needs very clear dosage notes.", "tr": "İngilizcesi sınırlı bir aile üyesi için ilaç alıyorsun ve çok anlaşılır kullanım notu istiyorsun." },
+      "npc": "All the instructions are printed in small text on the side of the box.",
+      "options": [
+        { "text": "Would you mind writing the morning and evening doses in large, simple symbols on the label so my grandmother can follow them easily?", "quality": 3, "feedback": "Erişilebilirlik ihtiyacını nazikçe paylaşıp pratik ve güvenli bir çözüm istiyor." },
+        { "text": "Could you write the schedule in bigger letters for my grandmother, please?", "quality": 2, "feedback": "Kibar ve net bir rica." },
+        { "text": "Small text is bad for old eyes, fix it.", "quality": 1, "feedback": "'Would you mind writing ...?' kalıbıyla çok daha nazik ve etkili rica edebilirsin." },
+        { "text": "Never mind, she can just guess the dose.", "quality": 0, "feedback": "İlaç dozajında tahmin yürütmek ciddi risk taşır." }
+      ],
+      "timeLimitSec": 15
+    }
+  ],
+  "roleCards": [
+    {
+      "id": "pharmacy-a1-symptom-help",
+      "level": "A1",
+      "durationSec": 60,
+      "openingLine": "Good afternoon! Welcome to the pharmacy. What seems to be the problem?",
+      "roleA": {
+        "role": "Customer",
+        "goal": "Baş veya boğaz ağrını anlat, uygun bir ürün olup olmadığını ve reçete gerekip gerekmediğini sor.",
+        "targetPhrases": ["I have a headache.", "Do you have anything for a sore throat?", "Do I need a prescription?"]
+      },
+      "roleB": {
+        "role": "Pharmacist",
+        "goal": "Belirtileri dinle, uygun ürünü öner ve günde kaç kez alınacağını basitçe söyle.",
+        "targetPhrases": ["What seems to be the problem?", "No prescription is needed.", "Take one tablet twice a day, after meals."]
+      }
+    },
+    {
+      "id": "pharmacy-a2-clinic-visit",
+      "level": "A2",
+      "durationSec": 75,
+      "openingLine": "Hello! Have a seat. How long have you had these symptoms?",
+      "roleA": {
+        "role": "Patient",
+        "goal": "Dünden beri ateşin olduğunu söyle, yan etkileri sor ve gerekirse kontrol randevusu iste.",
+        "targetPhrases": ["I've had a fever since yesterday.", "Are there any side effects?", "I'd like to make a follow-up appointment."]
+      },
+      "roleB": {
+        "role": "Doctor",
+        "goal": "Süreyi ve belirtileri sor, dinlenme/sıvı öner ve ilaç kullanımını açıkla.",
+        "targetPhrases": ["How long have you felt this way?", "Get plenty of rest and water.", "Take this after meals."]
+      }
+    },
+    {
+      "id": "pharmacy-b1-safe-medication-check",
+      "level": "B1",
+      "durationSec": 90,
+      "openingLine": "Before I hand over this prescription, let's review your allergies and daily supplements.",
+      "roleA": {
+        "role": "Patient / Caregiver",
+        "goal": "Alerji veya kullandığın takviyeyi bildir, uyku yapmayan alternatif ve net takip belirtileri sor.",
+        "targetPhrases": ["I'm allergic to ...", "Could this interact with ...?", "What warning signs should I watch for?"]
+      },
+      "roleB": {
+        "role": "Clinical Pharmacist",
+        "goal": "Güvenli alternatifi teyit et, dozaj saatlerini sade biçimde anlat ve ne zaman doktora dönüleceğini belirt.",
+        "targetPhrases": ["Let's choose a non-drowsy option.", "Space them a few hours apart.", "See a doctor if symptoms don't improve."]
+      }
+    }
+  ]
+}

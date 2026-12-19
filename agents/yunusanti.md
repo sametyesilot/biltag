@@ -49,3 +49,10 @@
   > Model: Gemini Pro (düşük düşünme) — Mevcut sözleşmelere uygun servis, güvenlik ve performans entegrasyonu standart özellik geliştirme kademesinde.
 - [x] **T-17 (Sprint 4 — Kapı Girişi & VS Düello Arayüzü):** `@/three` (`triggerDoorEntry`, `triggerKnock`, `acceptDoorKnock`, `setDuelStage`, `clearDuelStage`, `setDuelSeats`, `setCameraMode('duel')`) ve `src/types/duel.ts` sözleşmesiyle "Kapıyı Çal" davet akışı, 5 turluk VS Düello HUD'u (süre + kalite puanlama + kutlama/alkış) ve Çocuk Modu gizleme bağlantısı.
   > Model: Gemini Pro (düşük düşünme) — Mevcut 3D düello sahne store'una ve `DuelDef` sözleşmesine bağlanan interaktif düello HUD'u standart özellik geliştirme kademesinde.
+- [x] **T-18 (Sprint 4 — Gerçek Düello İçeriği, Rol Kartı Modu & Ödül Limitleri):** `DuelPanel`'i lazy `content/duels/*.json` yükleyicisine, seçenek karıştırmaya, Rol Kartı Pratiği moduna (`roleCards` + 🔊 TTS) ve `@/game` `calculateDuelReward` (günlük 8 / ikili 3 ödül sınırı + %25 bonus tavanı) hesabına bağla.
+  > Model: Gemini Pro (düşük düşünme) — Mevcut `DuelDef` şeması ve `calculateDuelReward` sözleşmesine UI bağlantısı standart özellik geliştirme kademesinde.
+- [x] **T-23 (İçerik Devri — `gym` & `pharmacy` Düello İçerikleri):** `content/duels/gym.json` ve `content/duels/pharmacy.json` dosyalarını `content/duels/_schema.md` sözleşmesine göre (12'şer tur A1–B2, 0–3 kalite skalası, 15sn süre, 3'er rol kartı) üret ve doğrula.
+  > Model: Gemini Pro (düşük düşünme) — Şema tanımlı pedagojik A1–B2 İngilizce düello içeriği üretimi standart geliştirme kademesinde.
+
+### DÖNGÜ 1/4 (claude, denetim)
+- [x] **[HATA-1] Çift Sınav Köşesi UI:** `AreaPage.tsx` içinde `ExamCornerModal` yerine `sametanti`'nin `@/ui/exam` (`ExamCornerPanel`) bileşenine geçildi; `src/ui/ExamCornerModal.tsx` kaldırıldı ve `src/ui/index.ts` güncellendi.

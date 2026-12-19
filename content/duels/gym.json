@@ -1,0 +1,223 @@
+{
+  "areaId": "gym",
+  "inviteLines": [
+    { "en": "Want to warm up with a quick gym English duel?", "tr": "Hızlı bir spor salonu İngilizce düellosuyla ısınmak ister misin?" },
+    { "en": "Ready to team up for a workout dialogue challenge?", "tr": "Antrenman diyaloğu meydan okumasına hazır mısın?" }
+  ],
+  "acceptLines": [
+    { "en": "Let's do it! I'm warmed up and ready.", "tr": "Hadi yapalım! Isındım ve hazırım." },
+    { "en": "Sounds fun! Let's start the first set.", "tr": "Kulağa eğlenceli geliyor! İlk sete başlayalım." }
+  ],
+  "declineLines": [
+    { "en": "I'm taking a short break right now, maybe next round!", "tr": "Şu an kısa bir mola veriyorum, belki bir sonraki turda!" },
+    { "en": "Thanks for asking, let's play after my stretch.", "tr": "Sorduğun için sağ ol, esneme sonrası oynayalım." }
+  ],
+  "rounds": [
+    {
+      "id": "gym-a1-machine-free",
+      "level": "A1",
+      "situation": { "en": "You want to use a treadmill that nobody seems to be on.", "tr": "Kimsenin kullanmadığı bir koşu bandını kullanmak istiyorsun." },
+      "npc": "Hi there! Are you looking for a machine?",
+      "options": [
+        { "text": "Yes, please. Is this treadmill free?", "quality": 3, "feedback": "Nazikçe sorup kullanmak istediğin aleti açıkça belirtiyor." },
+        { "text": "Is this machine free?", "quality": 2, "feedback": "Doğru ve anlaşılır; kısa bir selamla daha doğal duyulur." },
+        { "text": "This treadmill is my free.", "quality": 1, "feedback": "Boş olup olmadığını sormak için 'Is this treadmill free?' kalıbını kullan." },
+        { "text": "Move, I want to run now.", "quality": 0, "feedback": "Kaba duyuluyor; önce nazikçe boş olup olmadığını sormalısın." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "gym-a1-water-bottle",
+      "level": "A1",
+      "situation": { "en": "You need to refill your water bottle at the gym.", "tr": "Spor salonunda su şişeni doldurman gerekiyor." },
+      "npc": "Can I help you find anything?",
+      "options": [
+        { "text": "Yes, where can I refill my water bottle, please?", "quality": 3, "feedback": "İhtiyacını açık ve nazik bir soruyla iletiyor." },
+        { "text": "Where is the water station, please?", "quality": 2, "feedback": "Kısa ve net; doğrudan su dolum noktasını soruyor." },
+        { "text": "My bottle want water now.", "quality": 1, "feedback": "'Where can I refill my water bottle?' şeklinde sormak daha doğal." },
+        { "text": "I don't drink anything here.", "quality": 0, "feedback": "Asıl ihtiyacını söylemiyor ve iletişimi kesiyor." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "gym-a1-how-many-reps",
+      "level": "A1",
+      "situation": { "en": "Your coach shows you a new dumbbell exercise.", "tr": "Antrenörün sana yeni bir dambıl hareketi gösteriyor." },
+      "npc": "We're going to start with light dumbbells today.",
+      "options": [
+        { "text": "Great! How many reps and sets should I do?", "quality": 3, "feedback": "Hem tekrar hem set sayısını doğal bir spor salonu kalıbıyla soruyor." },
+        { "text": "How many reps should I do?", "quality": 2, "feedback": "Net ve doğru bir soru." },
+        { "text": "How much dumbbell number I make?", "quality": 1, "feedback": "Tekrar sayısı için 'How many reps should I do?' kalıbını kullan." },
+        { "text": "I don't want to count anything.", "quality": 0, "feedback": "Antrenman planını öğrenmeye çalışmıyor." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "gym-a2-show-machine",
+      "level": "A2",
+      "situation": { "en": "You haven't used the rowing machine before.", "tr": "Kürek aletini daha önce hiç kullanmadın." },
+      "npc": "Would you like to try the rowing machine for your warm-up?",
+      "options": [
+        { "text": "I'd love to, but I'm new to it. Could you show me how to use it safely?", "quality": 3, "feedback": "Deneyimsiz olduğunu söyleyip güvenli kullanım için nazikçe yardım istiyor." },
+        { "text": "Can you show me how to use this machine?", "quality": 2, "feedback": "Anlaşılır ve kibar; ilk kez denediğini de ekleyebilirsin." },
+        { "text": "This machine doesn't know me.", "quality": 1, "feedback": "Yardım istemek için 'Could you show me how to use it?' kullan." },
+        { "text": "No, machines are too complicated for me.", "quality": 0, "feedback": "Öğrenme fırsatını hemen kapatıyor." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "gym-a2-take-break",
+      "level": "A2",
+      "situation": { "en": "You feel tired after two sets and want a short rest.", "tr": "İki setten sonra yoruldun ve kısa bir mola istiyorsun." },
+      "npc": "You're doing well! Are you ready for the third set?",
+      "options": [
+        { "text": "My legs are a bit sore. Could we take a one-minute break before the next set?", "quality": 3, "feedback": "Nasıl hissettiğini açıklayıp net bir mola süresi öneriyor." },
+        { "text": "Can I take a short break first?", "quality": 2, "feedback": "Açık ve kibar; neden mola istediğini de paylaşabilirsin." },
+        { "text": "My leg is stopping yesterday.", "quality": 1, "feedback": "Kas ağrısı için 'My legs are sore' ve mola için 'take a short break' kullan." },
+        { "text": "I quit forever, goodbye.", "quality": 0, "feedback": "Kısa mola istemek yerine çalışmayı tamamen bırakıyor." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "gym-a2-share-equipment",
+      "level": "A2",
+      "situation": { "en": "Someone asks if they can alternate sets with you on the weight bench.", "tr": "Biri ağırlık sehpasında seninle dönüşümlü çalışıp çalışamayacağını soruyor." },
+      "npc": "Excuse me, how many sets do you have left on this bench?",
+      "options": [
+        { "text": "I have two sets left, but you're welcome to work in while I rest.", "quality": 3, "feedback": "Kalan setini söyleyip dönüşümlü çalışma teklif ederek çok nazik davranıyor." },
+        { "text": "Just two more sets. We can share it if you like.", "quality": 2, "feedback": "Dostça ve anlaşılır bir yanıt." },
+        { "text": "Two set finish later maybe.", "quality": 1, "feedback": "'I have two sets left' kalıbı çok daha doğal ve net." },
+        { "text": "Don't ask me while I'm sitting here.", "quality": 0, "feedback": "Ortak salonda kaba bir tutum sergiliyor." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "gym-b1-warm-up-routine",
+      "level": "B1",
+      "situation": { "en": "Your friend wants to lift heavy weights immediately without warming up.", "tr": "Arkadaşın hiç ısınmadan hemen ağır kaldırmak istiyor." },
+      "npc": "Let's skip the warm-up so we can finish faster!",
+      "options": [
+        { "text": "I'd rather spend five minutes warming up first—it helps prevent injuries and makes the lifts feel better.", "quality": 3, "feedback": "Tercihini nazikçe belirtip ısınmanın neden önemli olduğunu somut biçimde açıklıyor." },
+        { "text": "Don't forget to warm up first, otherwise we might pull a muscle.", "quality": 2, "feedback": "Doğru ve yararlı bir uyarı; süreyi de önerebilirsin." },
+        { "text": "Warming is always law here.", "quality": 1, "feedback": "Sakatlığı önleme nedenini 'prevent injuries' ile daha açık anlatabilirsin." },
+        { "text": "Do whatever you want, I don't care if you get hurt.", "quality": 0, "feedback": "Arkadaşına karşı ilgisiz ve destekleyici olmayan bir yanıt." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "gym-b1-weekly-goal",
+      "level": "B1",
+      "situation": { "en": "The trainer asks about your fitness goal for this month.", "tr": "Antrenör bu ayki spor hedefini soruyor." },
+      "npc": "What would you like to focus on over the next four weeks?",
+      "options": [
+        { "text": "I'd like to build stamina so I can run five kilometers without stopping, and keep a steady three-day schedule.", "quality": 3, "feedback": "Ölçülebilir bir hedef ve düzenli bir program paylaşıyor." },
+        { "text": "I want to improve my stamina and come three times a week.", "quality": 2, "feedback": "Net ve gerçekçi bir hedef; somut bir kilometre/süre de ekleyebilirsin." },
+        { "text": "I want strong fast very much.", "quality": 1, "feedback": "Hedefini 'I'd like to build stamina' veya 'improve my strength' ile ifade et." },
+        { "text": "I have no idea, you decide my life.", "quality": 0, "feedback": "Kendi hedefini belirlemeye katılmıyor." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "gym-b1-encourage-partner",
+      "level": "B1",
+      "situation": { "en": "Your workout partner feels discouraged because they couldn't finish the last set.", "tr": "Antrenman arkadaşın son seti bitiremediği için morali bozuldu." },
+      "npc": "I couldn't finish the last three reps. Maybe I'm just not good at this.",
+      "options": [
+        { "text": "You already did more than last week! Progress takes time—let's rest and try a lighter weight next time.", "quality": 3, "feedback": "İlerlemeyi vurgulayarak moral veriyor ve yapıcı bir sonraki adım sunuyor." },
+        { "text": "Don't worry, keep going! You're almost there and you'll get it next time.", "quality": 2, "feedback": "Destekleyici ve cesaretlendirici bir yanıt." },
+        { "text": "Yes, lifting is hard for legs.", "quality": 1, "feedback": "Arkadaşını cesaretlendirecek ve çözüm sunacak bir cümle ekle." },
+        { "text": "Maybe you should stop coming to the gym.", "quality": 0, "feedback": "Kırıcı ve cesaret kırıcı bir yanıt; her zaman olumlu destek ver." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "gym-b2-adapt-injury",
+      "level": "B2",
+      "situation": { "en": "You have a mild ankle strain and need an alternative exercise during a group class.", "tr": "Hafif bir ayak bileği burkulman var ve grup dersinde alternatif hareket istemen gerekiyor." },
+      "npc": "Next up, we're doing two minutes of high-impact jump rope!",
+      "options": [
+        { "text": "I'm recovering from a mild ankle strain, so jumping might aggravate it. Could you suggest a low-impact alternative I can do instead?", "quality": 3, "feedback": "Sağlık durumunu net açıklayıp düşük etkili bir alternatif önerisi istiyor." },
+        { "text": "My ankle is a little strained today. Is there a lower-impact version of this exercise?", "quality": 2, "feedback": "Açık ve uygun; neden kaçındığını kısa bir sebep cümlesiyle destekleyebilirsin." },
+        { "text": "My foot is broken maybe, so no rope.", "quality": 1, "feedback": "Durumu sakinçe tanımlayıp alternatif hareket istemek daha etkili olur." },
+        { "text": "I'll just jump anyway even if it hurts a lot.", "quality": 0, "feedback": "Sağlığını riske atıyor; ağrı varken alternatif istemek doğru yaklaşımdır." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "gym-b2-balanced-plan",
+      "level": "B2",
+      "situation": { "en": "You are discussing how to balance studying and regular exercise during exam season.", "tr": "Sınav döneminde ders çalışma ile düzenli sporu nasıl dengeleyeceğini konuşuyorsun." },
+      "npc": "How do you plan to stay active once exams start?",
+      "options": [
+        { "text": "Instead of skipping workouts completely, I'll switch to shorter thirty-minute sessions in the park to clear my head between study blocks.", "quality": 3, "feedback": "Sürdürülebilir ve esnek bir planı gerekçesiyle birlikte akıcı biçimde anlatıyor." },
+        { "text": "I'll do shorter workouts three times a week so I still have energy for studying.", "quality": 2, "feedback": "Dengeli ve net bir strateji." },
+        { "text": "I will study on the treadmill all night.", "quality": 1, "feedback": "Gerçekçi bir denge planı önermek için 'shorter sessions' gibi ifadeler kullan." },
+        { "text": "Exams mean zero movement and zero sleep.", "quality": 0, "feedback": "Sağlıklı bir denge kurmaya çalışmıyor." }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "gym-b2-inclusive-park-run",
+      "level": "B2",
+      "situation": { "en": "You're helping organize a community park run for beginners and experienced runners alike.", "tr": "Yeni başlayanlar ve deneyimli koşucular için ortak bir park koşusu düzenlemeye yardım ediyorsun." },
+      "npc": "Some beginners are nervous they'll slow everyone down. What should we tell them?",
+      "options": [
+        { "text": "We can set up pace groups, including a walk-and-jog group, so everyone feels welcome and finishes at their own comfortable rhythm.", "quality": 3, "feedback": "Kapsayıcı, somut ve herkesin katılımını kolaylaştıran bir çözüm öneriyor." },
+        { "text": "Let's tell them they can walk or jog at their own pace—it's not a race.", "quality": 2, "feedback": "Sıcak ve kapsayıcı; hız grupları gibi somut bir düzenleme de ekleyebilirsin." },
+        { "text": "Beginners can watch us from the bench.", "quality": 1, "feedback": "Yeni başlayanları dışlamak yerine katılımlarını kolaylaştıracak bir öneri sun." },
+        { "text": "Only fast runners should join the park run.", "quality": 0, "feedback": "Topluluk etkinliğinin kapsayıcı amacına aykırı." }
+      ],
+      "timeLimitSec": 15
+    }
+  ],
+  "roleCards": [
+    {
+      "id": "gym-a1-first-day-coach",
+      "level": "A1",
+      "durationSec": 60,
+      "openingLine": "Welcome to the gym! Is this your first workout here?",
+      "roleA": {
+        "role": "Member",
+        "goal": "İlk günün olduğunu söyle, bir aletin nasıl kullanıldığını ve kaç tekrar yapman gerektiğini sor.",
+        "targetPhrases": ["It's my first day.", "Can you show me how to use this?", "How many reps should I do?"]
+      },
+      "roleB": {
+        "role": "Coach",
+        "goal": "Üyeyi sıcak karşıla, ısınmayı hatırlat ve basit bir set/tekrar planı ver.",
+        "targetPhrases": ["Don't forget to warm up.", "Let's do three sets of ten.", "Take a short break."]
+      }
+    },
+    {
+      "id": "gym-a2-workout-partners",
+      "level": "A2",
+      "durationSec": 75,
+      "openingLine": "Hey! Is this yoga mat area free? I'm about to start stretching.",
+      "roleA": {
+        "role": "Gym Partner A",
+        "goal": "Alanı paylaşmayı kabul et, bacaklarının biraz ağrıdığını söyle ve kısa bir mola öner.",
+        "targetPhrases": ["Sure, it's free!", "My legs are a bit sore.", "Let's take a short break."]
+      },
+      "roleB": {
+        "role": "Gym Partner B",
+        "goal": "Teşekkür et, arkadaşını cesaretlendir ve hafif bir esneme hareketi öner.",
+        "targetPhrases": ["Thanks a lot!", "Keep going, you're doing great!", "Let's stretch together."]
+      }
+    },
+    {
+      "id": "gym-b1-monthly-fitness-plan",
+      "level": "B1",
+      "durationSec": 90,
+      "openingLine": "Let's design a realistic workout plan that fits around your classes this month.",
+      "roleA": {
+        "role": "Student Athlete",
+        "goal": "Dayanıklılık hedefini paylaş, hafif bir yorgunluk/ağrı için düşük etkili alternatif iste.",
+        "targetPhrases": ["I'd like to build stamina.", "Could you suggest a low-impact option?", "Three days a week works for me."]
+      },
+      "roleB": {
+        "role": "Strength & Wellness Coach",
+        "goal": "Sürdürülebilir haftalık plan öner, ısınma ve dinlenme günlerinin önemini açıkla.",
+        "targetPhrases": ["Rest days are just as important.", "Let's start gradually.", "How does that schedule sound?"]
+      }
+    }
+  ]
+}

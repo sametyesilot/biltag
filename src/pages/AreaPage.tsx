@@ -46,7 +46,7 @@ import {
   useRoom,
 } from '@/multiplayer'
 import { getAreaById, isValidAreaId } from '@/ui/contentLoader'
-import { appActions, computeAreaBonuses, useAppStore } from '@/ui/appStore'
+import { appActions, useAppStore } from '@/ui/appStore'
 import { accessibilityActions } from '@/ui/accessibility'
 import { useI18n } from '@/ui/i18n'
 import { TaskPanel } from '@/ui/TaskPanel'
@@ -57,7 +57,7 @@ import { CompareModal } from '@/ui/CompareModal'
 import { CoinFlyAnimation } from '@/ui/CoinFlyAnimation'
 import type { CoinBurstEvent } from '@/ui/CoinFlyAnimation'
 import { MentorModal } from '@/ui/MentorModal'
-import { ExamCornerModal } from '@/ui/ExamCornerModal'
+import { ExamCornerPanel } from '@/ui/exam'
 import { DuelPanel } from '@/ui/DuelPanel'
 import { SettingsPanel } from '@/ui/SettingsPanel'
 import { SubtitleBar } from '@/ui/SubtitleBar'
@@ -93,11 +93,6 @@ export function AreaPage() {
   const useLiveProgress = Boolean(firebaseConfigured && authUser && !progress.loading)
   const userArea = useLiveProgress ? progress.area : localArea
   const coinBalance = useLiveProgress ? progress.coin : state.user.coin
-
-  const areaBonuses = useMemo(
-    () => computeAreaBonuses(areaDef, userArea.placed),
-    [areaDef, userArea.placed],
-  )
 
   const liveRoom = useRoom(areaId, inviteRoomCode)
   const liveChat = useChat()
@@ -799,14 +794,31 @@ export function AreaPage() {
       {/* MENTOR MODAL (T-14) */}
       <MentorModal open={mentorOpen} areaDef={areaDef} onClose={() => setMentorOpen(false)} />
 
-      {/* LIBRARY EXAM CORNER (T-14) */}
-      {areaId === 'library' && (
-        <ExamCornerModal
-          open={examOpen}
-          extraSeconds={areaBonuses.extraTime}
-          onClose={() => setExamOpen(false)}
-          onRewardEarned={(coin, areaToken) => handleRewardEarned({ coin, areaToken })}
-        />
+      {/* LIBRARY EXAM CORNER (sametanti @/ui/exam — DÖNGÜ 1/4 HATA-1 birleştirildi) */}
+      {areaId === 'library' && examOpen && (
+        <div
+          className="fixed inset-0 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
+          style={{ zIndex: 'var(--z-modal)' }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Sınav Köşesi"
+          onClick={() => setExamOpen(false)}
+        >
+          <div
+            className="w-full max-w-xl max-h-[88vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <ExamCornerPanel
+              onClose={() => setExamOpen(false)}
+              onComplete={(scorePct) => {
+                const coin = Math.max(15, Math.round(scorePct * 0.4))
+                const areaToken = Math.max(4, Math.round(scorePct * 0.12))
+                const applied = appActions.awardTaskReward(areaId, { coin, areaToken })
+                handleRewardEarned(applied)
+              }}
+            />
+          </div>
+        </div>
       )}
 
       {/* VS DUEL PANEL (Sprint 4 T-17 — hidden in Kids Mode) */}
@@ -817,6 +829,7 @@ export function AreaPage() {
         >
           <DuelPanel
             areaDef={areaDef}
+            userArea={userArea}
             selfPlayer={selfPlayer}
             opponent={duelOpponent}
             mySeat={mySeat}

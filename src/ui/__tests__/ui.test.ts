@@ -109,3 +109,55 @@ describe('T-11 Accessibility & T-12 i18n (TR/EN/AR-RTL/UK)', () => {
     })
   })
 })
+
+describe('T-23 Duel Content (gym & pharmacy)', () => {
+  it('validates gym.json and pharmacy.json against DuelDef schema rules', () => {
+    for (const areaId of ['gym', 'pharmacy'] as const) {
+      const raw = JSON.parse(
+        fs.readFileSync(path.join(ROOT, 'content/duels', `${areaId}.json`), 'utf8'),
+      ) as {
+        areaId: string
+        inviteLines: { en: string; tr: string }[]
+        acceptLines: { en: string; tr: string }[]
+        declineLines: { en: string; tr: string }[]
+        rounds: {
+          id: string
+          level: string
+          timeLimitSec: number
+          options: { text: string; quality: number; feedback: string }[]
+        }[]
+        roleCards: {
+          id: string
+          level: string
+          durationSec: number
+          openingLine: string
+          roleA: { targetPhrases: string[] }
+          roleB: { targetPhrases: string[] }
+        }[]
+      }
+
+      assert.equal(raw.areaId, areaId)
+      assert.ok(raw.inviteLines.length >= 2)
+      assert.ok(raw.acceptLines.length >= 2)
+      assert.ok(raw.declineLines.length >= 2)
+      assert.ok(raw.rounds.length >= 12)
+      assert.ok(raw.roleCards.length >= 3)
+
+      const seenIds = new Set<string>()
+      for (const r of raw.rounds) {
+        assert.ok(!seenIds.has(r.id), `duplicate round id ${r.id}`)
+        seenIds.add(r.id)
+        assert.equal(r.timeLimitSec, 15)
+        assert.deepEqual(
+          r.options.map((o) => o.quality).sort((a, b) => a - b),
+          [0, 1, 2, 3],
+        )
+      }
+      for (const rc of raw.roleCards) {
+        assert.ok(rc.durationSec > 0 && rc.openingLine.trim().length > 0)
+        assert.ok(rc.roleA.targetPhrases.length >= 2)
+        assert.ok(rc.roleB.targetPhrases.length >= 2)
+      }
+    }
+  })
+})
