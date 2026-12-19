@@ -17,7 +17,7 @@ test('offline queue survives a failed request and isolates accounts', async () =
   outbox('b', storage).add('2', { score: 9 })
   await assert.rejects(
     outbox('a', storage).flush(async () => {
-      throw Error('offline')
+      throw Object.assign(Error('offline'), { code: 'unavailable' })
     }),
   )
   const seen = []
@@ -45,7 +45,8 @@ test('a refused entry stays but does not hold up the ones behind it', async () =
   const sent = []
   const refused = await box.flush(async (id) => {
     if (id === '1') throw Object.assign(Error('no'), { code: 'permission-denied' })
+    if (id === '2') throw Error('Görev bulunamadı.')
     sent.push(id)
   })
-  assert.deepEqual([sent, [...refused.keys()], box.list()], [['2', '3'], ['1'], [{ id: '1' }]])
+  assert.deepEqual([sent, [...refused.keys()], box.list()], [['3'], ['1', '2'], [{ id: '1' }, { id: '2' }]])
 })

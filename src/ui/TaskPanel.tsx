@@ -297,17 +297,22 @@ export function TaskPanel({
     }
   }
 
+  function chargeFailed(error: unknown) {
+    console.warn('[coin]', error)
+    setLost('waiting')
+  }
+
   /** Every different wrong answer costs a little until the task is solved. */
   function payForMistake(answer: string, taskType: TaskDef['type'], word?: string) {
     if (paidFor.current.has(answer)) return
     paidFor.current.add(answer)
     setLost(coinsLost(state.user.coin))
-    void Promise.resolve(onRecordError?.(taskType, word)).catch(() => setLost('waiting'))
+    void Promise.resolve(onRecordError?.(taskType, word)).catch(chargeFailed)
   }
 
   function payForHint() {
     setLost(coinsLost(state.user.coin, HINT_COST))
-    void Promise.resolve(onHint?.()).catch(() => setLost('waiting'))
+    void Promise.resolve(onHint?.()).catch(chargeFailed)
   }
 
   function grantReward(reward: Reward) {

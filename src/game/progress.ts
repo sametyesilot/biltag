@@ -5,7 +5,7 @@ import {
   type ActivityTimestamp,
 } from './streak.ts'
 import { visitArea } from '../firebase/visit.ts'
-import { writeStats, commitCost, commitResult, recordTaskResult, type PendingCost, type PendingResult } from '../firebase/stats.ts'
+import { writeStats, commitCost, commitResult, payCost, recordTaskResult, type PendingCost, type PendingResult } from '../firebase/stats.ts'
 import { ECONOMY_ERROR_TR, applyBonuses, buyItem, placeItem, computePower } from './economy.ts'
 import { useEffect, useState } from 'react'
 import { doc, getDoc, onSnapshot, runTransaction, serverTimestamp } from 'firebase/firestore'
@@ -16,7 +16,7 @@ import { awaitVerdict, opponentOf, serverNow } from '../multiplayer/duel.ts'
 import { calculateDuelReward, type DuelOutcome } from './duelRewards.ts'
 import { applyDuelResult, duelDay, duelStatsToday, emptyDuelStats } from './duelStats.ts'
 import { DRILL_REWARDS, HINT_COST, WRONG_ANSWER_COST, earn, nextStreak, shownStreak } from './earnings.ts'
-import { isRefused, outbox } from '../offline/index.ts'
+import { SessionChangedError, isRefused, outbox } from '../offline/index.ts'
 import { taskReward } from './tasks.ts'
 import type {
   AreaDef,
@@ -115,7 +115,7 @@ export function advance(def: AreaDef, state: State, action: Action, now = Date.n
 
 export async function commitProgress(uid: string, def: AreaDef, action: Action, id: string) {
   const { db, auth } = services()
-  if (auth.currentUser?.uid !== uid) throw new Error('Oturum değişti.')
+  if (auth.currentUser?.uid !== uid) throw new SessionChangedError()
   const user = doc(db, 'users', uid)
   const area = doc(user, 'areas', def.id)
   const board = doc(db, 'leaderboard', def.id, 'entries', uid)
@@ -235,7 +235,7 @@ export interface DuelSettlement {
 
 async function commitDuel(uid: string, duel: DuelSession, outcome: DuelOutcome, def: AreaDef) {
   const { db, auth } = services()
-  if (auth.currentUser?.uid !== uid) throw new Error('Oturum değişti.')
+  if (auth.currentUser?.uid !== uid) throw new SessionChangedError()
   const rival = opponentOf(duel, uid)
   const user = doc(db, 'users', uid)
   const receipt = doc(user, 'duelReceipts', duel.id)
@@ -488,15 +488,7 @@ export function useAreaProgress(areaId: AreaId) {
     error,
     recordError: (taskType: PendingResult['result']['taskType'], word?: string) =>
       recordTaskResult({ areaId, taskType, correct: false, word, penalty: WRONG_ANSWER_COST }),
-    payForHint: async () => {
-      if (!uid) throw new Error('Giriş gerekli.')
-      const at = Date.now()
-      const id = `${at}-${crypto.randomUUID()}`
-      outbox<PendingCost>(uid).add(id, { cost: HINT_COST, areaId, at })
-      if (!navigator.onLine) return
-      const { refused } = await syncProgress(uid)
-      if (refused.has(id)) throw refused.get(id)
-    },
+    payForHint: () => payCost(areaId, HINT_COST),
     completeTask: (scenario: string, index: number) => submit({ type: 'solve', scenario, index }),
     buyItem: (item: string) => submit({ type: 'buy', item }),
     placeItem: (slot: string, item: string) => submit({ type: 'place', slot, item }),

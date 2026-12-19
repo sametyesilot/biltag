@@ -15,10 +15,18 @@ export const useOnlineStatus = () =>
     () => true,
   )
 
-/** The server said no to this entry; sending it again at once cannot help, but the next entries may be fine. */
+/** Errors that concern every entry: no connection, or nobody is signed in. */
+const FOR_ALL = new Set(['unavailable', 'deadline-exceeded', 'cancelled', 'resource-exhausted', 'unauthenticated'])
+export class SessionChangedError extends Error {
+  constructor() {
+    super('Oturum değişti.')
+  }
+}
+
+/** Only this entry is at fault (the server refused it, or its task no longer exists); the next ones may be fine. */
 export function isRefused(error: unknown) {
-  const code = (error as { code?: unknown } | null)?.code
-  return code === 'permission-denied' || code === 'invalid-argument' || code === 'not-found'
+  if (error instanceof SessionChangedError || (typeof navigator !== 'undefined' && navigator.onLine === false)) return false
+  return !FOR_ALL.has(String((error as { code?: unknown } | null)?.code))
 }
 
 // One entry per operation so a tab cannot replace another tab's queue.
@@ -27,6 +35,9 @@ export function outbox<T>(uid: string, storage: Storage = localStorage) {
   return {
     add(id: string, action: T) {
       storage.setItem(prefix + id, JSON.stringify(action))
+    },
+    remove(id: string) {
+      storage.removeItem(prefix + id)
     },
     list(): T[] {
       return Object.keys(storage)

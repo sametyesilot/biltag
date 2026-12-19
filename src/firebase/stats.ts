@@ -10,7 +10,7 @@ import {
 } from 'firebase/firestore'
 import { coinsLost } from '../game/earnings.ts'
 import { services, useAuth } from './client.ts'
-import { outbox } from '../offline/index.ts'
+import { SessionChangedError, outbox } from '../offline/index.ts'
 import type { SkillType, TaskResult, UserProfile, UserStats } from '../types/index.ts'
 
 const skills: Record<TaskResult['taskType'], SkillType> = {
@@ -111,7 +111,7 @@ export async function writeStats(tx: Transaction, uid: string, result: TaskResul
 export type PendingResult = { result: TaskResult; at: number }
 export async function commitResult(uid: string, id: string, { result, at }: PendingResult) {
   const { db, auth } = services()
-  if (auth.currentUser?.uid !== uid) throw new Error('Oturum değişti.')
+  if (auth.currentUser?.uid !== uid) throw new SessionChangedError()
   const user = doc(db, 'users', uid)
   const receipt = doc(user, 'statReceipts', id)
   await runTransaction(db, async (tx) => {
@@ -128,7 +128,7 @@ export async function commitResult(uid: string, id: string, { result, at }: Pend
 export type PendingCost = { cost: number; areaId: TaskResult['areaId']; at: number }
 export async function commitCost(uid: string, id: string, { cost, areaId }: PendingCost) {
   const { db, auth } = services()
-  if (auth.currentUser?.uid !== uid) throw new Error('Oturum değişti.')
+  if (auth.currentUser?.uid !== uid) throw new SessionChangedError()
   const user = doc(db, 'users', uid)
   const receipt = doc(user, 'statReceipts', id)
   await runTransaction(db, async (tx) => {
@@ -140,18 +140,32 @@ export async function commitCost(uid: string, id: string, { cost, areaId }: Pend
   })
 }
 
+/**
+ * Saves one entry at once, whatever else is waiting in the queue. The queue keeps it until it is saved,
+ * and its receipt makes sure that it counts only once.
+ */
+async function saveNow<T>(uid: string, at: number, entry: T, commit: (uid: string, id: string, entry: T) => Promise<void>) {
+  const id = at + '-' + crypto.randomUUID()
+  if (typeof window === 'undefined') return commit(uid, id, entry)
+  const queue = outbox<T>(uid)
+  queue.add(id, entry)
+  if (!navigator.onLine) return
+  await commit(uid, id, entry)
+  queue.remove(id)
+}
+
 export async function recordTaskResult(result: TaskResult) {
   const uid = services().auth.currentUser?.uid
   if (!uid) throw new Error('Giriş gerekli.')
   const at = Date.now()
-  const id = at + '-' + crypto.randomUUID()
-  if (typeof window === 'undefined') return commitResult(uid, id, { result, at })
-  outbox<PendingResult>(uid).add(id, { result, at })
-  if (navigator.onLine) {
-    const { syncProgress } = await import('../game/progress.ts')
-    const { refused } = await syncProgress(uid)
-    if (refused.has(id)) throw refused.get(id)
-  }
+  return saveNow<PendingResult>(uid, at, { result, at }, commitResult)
+}
+
+export async function payCost(areaId: TaskResult['areaId'], cost: number) {
+  const uid = services().auth.currentUser?.uid
+  if (!uid) throw new Error('Giriş gerekli.')
+  const at = Date.now()
+  return saveNow<PendingCost>(uid, at, { cost, areaId, at }, commitCost)
 }
 
 export function useUserStats(): UserStats {
