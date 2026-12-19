@@ -81,19 +81,24 @@ export function resolveAreaWithMarkers(
     blenderSlotMap.set(s.id, s)
   }
 
-  const mergedSlots: AreaSlotWithReplaces[] =
-    baseDef.slots.length > 0
-      ? baseDef.slots.map((slot) => {
-          const override = blenderSlotMap.get(slot.id)
-          if (!override) return slot
-          return {
-            ...slot,
-            position: override.position ?? slot.position,
-            rotation: override.rotation ?? slot.rotation,
-            replaces: override.replaces,
-          }
-        })
-      : (blenderData.slots ?? [])
+  const seenIds = new Set<string>()
+  const mergedSlots: AreaSlotWithReplaces[] = baseDef.slots.map((slot) => {
+    seenIds.add(slot.id)
+    const override = blenderSlotMap.get(slot.id)
+    if (!override) return slot
+    return {
+      ...slot,
+      position: override.position ?? slot.position,
+      rotation: override.rotation ?? slot.rotation,
+      replaces: override.replaces ?? slot.replaces,
+    }
+  })
+
+  for (const s of blenderData.slots ?? []) {
+    if (!seenIds.has(s.id)) {
+      mergedSlots.push(s)
+    }
+  }
 
   const markers: AreaMarkers = {
     seat: blenderData.markers?.seat ?? DEFAULT_MARKERS.seat,

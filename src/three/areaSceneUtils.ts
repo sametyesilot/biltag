@@ -2,9 +2,7 @@ import type { AreaDef, ItemDef, Rarity } from '../types/index.ts'
 
 export const SEAT_SPACING = 4
 
-export type AreaSlotWithReplaces = AreaDef['slots'][number] & {
-  replaces?: string
-}
+export type AreaSlotWithReplaces = AreaDef['slots'][number]
 
 export interface AreaMarkers {
   seat: [number, number, number]
@@ -14,6 +12,7 @@ export interface AreaMarkers {
 export interface ResolvedSlotItem {
   slot: AreaSlotWithReplaces
   item: ItemDef
+  fallbackModel?: string
   position: [number, number, number]
   rotation: [number, number, number]
 }
@@ -33,9 +32,11 @@ export function resolvePlacedItems(
     if (!itemId) continue
     const item = itemById.get(itemId)
     if (!item) continue
+    const variantBase = item.variantOf ? itemById.get(item.variantOf) : undefined
     resolved.push({
       slot,
       item,
+      fallbackModel: variantBase?.model,
       position: slot.position,
       rotation: slot.rotation ?? [0, 0, 0],
     })

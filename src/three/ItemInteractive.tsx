@@ -13,6 +13,7 @@ import { useCameraMode } from './useCameraMode.ts'
 
 export interface InteractiveItemProps {
   item: ItemDef
+  fallbackModel?: string
   position: [number, number, number]
   rotation: [number, number, number]
   isOwnSeat?: boolean
@@ -28,6 +29,7 @@ const POP_DURATION_SEC = 0.72
 
 export function InteractiveItem({
   item,
+  fallbackModel,
   position,
   rotation,
   isOwnSeat = true,
@@ -128,6 +130,7 @@ export function InteractiveItem({
     >
       <SafeModel
         url={item.model}
+        fallbackUrl={fallbackModel}
         castShadow={!lowDetail}
         receiveShadow={!lowDetail}
         dimmed={dimmed}
@@ -156,7 +159,7 @@ export function InteractiveItem({
 
       {effect.showLabel && (
         <Html
-          position={[0, 0.56, 0]}
+          position={[0, position[1] > 2 ? -0.28 : 0.42, 0]}
           center
           style={{ pointerEvents: 'none' }}
         >

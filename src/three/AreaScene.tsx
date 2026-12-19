@@ -102,7 +102,7 @@ export function AreaContent({
         fallback={<BaseAreaPlaceholder dimmed={dimmed} />}
       />
 
-      {resolvedItems.map(({ slot, item, position: slotPos, rotation }) => {
+      {resolvedItems.map(({ slot, item, fallbackModel, position: slotPos, rotation }) => {
         const isHighlighted =
           highlightedItemId === item.id || recentlyPlacedItemId === item.id
         const justPlaced =
@@ -112,6 +112,7 @@ export function AreaContent({
           <InteractiveItem
             key={slot.id}
             item={item}
+            fallbackModel={fallbackModel}
             position={slotPos}
             rotation={rotation}
             isOwnSeat={isOwnSeat}

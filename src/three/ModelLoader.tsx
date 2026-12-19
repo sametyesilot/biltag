@@ -1,6 +1,7 @@
 import { Component, Suspense, useEffect, useMemo, useState } from 'react'
 import type { ErrorInfo, ReactNode } from 'react'
 import { useGLTF } from '@react-three/drei'
+import * as THREE from 'three'
 import type { Object3D } from 'three'
 import type { AreaDef, Rarity } from '@/types'
 import { getRarityAccentColor, isValidGlbResponse } from './areaSceneUtils.ts'
@@ -116,16 +117,22 @@ function LoadedGltfMesh({
       if (node.name && hiddenSet.has(node.name)) {
         node.visible = false
       }
-      if ('isMesh' in node && node.isMesh) {
+      if (node instanceof THREE.Mesh) {
         node.castShadow = castShadow
         node.receiveShadow = receiveShadow
-        if (dimmed && 'material' in node && node.material) {
-          const mat = Array.isArray(node.material) ? node.material : [node.material]
-          for (const m of mat) {
-            if ('transparent' in m && 'opacity' in m) {
-              m.transparent = true
-              m.opacity = 0.35
-            }
+        if (dimmed && node.material) {
+          if (Array.isArray(node.material)) {
+            node.material = node.material.map((m) => {
+              const clonedMat = m.clone()
+              clonedMat.transparent = true
+              clonedMat.opacity = 0.35
+              return clonedMat
+            })
+          } else {
+            const clonedMat = node.material.clone()
+            clonedMat.transparent = true
+            clonedMat.opacity = 0.35
+            node.material = clonedMat
           }
         }
       }
@@ -258,6 +265,7 @@ export function ItemPlaceholder({
 
 export function SafeModel({
   url,
+  fallbackUrl,
   fallback,
   castShadow = true,
   receiveShadow = true,
@@ -265,15 +273,25 @@ export function SafeModel({
   hiddenNodes = [],
 }: {
   url?: string
+  fallbackUrl?: string
   fallback: ReactNode
   castShadow?: boolean
   receiveShadow?: boolean
   dimmed?: boolean
   hiddenNodes?: string[]
 }) {
-  const available = useModelAvailable(url)
+  const primaryAvailable = useModelAvailable(url)
+  const backupAvailable = useModelAvailable(
+    !primaryAvailable ? fallbackUrl : undefined,
+  )
 
-  if (!url || !available) {
+  const resolvedUrl = primaryAvailable
+    ? url
+    : backupAvailable
+      ? fallbackUrl
+      : undefined
+
+  if (!resolvedUrl) {
     return <>{fallback}</>
   }
 
@@ -281,7 +299,7 @@ export function SafeModel({
     <ModelErrorBoundary fallback={fallback}>
       <Suspense fallback={fallback}>
         <LoadedGltfMesh
-          url={url}
+          url={resolvedUrl}
           castShadow={castShadow}
           receiveShadow={receiveShadow}
           dimmed={dimmed}
