@@ -11,7 +11,8 @@ export interface BilgeHintMatch {
   matches: Array<{ index: number; text: string; similarity: number }>
 }
 
-const SERVICE_URL = import.meta.env.VITE_BILGE_API_URL?.replace(/\/$/, '')
+const env = import.meta.env ?? {}
+const SERVICE_URL = env.VITE_BILGE_API_URL?.replace(/\/$/, '')
 
 async function post<T>(path: string, body: unknown): Promise<T> {
   if (!SERVICE_URL) {
