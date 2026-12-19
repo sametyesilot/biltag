@@ -13,7 +13,10 @@ import {
 } from 'lucide-react'
 import { AREA_ROUTE_META, getAllAreas } from '@/ui/contentLoader'
 import { useAppStore } from '@/ui/appStore'
+import { isReducedMotionPreferred } from '@/ui/accessibility'
+import { useI18n } from '@/ui/i18n'
 import { FloatingNav } from '@/ui/FloatingNav'
+import { OpenLicenseFooter } from '@/ui/OpenLicenseFooter'
 
 gsap.registerPlugin(useGSAP)
 
@@ -30,6 +33,7 @@ const PERIOD_FILTERS: { id: PeriodFilter; label: string }[] = [
 export function MapPage() {
   const navigate = useNavigate()
   const state = useAppStore()
+  const { t } = useI18n()
   const containerRef = useRef<HTMLDivElement>(null)
   const [period, setPeriod] = useState<PeriodFilter>('all')
 
@@ -56,10 +60,7 @@ export function MapPage() {
 
   useGSAP(
     () => {
-      const reduced =
-        typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (reduced) return
+      if (isReducedMotionPreferred()) return
 
       gsap.fromTo(
         '.route-card',
@@ -96,11 +97,10 @@ export function MapPage() {
               <span>Tüm 10 Mekân Açık · Kilit Yok</span>
             </div>
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl font-[var(--font-heading)]">
-              Bir Günün Rotası
+              {t('map.title')}
             </h1>
             <p className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Sabah odanda uyanıp akşam pizzacıya ve eczaneye kadar gün içindeki her gerçek
-              durumda İngilizce pratik yap. İstediğin mekâna hemen gir.
+              {t('map.subtitle')}
             </p>
           </div>
 
@@ -274,7 +274,7 @@ export function MapPage() {
                           onClick={() => navigate(`/area/${area.id}`)}
                           className="group inline-flex items-center gap-3 rounded-full bg-indigo-600 pl-5 pr-1.5 py-1.5 text-xs font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-indigo-500 active:scale-[0.98] cursor-pointer shrink-0"
                         >
-                          <span>Odaya Gir</span>
+                          <span>{t('map.enterRoom')}</span>
                           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105">
                             <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                           </span>
@@ -288,6 +288,7 @@ export function MapPage() {
           </div>
         </div>
       </main>
+      <OpenLicenseFooter />
     </div>
   )
 }

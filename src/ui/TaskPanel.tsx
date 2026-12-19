@@ -5,6 +5,7 @@ import {
   ChevronRight,
   Crosshair,
   Headphones,
+  Info,
   Lightbulb,
   MessageSquare,
   Mic,
@@ -15,10 +16,13 @@ import {
 } from 'lucide-react'
 import type { AreaDef, Reward, ScenarioDef, TaskDef } from '@/types'
 import { appActions, computeAreaBonuses, useAppStore } from './appStore'
+import { accessibilityActions } from './accessibility'
+import { useI18n } from './i18n'
 
 interface TaskPanelProps {
   areaDef: AreaDef
   clicked3DItemId: string | null
+  preferEasy?: boolean
   onHighlightItem: (itemId: string | null) => void
   onRewardEarned: (reward: Reward) => void
   onOpenShop: () => void
@@ -44,11 +48,13 @@ function normalizeAnswer(value: string): string {
 export function TaskPanel({
   areaDef,
   clicked3DItemId,
+  preferEasy = false,
   onHighlightItem,
   onRewardEarned,
   onOpenShop,
 }: TaskPanelProps) {
   const state = useAppStore()
+  const { t } = useI18n()
   const userArea = state.areas[areaDef.id]
   const bonuses = useMemo(
     () => computeAreaBonuses(areaDef, userArea.placed),
@@ -60,6 +66,7 @@ export function TaskPanel({
   const [taskIdx, setTaskIdx] = useState(0)
   const [taskCompleted, setTaskCompleted] = useState(false)
   const [scenarioFinished, setScenarioFinished] = useState(false)
+  const [showWhyScore, setShowWhyScore] = useState(false)
 
   // Choice / Listening state
   const [selectedOption, setSelectedOption] = useState<number | null>(null)
@@ -81,12 +88,13 @@ export function TaskPanel({
   const activeScenario: ScenarioDef | undefined = scenarios[scenarioIdx]
   const activeTask: TaskDef | undefined = activeScenario?.tasks[taskIdx]
 
-  // Reset per-area when areaDef changes
+  // Reset per-area when areaDef changes (pick A1 first if preferEasy)
   useEffect(() => {
-    setScenarioIdx(0)
+    const easyIdx = preferEasy ? scenarios.findIndex((s) => s.level === 'A1') : 0
+    setScenarioIdx(easyIdx >= 0 ? easyIdx : 0)
     setTaskIdx(0)
     setScenarioFinished(false)
-  }, [areaDef.id])
+  }, [areaDef.id, preferEasy, scenarios])
 
   // Sync player solving status & 3D object highlight
   useEffect(() => {
@@ -101,6 +109,7 @@ export function TaskPanel({
     setTextInput('')
     setHintVisible(false)
     setShowTranscript(false)
+    setShowWhyScore(false)
     setDialogueStep(0)
     setFreeInput('')
 
@@ -142,21 +151,30 @@ export function TaskPanel({
     }
   }
 
-  function handleOptionAnswer(idx: number, correctIdx: number, explanation: string, reward: Reward) {
+  function handleOptionAnswer(
+    idx: number,
+    correctIdx: number,
+    explanation: string,
+    reward: Reward,
+    taskType: TaskDef['type'],
+  ) {
     if (taskCompleted) return
     setSelectedOption(idx)
-    if (idx === correctIdx) {
-      setFeedback({ ok: true, text: explanation || 'Harika! Doğru cevap.' })
+    const isCorrect = idx === correctIdx
+    appActions.recordTaskOutcome(taskType, isCorrect)
+    if (isCorrect) {
+      setFeedback({ ok: true, text: explanation || t('task.correct') })
       grantReward(reward)
     } else {
-      setFeedback({ ok: false, text: 'Tekrar dene — en doğal ifadeyi seç.' })
+      setFeedback({ ok: false, text: t('task.tryAgain') })
     }
   }
 
-  function handleTextSubmit(accepted: string[], reward: Reward) {
+  function handleTextSubmit(accepted: string[], reward: Reward, taskType: TaskDef['type']) {
     if (taskCompleted) return
     const normalized = normalizeAnswer(textInput)
     const matched = accepted.some((ans) => normalizeAnswer(ans) === normalized)
+    appActions.recordTaskOutcome(taskType, matched)
     if (matched) {
       setFeedback({ ok: true, text: `Doğru! ("${accepted[0]}")` })
       grantReward(reward)
@@ -169,18 +187,9 @@ export function TaskPanel({
   }
 
   function handlePlayAudio(text: string, rate: number) {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      setShowTranscript(true)
-      return
-    }
-    window.speechSynthesis.cancel()
-    const utter = new SpeechSynthesisUtterance(text)
-    utter.lang = 'en-US'
-    utter.rate = rate
-    utter.onstart = () => setIsSpeaking(true)
-    utter.onend = () => setIsSpeaking(false)
-    utter.onerror = () => setIsSpeaking(false)
-    window.speechSynthesis.speak(utter)
+    setIsSpeaking(true)
+    accessibilityActions.speak(text, { rate, force: true })
+    window.setTimeout(() => setIsSpeaking(false), 1800)
   }
 
   function handleDialogueChoice(
@@ -188,6 +197,7 @@ export function TaskPanel({
     task: Extract<TaskDef, { type: 'dialogue' }>,
   ) {
     if (taskCompleted) return
+    appActions.recordTaskOutcome('dialogue', choice.correct)
     const nextLog: DialogueMessage[] = [
       ...dialogueLog,
       { sender: 'user', text: choice.text, feedback: choice.feedback, correct: choice.correct },
@@ -214,6 +224,7 @@ export function TaskPanel({
     if (!clean || taskCompleted) return
     const words = clean.split(/\s+/).filter(Boolean)
     const politeOrFull = words.length >= 4
+    appActions.recordTaskOutcome('dialogue', politeOrFull)
     const nextLog: DialogueMessage[] = [
       ...dialogueLog,
       {
@@ -405,9 +416,19 @@ export function TaskPanel({
               {/* TASK TYPE 1: CHOICE */}
               {activeTask.type === 'choice' && (
                 <div className="flex flex-col gap-3">
-                  <span className="w-fit rounded-full border border-sky-400/30 bg-sky-500/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky-200">
-                    Senaryo Seçimi
-                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="w-fit rounded-full border border-sky-400/30 bg-sky-500/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky-200">
+                      {t('task.choice')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => accessibilityActions.speak(activeTask.question, { force: true })}
+                      aria-label={t('task.listen')}
+                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
+                    >
+                      <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    </button>
+                  </div>
                   <p className="text-sm font-medium leading-relaxed text-white">
                     {activeTask.question}
                   </p>
@@ -423,21 +444,31 @@ export function TaskPanel({
                         cls = 'border-rose-400/60 bg-rose-500/16 text-rose-100'
                       }
                       return (
-                        <button
-                          key={opt}
-                          type="button"
-                          onClick={() =>
-                            handleOptionAnswer(
-                              idx,
-                              activeTask.answer,
-                              activeTask.explanation,
-                              activeTask.reward,
-                            )
-                          }
-                          className={`rounded-xl border px-3.5 py-2.5 text-left text-xs font-medium transition-colors cursor-pointer ${cls}`}
-                        >
-                          {opt}
-                        </button>
+                        <div key={opt} className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleOptionAnswer(
+                                idx,
+                                activeTask.answer,
+                                activeTask.explanation,
+                                activeTask.reward,
+                                'choice',
+                              )
+                            }
+                            className={`flex-1 rounded-xl border px-3.5 py-2.5 text-left text-xs font-medium transition-colors cursor-pointer ${cls}`}
+                          >
+                            {opt}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => accessibilityActions.speak(opt, { force: true })}
+                            aria-label={`${opt} seçeneğini dinle`}
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/12 hover:text-white cursor-pointer"
+                          >
+                            <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                          </button>
+                        </div>
                       )
                     })}
                   </div>
@@ -447,9 +478,24 @@ export function TaskPanel({
               {/* TASK TYPE 2: FILL BLANK */}
               {activeTask.type === 'fillBlank' && (
                 <div className="flex flex-col gap-3">
-                  <span className="w-fit rounded-full border border-violet-400/30 bg-violet-500/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-violet-200">
-                    Boşluk Doldurma
-                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="w-fit rounded-full border border-violet-400/30 bg-violet-500/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-violet-200">
+                      {t('task.fillBlank')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        accessibilityActions.speak(
+                          activeTask.sentence.replace('___', 'blank'),
+                          { force: true },
+                        )
+                      }
+                      aria-label={t('task.listen')}
+                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
+                    >
+                      <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    </button>
+                  </div>
                   <p className="rounded-xl border border-white/10 bg-[#0b101b] px-4 py-3 text-sm font-medium text-white leading-relaxed">
                     {activeTask.sentence.split('___').map((part, i, arr) => (
                       <span key={i}>
@@ -465,7 +511,7 @@ export function TaskPanel({
                   <form
                     onSubmit={(e) => {
                       e.preventDefault()
-                      handleTextSubmit(activeTask.answer, activeTask.reward)
+                      handleTextSubmit(activeTask.answer, activeTask.reward, 'fillBlank')
                     }}
                     className="flex gap-2"
                   >
@@ -503,9 +549,24 @@ export function TaskPanel({
               {/* TASK TYPE 3: OBJECT NAME */}
               {activeTask.type === 'objectName' && (
                 <div className="flex flex-col gap-3">
-                  <span className="w-fit rounded-full border border-emerald-400/30 bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-200">
-                    3D Nesne Tanıma
-                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="w-fit rounded-full border border-emerald-400/30 bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-200">
+                      {t('task.objectName')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        accessibilityActions.speak(
+                          targetObjectItem?.nameEn ?? activeTask.answer[0] ?? activeTask.itemId,
+                          { force: true },
+                        )
+                      }
+                      aria-label={t('task.listen')}
+                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
+                    >
+                      <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    </button>
+                  </div>
                   <div className="rounded-xl border border-emerald-400/25 bg-emerald-500/10 p-3 text-xs text-emerald-100 flex items-start gap-2.5">
                     <Crosshair className="h-4 w-4 shrink-0 mt-0.5 text-emerald-300" strokeWidth={1.5} />
                     <div>
@@ -522,7 +583,7 @@ export function TaskPanel({
                   <form
                     onSubmit={(e) => {
                       e.preventDefault()
-                      handleTextSubmit(activeTask.answer, activeTask.reward)
+                      handleTextSubmit(activeTask.answer, activeTask.reward, 'objectName')
                     }}
                     className="flex gap-2"
                   >
@@ -620,6 +681,7 @@ export function TaskPanel({
                               activeTask.answer,
                               'Doğru duydun! Tebrikler.',
                               activeTask.reward,
+                              'listening',
                             )
                           }
                           className={`rounded-xl border px-3.5 py-2.5 text-left text-xs font-medium transition-colors cursor-pointer ${cls}`}
@@ -671,16 +733,28 @@ export function TaskPanel({
                           entry.sender === 'user' ? 'items-end' : 'items-start'
                         }`}
                       >
-                        <div
-                          className={`max-w-[88%] rounded-2xl px-3.5 py-2 text-xs leading-relaxed ${
-                            entry.sender === 'user'
-                              ? entry.correct
-                                ? 'bg-indigo-600 text-white rounded-br-sm'
-                                : 'bg-rose-500/25 border border-rose-400/40 text-rose-100 rounded-br-sm'
-                              : 'bg-white/[0.08] border border-white/10 text-slate-100 rounded-bl-sm'
-                          }`}
-                        >
-                          {entry.text}
+                        <div className="flex items-start gap-1.5 max-w-[95%]">
+                          <div
+                            className={`rounded-2xl px-3.5 py-2 text-xs leading-relaxed ${
+                              entry.sender === 'user'
+                                ? entry.correct
+                                  ? 'bg-indigo-600 text-white rounded-br-sm'
+                                  : 'bg-rose-500/25 border border-rose-400/40 text-rose-100 rounded-br-sm'
+                                : 'bg-white/[0.08] border border-white/10 text-slate-100 rounded-bl-sm'
+                            }`}
+                          >
+                            {entry.text}
+                          </div>
+                          {entry.sender === 'npc' && (
+                            <button
+                              type="button"
+                              onClick={() => accessibilityActions.speak(entry.text, { force: true })}
+                              aria-label="NPC repliğini dinle"
+                              className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
+                            >
+                              <Volume2 className="h-3 w-3" strokeWidth={1.5} />
+                            </button>
+                          )}
                         </div>
                         {entry.feedback && (
                           <span
@@ -701,14 +775,23 @@ export function TaskPanel({
                     activeTask.script?.[dialogueStep] && (
                       <div className="flex flex-col gap-2">
                         {activeTask.script[dialogueStep].choices.map((choice) => (
-                          <button
-                            key={choice.text}
-                            type="button"
-                            onClick={() => handleDialogueChoice(choice, activeTask)}
-                            className="rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-left text-xs text-slate-100 transition-colors hover:border-indigo-400/55 hover:bg-indigo-500/15 cursor-pointer"
-                          >
-                            {choice.text}
-                          </button>
+                          <div key={choice.text} className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => handleDialogueChoice(choice, activeTask)}
+                              className="flex-1 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-left text-xs text-slate-100 transition-colors hover:border-indigo-400/55 hover:bg-indigo-500/15 cursor-pointer"
+                            >
+                              {choice.text}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => accessibilityActions.speak(choice.text, { force: true })}
+                              aria-label={`${choice.text} seçeneğini dinle`}
+                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/12 hover:text-white cursor-pointer"
+                            >
+                              <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                            </button>
+                          </div>
                         ))}
                       </div>
                     )}
@@ -769,6 +852,58 @@ export function TaskPanel({
                     <XCircle className="h-4 w-4 shrink-0 text-rose-300" strokeWidth={1.5} />
                   )}
                   <span>{feedback.text}</span>
+                </div>
+              )}
+
+              {/* T-15 Fair AI: "Neden bu puan?" expandable explanation */}
+              {taskCompleted && state.lastRewardBreakdown && (
+                <div className="rounded-xl border border-indigo-400/30 bg-indigo-500/10 px-3 py-2 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => setShowWhyScore((prev) => !prev)}
+                    aria-expanded={showWhyScore}
+                    className="flex w-full items-center justify-between font-semibold text-indigo-200 cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <Info className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      {t('task.whyScore')}
+                    </span>
+                    <span>{showWhyScore ? 'Gizle' : 'Aç'}</span>
+                  </button>
+                  {showWhyScore && (
+                    <div className="mt-2 space-y-1 border-t border-white/10 pt-2 text-slate-200">
+                      <p>
+                        Taban ödül:{' '}
+                        <strong className="font-[var(--font-mono)] text-amber-300">
+                          +{state.lastRewardBreakdown.baseCoin} Coin
+                        </strong>{' '}
+                        ·{' '}
+                        <strong className="font-[var(--font-mono)] text-cyan-300">
+                          +{state.lastRewardBreakdown.baseToken}{' '}
+                          {state.lastRewardBreakdown.tokenName}
+                        </strong>
+                      </p>
+                      <p>
+                        Eşya bonusu:{' '}
+                        <strong className="font-[var(--font-mono)] text-emerald-300">
+                          +%{Math.round(state.lastRewardBreakdown.cappedBoost * 100)}
+                        </strong>{' '}
+                        (Adil oyun üst sınırı: %
+                        {Math.round(state.lastRewardBreakdown.capLimit * 100)})
+                      </p>
+                      {state.lastRewardBreakdown.contributingItems.length > 0 && (
+                        <p className="text-[10px] text-slate-300">
+                          Katkı sağlayanlar:{' '}
+                          {state.lastRewardBreakdown.contributingItems
+                            .map((i) => `${i.nameTr} (+%${Math.round(i.boost * 100)})`)
+                            .join(', ')}
+                        </p>
+                      )}
+                      <p className="text-[10px] text-slate-400">
+                        Kazanmak için para yoktur; aksan veya yazım hızı cezalandırılmaz.
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
             </motion.div>

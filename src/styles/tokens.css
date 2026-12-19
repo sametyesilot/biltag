@@ -248,3 +248,54 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   T-11 Accessibility Modes (High Contrast, Dyslexia-Friendly Font, Motion)
+   ========================================================================== */
+
+:root[data-contrast='high'] {
+  --color-bg: #000000;
+  --color-bg-subtle: #050505;
+  --color-surface: #0a0a0a;
+  --color-surface-elevated: #141414;
+  --color-hud-bg: rgba(0, 0, 0, 0.92);
+  --color-hud-bg-strong: rgba(0, 0, 0, 0.97);
+  --color-border: rgba(255, 255, 255, 0.45);
+  --color-border-strong: rgba(255, 255, 255, 0.72);
+  --color-border-hud: rgba(255, 255, 255, 0.65);
+  --color-text: #ffffff;
+  --color-text-secondary: #f1f5f9;
+  --color-text-muted: #e2e8f0;
+  --color-ring: #fde047;
+}
+
+:root[data-contrast='high'] .hud-glass,
+:root[data-contrast='high'] .hud-glass-strong {
+  border-width: 2px;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+:root[data-contrast='high'] :focus-visible {
+  outline: 3px solid #fde047 !important;
+  outline-offset: 3px !important;
+}
+
+:root[data-font='dyslexic'] {
+  --font-heading: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif;
+}
+
+:root[data-font='dyslexic'] body {
+  letter-spacing: 0.03em;
+  word-spacing: 0.12em;
+  line-height: 1.65;
+}
+
+:root[data-reduced-motion='true'] *,
+:root[data-reduced-motion='true'] *::before,
+:root[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

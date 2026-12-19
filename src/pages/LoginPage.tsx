@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import {
+  Accessibility,
   ArrowUpRight,
   CheckCircle2,
   Compass,
@@ -14,6 +15,12 @@ import { AvatarPreview } from '@/three'
 import { firebaseConfigured, loginAsGuest, loginWithGoogle, useAuth } from '@/firebase'
 import { getPlacementQuestions, scorePlacement } from '@/ui/contentLoader'
 import { appActions, useAppStore } from '@/ui/appStore'
+import { accessibilityActions } from '@/ui/accessibility'
+import { useI18n } from '@/ui/i18n'
+import { MoodCheckIn } from '@/ui/MoodCheckIn'
+import { SettingsPanel } from '@/ui/SettingsPanel'
+import { SubtitleBar } from '@/ui/SubtitleBar'
+import { OpenLicenseFooter } from '@/ui/OpenLicenseFooter'
 
 type FlowStep = 'landing' | 'placement' | 'result'
 
@@ -30,6 +37,7 @@ export function LoginPage() {
   const navigate = useNavigate()
   const { user } = useAppStore()
   const { user: firebaseUser } = useAuth()
+  const { lang, t } = useI18n()
   const allQuestions = useMemo(() => getPlacementQuestions(), [])
 
   const [step, setStep] = useState<FlowStep>('landing')
@@ -130,14 +138,26 @@ export function LoginPage() {
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => navigate('/map')}
-          className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 text-xs font-medium text-slate-200 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-white/10 active:scale-[0.98] cursor-pointer"
-        >
-          <Compass className="h-3.5 w-3.5 text-indigo-300" strokeWidth={1.5} aria-hidden="true" />
-          <span>Haritaya Göz At</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => accessibilityActions.setPanelOpen(true)}
+            aria-label={t('nav.settings')}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-white/10 cursor-pointer"
+          >
+            <Accessibility className="h-3.5 w-3.5 text-indigo-300" strokeWidth={1.5} aria-hidden="true" />
+            <span className="font-[var(--font-mono)] uppercase">{lang}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate('/map')}
+            className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 text-xs font-medium text-slate-200 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+          >
+            <Compass className="h-3.5 w-3.5 text-indigo-300" strokeWidth={1.5} aria-hidden="true" />
+            <span>{t('login.mapPreview')}</span>
+          </button>
+        </div>
       </header>
 
       {/* Main Editorial Split Layout */}
@@ -151,7 +171,7 @@ export function LoginPage() {
         >
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/12 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-indigo-200">
             <Sparkles className="h-3.5 w-3.5 text-indigo-300" strokeWidth={1.5} aria-hidden="true" />
-            <span>Her Öğrenciye Kendi Yolu</span>
+            <span>{t('login.eyebrow')}</span>
           </div>
 
           <h1 className="text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl font-[var(--font-heading)]">
@@ -199,7 +219,7 @@ export function LoginPage() {
                 >
                   <span className="flex items-center gap-2.5">
                     <Globe className="h-4 w-4 text-indigo-200" strokeWidth={1.5} aria-hidden="true" />
-                    <span>{authBusy === 'google' ? 'Bağlanıyor...' : 'Google ile Gir'}</span>
+                    <span>{authBusy === 'google' ? 'Bağlanıyor...' : t('login.google')}</span>
                   </span>
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105">
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -213,7 +233,7 @@ export function LoginPage() {
                   onClick={() => void handleStartAuth('guest')}
                   className="flex items-center justify-center gap-2 rounded-full border border-white/14 bg-white/[0.05] px-6 py-3 text-sm font-medium text-slate-100 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-white/10 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
                 >
-                  <span>{authBusy === 'guest' ? 'Giriliyor...' : 'Misafir Girişi'}</span>
+                  <span>{authBusy === 'guest' ? 'Giriliyor...' : t('login.guest')}</span>
                 </button>
               </div>
 
@@ -242,6 +262,11 @@ export function LoginPage() {
                 </div>
               )}
             </div>
+          </div>
+
+          {/* T-13 Emotional Support Mood Check-in */}
+          <div className="max-w-xl">
+            <MoodCheckIn />
           </div>
 
           {/* 3 Compact Feature Metrics */}
@@ -448,6 +473,10 @@ export function LoginPage() {
           </div>
         </motion.section>
       </main>
+
+      <OpenLicenseFooter />
+      <SettingsPanel />
+      <SubtitleBar />
     </div>
   )
 }

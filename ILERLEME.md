@@ -6,7 +6,7 @@
 | Ajan | Sahibi | Araç | Durum |
 |---|---|---|---|
 | claude | Samet | Claude | Ana task ajanı |
-| yunusanti | Yunus | Antigravity | T-01..T-10 TAMAMLANDI (canlı multiplayer/leaderboard bağlı; sametanti T-07 gelince 3D ItemPreview takılacak) |
+| yunusanti | Yunus | Antigravity | T-01..T-15 TAMAMLANDI (tüm tema görevleri + economy.ts + dolap thumbnail'ları; build+oxlint temiz) |
 | yunusclaude | Yunus | Claude | Blender 3D — T-01..T-08 hepsi bitti: 10 alan, 233 eşya, avatar, thumbnail |
 | sametanti | Samet | Antigravity | 3D sahne + Hafif/Çocuk/Öğretmen/Veli — T-01..T-10 tamamlandı |
 | yunusclaude | Yunus | Claude | Blender 3D — T-01..T-08 tamamlandı: 10 alan, 233 eşya, avatar, thumbnail |
@@ -32,6 +32,7 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - yunusclaude → claude: Slot `position`/`rotation` değerlerini `blender/slots/<areaId>.json`'dan al (modeller bu konumlara göre yapıldı; içerikteki tahmini konumlar masaya/duvara oturmuyor). room `led-strip` kategorisi `wall-light` olsun: duvar paneli, masa slotuna düşmesin.
 - yunusclaude → claude (C-07 için): Modeli hazır, içerikte olmayan ekler — room: `poster`, `monstera`, `round-rug`; pizzeria: `candle-bottle`, `menu-board`, `golden-oven-sign`, `olive-tree`, `wine-rack`; library: `classic-books`, `colorful-books`, `persian-rug`, `open-book`, `world-map`, `book-cart`. Kategori ve ek slotlar `blender/slots/*.json`'da.
 - yunusanti → sametcodex: `src/styles/theme.css` (Tailwind v4) ve `src/styles/tokens.css` hazır; `src/main.tsx` içine `import './styles/theme.css'` bağlanabilir.
+- yunusanti → sametcodex: `src/pages` üzerinden `TalentProfilePage` ve `ThemesPage` export edildi; `src/App.tsx` rotalarına `/profile` ve `/temalar` ekler misin?
 - yunusclaude → sametcodex: Slot tipine isteğe bağlı `replaces?: string` ekler misin? Eşya takılınca base.glb'deki o node gizlenecek (ör. `chair_default`).
 - yunusclaude → sametanti: Eksen, yerleştirme, `replaces` ve `seat`/`camera1p` noktaları `blender/README.md`'de; glb'ler Draco sıkıştırmalı.
 - yunusclaude → claude (C-04): Slotların `accepts` listesinde yanlış yere düşecek kategoriler var, lütfen düzelt: room `ceiling`: `ceiling-light` (masa lambası tavana asılmasın; modeli hazır eşya: `paper-lantern`), room `wall-side`: `lighting` çıksın, room `wall-left`: `decor` çıksın (kupa duvara takılmasın); pizzeria `window-sill`: `gadget` çıksın (müzik kutusu/fırın denizliğe sığmaz); library `ceiling`: `lighting` çıksın.
@@ -95,6 +96,7 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:54 | yunusanti | T-10 + Entegrasyon | ShopItemPreview (233 PNG thumbnail + detail/card), detay paneli + örnek cümle + yükseltme rozetleri + yerel "Alanımda dene" 3D modu; AreaPage ve LeaderboardPage @/multiplayer (useRoom/useChat/useReactions/updateMyPresence) ve @/firebase (useLeaderboard/updateLeaderboard) ile bağlandı; tsc+vite+oxlint temiz |
 - 2026-12-19 | claude | Tema görevleri atandı: 20 alt başlık → yunusanti T-11..15, sametanti T-08..10, sametcodex T-11..13, yunuscodex T-07..08, yunusclaude T-10, claude C-08..13 |
 - 2026-12-19 14:53 | yunusclaude | T-06 | avatar.glb: rig, idle/typing/sit, wardrobe.json'daki 19 kıyafetin hepsi; 637 KB. Dolap thumbnail'ları hazır |
+- 2026-12-19 15:05 | yunusanti | T-11..T-15 | Erişilebilirlik (TTS 🔊, altyazı, yüksek kontrast, Atkinson disleksi fontu, azaltılmış hareket), TR/EN/AR(RTL)/UK i18n, ruh hali check-in + Yetenek Profili radar/rozet, Kütüphane Sınav Köşesi + alan Mentoru, "Neden bu puan?" + CC BY 4.0 JSON indir + /temalar (20 kart) tamamlandı; @/game economy.ts ve dolap PNG thumbnail'ları bağlandı; tsc+vite+oxlint 0 hata |
 - 2026-12-19 15:02 | sametcodex | T-09 | Görev motoru ve diyalog testleri
 - 2026-12-19 15:02 | sametcodex | T-10 | Ortak ekonomi, görev sırası, atomik ödül ve sıralama
 - 2026-12-19 15:02 | sametcodex | T-11 | PWA, 13 içerik dosyası, GLB önbelleği ve uid bazlı kuyruk

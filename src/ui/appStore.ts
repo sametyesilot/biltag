@@ -10,10 +10,38 @@ import type {
   Reward,
   RoomPlayer,
   ScenarioDef,
+  TaskDef,
   UserArea,
   WardrobeItem,
 } from '@/types'
+import {
+  applyBonuses,
+  buyItem as economyBuyItem,
+  computePower as economyComputePower,
+  MAX_AREA_TOKEN_BOOST,
+  placeItem as economyPlaceItem,
+} from '@/game'
 import { AREA_ORDER, getAreaById, getWardrobeItems } from './contentLoader'
+
+export type MoodKey = 'great' | 'good' | 'okay' | 'tired' | 'rough'
+export type TalentAxis = 'listening' | 'vocabulary' | 'dialogue' | 'reading'
+
+export interface TalentStat {
+  correct: number
+  attempts: number
+}
+
+export interface RewardBreakdown {
+  baseCoin: number
+  baseToken: number
+  finalCoin: number
+  finalToken: number
+  rawBoost: number
+  cappedBoost: number
+  capLimit: number
+  contributingItems: { nameTr: string; boost: number }[]
+  tokenName: string
+}
 
 export interface ClientUser {
   uid: string
@@ -46,6 +74,9 @@ interface PersistedAppState {
   areas: Record<AreaId, UserArea>
   areaEarned: Record<AreaId, number>
   rooms: Record<AreaId, RoomStateSnapshot>
+  mood: { key: MoodKey; ts: number } | null
+  talents: Record<TalentAxis, TalentStat>
+  lastRewardBreakdown: RewardBreakdown | null
 }
 
 const STORAGE_KEY = 'biltag.app.state.v1'
@@ -55,16 +86,27 @@ const DEFAULT_AVATAR: Avatar = {
   outfitIds: ['top-tshirt', 'bottom-jeans', 'shoes-sneakers'],
 }
 
+const DEFAULT_TALENTS: Record<TalentAxis, TalentStat> = {
+  listening: { correct: 4, attempts: 5 },
+  vocabulary: { correct: 6, attempts: 8 },
+  dialogue: { correct: 5, attempts: 6 },
+  reading: { correct: 4, attempts: 6 },
+}
+
 const PROFANITY_LIST = ['aptal', 'salak', 'küfür', 'fuck', 'shit', 'idiot', 'spam']
 
-function computeAreaPower(area: AreaDef, placed: Record<string, string>): number {
-  const byId = new Map(area.items.map((item) => [item.id, item]))
-  let total = 0
-  for (const itemId of Object.values(placed)) {
-    const item = byId.get(itemId)
-    if (item) total += item.power
+function mapTaskToAxis(type: TaskDef['type']): TalentAxis {
+  switch (type) {
+    case 'listening':
+      return 'listening'
+    case 'objectName':
+    case 'fillBlank':
+      return 'vocabulary'
+    case 'dialogue':
+      return 'dialogue'
+    case 'choice':
+      return 'reading'
   }
-  return total
 }
 
 export function computeAreaBonuses(area: AreaDef, placed: Record<string, string>): AreaBonusSummary {
@@ -74,7 +116,7 @@ export function computeAreaBonuses(area: AreaDef, placed: Record<string, string>
   let dailyHint = 0
   let streakShield = 0
 
-  for (const itemId of Object.values(placed)) {
+  for (const itemId of new Set(Object.values(placed))) {
     const item = byId.get(itemId)
     if (!item?.effect) continue
     switch (item.effect.type) {
@@ -94,7 +136,7 @@ export function computeAreaBonuses(area: AreaDef, placed: Record<string, string>
   }
 
   return {
-    tokenBoost: Math.min(0.25, tokenBoost),
+    tokenBoost: Math.min(MAX_AREA_TOKEN_BOOST, tokenBoost),
     extraTime,
     dailyHint,
     streakShield,
@@ -131,25 +173,37 @@ const NEIGHBOR_TEMPLATES: {
 }[] = [
   {
     name: 'Elif K.',
-    avatar: { hair: 'hair-bun', outfitIds: ['top-hoodie', 'bottom-jeans', 'shoes-sneakers', 'acc-headphones'] },
+    avatar: {
+      hair: 'hair-bun',
+      outfitIds: ['top-hoodie', 'bottom-jeans', 'shoes-sneakers', 'acc-headphones'],
+    },
     status: 'solving',
     itemCount: 4,
   },
   {
     name: 'Mert Y.',
-    avatar: { hair: 'hair-short', outfitIds: ['top-leather-jacket', 'bottom-cargo', 'shoes-boots', 'acc-glasses'] },
+    avatar: {
+      hair: 'hair-short',
+      outfitIds: ['top-leather-jacket', 'bottom-cargo', 'shoes-boots', 'acc-glasses'],
+    },
     status: 'idle',
     itemCount: 5,
   },
   {
     name: 'Zeynep A.',
-    avatar: { hair: 'hair-curly', outfitIds: ['top-shirt', 'bottom-jeans', 'shoes-sneakers', 'acc-watch'] },
+    avatar: {
+      hair: 'hair-curly',
+      outfitIds: ['top-shirt', 'bottom-jeans', 'shoes-sneakers', 'acc-watch'],
+    },
     status: 'solving',
     itemCount: 3,
   },
   {
     name: 'Kaan D.',
-    avatar: { hair: 'hair-long', outfitIds: ['top-hoodie', 'bottom-shorts', 'shoes-sneakers', 'acc-cap'] },
+    avatar: {
+      hair: 'hair-long',
+      outfitIds: ['top-hoodie', 'bottom-shorts', 'shoes-sneakers', 'acc-cap'],
+    },
     status: 'idle',
     itemCount: 2,
   },
@@ -172,11 +226,18 @@ function buildInitialRoom(areaId: AreaId, user: ClientUser, userArea: UserArea):
 
   const neighbors: RoomPlayer[] = NEIGHBOR_TEMPLATES.slice(0, neighborCount).map((tpl, idx) => {
     const placed = pickSamplePlaced(area, tpl.itemCount, idx + areaIndex)
+    const neighborArea: UserArea = {
+      tokens: 0,
+      power: 0,
+      placed,
+      owned: Object.values(placed),
+      completedScenarios: [],
+    }
     return {
       seat: (idx + 1) as 1 | 2 | 3 | 4,
       displayName: tpl.name,
       avatar: tpl.avatar,
-      power: computeAreaPower(area, placed),
+      power: economyComputePower(neighborArea, area.items),
       placed,
       status: tpl.status,
       online: true,
@@ -237,7 +298,15 @@ function createInitialState(): PersistedAppState {
     rooms[id] = buildInitialRoom(id, user, areas[id])
   }
 
-  return { user, areas, areaEarned, rooms }
+  return {
+    user,
+    areas,
+    areaEarned,
+    rooms,
+    mood: null,
+    talents: DEFAULT_TALENTS,
+    lastRewardBreakdown: null,
+  }
 }
 
 function loadState(): PersistedAppState {
@@ -245,9 +314,15 @@ function loadState(): PersistedAppState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     if (!raw) return createInitialState()
-    const parsed = JSON.parse(raw) as PersistedAppState
+    const parsed = JSON.parse(raw) as Partial<PersistedAppState>
     if (!parsed?.user || !parsed?.areas || !parsed?.rooms) return createInitialState()
-    return parsed
+    return {
+      ...createInitialState(),
+      ...parsed,
+      talents: parsed.talents ?? DEFAULT_TALENTS,
+      mood: parsed.mood ?? null,
+      lastRewardBreakdown: parsed.lastRewardBreakdown ?? null,
+    }
   } catch {
     return createInitialState()
   }
@@ -261,7 +336,7 @@ function emit() {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
     } catch {
-      // Ignore storage quota errors in demo mode
+      // Ignore storage quota errors
     }
   }
   for (const listener of listeners) {
@@ -306,10 +381,23 @@ export function useAppStore(): PersistedAppState {
   return useSyncExternalStore(subscribeAppStore, getAppState, getAppState)
 }
 
+const ECONOMY_ERROR_TR: Record<string, string> = {
+  'insufficient-coins': 'Yetersiz Coin',
+  'insufficient-area-tokens': 'Yetersiz alan jetonu',
+  'item-locked': 'Bu eşya henüz kilitli',
+  'invalid-price': 'Geçersiz fiyat',
+  'item-not-owned': 'Önce eşyayı satın almalısın',
+  'item-not-found': 'Eşya bulunamadı',
+  'slot-not-found': 'Slot bulunamadı',
+  'category-not-accepted': 'Bu eşya bu slota uygun değil',
+  'item-already-placed': 'Bu eşya zaten başka bir slotta takılı',
+}
+
 export const appActions = {
   signIn(mode: 'guest' | 'google', displayName?: string) {
     const trimmed = displayName?.trim()
-    const nextName = trimmed && trimmed.length > 0 ? trimmed : mode === 'google' ? 'Yunus N.' : 'Misafir Oyuncu'
+    const nextName =
+      trimmed && trimmed.length > 0 ? trimmed : mode === 'google' ? 'Yunus N.' : 'Misafir Oyuncu'
     state = syncUserToRooms({
       ...state,
       user: {
@@ -318,6 +406,27 @@ export const appActions = {
         displayName: nextName,
       },
     })
+    emit()
+  },
+
+  setMood(key: MoodKey) {
+    state = { ...state, mood: { key, ts: Date.now() } }
+    emit()
+  },
+
+  recordTaskOutcome(taskType: TaskDef['type'], correct: boolean) {
+    const axis = mapTaskToAxis(taskType)
+    const prev = state.talents[axis]
+    state = {
+      ...state,
+      talents: {
+        ...state.talents,
+        [axis]: {
+          correct: prev.correct + (correct ? 1 : 0),
+          attempts: prev.attempts + 1,
+        },
+      },
+    }
     emit()
   },
 
@@ -352,12 +461,30 @@ export const appActions = {
   awardTaskReward(areaId: AreaId, reward: Reward): Reward {
     const areaDef = getAreaById(areaId)
     const userArea = state.areas[areaId]
-    const bonuses = computeAreaBonuses(areaDef, userArea.placed)
-    const boostedToken = Math.max(
-      reward.areaToken,
-      Math.round(reward.areaToken * (1 + bonuses.tokenBoost)),
-    )
-    const applied: Reward = { coin: reward.coin, areaToken: boostedToken }
+    const byId = new Map(areaDef.items.map((item) => [item.id, item]))
+    const contributingItems: { nameTr: string; boost: number }[] = []
+    let rawBoost = 0
+
+    for (const itemId of new Set(Object.values(userArea.placed))) {
+      const item = byId.get(itemId)
+      if (item?.effect?.type === 'tokenBoost' && Number.isFinite(item.effect.value)) {
+        rawBoost += Math.max(0, item.effect.value)
+        contributingItems.push({ nameTr: item.nameTr, boost: item.effect.value })
+      }
+    }
+
+    const applied = applyBonuses(reward, userArea, areaDef.items)
+    const breakdown: RewardBreakdown = {
+      baseCoin: reward.coin,
+      baseToken: reward.areaToken,
+      finalCoin: applied.coin,
+      finalToken: applied.areaToken,
+      rawBoost,
+      cappedBoost: Math.min(MAX_AREA_TOKEN_BOOST, rawBoost),
+      capLimit: MAX_AREA_TOKEN_BOOST,
+      contributingItems,
+      tokenName: areaDef.tokenName,
+    }
 
     const nextArea: UserArea = {
       ...userArea,
@@ -377,6 +504,7 @@ export const appActions = {
         ...state.areaEarned,
         [areaId]: (state.areaEarned[areaId] ?? 0) + applied.coin + applied.areaToken * 5,
       },
+      lastRewardBreakdown: breakdown,
     }
     emit()
     return applied
@@ -407,7 +535,10 @@ export const appActions = {
       const ok = state.user.streak >= item.unlock.value
       return ok
         ? { unlocked: true }
-        : { unlocked: false, reason: `${item.unlock.value} gün seri gerekir (şu an ${state.user.streak})` }
+        : {
+            unlocked: false,
+            reason: `${item.unlock.value} gün seri gerekir (şu an ${state.user.streak})`,
+          }
     }
     const completedAreas = AREA_ORDER.filter(
       (id) => state.areas[id].completedScenarios.length > 0,
@@ -423,27 +554,20 @@ export const appActions = {
 
   buyAreaItem(areaId: AreaId, item: ItemDef): { ok: boolean; error?: string } {
     const userArea = state.areas[areaId]
-    if (userArea.owned.includes(item.id)) return { ok: true }
     const lock = appActions.isItemUnlocked(item)
     if (!lock.unlocked) return { ok: false, error: lock.reason }
-    if (state.user.coin < item.price.coin) return { ok: false, error: 'Yetersiz Coin' }
-    if (userArea.tokens < item.price.areaToken) return { ok: false, error: 'Yetersiz alan jetonu' }
 
-    const nextArea: UserArea = {
-      ...userArea,
-      tokens: userArea.tokens - item.price.areaToken,
-      owned: [...userArea.owned, item.id],
+    const res = economyBuyItem(state.user, userArea, item)
+    if (!res.ok) {
+      return { ok: false, error: ECONOMY_ERROR_TR[res.error] ?? res.error }
     }
 
     state = {
       ...state,
-      user: {
-        ...state.user,
-        coin: state.user.coin - item.price.coin,
-      },
+      user: { ...state.user, coin: res.value.user.coin },
       areas: {
         ...state.areas,
-        [areaId]: nextArea,
+        [areaId]: res.value.areaState,
       },
     }
     emit()
@@ -453,14 +577,26 @@ export const appActions = {
   placeAreaItem(areaId: AreaId, slotId: string, itemId: string) {
     const areaDef = getAreaById(areaId)
     const userArea = state.areas[areaId]
-    const nextPlaced = { ...userArea.placed, [slotId]: itemId }
-    const nextPower = computeAreaPower(areaDef, nextPlaced)
 
-    const nextArea: UserArea = {
-      ...userArea,
-      placed: nextPlaced,
-      power: nextPower,
+    // Remove item from previous slot first if moving it to a new slot
+    const cleanedPlaced: Record<string, string> = {}
+    for (const [sId, placedId] of Object.entries(userArea.placed)) {
+      if (placedId !== itemId) cleanedPlaced[sId] = placedId
     }
+    const cleanedArea: UserArea = { ...userArea, placed: cleanedPlaced }
+
+    const res = economyPlaceItem(cleanedArea, slotId, itemId, areaDef)
+    const nextArea: UserArea = res.ok
+      ? res.value
+      : {
+          ...cleanedArea,
+          placed: { ...cleanedPlaced, [slotId]: itemId },
+          power: economyComputePower(
+            { ...cleanedArea, placed: { ...cleanedPlaced, [slotId]: itemId } },
+            areaDef.items,
+          ),
+        }
+
     state = syncUserToRooms({
       ...state,
       areas: {
@@ -476,17 +612,17 @@ export const appActions = {
     const userArea = state.areas[areaId]
     const nextPlaced = { ...userArea.placed }
     delete nextPlaced[slotId]
-    const nextPower = computeAreaPower(areaDef, nextPlaced)
+    const nextArea: UserArea = {
+      ...userArea,
+      placed: nextPlaced,
+      power: economyComputePower({ ...userArea, placed: nextPlaced }, areaDef.items),
+    }
 
     state = syncUserToRooms({
       ...state,
       areas: {
         ...state.areas,
-        [areaId]: {
-          ...userArea,
-          placed: nextPlaced,
-          power: nextPower,
-        },
+        [areaId]: nextArea,
       },
     })
     emit()
@@ -521,9 +657,12 @@ export const appActions = {
         (id) => catalog.get(id)?.slot !== item.slot,
       )
       nextAvatar = {
-        ...state.user.avatar,
-        outfitIds: [...filtered, item.id],
-      }
+        ...state.user,
+        avatar: {
+          ...state.user.avatar,
+          outfitIds: [...filtered, item.id],
+        },
+      }.avatar
     }
     state = syncUserToRooms({
       ...state,
@@ -658,7 +797,7 @@ export function buildLeaderboard(
         displayName: bot.displayName,
         power,
         earned,
-        score: power * 2 + earned,
+        score: power + earned,
         isSelf: false,
       }
     }),
@@ -667,7 +806,7 @@ export function buildLeaderboard(
       displayName: currentState.user.displayName,
       power: myPower,
       earned: myEarned,
-      score: myPower * 2 + myEarned,
+      score: myPower + myEarned,
       isSelf: true,
     },
   ]

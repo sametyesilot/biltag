@@ -8,6 +8,7 @@ import { getAllAreas } from '@/ui/contentLoader'
 import { buildLeaderboard, useAppStore } from '@/ui/appStore'
 import type { RankedLeaderboardRow } from '@/ui/appStore'
 import { FloatingNav } from '@/ui/FloatingNav'
+import { OpenLicenseFooter } from '@/ui/OpenLicenseFooter'
 
 type Scope = 'global' | AreaId
 
@@ -246,6 +247,7 @@ export function LeaderboardPage() {
           </div>
         </div>
       </main>
+      <OpenLicenseFooter />
     </div>
   )
 }

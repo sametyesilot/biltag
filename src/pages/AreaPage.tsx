@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
+  Accessibility,
   ArrowLeft,
   Camera,
   ChevronLeft,
@@ -8,6 +9,8 @@ import {
   Coins,
   Eye,
   Flame,
+  GraduationCap,
+  Lightbulb,
   PanelRightClose,
   PanelRightOpen,
   ShieldCheck,
@@ -31,7 +34,9 @@ import {
   useRoom,
 } from '@/multiplayer'
 import { getAreaById, isValidAreaId } from '@/ui/contentLoader'
-import { appActions, useAppStore } from '@/ui/appStore'
+import { appActions, computeAreaBonuses, useAppStore } from '@/ui/appStore'
+import { accessibilityActions } from '@/ui/accessibility'
+import { useI18n } from '@/ui/i18n'
 import { TaskPanel } from '@/ui/TaskPanel'
 import { ShopDrawer } from '@/ui/ShopDrawer'
 import { RoomSocialPanel } from '@/ui/RoomSocialPanel'
@@ -39,6 +44,10 @@ import type { RoomMemberView } from '@/ui/RoomSocialPanel'
 import { CompareModal } from '@/ui/CompareModal'
 import { CoinFlyAnimation } from '@/ui/CoinFlyAnimation'
 import type { CoinBurstEvent } from '@/ui/CoinFlyAnimation'
+import { MentorModal } from '@/ui/MentorModal'
+import { ExamCornerModal } from '@/ui/ExamCornerModal'
+import { SettingsPanel } from '@/ui/SettingsPanel'
+import { SubtitleBar } from '@/ui/SubtitleBar'
 
 const CAMERA_MODES: { id: CameraMode; label: string; icon: typeof Eye }[] = [
   { id: '1P', label: '1P Masa', icon: Eye },
@@ -48,14 +57,21 @@ const CAMERA_MODES: { id: CameraMode; label: string; icon: typeof Eye }[] = [
 
 export function AreaPage() {
   const { areaId: rawAreaId } = useParams()
+  const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const areaId: AreaId = isValidAreaId(rawAreaId) ? rawAreaId : 'room'
   const areaDef = useMemo(() => getAreaById(areaId), [areaId])
+  const { t } = useI18n()
 
   const state = useAppStore()
   const userArea = state.areas[areaId]
   const localRoom = state.rooms[areaId]
   const areaEarned = state.areaEarned[areaId] ?? 0
+  const areaBonuses = useMemo(
+    () => computeAreaBonuses(areaDef, userArea.placed),
+    [areaDef, userArea.placed],
+  )
+  const preferEasy = searchParams.get('easy') === '1'
 
   // Live Firebase / RTDB hooks (gracefully inactive when unauthenticated or unconfigured)
   const { user: authUser } = useAuth()
@@ -68,6 +84,10 @@ export function AreaPage() {
 
   const [taskPanelOpen, setTaskPanelOpen] = useState(true)
   const [shopOpen, setShopOpen] = useState(false)
+  const [mentorOpen, setMentorOpen] = useState(searchParams.get('mentor') === '1')
+  const [examOpen, setExamOpen] = useState(
+    areaId === 'library' && searchParams.get('exam') === '1',
+  )
   const [compareNeighbor, setCompareNeighbor] = useState<RoomPlayer | null>(null)
   const [highlightedItemId, setHighlightedItemId] = useState<string | null>(null)
   const [clicked3DItemId, setClicked3DItemId] = useState<string | null>(null)
@@ -337,14 +357,44 @@ export function AreaPage() {
         </div>
 
         {/* Right: Quick Action Buttons */}
-        <div className="pointer-events-auto flex items-center gap-2">
+        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+          {areaId === 'library' && (
+            <button
+              type="button"
+              onClick={() => setExamOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/45 bg-emerald-500/20 px-3.5 py-2 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/30 cursor-pointer"
+            >
+              <GraduationCap className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span className="hidden sm:inline">{t('area.examCorner')}</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setMentorOpen(true)}
+            className="hud-glass inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-amber-200 hover:bg-white/15 cursor-pointer"
+          >
+            <Lightbulb className="h-3.5 w-3.5 text-amber-300" strokeWidth={1.5} />
+            <span className="hidden sm:inline">{t('area.mentor')}</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setShopOpen(true)}
             className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(79,70,229,0.4)] transition-colors hover:bg-indigo-500 cursor-pointer"
           >
             <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.5} />
-            <span>Mağaza</span>
+            <span>{t('area.shop')}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => accessibilityActions.setPanelOpen(true)}
+            aria-label={t('nav.settings')}
+            title={t('nav.settings')}
+            className="hud-glass flex h-9 w-9 items-center justify-center rounded-full text-indigo-200 hover:bg-white/15 cursor-pointer"
+          >
+            <Accessibility className="h-4 w-4" strokeWidth={1.5} />
           </button>
 
           <Link
@@ -453,6 +503,7 @@ export function AreaPage() {
           <TaskPanel
             areaDef={areaDef}
             clicked3DItemId={clicked3DItemId}
+            preferEasy={preferEasy}
             onHighlightItem={setHighlightedItemId}
             onRewardEarned={handleRewardEarned}
             onOpenShop={() => setShopOpen(true)}
@@ -557,6 +608,23 @@ export function AreaPage() {
 
       {/* COIN FLY REWARD ANIMATION (T-05) */}
       <CoinFlyAnimation burst={coinBurst} />
+
+      {/* MENTOR MODAL (T-14) */}
+      <MentorModal open={mentorOpen} areaDef={areaDef} onClose={() => setMentorOpen(false)} />
+
+      {/* LIBRARY EXAM CORNER (T-14) */}
+      {areaId === 'library' && (
+        <ExamCornerModal
+          open={examOpen}
+          extraSeconds={areaBonuses.extraTime}
+          onClose={() => setExamOpen(false)}
+          onRewardEarned={(coin, areaToken) => handleRewardEarned({ coin, areaToken })}
+        />
+      )}
+
+      {/* ACCESSIBILITY & SUBTITLES (T-11 / T-12) */}
+      <SettingsPanel />
+      <SubtitleBar />
     </div>
   )
 }

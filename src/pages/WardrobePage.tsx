@@ -7,6 +7,7 @@ import { RARITY_META } from '@/styles/tailwind-theme'
 import { getWardrobeItems } from '@/ui/contentLoader'
 import { appActions, computeWardrobeStyleScore, useAppStore } from '@/ui/appStore'
 import { FloatingNav } from '@/ui/FloatingNav'
+import { OpenLicenseFooter } from '@/ui/OpenLicenseFooter'
 
 type SlotFilter = 'all' | WardrobeItem['slot']
 
@@ -204,6 +205,17 @@ export function WardrobePage() {
                           +{item.style} Stil
                         </span>
                       </div>
+                      <div className="flex h-24 w-full items-center justify-center rounded-xl border border-white/10 bg-[#0b101b]/90 p-2">
+                        <img
+                          src={`/models/thumbs/wardrobe/${item.id}.png`}
+                          alt={item.nameTr}
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none'
+                          }}
+                          className="h-20 w-20 object-contain"
+                        />
+                      </div>
                       <div>
                         <h3 className="text-sm font-bold text-white font-[var(--font-heading)] capitalize">
                           {item.nameTr}
@@ -254,6 +266,7 @@ export function WardrobePage() {
           </section>
         </div>
       </main>
+      <OpenLicenseFooter />
     </div>
   )
 }
