@@ -48,7 +48,8 @@ import { accessibilityActions } from '@/ui/accessibility'
 import { useI18n } from '@/ui/i18n'
 import { AreaErrorBoundary } from '@/ui/AreaErrorBoundary'
 import { TaskPanel } from '@/ui/TaskPanel'
-import { ShopDrawer } from '@/ui/ShopDrawer'
+import { ShopDrawer, slotLabel } from '@/ui/ShopDrawer'
+import { TryOnBar } from '@/ui/room/TryOnBar'
 import { PlayerCard } from '@/ui/room/PlayerCard'
 import { RoomChat } from '@/ui/room/RoomChat'
 import { RoomDock } from '@/ui/room/RoomDock'
@@ -131,6 +132,8 @@ export function AreaPage() {
     item: ItemDef
   } | null>(null)
   const [tryOnError, setTryOnError] = useState<string | null>(null)
+  // Where the learner wanted to go while the preview was still unsaved.
+  const [leaveTo, setLeaveTo] = useState<string | null>(null)
 
   const duelActive = Boolean(duelOpponent || activeLiveDuelId)
   const mySeat = liveRoom.seat ?? 0
@@ -139,6 +142,7 @@ export function AreaPage() {
   useEffect(() => {
     setTryOnPreview(null)
     setTryOnError(null)
+    setLeaveTo(null)
     setSelectedSeat(null)
     // Arrive looking at your own character in the room, not at the wall behind the desk.
     setCameraMode('3P')
@@ -248,29 +252,32 @@ export function AreaPage() {
     setStatus: progressSetStatus,
   } = progress
 
-  const handleBuyFromTryOn = useCallback(async () => {
-    if (!tryOnPreview) return
+  const handleBuyFromTryOn = useCallback(async (): Promise<boolean> => {
+    if (!tryOnPreview) return false
+    setTryOnError(null)
     const { item, slotId } = tryOnPreview
+    const owned = userArea.owned.includes(item.id)
     if (useLiveProgress) {
       try {
-        await progressBuyItem(item.id)
+        if (!owned) await progressBuyItem(item.id)
         await progressPlaceItem(slotId, item.id)
       } catch (err) {
         setTryOnError(err instanceof Error ? err.message : 'Satın alınamadı.')
-        return
+        return false
       }
     } else {
-      const res = appActions.buyAreaItem(areaId, item)
+      const res = owned ? { ok: true, error: undefined } : appActions.buyAreaItem(areaId, item)
       if (!res.ok) {
         setTryOnError(res.error ?? 'Satın alınamadı.')
-        return
+        return false
       }
       appActions.placeAreaItem(areaId, slotId, item.id)
     }
     setTryOnPreview(null)
     setTryOnError(null)
     handleItemPlaced(item.id)
-  }, [areaId, handleItemPlaced, progressBuyItem, progressPlaceItem, tryOnPreview, useLiveProgress])
+    return true
+  }, [areaId, handleItemPlaced, progressBuyItem, progressPlaceItem, tryOnPreview, useLiveProgress, userArea.owned])
 
   const handleCompleteTask = useCallback(
     async (scenarioId: string, taskIndex: number, reward: Reward) => {
@@ -548,6 +555,9 @@ export function AreaPage() {
     : null
 
   const menuIcon = 'h-5 w-5 text-white/70'
+  // A preview is lost with the room: ask first.
+  const leaveRoomFor = (path: string) => (tryOnPreview ? setLeaveTo(path) : navigate(path))
+
   const menu: RoomMenuItem[] = [
     ...(kids.kidsMode
       ? []
@@ -565,8 +575,8 @@ export function AreaPage() {
     },
     { label: 'Masandan bak', icon: <Eye className={menuIcon} strokeWidth={1.75} />, onSelect: () => chooseView('1P'), phoneOnly: true },
     { label: 'Odanın tamamı', icon: <Users className={menuIcon} strokeWidth={1.75} />, onSelect: () => chooseView('room'), phoneOnly: true },
-    { label: 'Dolap', icon: <Shirt className={menuIcon} strokeWidth={1.75} />, onSelect: () => navigate('/wardrobe') },
-    { label: 'Sıralama', icon: <Trophy className={menuIcon} strokeWidth={1.75} />, onSelect: () => navigate('/leaderboard') },
+    { label: 'Dolap', icon: <Shirt className={menuIcon} strokeWidth={1.75} />, onSelect: () => leaveRoomFor('/wardrobe') },
+    { label: 'Sıralama', icon: <Trophy className={menuIcon} strokeWidth={1.75} />, onSelect: () => leaveRoomFor('/leaderboard') },
     ...(isLiveConnected && !kids.kidsMode
       ? [{ label: 'Düello davetleri', icon: <BellOff className={menuIcon} strokeWidth={1.75} />, onSelect: () => void handleToggleDnd(), checked: !dndEnabled }]
       : []),
@@ -617,7 +627,7 @@ export function AreaPage() {
         streak={state.user.streak}
         online={isOnline}
         menu={menu}
-        onBack={() => navigate('/map')}
+        onBack={() => leaveRoomFor('/map')}
         onOpenShop={() => setShopOpen(true)}
       />
 
@@ -660,74 +670,31 @@ export function AreaPage() {
 
       {/* T-10: LOCAL TRY-ON PREVIEW BANNER (never written to presence) */}
       {tryOnPreview && (
-        <div
-          className="pointer-events-none fixed inset-x-0 top-16 flex justify-center px-4 sm:top-20"
-          style={{ zIndex: 'var(--z-panel)' }}
-        >
-          <div className="pointer-events-auto hud-glass-strong flex flex-wrap items-center gap-3 rounded-2xl border border-white/20 px-4 py-2.5 text-xs">
-            <img
-              src={`/models/thumbs/${tryOnPreview.item.areaId}/${tryOnPreview.item.id}.png`}
-              alt={tryOnPreview.item.nameTr}
-              className="h-9 w-9 rounded-lg border border-white/10 bg-black/25 object-contain p-1"
-            />
-            <div>
-              <p className="font-semibold text-white">
-                Deneme Önizlemesi: <span className="capitalize">{tryOnPreview.item.nameTr}</span>
-              </p>
-              <p className="text-xs text-white/80">
-                Sadece sende görünür · Slot:{' '}
-                <span className="">{tryOnPreview.slotId}</span>
-              </p>
-              {tryOnError && <p className="text-xs text-rose-300">{tryOnError}</p>}
-            </div>
-
-            {tryOnCompatibleSlots.length > 1 && (
-              <div className="flex items-center gap-1 border-l border-white/10 pl-2">
-                {tryOnCompatibleSlots.map((slot) => (
-                  <button
-                    key={slot.id}
-                    type="button"
-                    onClick={() => setTryOnPreview({ ...tryOnPreview, slotId: slot.id })}
-                    className={`rounded-lg px-2 py-1 text-xs cursor-pointer ${
-                      tryOnPreview.slotId === slot.id
-                        ? 'bg-white text-[#14102a]'
-                        : 'bg-white/8 text-slate-300 hover:bg-white/15'
-                    }`}
-                  >
-                    {slot.id}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => void handleBuyFromTryOn()}
-                className="rounded-full bg-emerald-500 px-3.5 py-1.5 text-xs font-bold text-[#06281e] hover:bg-emerald-400 cursor-pointer"
-              >
-                Satın Al &amp; Yerleştir
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setTryOnPreview(null)
-                  setTryOnError(null)
-                }}
-                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/15 cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>Vazgeç</span>
-              </button>
-            </div>
-          </div>
-        </div>
+        <TryOnBar
+          key={tryOnPreview.item.id}
+          item={tryOnPreview.item}
+          slotId={tryOnPreview.slotId}
+          slots={tryOnCompatibleSlots.map(({ id }) => ({ id, label: slotLabel(id) }))}
+          owned={userArea.owned.includes(tryOnPreview.item.id)}
+          tokenName={areaDef.tokenName}
+          error={tryOnError}
+          leaving={leaveTo !== null}
+          onSlot={(slotId) => setTryOnPreview({ ...tryOnPreview, slotId })}
+          onSave={handleBuyFromTryOn}
+          onDiscard={() => {
+            setTryOnPreview(null)
+            setTryOnError(null)
+          }}
+          onLeave={() => leaveTo && navigate(leaveTo)}
+          onStay={() => setLeaveTo(null)}
+        />
       )}
 
       {/* RIGHT FLOATING TASK PANEL (T-05 + T-31 ErrorBoundary) — hidden while VS Duel is active */}
       {taskPanelOpen && !duelActive && (
         <div
-          className="fixed right-3 top-[4.75rem] w-[min(23rem,calc(100vw-1.5rem))] sm:right-4 sm:top-20"
+          // Küçük ekranda denenen eşyanın önünü kapatmasın; gizlenir ama görev kaldığı yerde durur.
+          className={`fixed right-3 top-[4.75rem] w-[min(23rem,calc(100vw-1.5rem))] sm:right-4 sm:top-20 ${tryOnPreview ? 'max-lg:hidden' : ''}`}
           style={{ zIndex: 'var(--z-panel)' }}
         >
           <AreaErrorBoundary label="Görev Paneli">

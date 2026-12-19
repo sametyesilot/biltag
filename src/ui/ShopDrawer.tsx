@@ -52,7 +52,7 @@ function formatEffectBadge(effect: NonNullable<ItemDef['effect']>): string {
 }
 
 /** `counter-right` → `Counter right`: slot adları İngilizce kalır, teknik yazımı kalkar. */
-function slotLabel(id: string): string {
+export function slotLabel(id: string): string {
   const text = id.replace(/-/g, ' ')
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
