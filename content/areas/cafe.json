@@ -787,6 +787,8 @@
         {
           "type": "fillBlank",
           "sentence": "I'd ___ a small coffee, please.",
+          "sentenceTr": "Küçük bir kahve rica ediyorum, lütfen.",
+          "hint": "“I'd ___” kibarca istemenin kalıbıdır. Aynı sözcük tek başına “beğenmek, sevmek” demek. Benzeri: “Would you ___ some tea?”",
           "answer": [
             "like"
           ],
@@ -932,6 +934,8 @@
         {
           "type": "fillBlank",
           "sentence": "How ___ you? Long time no see!",
+          "sentenceTr": "Nasılsın? Görüşmeyeli uzun zaman oldu!",
+          "hint": "“To be” fiilinin “you” ile kullanılan biçimi. Benzeri: “Where ___ you from?”",
           "answer": [
             "are"
           ],
@@ -1079,6 +1083,8 @@
         {
           "type": "fillBlank",
           "sentence": "My phone is black and it ___ a red case.",
+          "sentenceTr": "Telefonum siyah ve kırmızı bir kılıfı var.",
+          "hint": "“Sahip olmak” fiili; özne “it” olduğu için değişir. Benzeri: “She ___ a new car.”",
           "answer": [
             "has"
           ],
@@ -1223,6 +1229,8 @@
         {
           "type": "fillBlank",
           "sentence": "Could I have my latte ___ sugar, please?",
+          "sentenceTr": "Latte'mi şekersiz alabilir miyim, lütfen?",
+          "hint": "“-siz, -sız” anlamı verir. “with” sözcüğünün zıttı. Benzeri: “Tea ___ milk, please.”",
           "answer": [
             "without"
           ],
@@ -1367,6 +1375,8 @@
         {
           "type": "fillBlank",
           "sentence": "I'm used to ___ under pressure during busy hours.",
+          "sentenceTr": "Yoğun saatlerde baskı altında çalışmaya alışkınım.",
+          "hint": "“be used to” sonrasında fiil -ing alır. İş yerinde yapılan eylemi düşün. Benzeri: “She is ___ late tonight.”",
           "answer": [
             "working"
           ],

@@ -812,6 +812,8 @@
         {
           "type": "fillBlank",
           "sentence": "How ___ are the apples?",
+          "sentenceTr": "Elmalar ne kadar?",
+          "hint": "“How ___” birlikte fiyat sorar. Sayılamayan şeylerde “çok” demek. Benzeri: “How ___ is this bag?”",
           "answer": [
             "much"
           ],
@@ -956,6 +958,8 @@
         {
           "type": "fillBlank",
           "sentence": "I'd like a ___ of bread, please.",
+          "sentenceTr": "Bir somun ekmek istiyorum, lütfen.",
+          "hint": "Ekmeğin birimi: “somun”. Çoğulu düzensizdir ve “-ves” ile biter.",
           "answer": [
             "loaf"
           ],
@@ -1101,6 +1105,8 @@
         {
           "type": "fillBlank",
           "sentence": "Here is the ___. I paid by card.",
+          "sentenceTr": "İşte fiş. Kartla ödedim.",
+          "hint": "Alışverişten sonra kasiyerin verdiği kâğıt. Bir ürünü iade ederken bunu isterler. “p” harfi okunmaz.",
           "answer": [
             "receipt"
           ],
@@ -1245,6 +1251,8 @@
         {
           "type": "fillBlank",
           "sentence": "Excuse me, is this ___ sale?",
+          "sentenceTr": "Affedersiniz, bu indirimde mi?",
+          "hint": "“___ sale” kalıbı “indirimde” demek. “off” sözcüğünün zıttı. Benzeri: “Turn ___ the light.”",
           "answer": [
             "on"
           ],
@@ -1389,6 +1397,8 @@
         {
           "type": "fillBlank",
           "sentence": "The ___ you buy in bulk, the less you pay per item.",
+          "sentenceTr": "Ne kadar toptan alırsan, ürün başına o kadar az ödersin.",
+          "hint": "“The …, the …” kalıbı iki karşılaştırma ister. Cümledeki “less” sözcüğünün zıttını düşün.",
           "answer": [
             "more"
           ],

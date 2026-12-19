@@ -32,7 +32,8 @@ export type TaskDef =
   | { type: 'choice'; question: string; options: string[]; answer: number; explanation: string; reward: Reward }
   | { type: 'objectName'; itemId: string; answer: string[]; reward: Reward }
   | { type: 'listening'; audioText: string; question: string; options: string[]; answer: number; reward: Reward }
-  | { type: 'fillBlank'; sentence: string; answer: string[]; reward: Reward };
+  /** `sentenceTr` and `hint` (Turkish) feed the step-by-step hints; `hint` must not contain the answer. */
+  | { type: 'fillBlank'; sentence: string; sentenceTr?: string; hint?: string; answer: string[]; reward: Reward };
 export interface Reward { coin: number; areaToken: number }
 
 export interface WardrobeItem {        // content/wardrobe.json → items[]

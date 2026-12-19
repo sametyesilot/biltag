@@ -786,6 +786,8 @@
         {
           "type": "fillBlank",
           "sentence": "Go ___ ahead, then turn left.",
+          "sentenceTr": "Dümdüz git, sonra sola dön.",
+          "hint": "Yol tarifinde “dümdüz” demek, sağa ya da sola sapmadan. Benzeri: “Go ___ on for two blocks.”",
           "answer": [
             "straight"
           ],
@@ -928,6 +930,8 @@
         {
           "type": "fillBlank",
           "sentence": "How much is the ___ to the airport?",
+          "sentenceTr": "Havalimanına yol ücreti ne kadar?",
+          "hint": "Otobüs, tren ya da taksi için ödenen para. Benzeri: “The bus ___ is two pounds.”",
           "answer": [
             "fare",
             "ticket"
@@ -1073,6 +1077,8 @@
         {
           "type": "fillBlank",
           "sentence": "I need to be there ___ six o'clock at the latest.",
+          "sentenceTr": "En geç saat altıda orada olmam lazım.",
+          "hint": "“En geç … -e kadar” anlamı verir, son saati bildirir. Benzeri: “Please finish it ___ Friday.”",
           "answer": [
             "by",
             "before"
@@ -1219,6 +1225,8 @@
         {
           "type": "fillBlank",
           "sentence": "Excuse me, do I need to change ___ another bus?",
+          "sentenceTr": "Affedersiniz, başka bir otobüse aktarma yapmam gerekiyor mu?",
+          "hint": "“-e, -a” yönünü anlatır, varılacak yeri gösterir. Benzeri: “I go ___ school by bus.”",
           "answer": [
             "to",
             "onto"
@@ -1366,6 +1374,8 @@
         {
           "type": "fillBlank",
           "sentence": "I must ___ left it on the platform when I was buying my ticket.",
+          "sentenceTr": "Biletimi alırken onu peronda bırakmış olmalıyım.",
+          "hint": "Geçmiş hakkında güçlü tahmin: “must” + ? + fiilin üçüncü hâli. Benzeri: “She must ___ missed the train.”",
           "answer": [
             "have"
           ],

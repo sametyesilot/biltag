@@ -801,6 +801,8 @@
         {
           "type": "fillBlank",
           "sentence": "I want ___ exercise today.",
+          "sentenceTr": "Bugün egzersiz yapmak istiyorum.",
+          "hint": "“want” ile ikinci fiil arasına gelen iki harfli sözcük. Benzeri: “I need ___ sleep.”",
           "answer": [
             "to"
           ],
@@ -944,6 +946,8 @@
         {
           "type": "fillBlank",
           "sentence": "Let's do three ___ of ten push-ups.",
+          "sentenceTr": "Onar şınavdan üç set yapalım.",
+          "hint": "Spor salonunda tekrar grupları. Türkçesi de aynı kökten. “three” olduğu için çoğul yaz.",
           "answer": [
             "sets"
           ],
@@ -1089,6 +1093,8 @@
         {
           "type": "fillBlank",
           "sentence": "The class starts ___ 6 pm on Mondays.",
+          "sentenceTr": "Ders pazartesi günleri akşam 6'da başlıyor.",
+          "hint": "Saat söylerken kullanılan kısa edat. Günlerde “on”, saatlerde bu kullanılır. Benzeri: “Let's meet ___ noon.”",
           "answer": [
             "at"
           ],
@@ -1232,6 +1238,8 @@
         {
           "type": "fillBlank",
           "sentence": "I want to ___ muscle and get stronger.",
+          "sentenceTr": "Kas yapmak ve güçlenmek istiyorum.",
+          "hint": "“İnşa etmek” anlamındaki fiil kas için de kullanılır. Benzeri: “They ___ houses.”",
           "answer": [
             "build",
             "gain"
@@ -1375,6 +1383,8 @@
         {
           "type": "fillBlank",
           "sentence": "I'd rather ___ slowly than risk another injury.",
+          "sentenceTr": "Yeniden sakatlanma riskine girmektense yavaş ilerlemeyi yeğlerim.",
+          "hint": "“would rather” sonrasında fiil yalın gelir. “İlerlemek” demek; aynı sözcük isim olarak “ilerleme” anlamını taşır.",
           "answer": [
             "progress",
             "start",

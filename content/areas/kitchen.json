@@ -757,6 +757,8 @@
         {
           "type": "fillBlank",
           "sentence": "I usually ___ eggs for breakfast.",
+          "sentenceTr": "Kahvaltıda genelde yumurta yerim.",
+          "hint": "Yemekle ilgili çok sık kullanılan bir fiil. “usually” geniş zaman ister. Benzeri: “We ___ dinner at seven.”",
           "answer": [
             "eat",
             "have"
@@ -902,6 +904,8 @@
         {
           "type": "fillBlank",
           "sentence": "First ___ the onions, then fry them.",
+          "sentenceTr": "Önce soğanları doğra, sonra kavur.",
+          "hint": "Bıçakla küçük parçalara ayırmak. Tarifte emir verilir, fiil yalın hâldedir. Benzeri: “___ the carrots into small pieces.”",
           "answer": [
             "chop",
             "slice",
@@ -1049,6 +1053,8 @@
         {
           "type": "fillBlank",
           "sentence": "We don't have ___ eggs, so let's buy some.",
+          "sentenceTr": "Hiç yumurtamız yok, biraz alalım.",
+          "hint": "Olumsuz cümlede “hiç” demek. “some” sözcüğünün olumsuz ve soru cümlelerindeki karşılığı. Benzeri: “Is there ___ milk?”",
           "answer": [
             "any",
             "enough"
@@ -1194,6 +1200,8 @@
         {
           "type": "fillBlank",
           "sentence": "Turn ___ the heat, the sauce is boiling over!",
+          "sentenceTr": "Ocağı kıs, sos taşıyor!",
+          "hint": "“turn” ile birleşince “kısmak” olur. “up” sözcüğünün zıttı. Benzeri: “Sit ___, please.”",
           "answer": [
             "down"
           ],
@@ -1339,6 +1347,8 @@
         {
           "type": "fillBlank",
           "sentence": "The meat would have been more tender if you ___ cooked it more slowly.",
+          "sentenceTr": "Daha yavaş pişirseydin et daha yumuşak olurdu.",
+          "hint": "Üçüncü tip koşul: “if” bölümünde past perfect kullanılır, yani “have” fiilinin geçmiş hâli. Benzeri: “If I ___ known, I would have called.”",
           "answer": [
             "had",
             "'d"

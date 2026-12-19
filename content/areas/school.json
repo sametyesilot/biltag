@@ -793,6 +793,8 @@
         {
           "type": "fillBlank",
           "sentence": "May I ___ a question, please?",
+          "sentenceTr": "Bir soru sorabilir miyim, lütfen?",
+          "hint": "“question” ile birlikte kullanılan fiil: “soru sormak”. Zıttı “answer”. Benzeri: “___ your teacher for help.”",
           "answer": [
             "ask"
           ],
@@ -936,6 +938,8 @@
         {
           "type": "fillBlank",
           "sentence": "When do we have to ___ in the homework?",
+          "sentenceTr": "Ödevi ne zaman teslim etmemiz gerekiyor?",
+          "hint": "“in” ile birleşince “teslim etmek” olur. Aynı sözcük vücudunda beş parmaklı bir yerin de adı.",
           "answer": [
             "hand",
             "turn"
@@ -1082,6 +1086,8 @@
         {
           "type": "fillBlank",
           "sentence": "Let's meet ___ the library after class.",
+          "sentenceTr": "Dersten sonra kütüphanede buluşalım.",
+          "hint": "Buluşma noktası söylenirken kullanılan kısa yer edatı. Benzeri: “I'll wait ___ the bus stop.”",
           "answer": [
             "at",
             "in"
@@ -1225,6 +1231,8 @@
         {
           "type": "fillBlank",
           "sentence": "I'm sorry I handed it in late. I ran ___ of time.",
+          "sentenceTr": "Geç teslim ettiğim için üzgünüm. Zamanım yetmedi.",
+          "hint": "“run ___ of” kalıbı “tükenmek, bitmek” demek. “in” sözcüğünün zıttı. Benzeri: “We ran ___ of milk.”",
           "answer": [
             "out"
           ],
@@ -1369,6 +1377,8 @@
         {
           "type": "fillBlank",
           "sentence": "There is little evidence ___ banning phones improves results.",
+          "sentenceTr": "Telefonları yasaklamanın sonuçları iyileştirdiğine dair pek kanıt yok.",
+          "hint": "“-dığına dair” bağlacı: “evidence” sonrasında tam bir cümle başlatır. Benzeri: “I think ___ you are right.”",
           "answer": [
             "that"
           ],

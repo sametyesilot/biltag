@@ -816,6 +816,8 @@
         {
           "type": "fillBlank",
           "sentence": "Can I ___ a library card, please?",
+          "sentenceTr": "Bir kütüphane kartı alabilir miyim, lütfen?",
+          "hint": "“Almak, edinmek” anlamında üç harfli, çok sık kullanılan bir fiil. Benzeri: “Where can I ___ a ticket?”",
           "answer": [
             "get",
             "have"
@@ -962,6 +964,8 @@
         {
           "type": "fillBlank",
           "sentence": "The book is ___ on March 5th.",
+          "sentenceTr": "Kitabın iade tarihi 5 Mart.",
+          "hint": "“Son günü, vadesi” demek. Ödev ve kitap iadesinde kullanılır. Benzeri: “The homework is ___ tomorrow.”",
           "answer": [
             "due"
           ],
@@ -1107,6 +1111,8 @@
         {
           "type": "fillBlank",
           "sentence": "Can I keep this book for ___ week?",
+          "sentenceTr": "Bu kitabı bir hafta daha tutabilir miyim?",
+          "hint": "“Bir tane daha” demek, tekil isimden önce tek sözcük olarak gelir. Benzeri: “Can I have ___ cup of tea?”",
           "answer": [
             "another",
             "one more"
@@ -1251,6 +1257,8 @@
         {
           "type": "fillBlank",
           "sentence": "Would you mind ___ your voice down?",
+          "sentenceTr": "Sesini alçaltabilir misin?",
+          "hint": "“Would you mind” sonrasında fiil -ing alır. “Tutmak” anlamındaki fiili düşün. Benzeri: “Thanks for ___ my secret.”",
           "answer": [
             "keeping",
             "turning"
@@ -1396,6 +1404,8 @@
         {
           "type": "fillBlank",
           "sentence": "The study was funded by a drinks company, ___ makes me question its results.",
+          "sentenceTr": "Çalışmayı bir içecek şirketi finanse etmiş, bu da sonuçlarını sorgulamama yol açıyor.",
+          "hint": "Virgülden önceki cümlenin tamamına “bu da” diye bağlanır (relative clause). Soru olarak “hangi” demek.",
           "answer": [
             "which"
           ],

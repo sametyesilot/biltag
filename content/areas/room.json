@@ -814,6 +814,8 @@
         {
           "type": "fillBlank",
           "sentence": "I ___ 19 years old.",
+          "sentenceTr": "19 yaşındayım.",
+          "hint": "Yaş söylerken “to be” fiili kullanılır; “I” ile birlikte aldığı biçimi düşün. Benzeri: “I ___ a student.”",
           "answer": [
             "am",
             "'m"
@@ -957,6 +959,8 @@
         {
           "type": "fillBlank",
           "sentence": "Never ___ your account password with anyone online.",
+          "sentenceTr": "Hesap şifreni internette kimseyle paylaşma.",
+          "hint": "“Biriyle paylaşmak” demek. “Never” sonrasında fiil yalın hâlde gelir. Benzeri: “Let's ___ this pizza.”",
           "answer": [
             "share"
           ],
@@ -1100,6 +1104,8 @@
         {
           "type": "fillBlank",
           "sentence": "Can you take ___ the rubbish, please?",
+          "sentenceTr": "Çöpü dışarı çıkarabilir misin, lütfen?",
+          "hint": "“take” ile birleşince “dışarı çıkarmak” olur. “in” sözcüğünün zıttı. Benzeri: “She went ___ for a walk.”",
           "answer": [
             "out"
           ],
@@ -1243,6 +1249,8 @@
         {
           "type": "fillBlank",
           "sentence": "Could you help me set ___ my new monitor?",
+          "sentenceTr": "Yeni monitörümü kurmama yardım eder misin?",
+          "hint": "“set” ile birleşince “kurmak” anlamına gelir. “down” sözcüğünün zıttı. Benzeri: “Stand ___, please.”",
           "answer": [
             "up"
           ],
@@ -1386,6 +1394,8 @@
         {
           "type": "fillBlank",
           "sentence": "If the heating had been repaired earlier, we ___ have had to buy a heater.",
+          "sentenceTr": "Isıtma daha önce tamir edilseydi ısıtıcı almak zorunda kalmazdık.",
+          "hint": "Geçmişte olmamış bir durumun sonucu (third conditional). Cümle olumsuz: “would” sözcüğünün olumsuzu gerekiyor.",
           "answer": [
             "wouldn't",
             "would not"

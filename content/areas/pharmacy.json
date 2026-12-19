@@ -790,6 +790,8 @@
         {
           "type": "fillBlank",
           "sentence": "I ___ a fever.",
+          "sentenceTr": "Ateşim var.",
+          "hint": "Hastalık ve belirtiler “sahip olmak” fiiliyle söylenir. Benzeri: “I ___ a cold.”",
           "answer": [
             "have"
           ],
@@ -932,6 +934,8 @@
         {
           "type": "fillBlank",
           "sentence": "I have a sore ___ and a cough.",
+          "sentenceTr": "Boğazım ağrıyor ve öksürüyorum.",
+          "hint": "Vücudun bir bölümü: boynunun içinde, yutkunurken acır.",
           "answer": [
             "throat"
           ],
@@ -1074,6 +1078,8 @@
         {
           "type": "fillBlank",
           "sentence": "Take this medicine twice ___ day.",
+          "sentenceTr": "Bu ilacı günde iki kez al.",
+          "hint": "“Günde, haftada” derken araya gelen tek harflik sözcük. Benzeri: “Once ___ week.”",
           "answer": [
             "a",
             "per",
@@ -1219,6 +1225,8 @@
         {
           "type": "fillBlank",
           "sentence": "Are there any side ___?",
+          "sentenceTr": "Yan etkisi var mı?",
+          "hint": "“side” ile birlikte “yan etkiler” demek. “Are there any” çoğul ister, sondaki -s harfini unutma.",
           "answer": [
             "effects"
           ],
@@ -1365,6 +1373,8 @@
         {
           "type": "fillBlank",
           "sentence": "Is it safe to stop taking it, or ___ I reduce the dose gradually?",
+          "sentenceTr": "İlacı bırakmam güvenli mi, yoksa dozu yavaş yavaş mı azaltmalıyım?",
+          "hint": "Tavsiye sorarken “-meli miyim?” anlamı verir. Benzeri: “You ___ see a doctor.”",
           "answer": [
             "should",
             "must"

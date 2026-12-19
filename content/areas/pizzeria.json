@@ -816,6 +816,8 @@
         {
           "type": "fillBlank",
           "sentence": "Can I ___ the menu, please?",
+          "sentenceTr": "Menüyü görebilir miyim, lütfen?",
+          "hint": "Gözle yapılan eylem. “Can I” sonrasında yalın hâlde gelir. Benzeri: “I can't ___ without my glasses.”",
           "answer": [
             "see",
             "have"
@@ -961,6 +963,8 @@
         {
           "type": "fillBlank",
           "sentence": "This pizza is really ___!",
+          "sentenceTr": "Bu pizza gerçekten çok iyi!",
+          "hint": "Beğeni anlatan çok basit bir sıfat. “bad” sözcüğünün zıttı. Benzeri: “Have a ___ day!”",
           "answer": [
             "good",
             "delicious",
@@ -1110,6 +1114,8 @@
         {
           "type": "fillBlank",
           "sentence": "A table ___ four people, please.",
+          "sentenceTr": "Dört kişilik bir masa, lütfen.",
+          "hint": "“İçin” demek; kaç kişi olduğunu söylerken kullanılır. Benzeri: “This gift is ___ you.”",
           "answer": [
             "for"
           ],
@@ -1253,6 +1259,8 @@
         {
           "type": "fillBlank",
           "sentence": "Could we ___ the bill, please?",
+          "sentenceTr": "Hesabı alabilir miyiz, lütfen?",
+          "hint": "Restoranda kibarca istemenin kalıbı: “Could we ___ …?” Aynı fiil “sahip olmak” demek. Benzeri: “I ___ two sisters.”",
           "answer": [
             "have",
             "get"
@@ -1399,6 +1407,8 @@
         {
           "type": "fillBlank",
           "sentence": "Could you make sure the dish ___ prepared separately?",
+          "sentenceTr": "Yemeğin ayrı hazırlandığından emin olabilir misiniz?",
+          "hint": "Edilgen yapı: “to be” + fiilin üçüncü hâli. Özne “the dish”, yani tekil. Benzeri: “English ___ spoken here.”",
           "answer": [
             "is",
             "gets"

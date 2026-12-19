@@ -7,7 +7,6 @@ import {
   Crosshair,
   Headphones,
   Info,
-  Lightbulb,
   Shuffle,
   Volume2,
   XCircle,
@@ -19,6 +18,8 @@ import { checkAnswer, normalizeAnswer } from '@/game/tasks'
 import { useHint } from '@/multiplayer/safety'
 import { appActions, useAppStore } from './appStore'
 import { accessibilityActions } from './accessibility'
+import { TaskHints } from './TaskHints'
+import { taskHints } from './hintSteps.ts'
 import { blankSpeech, optionSpeech, questionSpeech } from './taskSpeech'
 import { FreeDialogueBox } from './FreeDialogueBox'
 import { useI18n } from './i18n'
@@ -118,7 +119,6 @@ export function TaskPanel({
 
   // FillBlank / ObjectName state
   const [textInput, setTextInput] = useState('')
-  const [hintVisible, setHintVisible] = useState(false)
 
   const activeScenario: ScenarioDef | undefined =
     mode === 'random' ? randomScenario : scenarios[scenarioIdx]
@@ -126,6 +126,18 @@ export function TaskPanel({
   const activeTask: TaskDef | undefined = activeScenario?.tasks[taskIdx]
   const activeTaskKey = activeScenario ? `${activeScenario.id}_${taskIdx}` : undefined
   const peerHint = useHint(activeTaskKey)
+
+  const hints = useMemo(
+    () =>
+      activeTask
+        ? taskHints(
+            activeTask,
+            [...randomPool.levelWords, ...areaDef.vocabulary],
+            activeTask.type === 'objectName' ? areaDef.items.find((it) => it.id === activeTask.itemId) : undefined,
+          )
+        : [],
+    [activeTask, areaDef, randomPool.levelWords],
+  )
 
   const shuffledChoice = useMemo(() => {
     if (!activeTask || (activeTask.type !== 'choice' && activeTask.type !== 'listening')) {
@@ -249,7 +261,6 @@ export function TaskPanel({
     paidFor.current.clear()
     setLost(null)
     setTextInput('')
-    setHintVisible(false)
     setShowTranscript(false)
     setShowWhyScore(false)
 
@@ -667,18 +678,7 @@ export function TaskPanel({
                       Kontrol Et
                     </button>
                   </form>
-                  <button
-                    type="button"
-                    onClick={() => setHintVisible(true)}
-                    className="inline-flex w-fit items-center gap-1.5 text-xs text-amber-300 hover:text-amber-200 cursor-pointer"
-                  >
-                    <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    <span>
-                      {hintVisible
-                        ? `İpucu: "${activeTask.answer[0][0]}..." (${activeTask.answer[0].length} harf)`
-                        : 'İpucu Göster'}
-                    </span>
-                  </button>
+                  <TaskHints key={activeTaskKey + activeTask.answer[0]} hints={hints} answer={activeTask.answer[0]} />
                 </div>
               )}
 
@@ -739,18 +739,7 @@ export function TaskPanel({
                       Gönder
                     </button>
                   </form>
-                  <button
-                    type="button"
-                    onClick={() => setHintVisible(true)}
-                    className="inline-flex w-fit items-center gap-1.5 text-xs text-amber-300 hover:text-amber-200 cursor-pointer"
-                  >
-                    <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    <span>
-                      {hintVisible
-                        ? `İpucu: "${activeTask.answer[0].slice(0, 2)}..."`
-                        : 'İpucu Göster'}
-                    </span>
-                  </button>
+                  <TaskHints key={activeTaskKey + activeTask.answer[0]} hints={hints} answer={activeTask.answer[0]} />
                 </div>
               )}
 
