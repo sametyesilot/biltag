@@ -1,1 +1,61 @@
-export {}
+import { getApps, initializeApp } from 'firebase/app'
+import { getAI, GoogleAIBackend } from 'firebase/ai'
+import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInAnonymously, signInWithPopup, signOut, type User } from 'firebase/auth'
+import { getFirestore, doc, runTransaction, serverTimestamp } from 'firebase/firestore'
+import { getDatabase } from 'firebase/database'
+import { useEffect, useState } from 'react'
+import type { UserProfile } from '../types/index.ts'
+
+const env = import.meta.env ?? {}
+const config = {
+  apiKey: env.VITE_FIREBASE_API_KEY,
+  appId: env.VITE_FIREBASE_APP_ID,
+  projectId: env.VITE_FIREBASE_PROJECT_ID,
+  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
+  databaseURL: env.VITE_FIREBASE_DATABASE_URL,
+  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET,
+}
+export const firebaseConfigured = Boolean(config.apiKey && config.projectId && config.appId)
+export function services() {
+  const existing = getApps().find(app => app.name === '[DEFAULT]')
+  if (!existing && !firebaseConfigured) throw new Error('Firebase yapılandırması eksik.')
+  const app = existing ?? initializeApp(config)
+  return { app, auth: getAuth(app), db: getFirestore(app), realtime: getDatabase(app) }
+}
+
+// AI Logic stays idle until phase two.
+export const getFirebaseAI = () => getAI(services().app, { backend: new GoogleAIBackend() })
+
+export function initialProfile(name: string | null): Omit<UserProfile, 'lastActiveAt'> {
+  return { displayName: name?.trim().slice(0,80) || 'Misafir', coin: 100, level: null,
+    streak: 0, avatar: { outfitIds: [], hair: 'default' } }
+}
+
+export async function ensureProfile(user: User) {
+  const { db } = services()
+  const target = doc(db, 'users', user.uid)
+  await runTransaction(db, async tx => {
+    const snapshot = await tx.get(target)
+    const lastActiveAt = serverTimestamp()
+    if (snapshot.exists()) tx.update(target, { lastActiveAt })
+    else tx.set(target, { ...initialProfile(user.displayName), lastActiveAt })
+  })
+  return user
+}
+
+export async function loginWithGoogle() {
+  return ensureProfile((await signInWithPopup(services().auth, new GoogleAuthProvider())).user)
+}
+export async function loginAsGuest() {
+  return ensureProfile((await signInAnonymously(services().auth)).user)
+}
+export const logout = () => signOut(services().auth)
+export function useAuth() {
+  const [user, setUser] = useState<User | null | undefined>(undefined)
+  useEffect(() => {
+    if (!firebaseConfigured && !getApps().length) { setUser(null); return }
+    return onAuthStateChanged(services().auth, setUser)
+  }, [])
+  return { user: user ?? null, loading: user === undefined }
+}
