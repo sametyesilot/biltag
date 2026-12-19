@@ -316,6 +316,20 @@ function CoinBurst({ phases }: { phases: PhasesRef }) {
   )
 }
 
+/** Stüdyo zemini: hikâyede odanın altında; mekân halkasında halkanın altına iner. */
+function StudioFloor({ phases }: { phases: PhasesRef }) {
+  const ref = useRef<THREE.Mesh>(null)
+  useFrame(() => {
+    if (ref.current) ref.current.position.y = -0.12 - ringPresence(phases.current.ring) * 1.4
+  })
+  return (
+    <mesh ref={ref} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.12, -1]} receiveShadow>
+      <circleGeometry args={[60, 96]} />
+      <meshStandardMaterial color="#2a2438" roughness={0.95} metalness={0} />
+    </mesh>
+  )
+}
+
 const SEAT_GAP = 5.4 // oda genişliğinden büyük: komşu odalar asla iç içe girmez
 const NEIGHBOUR_SEATS = [-2, -1, 1, 2]
 
@@ -471,6 +485,10 @@ export function LandingScene({ phases, reduced }: { phases: PhasesRef; reduced: 
       aria-hidden
     >
       <PhaseSmoother target={phases} out={smoothed} reduced={reduced} />
+      {/* Stüdyo sahnesi: dioramanın etrafındaki boşluk ufka doğru sisle kararan bir zeminle dolar. */}
+      <fog attach="fog" args={['#0b0a14', 9, 34]} />
+      <StudioFloor phases={smoothed} />
+      <hemisphereLight args={['#c9c3ff', '#1b1626', 0.35]} />
       <ambientLight intensity={0.35} />
       <directionalLight position={[3, 6, 3]} intensity={1.4} castShadow />
       <Suspense fallback={null}>
@@ -480,7 +498,7 @@ export function LandingScene({ phases, reduced }: { phases: PhasesRef; reduced: 
           <Characters phases={smoothed} />
           <CoinBurst phases={smoothed} />
         </StoryRoom>
-        <ContactShadows position={[0, 0.001, -1]} opacity={0.4} scale={40} blur={2.4} far={4} />
+        <ContactShadows position={[0, -0.11, -1]} opacity={0.55} scale={40} blur={2.4} far={4} />
       </Suspense>
       <Suspense fallback={null}>
         <AreaRing phases={smoothed} />

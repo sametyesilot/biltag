@@ -31,6 +31,8 @@ function updateCaptions(p: number) {
     el.style.opacity = String(v)
     el.style.transform = `translateY(${(1 - inT) * 40 - outT * 40}px)`
     el.style.visibility = v < 0.01 ? 'hidden' : 'visible'
+    // Sönmekte olan yazı tıklamaları yutmasın (ör. giriş butonunun üstünü kapatmasın).
+    el.style.pointerEvents = v > 0.6 ? 'auto' : 'none'
   }
   const card = document.getElementById('shop-card')
   if (card) card.dataset.bought = p >= BUY_AT ? 'yes' : 'no'
@@ -367,7 +369,7 @@ export function LandingPage() {
 
 function Caption({ id, className, children }: { id: string; className: string; children: React.ReactNode }) {
   return (
-    <div id={id} className={`absolute left-6 md:left-14 ${className}`} style={{ opacity: id === 'cap-0' ? 1 : 0, willChange: 'opacity, transform' }}>
+    <div id={id} className={`absolute left-6 md:left-14 ${className}`} style={{ opacity: id === 'cap-0' ? 1 : 0, visibility: id === 'cap-0' ? 'visible' : 'hidden', willChange: 'opacity, transform' }}>
       {children}
     </div>
   )
