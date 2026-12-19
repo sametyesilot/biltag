@@ -16,23 +16,26 @@
 - Sadece Duolingo tipi soru (boşluk doldurma vb.) **değil**: gerçek hayat senaryoları (sipariş verme, kitap ödünç alma, sınıfta konuşma...) üzerinden öğrenme.
 - Hırs döngüsü: çöz → puan kazan → eşya/kıyafet al → başkalarıyla kıyasla → daha çok çöz.
 
-## Sanal Alanlar
-Her alanın **kendine özgü soruları/senaryoları** ve **kendine özgü mağaza eşyaları** vardır.
+## Sanal Alanlar — "Bir Günün Rotası"
+Alanlar, **sıradan bir insanın bir günde gittiği en temel yerlerdir.** Amaç: o yerdeki **gerçek diyalogları, kelimeleri ve kalıpları** öğretmek.
+Her alanın **kendine özgü senaryoları/soruları** ve **kendine özgü mağaza eşyaları** vardır. **Tüm alanlar demoda açıktır; "yakında" kilidi yoktur.**
 
-| # | Alan | Gerçek hayat senaryosu (örnek) | Mağaza eşyası (örnek) |
+| # | Alan (günün saati) | Kullanıcı rolü ve öğrenilenler | Mağaza eşyası (örnek) |
 |---|---|---|---|
-| 1 | **Setup / Çalışma Odası** | Kendini tanıtma, günlük rutin, teknoloji kelimeleri | Monitör, klavye, lamba, bitki, sandalye, poster |
-| 2 | **Okul / Sınıf** | Derste soru sorma, ödev konuşma, öğretmenle diyalog | Sıra, tahta, harita, kalemlik, dolap |
-| 3 | **Kütüphane** | Kitap ödünç alma, okuma-anlama, sessiz çalışma diyaloğu | Kitaplık, kitaplar, okuma lambası, koltuk |
-| 4 | **Pizzacı** | Sipariş verme/alma, menü okuma, ödeme, şikâyet | Fırın, tezgâh, tabela, masa-sandalye, malzeme rafı |
-| 5 | **Kafe** | Kahve siparişi, küçük sohbet (small talk) | Kahve makinesi, bar taburesi, vitrin |
-| 6 | **Mutfak (Ev)** | Tarif okuma, ölçü birimleri, yemek fiilleri | Buzdolabı, ocak, tencere seti |
-| 7 | **Market** | Alışveriş listesi, fiyat sorma, miktarlar | Raf, kasa, sepet, ürün dizisi |
-| 8 | **Havalimanı** | Check-in, pasaport kontrolü, anons dinleme | Bavul, bilet bankosu, kalkış ekranı |
-| 9 | **Otel Resepsiyonu** | Rezervasyon, oda şikâyeti, yol tarifi | Resepsiyon masası, anahtar panosu |
-| 10 | **Doktor / Eczane** | Şikâyet anlatma, ilaç talimatı okuma | Muayene masası, ilaç rafı |
+| 1 | **Oda / Setup** (sabah) | Uyanma, günlük rutin, kendini tanıtma, teknoloji kelimeleri | Monitör, klavye, lamba, bitki, sandalye, poster |
+| 2 | **Mutfak** (kahvaltı) | Yemek yapma: malzemeler, ölçüler, mutfak aletleri, tarif okuma, pişirme fiilleri (chop, boil, stir) | Buzdolabı, ocak, tencere seti, baharat rafı |
+| 3 | **Ulaşım / Otobüs Durağı** (yol) | Yol sorma, bilet alma, saat ve güzergâh konuşma | Durak tabelası, bilet makinesi, bank |
+| 4 | **Okul / Sınıf** (gün içi) | Derste soru sorma, ödev konuşma, öğretmen/arkadaş diyalogları | Sıra, tahta, harita, kalemlik, dolap |
+| 5 | **Kütüphane** (çalışma) | Kitap ödünç alma, üyelik, okuma-anlama, sessiz çalışma diyalogları | Kitaplık, kitaplar, okuma lambası, koltuk |
+| 6 | **Kafe** (ara) | Kahve siparişi, small talk, arkadaşla buluşma | Kahve makinesi, bar taburesi, vitrin |
+| 7 | **Pizzacı** (akşam yemeği) | **Müşteri rolü:** menü okuma, sipariş verme, yemek yerken sohbet, şikâyet, hesap ödeme (tezgâh yönetimi yok) | Masa-sandalye, masa örtüsü, tabela, pizza çeşitleri, dekor |
+| 8 | **Market** (alışveriş) | Alışveriş listesi, fiyat/miktar sorma, kasada ödeme | Raf, sepet, kasa, ürün dizisi |
+| 9 | **Spor Salonu / Park** (akşam) | Egzersiz kelimeleri, vücut bölümleri, eğitmenle diyalog | Koşu bandı, dambıl, mat |
+| 10 | **Eczane / Doktor** (gerektiğinde) | Şikâyet anlatma, randevu, ilaç talimatı okuma | Muayene masası, ilaç rafı |
 
-**1 günlük demo kapsamı (MVP):** `[KARAR BEKLİYOR]` Öneri → **Setup, Pizzacı, Kütüphane** (3 alan). Diğerleri vitrinde "yakında" kilitli kart olarak görünür.
+**Ayrım kuralı:** Yemek **sipariş etme/yeme/sohbet** → Pizzacı/Kafe. Yemek **yapma** (malzeme, alet, tarif) → Mutfak.
+
+**Uygulama notu (1 gün için kritik):** Alanlar tek tek kodlanmaz. **Tek bir genel alan motoru** yazılır; her alan bir veri dosyasıyla tanımlanır (3D sahne, eşyalar, senaryolar, kelimeler). Yeni alan = yeni veri dosyası + modeller.
 
 ## Görev (Soru) Türleri
 Alan senaryosuna bağlı, karışık türler:
@@ -67,24 +70,32 @@ Alan senaryosuna bağlı, karışık türler:
 - Odada **5 alan yan yana** dizilir (ör. 5 setup yan yana). Kamera sabittir; oyuncu **sağa/sola geçerek** komşularının alanlarına bakar.
 - **Serbest gezme yok:** Karakter ayağa kalkıp dolaşmaz; kendi alanında sabit poz/animasyondadır (oturur, çalışır, el sallar). Stabil, kontrollü bir 3D sahne.
 - Anlık görünenler: avatar + kıyafet, alandaki eşyalar, Güç Skoru, şu anda görev çözüyor mu, yeni eşya aldığında kısa efekt.
-- `[KARAR BEKLİYOR]` Oyuncular arası etkileşim: emoji/tepki, beğeni, sohbet yok/var?
+- **Etkileşim:** Oda içi **sohbet** (yazılı) + **emoji/tepki** + **beğeni**.
+- **Kıyasla:** Bir komşunun alanına bakarken "Kıyasla" ile kendi alanınla yan yana karşılaştırma (Güç Skoru, eşya sayısı/nadirliği, kıyafet).
+- Sohbet basit bir küfür/spam filtresinden geçer (Gemini ile moderasyon).
 
 ## Liderlik Tablosu
 - **Alan bazlı** (ör. "Pizzacı'da en iyi kim") + **genel** sıralama.
-- Ölçüt: Alan Güç Skoru + o alanda kazanılan puan. `[KARAR BEKLİYOR]` Haftalık sıfırlanan lig olsun mu?
+- Ölçüt: Alan Güç Skoru + o alanda kazanılan puan. **Sadece toplam sıralama** (haftalık lig yok).
 - **Anlık güncellenir**, tüm kullanıcılar görür. Oda içinde de 5 kişilik mini sıralama.
 
-## Teknoloji Yığını
-`[KARAR BEKLİYOR]` Ana ajan önerisi aşağıda; onaylanınca kesinleşecek.
-- Frontend: React + Vite (veya Next.js) + TypeScript, Tailwind, shadcn/React Bits, motion/gsap/anime.js
-- 3D: **React Three Fiber + drei**; modeller `.glb` (Blender CLI + hazır modeller)
-- Gerçek zamanlı: oda/presence için tek bir çözüm (Firebase Realtime DB **veya** Colyseus/Socket.io sunucusu)
-- Kimlik + veri: Firebase Auth + Firestore (veya Supabase)
-- Yapay zekâ: Soru üretme, diyalog ve puanlama için LLM API
+## Teknoloji Yığını (KESİN)
+- Frontend: **React + Vite + TypeScript**, Tailwind, shadcn/React Bits, motion/gsap/anime.js
+- 3D: **React Three Fiber + drei**; gerçekçi modeller `.glb` (Blender CLI + hazır modeller)
+- Backend: **Firebase** — Auth (giriş), Firestore (kullanıcı, envanter, liderlik tablosu), Realtime Database (oda, oyuncu görünürlüğü, sohbet, emoji)
+- Yapay zekâ: **Gemini API** (Firebase AI Logic üzerinden)
+
+### Gemini Ne İçin Kullanılır
+1. **Diyalog karakterleri:** Garson, kütüphaneci, öğretmen, eczacı... Kullanıcı serbestçe konuşur, karakter senaryoya uygun cevap verir.
+2. **Serbest cevap puanlama:** Kullanıcının yazdığı/söylediği cümleyi doğruluk ve doğallık açısından puanlar, düzeltme ve açıklama verir.
+3. **Kişiselleştirme:** Seviye testi sonucuna ve hatalara göre sıradaki görevi seçer/üretir (Alt Tema 2).
+4. **İçerik üretimi:** Alanların senaryo, kelime ve kalıp havuzunu hızlıca üretmek (geliştirme sırasında).
+5. **Sohbet moderasyonu:** Oda sohbetinde uygunsuz içeriği engeller.
+6. Hackathon "yapay zekâ ile eğitim" temalı; yapay zekâ ürünün merkezinde olmalı.
 
 ## Akışlar (taslak)
 1. Kayıt/Giriş → seviye testi → avatar oluştur
-2. Alan seç (harita/vitrin) → 5 kişilik odaya katıl
+2. Alan seç (günün rotası haritası) → 5 kişilik odaya katıl
 3. Kendi alanında görev çöz → Coin + alan puanı kazan
 4. Mağaza → eşya al → alana yerleştir → Güç Skoru artar (herkes anlık görür)
 5. Sağa/sola geç → komşuların alanlarını ve kıyafetlerini gör
@@ -94,3 +105,4 @@ Alan senaryosuna bağlı, karışık türler:
 ## Değişiklik Geçmişi
 - 2026-12-19: Doküman oluşturuldu.
 - 2026-12-19: Konsept netleşti: İngilizce, sanal gerçek hayat alanları, ekonomi, 5 kişilik online oda, dolap, liderlik tablosu. 2. video fikri iptal edildi.
+- 2026-12-19: Alanlar "bir günün rotası" olarak yeniden düzenlendi, hepsi açık. Pizzacı = müşteri rolü, yemek yapma = Mutfak. Sohbet + emoji + kıyasla eklendi. Teknoloji kesinleşti (React/Vite/R3F + Firebase + Gemini). Liderlik: toplam sıralama.
