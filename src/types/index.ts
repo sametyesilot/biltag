@@ -84,7 +84,8 @@ export interface RoomPlayer {
   avatar: Avatar
   power: number
   placed: Record<string, string>
-  status: 'idle' | 'solving'
+  status: 'idle' | 'solving' | 'duel'
+  dnd?: boolean
   online: boolean
 }
 
@@ -105,3 +106,5 @@ export interface TaskResult {
   correct: boolean
   word?: string
 }
+
+export type * from './duel'
