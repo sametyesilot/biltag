@@ -17,7 +17,10 @@ export default defineConfig({
           includeDependenciesRecursively: false,
           groups: [
             { name: 'three', test: /node_modules[\\/]three[\\/]/ },
-            { name: 'r3f', test: /node_modules[\\/]@react-three[\\/]/ },
+            {
+              name: 'r3f',
+              test: /node_modules[\\/](?:@react-three|three-stdlib|suspend-react|troika-|maath|camera-controls)[\\/]/,
+            },
           ],
         },
       },

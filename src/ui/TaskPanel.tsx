@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import {
   CheckCircle2,
@@ -126,16 +126,19 @@ export function TaskPanel({
     setScenarioFinished(false)
   }, [areaDef.id, preferEasy, scenarios])
 
+  const onStatusChangeRef = useRef(onStatusChange)
+  onStatusChangeRef.current = onStatusChange
+
   // Sync player solving status & 3D object highlight
   useEffect(() => {
     const nextStatus = scenarioFinished ? 'idle' : 'solving'
     appActions.setPlayerStatus(areaDef.id, nextStatus)
-    onStatusChange?.(nextStatus, scenarioFinished ? undefined : activeTaskKey)
+    onStatusChangeRef.current?.(nextStatus, scenarioFinished ? undefined : activeTaskKey)
     return () => {
       appActions.setPlayerStatus(areaDef.id, 'idle')
-      onStatusChange?.('idle')
+      onStatusChangeRef.current?.('idle')
     }
-  }, [areaDef.id, scenarioFinished, activeTaskKey, onStatusChange])
+  }, [areaDef.id, scenarioFinished, activeTaskKey])
 
   useEffect(() => {
     setTaskCompleted(false)

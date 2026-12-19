@@ -444,6 +444,8 @@ export const appActions = {
   setPlayerStatus(areaId: AreaId, status: 'idle' | 'solving') {
     const room = state.rooms[areaId]
     if (!room) return
+    const self = room.players.find((p) => p.seat === 0)
+    if (!self || self.status === status) return
     state = {
       ...state,
       rooms: {

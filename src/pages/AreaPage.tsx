@@ -261,13 +261,14 @@ export function AreaPage() {
     [progress, useLiveProgress],
   )
 
+  const setProgressStatus = progress.setStatus
   const handleTaskStatusChange = useCallback(
     (status: 'idle' | 'solving', taskId?: string) => {
       if (useLiveProgress) {
-        void progress.setStatus(status, taskId).catch(() => {})
+        void setProgressStatus(status, taskId).catch(() => {})
       }
     },
-    [progress, useLiveProgress],
+    [setProgressStatus, useLiveProgress],
   )
 
   const handleShopBuy = useCallback(

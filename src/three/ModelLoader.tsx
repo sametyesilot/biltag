@@ -8,7 +8,15 @@ import { getRarityAccentColor, isValidGlbResponse } from './areaSceneUtils.ts'
 import { collectAreaModelUrls } from './performanceUtils.ts'
 
 const DRACO_DECODER_PATH = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/'
-useGLTF.setDecoderPath(DRACO_DECODER_PATH)
+let decoderPathConfigured = false
+
+function ensureDracoDecoderPath(): void {
+  if (decoderPathConfigured) return
+  if (typeof useGLTF?.setDecoderPath === 'function') {
+    useGLTF.setDecoderPath(DRACO_DECODER_PATH)
+    decoderPathConfigured = true
+  }
+}
 
 const availabilityCache = new Map<string, Promise<boolean>>()
 const preloadedUrls = new Set<string>()
@@ -33,6 +41,7 @@ export async function preloadVerifiedModel(url?: string): Promise<void> {
   const available = await checkModelAvailable(url)
   if (!available) return
   preloadedUrls.add(url)
+  ensureDracoDecoderPath()
   useGLTF.preload(url, true, true)
 }
 
@@ -108,6 +117,7 @@ function LoadedGltfMesh({
   dimmed?: boolean
   hiddenNodes?: string[]
 }) {
+  ensureDracoDecoderPath()
   const gltf = useGLTF(url, true, true)
   const hiddenKey = hiddenNodes.join('|')
   const { cloned, clonedMaterials } = useMemo(() => {

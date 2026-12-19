@@ -13,7 +13,8 @@ import {
   SlidersHorizontal,
   Sparkles,
 } from 'lucide-react'
-import { useKidsMode, useLiteMode } from '@/three'
+import { useKidsMode } from '@/three/kidsMode'
+import { useLiteMode } from '@/three/lite/useLiteMode'
 import { FloatingNav } from '@/ui/FloatingNav'
 import { OpenLicenseFooter, downloadOpenContentBundle } from '@/ui/OpenLicenseFooter'
 import { accessibilityActions } from '@/ui/accessibility'
