@@ -35,3 +35,17 @@
   - Önce demo vitrin alanları: room, pizzeria, library; sonra diğerleri.
   > Model: Claude Opus 5.5 — oturum bu modelde sürüyor; aynı bağlam korunuyor, model değişimi 180 modellik işi baştan anlatmayı gerektirirdi.
   - Durum: 10 alanın tüm eşya modelleri tamam; thumbnail'lar da hazır (T-07).
+- [ ] **T-09: Gerçekçilik yükseltmesi (YÜKSEK ÖNCELİK — Samet: modeller fazla basit ve gerçekçi değil).**
+  > Model: Opus önerilir (görsel değerlendirme + karmaşık bpy). Rutin toplu işlerde Sonnet'e geç.
+  **Kendi kendini kontrol döngüsü (zorunlu):** Her alan/eşya için
+  1. `blender/render_check.py` yaz: alanı 1P ve 3P açısından, oyundakiyle aynı ışıkla (HDRI + yumuşak gölge) **Eevee ile 1024px PNG** render etsin → `blender/renders/<areaId>_{1p,3p}.png`, eşyalar için `blender/renders/items/<areaId>/<id>.png`.
+  2. Render'ı **Read ile kendin aç ve bak**. Şu kontrol listesine göre 1–10 puan ver ve `blender/renders/REVIEW.md`'ye yaz: gerçek ölçü/oran · keskin kenar yok (bevel var) · PBR doku (düz renk değil) · yüzey kusurları (roughness varyasyonu, hafif aşınma) · ışık/gölge oturuyor mu · sahne dolu ve "yaşanmış" mı · eşyalar slotlara oturuyor mu.
+  3. **7'nin altındaysa düzelt ve tekrar render et.** Önce vitrin: room, pizzeria, library; sonra diğerleri.
+  **Gerçekçilik teknikleri:**
+  - **Hazır CC0 varlık öncelikli:** Poly Haven (model + 2K PBR doku + HDRI), ambientCG (PBR doku). Basit primitive'lerden üretmek yerine bunları script ile indirip içe aktar, ölçekle, sadeleştir. Kaynak/lisansı `public/models/CREDITS.md`'ye yaz.
+  - Kendi ürettiğin modellerde: Bevel modifier (0.5–2 mm), weighted normals, gerçek PBR doku seti (albedo/normal/roughness/AO), ahşap/kumaş/metal/plastik için ayrı doku; tek düz renk materyal YASAK.
+  - Ambient occlusion ve ışık **bake** et (alan base'lerinde lightmap) → web'de ucuz ama gerçekçi.
+  - Alan kabuğuna detay: süpürgelik, pencere çerçevesi, priz, kablo, duvar dokusu, zemin (parke/karo).
+  - Bütçe: alan ≤ 80k üçgen, eşya ≤ 8k, doku 1K (vitrin eşyaları 2K), KTX2/WebP doku + Draco. Bütçeyi aşma; sametanti performans testine bağlı.
+  - Dosya yolları ve slot isimleri DEĞİŞMEZ (oyun bunlara bağlı); sadece içeriği iyileştir.
+  - Bitince ILERLEME'ye önce/sonra render yolları + REVIEW puanlarını yaz; sametanti'ye İstekler'den "ışık/tone mapping ayarı gerekiyorsa" notu bırak.
