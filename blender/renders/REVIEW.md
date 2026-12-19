@@ -23,3 +23,22 @@ Düzeltilenler: siyah çıkan meyve/kek/kruvasan (UV katmanı), ters ve opak çe
 T-11: coffee-mug, plain-plate ve frozen-peas yeniden modellendi.
 
 Uygulama içi kontrol: 10 alan ve mentor `AreaScene` içinde 3P açıldı, model yükleme hatası yok.
+
+# T-32 yerleşim değerlendirmesi (yunusclaude, 2026-12-19)
+
+Her eşya, kabul eden her slotta 3P ve 1P render'landı: 368 yerleşim, `placement/`. Puan alanın yerleşim geneli içindir (kendi değerlendirmem); 7 altı kalan yok.
+
+| Alan | Yerleşim | Puan | Not |
+|---|---|---|---|
+| room | 34 | 8 | duvar ve tavan slotları sabit 1P bakışının dışında |
+| kitchen | 34 | 8 | `wall-hooks` eşyaları rafın üstüne oturuyor |
+| transit | 26 | 7.5 | ilk tur 6: direk "42" ve "BUS" yazısının önündeydi, cam eşyaları solduruyordu; düzeltildi |
+| school | 31 | 8 | yakın 3P'de tahtanın üstünü tavan kirişi kapatıyor |
+| library | 32 | 8 | vitray raf ile pencere arasına tam sığıyor |
+| cafe | 39 | 7.5 | `window-sill` üstünde büyük saksı denizlikten biraz taşıyor |
+| pizzeria | 36 | 8 | |
+| market | 46 | 7.5 | fırın rafı ve meyve standı raf derinliğini dolduruyor |
+| gym | 55 | 8 | yan duvar eşyaları yalnız 3P'de görünür |
+| pharmacy | 35 | 7.5 | gece HDRI'si koyu |
+
+Uygulamada: yerel modda 10 alanda 223 eşyanın tamamı mağazadan alınıp yerleştirildi, eksik model ya da küçük resim yok (404 yalnız favicon).

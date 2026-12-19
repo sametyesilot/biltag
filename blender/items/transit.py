@@ -9,8 +9,8 @@ BLUE = lambda: M("#1f5fa8", .4, coat=.3)
 WHT = lambda: M("#f6f6f2", .5)
 
 
-def pole(h, r=.022):
-    cyl(r, h, (0, 0, 0), DKS(), seg=16); cyl(.09, .03, (0, 0, 0), DKS(), seg=24, bevel=.01)
+def pole(h, r=.022, y=0):
+    cyl(r, h, (0, y, 0), DKS(), seg=16); cyl(.09, .03, (0, 0, 0), DKS(), seg=24, bevel=.01)
 
 
 def wheel(x, y, z, r, w=.06, hub="#c9ccd2"):
@@ -26,14 +26,14 @@ def bus_icon(x, z, k, y, m, hole):
 
 
 def stop_sign():
-    pole(2.2); box((.42, .03, .52), (0, 0, 1.94), BLUE(), bevel=.012); text("BUS", .13, (0, -.0165, 2.08), WHT(), depth=.004, res=1); bus_icon(0, 1.88, 1.4, -.017, WHT(), BLUE())
+    pole(2.2, y=.035); box((.42, .03, .52), (0, 0, 1.94), BLUE(), bevel=.012); text("BUS", .13, (0, -.0165, 2.08), WHT(), depth=.004, res=1); bus_icon(0, 1.88, 1.4, -.017, WHT(), BLUE())
     box((.26, .02, .34), (0, -.02, 1.3), WHT(), bevel=.005); box((.22, .002, .05), (0, -.031, 1.43), BLUE(), bevel=0)
     for i in range(7):
         box((.2, .001, .008), (0, -.0305, 1.37 - i * .03), M("#9aa4ae", .7), bevel=0)
 
 
 def route_sign():
-    pole(1.9); box((.34, .028, .34), (0, 0, 1.72), M("#f2b42c", .4, coat=.3), bevel=.1 * .12); text("42", .2, (0, -.0155, 1.72), M("#1d2126", .6), depth=.004, res=1); box((.34, .024, .1), (0, 0, 1.48), BLUE(), bevel=.006); text("CENTER", .06, (0, -.0135, 1.48), WHT(), depth=.003, res=1)
+    pole(1.9, y=.034); box((.34, .028, .34), (0, 0, 1.72), M("#f2b42c", .4, coat=.3), bevel=.1 * .12); text("42", .2, (0, -.0155, 1.72), M("#1d2126", .6), depth=.004, res=1); box((.34, .024, .1), (0, 0, 1.48), BLUE(), bevel=.006); text("CENTER", .06, (0, -.0135, 1.48), WHT(), depth=.003, res=1)
 
 
 def digital_timetable():

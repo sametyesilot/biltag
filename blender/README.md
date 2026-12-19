@@ -31,4 +31,15 @@ blender -b --python blender/preview.py -- <areaId> <cikti.png> [--empty]
 - Bütçe: alan ≤ 80k, eşya ≤ 8k üçgen
 - Yerleşim denetimi: `blender -b --factory-startup --python blender/place_check.py -- [areaId ...]` (her eşya × kabul eden her slot; taşma, havada kalma, gömülme, çakışma). Ölçek/kaydırma düzeltmeleri `scans.py` → `ADJ`
 - Slotları içeriğe işle: `python3 blender/sync_slots.py` (`--check` yalnız karşılaştırır)
+- Yerleşim render'ları: `blender -b --factory-startup --python blender/placement_check.py -- <areaId ...>` → `blender/renders/placement/<alan>_<n>.jpg` (solda 3P, sağda 1P; numaralar `<alan>.txt`)
+- **Üretimden sonra son adım, küçültme:** `python3 blender/optimize.py` (GLB dokuları; işlenmişi atlar) ve `npm i --no-save sharp && node blender/optimize_png.mjs` (küçük resimler)
 - Denetim: `python3 blender/verify.py`
+
+## Kapılar (`public/models/door/<areaId>.glb`, kaynak `blender/door/door.py`)
+- Orijin eşikte, kapı boşluğunun ortasında, y = 0. Node'lar: `frame` (sabit), `leaf` (orijini menteşede, x = -0.4).
+- Klipler (30 fps): `open` 0,6 sn, `close` 0,6 sn, `knock` 0,8 sn. Açık açı `rotation.y = -0.46π`, `doorUtils.computeDoorSwingAngle` ile aynı.
+- `pharmacy` otomatik sürgülü kapıdır: `leaf` ve `leaf_r` iki yana kayar, dönmez. Bu yüzden açıyı elle vermek yerine klipleri oynat.
+
+## Düello nesneleri (`public/models/props/`, kaynak `blender/props/props.py`)
+- `trophy.glb`: `trophy-bronze`, `trophy-silver`, `trophy-gold` aynı yerde durur, yalnız birini göster. Taban y = 0, boy 0,34 m.
+- `vs-marker.glb`: `ring` ve `vs` node'ları ayrı döndürülebilir. Rozetler: `badge-5.png`, `badge-25.png`, `badge-100.png` (256 px).

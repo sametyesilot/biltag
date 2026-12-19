@@ -5,7 +5,7 @@ from lib import *
 reset()
 pave = mat("paving", rough=.85, tex=tex_grid("#b9b4a8", "#aaa598", "#8b877c", 4), scale=1.6, bump=2); road = mat("asphalt", rough=.95, tex=tex_plaster("#3c3f45", 5, .25), scale=1.2)
 brick = mat("brick", rough=.9, tex=tex_brick("#7d4636", "#a5654c", "#c4b5a2"), scale=.9, bump=3); kerb = mat("kerb", "#d5d1c6", .8); line = mat("road_line", "#f0ead2", .8)
-steel = mat("steel", "#5a636d", .4, .8); wood = mat("slats", rough=.6, tex=tex_wood("#8a5a32", "#c08e5a", 71), scale=.6); glass = mat("shelter_glass", "#cfe6ea", .05, alpha=.18); green = mat("trim", "#2f6f66", .45)
+steel = mat("steel", "#5a636d", .4, .8); wood = mat("slats", rough=.6, tex=tex_wood("#8a5a32", "#c08e5a", 71), scale=.6); glass = mat("shelter_glass", "#cfe6ea", .05, alpha=.07); green = mat("trim", "#2f6f66", .45)
 city = mat("city", tex=tex_sky("#6fb4ea", "#ffe9c8", "#93a3b4", 31, 1024), emit=.95, rough=1)
 box((4, 2.72, .1), (0, -.64, -.05), pave, bevel=0); box((4, 1.28, .1), (0, 1.36, -.13), road, bevel=0); box((4, .1, .12), (0, .72, -.055), kerb, bevel=.01)
 for i in range(4):
