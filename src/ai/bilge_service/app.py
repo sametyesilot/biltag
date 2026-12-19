@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import os
+import time
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
 import torch
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sentence_transformers import SentenceTransformer
@@ -34,13 +36,20 @@ def select_device() -> str:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     global model
-    if not MODEL_PATH.is_dir():
+    model_dir = MODEL_PATH
+    # Sunucuda (Hugging Face Space) ağırlıklar özel bir model deposundan indirilir.
+    repo = os.getenv("BILGE_MODEL_REPO")
+    if repo and not model_dir.is_dir():
+        from huggingface_hub import snapshot_download
+
+        model_dir = Path(snapshot_download(repo, token=os.getenv("HF_TOKEN")))
+    if not model_dir.is_dir():
         raise RuntimeError(
             f"Model klasörü bulunamadı: {MODEL_PATH}. "
             "Önce Bilge-embedding-1B arşivini models/ altına çıkar."
         )
     model = SentenceTransformer(
-        str(MODEL_PATH),
+        str(model_dir),
         trust_remote_code=True,
         device=select_device(),
         model_kwargs={"dtype": torch.float32},
@@ -61,8 +70,38 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Content-Type", "Authorization"],
 )
+
+# Canlıda yalnızca Firebase ile giriş yapmış oyuncular çağırabilir (BILGE_FIREBASE_PROJECT ayarlıysa).
+FIREBASE_PROJECT = os.getenv("BILGE_FIREBASE_PROJECT")
+RATE_LIMIT = int(os.getenv("BILGE_RATE_PER_MINUTE", "30"))
+_calls: dict[str, deque[float]] = defaultdict(deque)
+
+
+def require_player(authorization: Annotated[str | None, Header()] = None) -> str:
+    if not FIREBASE_PROJECT:
+        return "local"
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Giriş gerekli.")
+    from google.auth.transport import requests as google_requests
+    from google.oauth2 import id_token
+
+    try:
+        claims = id_token.verify_firebase_token(
+            authorization[7:], google_requests.Request(), audience=FIREBASE_PROJECT
+        )
+    except Exception as error:  # geçersiz ya da süresi dolmuş anahtar
+        raise HTTPException(status_code=401, detail="Geçersiz giriş.") from error
+    uid = str(claims.get("user_id") or claims.get("sub"))
+    now = time.monotonic()
+    window = _calls[uid]
+    while window and now - window[0] > 60:
+        window.popleft()
+    if len(window) >= RATE_LIMIT:
+        raise HTTPException(status_code=429, detail="Çok fazla istek, biraz bekle.")
+    window.append(now)
+    return uid
 
 
 class AnswerMatchRequest(BaseModel):
@@ -113,7 +152,7 @@ def health():
 
 
 @app.post("/v1/answer-match")
-def answer_match(request: AnswerMatchRequest):
+def answer_match(request: AnswerMatchRequest, _uid: str = Depends(require_player)):
     if not request.answer.strip() or any(not item.strip() for item in request.expectedAnswers):
         raise HTTPException(status_code=422, detail="Cevap ve beklenen örnekler boş olamaz.")
     query = encode([request.answer.strip()], prompt_name="sts")[0]
@@ -128,7 +167,7 @@ def answer_match(request: AnswerMatchRequest):
 
 
 @app.post("/v1/hints")
-def retrieve_hint(request: HintRequest):
+def retrieve_hint(request: HintRequest, _uid: str = Depends(require_player)):
     if not request.question.strip() or any(not hint.strip() for hint in request.hints):
         raise HTTPException(status_code=422, detail="Soru ve ipuçları boş olamaz.")
     query = encode([request.question.strip()], prompt_name="query")[0]

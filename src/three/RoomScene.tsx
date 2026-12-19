@@ -14,6 +14,7 @@ import { CameraRig } from './CameraRig.tsx'
 import { DuelStageOverlay, useDuelStage } from './duel/DuelStageOverlay.tsx'
 import { DuelWalker } from './duel/DuelWalker.tsx'
 import { SideDoor } from './door/SideDoor.tsx'
+import { CarPickup } from './car/CarPickup.tsx'
 import {
   resolveAvatarDuelOutcomeStatus,
   shouldRenderDuelInScene,
@@ -188,6 +189,7 @@ export function RoomScene({
         }}
       >
         <color attach="background" args={['#0b1120']} />
+        {areaId === 'car' && <fog attach="fog" args={['#0b1120', 16, 50]} />}
         <ambientLight intensity={0.35} />
         <directionalLight
           position={[8, 10, 8]}
@@ -265,7 +267,7 @@ export function RoomScene({
                 )}
                 {renderSeatOverlay?.(seatIndex, player)}
                 {/* Sol duvar soldaki komşuyla ortak: ilk oda hariç her odada komşuya açılan kapı */}
-                {seatIndex > 0 && !detail.lowDetail && (() => {
+                {seatIndex > 0 && !detail.lowDetail && areaId !== 'car' && (() => {
                   // Bu kapı (seatIndex-1) ile seatIndex arasında. Kendi odanın kapısıysa karşı taraftaki komşuyu çalarsın.
                   const target = activeSeat === seatIndex ? seatIndex - 1 : activeSeat === seatIndex - 1 ? seatIndex : null
                   const neighbour = target === null ? null : seatViews.find((v) => v.seatIndex === target)?.player
@@ -281,7 +283,16 @@ export function RoomScene({
           })}
 
           {showDuel && <DuelStageOverlay duel={duel} />}
-          {guestWalking && (
+          {guestWalking && areaId === 'car' && (
+            <CarPickup
+              key={`car-${duel.hostSeat}-${duel.opponentSeat}`}
+              hostSeat={duel.hostSeat}
+              fromSeat={duel.opponentSeat!}
+              avatar={seatViews.find((v) => v.seatIndex === duel.opponentSeat)?.player?.avatar ?? duel.guestAvatar}
+              seat={markers.seat as [number, number, number]}
+            />
+          )}
+          {guestWalking && areaId !== 'car' && (
             <DuelWalker
               key={`${duel.hostSeat}-${duel.opponentSeat}`}
               fromSeat={duel.opponentSeat!}

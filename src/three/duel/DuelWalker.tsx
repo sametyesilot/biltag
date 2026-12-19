@@ -48,11 +48,12 @@ function pathPoint(path: THREE.Vector3[], w: number, out: THREE.Vector3) {
 }
 
 /** Avatar modeli oturur pozda; yürürken bacak/kolları dünya uzayında aşağı çevirip adım salınımı ekler. */
-export function DuelWalker({ fromSeat, toSeat, avatar, seat }: { fromSeat: number; toSeat: number; avatar?: Avatar; seat: [number, number, number] }) {
+export function DuelWalker({ fromSeat, toSeat, avatar, seat, customPath, onArrive }: { fromSeat: number; toSeat: number; avatar?: Avatar; seat: [number, number, number]; customPath?: THREE.Vector3[]; onArrive?: () => void }) {
   const gltf = useGLTF(AVATAR_URL)
   const root = useRef<THREE.Group>(null)
   const scene = useMemo(() => cloneSkeleton(gltf.scene), [gltf.scene])
-  const path = useMemo(() => buildDuelPath(fromSeat, toSeat, seat), [fromSeat, toSeat, seat])
+  const path = useMemo(() => customPath ?? buildDuelPath(fromSeat, toSeat, seat), [customPath, fromSeat, toSeat, seat])
+  const arrived = useRef(false)
   const length = useMemo(() => path.slice(1).reduce((s, p, i) => s + p.distanceTo(path[i]), 0), [path])
   const start = useRef<number | null>(null)
   const bones = useMemo(() => {
@@ -79,6 +80,7 @@ export function DuelWalker({ fromSeat, toSeat, avatar, seat }: { fromSeat: numbe
     const w = Math.min(1, Math.max(0, (t - rise) / (length / WALK_SPEED)))
     const yaw = pathPoint(path, w, tmp.pos)
     g.position.set(tmp.pos.x, 0, tmp.pos.z)
+    if (w >= 1 && !arrived.current) { arrived.current = true; onArrive?.() }
     // Varınca ev sahibine dön.
     const faceHost = toSeat < fromSeat ? Math.PI / 2 : -Math.PI / 2
     g.rotation.y = w >= 1 ? faceHost : yaw

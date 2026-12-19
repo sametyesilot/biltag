@@ -14,6 +14,9 @@ const LEN = 60 // görünen yol uzunluğu
 const SPEED = 9 // m/s
 const LOOP = 6 // tekrar eden nesne aralığı
 
+/** Düello misafiri alınırken yol durur. */
+export const carRide = { stopped: false }
+
 function makeRoadTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas')
   c.width = 256
@@ -48,8 +51,9 @@ interface Props {
 
 export function CarRoad({ moving = true, scenery = true }: Props) {
   const tex = useMemo(makeRoadTexture, [])
-  const scroll = useRef<THREE.Group>(null)
+  const items = useRef<(THREE.Group | null)[]>([])
   const offset = useRef(0)
+  const speed = useRef(SPEED)
 
   const buildings = useMemo(
     () =>
@@ -63,11 +67,16 @@ export function CarRoad({ moving = true, scenery = true }: Props) {
   )
 
   useFrame((_, dt) => {
-    if (!moving) return
-    const d = Math.min(dt, 0.1) * SPEED
+    // Yolcu alırken araba yavaşça durur, sonra yeniden hızlanır.
+    const want = moving && !carRide.stopped ? SPEED : 0
+    speed.current += (want - speed.current) * Math.min(1, dt * 1.5)
+    const d = Math.min(dt, 0.1) * speed.current
     tex.offset.y += d / LOOP
-    offset.current = (offset.current + d) % LOOP
-    if (scroll.current) scroll.current.position.z = offset.current
+    offset.current = (offset.current + d) % LEN
+    // Her bina kendi başına geriye kayar; yolun sonuna gelince en öne sarar (atlama görünmez, sisin içinde).
+    items.current.forEach((g, i) => {
+      if (g) g.position.z = 8 - ((((LEN - i * LOOP) + offset.current) % LEN))
+    })
   })
 
   const half = ROAD_W / 2
@@ -86,17 +95,16 @@ export function CarRoad({ moving = true, scenery = true }: Props) {
         <boxGeometry args={[0.5, 0.12, LEN]} />
         <meshStandardMaterial color="#8f8a80" roughness={0.85} />
       </mesh>
-      <mesh position={[right + 0.15, 0.25, -LEN / 2 + 8]}>
-        <boxGeometry args={[0.18, 0.5, LEN]} />
-        <meshStandardMaterial color="#a7abb2" roughness={0.5} metalness={0.4} />
+      <mesh position={[right + 0.3, 0.06, -LEN / 2 + 8]} receiveShadow>
+        <boxGeometry args={[0.6, 0.12, LEN]} />
+        <meshStandardMaterial color="#8f8a80" roughness={0.85} />
       </mesh>
 
       {/* Akan nesneler: lambalar ve binalar */}
-      {scenery && <group ref={scroll}>
+      {scenery && <group>
         {buildings.map((b, i) => {
-          const z = 8 - i * LOOP
           return (
-            <group key={i} position={[0, 0, z]}>
+            <group key={i} ref={(g) => { items.current[i] = g }} position={[0, 0, 8 - i * LOOP]}>
               <mesh position={[left - 0.6 - b.w / 2, b.h / 2, 0]} castShadow>
                 <boxGeometry args={[b.w, b.h, LOOP - 0.4]} />
                 <meshStandardMaterial color={b.hue} roughness={0.9} />

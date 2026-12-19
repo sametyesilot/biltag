@@ -8,3 +8,7 @@ dist/
 
 .firebase/
 *-debug.log*
+
+# Bilge yerel servis
+.venv-bilge/
+models/

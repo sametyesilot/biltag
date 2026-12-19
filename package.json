@@ -10,7 +10,8 @@
     "test": "node --test",
     "check": "tsc -b && oxlint && python3 scripts/content/validate.py && python3 scripts/content/rules_prices.py --check && npm test",
     "voice": "node --env-file-if-exists=.env scripts/voice/generate.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "bilge:space": "cp src/ai/bilge_service/app.py deploy/bilge-space/app.py"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
