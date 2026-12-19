@@ -127,6 +127,10 @@
   --color-time-afternoon: #fb923c;
   --color-time-evening: #818cf8;
 
+  /* Gökyüzü ve ufuk: çalışırken `src/ui/daySky.ts` günün saatine göre yazar. */
+  --sky: #2a1a3e;
+  --glow: #ff8a4c;
+
   /* ------------------------------------------------------------------------
      7. Typography Families & Scale
      ------------------------------------------------------------------------ */
