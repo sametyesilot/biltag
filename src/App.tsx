@@ -1,6 +1,7 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { RequireAuth } from './pages/RequireAuth'
+import { hideSplashWhenReady, PageLoader } from './ui/PageLoader'
 
 const Landing = lazy(() => import('./pages/landing/LandingPage').then((m) => ({ default: m.LandingPage })))
 const MapPage = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })))
@@ -18,8 +19,10 @@ const Themes = lazy(() => import('./pages/ThemesPage').then((m) => ({ default: m
 const Skills = lazy(() => import('./pages/SkillsPage').then((m) => ({ default: m.SkillsPage })))
 
 export default function App() {
+  // A page that is ready at once never shows PageLoader, so nothing else would hide the opening screen.
+  useEffect(hideSplashWhenReady, [])
   return (
-    <Suspense fallback={<p role="status">Yükleniyor…</p>}>
+    <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/map" element={<RequireAuth><MapPage /></RequireAuth>} />

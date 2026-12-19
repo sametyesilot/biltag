@@ -4,10 +4,34 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      /* Opening screen: painted before any script or stylesheet arrives. PageLoader.tsx hides it. */
+      #splash { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #06060d; transition: opacity .28s ease-out, visibility 0s; }
+      #splash[data-done] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s ease-out, visibility 0s .28s; }
+      #splash svg { width: 52px; height: 52px; opacity: 0; animation: splash-in .3s ease-out .12s forwards; }
+      #splash[data-done] * { animation-play-state: paused; }
+      #splash path { fill: #fff; }
+      #splash .arm { fill: #ffd479; transform-box: fill-box; transform-origin: left; animation: splash-arm 1.3s cubic-bezier(.65, 0, .35, 1) infinite; }
+      #splash .arm:nth-of-type(3) { animation-delay: .14s; }
+      #splash .arm:nth-of-type(4) { animation-delay: .28s; }
+      #splash p { position: absolute; top: calc(50% + 56px); inset-inline: 24px; margin: 0; text-align: center; font: 400 15px/1.5 system-ui, sans-serif; color: rgb(255 255 255 / .75); opacity: 0; animation: splash-in .4s ease-out 8s forwards; }
+      @keyframes splash-in { to { opacity: 1; } }
+      @keyframes splash-arm { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.3); } }
+      @media (prefers-reduced-motion: reduce) { #splash .arm { animation: none; } }
+    </style>
     <title>EduLife | Günün Rotası</title>
   </head>
   <body>
     <div id="root"></div>
+    <div id="splash" role="status" aria-label="EduLife açılıyor">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M8 6h8v36H8z" />
+        <path class="arm" d="M18 6h22v8H18z" />
+        <path class="arm" d="M18 20h17v8H18z" />
+        <path class="arm" d="M18 34h22v8H18z" />
+      </svg>
+      <p>Beklenenden uzun sürüyor. İnternet bağlantını kontrol et.</p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
