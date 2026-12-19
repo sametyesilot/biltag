@@ -18,6 +18,7 @@ export interface DuelRewardInput {
 
 export interface DuelRewardResult {
   awarded: boolean
+  /** 'pair': nothing is paid. 'daily': half of the reward is paid. */
   limit: 'daily' | 'pair' | null
   baseReward: Reward
   reward: Reward
@@ -43,20 +44,19 @@ export function calculateDuelReward(input: DuelRewardInput): DuelRewardResult {
     ? { coin: 25, areaToken: 10 }
     : { coin: 5, areaToken: 2 }
 
-  const limit = input.fullRewardsToday >= DUEL_DAILY_FULL_REWARD_LIMIT
-    ? 'daily'
-    : input.pairRewardsToday >= DUEL_PAIR_FULL_REWARD_LIMIT
-      ? 'pair'
-      : null
-
-  if (limit) {
-    return { awarded: false, limit, baseReward, reward: { coin: 0, areaToken: 0 } }
+  // PROJE.md: at most three rewarded duels per pair, and half rewards after the first eight of the day.
+  if (input.pairRewardsToday >= DUEL_PAIR_FULL_REWARD_LIMIT) {
+    return { awarded: false, limit: 'pair', baseReward, reward: { coin: 0, areaToken: 0 } }
   }
+  const halved = input.fullRewardsToday >= DUEL_DAILY_FULL_REWARD_LIMIT
+  const earned = halved
+    ? { coin: Math.floor(baseReward.coin / 2), areaToken: Math.floor(baseReward.areaToken / 2) }
+    : baseReward
 
   return {
     awarded: true,
-    limit: null,
+    limit: halved ? 'daily' : null,
     baseReward,
-    reward: applyBonuses(baseReward, input.areaState, input.items),
+    reward: applyBonuses(earned, input.areaState, input.items),
   }
 }

@@ -1,4 +1,4 @@
-import type { AreaId } from './index'
+import type { AreaId, Avatar } from './index'
 export type DuelMode = 'quick' | 'chat';
 export type DuelStatus = 'invited'|'countdown'|'active'|'finished'|'declined'|'expired'|'forfeit';
 
@@ -32,7 +32,25 @@ export interface DuelSession {         // RTDB duels/{duelId}
   scores: Record<string, number>;
   winnerUid?: string | null;    // null = beraberlik
   createdAt: number; expiresAt: number;
+  hostAreaId: AreaId;           // davet eden başka alandan gelmiş olabilir; areaId = davet edilenin alanı
+  hostName: string; guestName: string;
+  roundCount: number;
+  roundStartedAt?: number;      // sunucu saati; countdown'da kabul anı
+  results?: Record<string, { host: number; guest: number }>;  // her istemcinin kendi hesabı
+  gone?: Record<string, number>;  // uid → bağlantının koptuğu an (sunucu saati)
 }
+
+export interface DuelInvite {          // RTDB duelInbox/{uid}/{duelId}
+  id: string; from: string; name: string; areaId: AreaId; mode: DuelMode; expiresAt: number;
+}
+export interface DuelCandidate {       // RTDB areaPlayers/{uid}
+  uid: string; areaId: AreaId; displayName: string; roomId: string; level?: 'A1'|'A2'|'B1'|'B2'|null;
+  status: 'idle'|'solving'|'duel'; dnd: boolean; invitable: boolean;
+}
+export interface DuelGuest {           // RTDB rooms/{areaId}/{roomId}/duelGuests/{uid}; davet eden misafir
+  uid: string; duelId: string; displayName: string; avatar: Avatar;
+}
+export interface DuelLeaderboardEntry { displayName: string; rating: number; wins: number }
 
 export interface UserDuelStats {
  rating:number; wins:number; losses:number; streak:number; dayKey:string; dayCount:number; pairCounts:Record<string,number>

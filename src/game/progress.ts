@@ -8,13 +8,26 @@ import { visitArea } from '../firebase/visit.ts'
 import { writeStats, commitResult, recordTaskResult, type PendingResult } from '../firebase/stats.ts'
 import { buyItem, placeItem, computePower } from './economy.ts'
 import { useEffect, useState } from 'react'
-import { writeBatch, doc, onSnapshot, runTransaction, serverTimestamp } from 'firebase/firestore'
+import { writeBatch, doc, getDoc, onSnapshot, runTransaction, serverTimestamp } from 'firebase/firestore'
 import { services, useAuth } from '../firebase/client.ts'
 import { totals } from '../firebase/leaderboard.ts'
 import { updateMyPresence, useSession } from '../multiplayer/room.ts'
+import { awaitVerdict, opponentOf, serverNow } from '../multiplayer/duel.ts'
+import { calculateDuelReward, type DuelOutcome } from './duelRewards.ts'
+import { applyDuelResult, duelDay, duelStatsToday, emptyDuelStats } from './duelStats.ts'
 import { outbox } from '../offline/index.ts'
 import { taskReward } from './tasks.ts'
-import type { AreaDef, AreaId, UserArea, UserProfile, LeaderboardEntry } from '../types/index.ts'
+import type {
+  AreaDef,
+  AreaId,
+  DuelDef,
+  DuelSession,
+  LeaderboardEntry,
+  Reward,
+  UserArea,
+  UserDuelStats,
+  UserProfile,
+} from '../types/index.ts'
 
 type Action =
   | { type: 'solve'; scenario: string; index: number }
@@ -147,6 +160,115 @@ export async function commitProgress(uid: string, def: AreaDef, action: Action, 
     })
     return next
   })
+}
+
+export interface DuelSettlement {
+  outcome: DuelOutcome | 'void' | 'disputed'
+  awarded: boolean
+  limit: 'daily' | 'pair' | null
+  reward: Reward
+  /** Missing when the duel was not counted at all. */
+  rating?: number
+  ratingChange: number
+}
+
+async function commitDuel(uid: string, duel: DuelSession, outcome: DuelOutcome, def: AreaDef) {
+  const { db, auth } = services()
+  if (auth.currentUser?.uid !== uid) throw new Error('Oturum değişti.')
+  const rival = opponentOf(duel, uid)
+  const user = doc(db, 'users', uid)
+  const receipt = doc(user, 'duelReceipts', duel.id)
+  const record = doc(user, 'duel', 'stats')
+  const area = doc(user, 'areas', def.id)
+  const board = doc(db, 'leaderboard', def.id, 'entries', uid)
+  const global = doc(db, 'leaderboard', 'global', 'entries', uid)
+  const day = duelDay(await serverNow())
+  const settled = (data: unknown): DuelSettlement => {
+    const { outcome, awarded, limit, reward, rating, ratingChange } = data as DuelSettlement
+    return { outcome, awarded, limit, reward, rating, ratingChange }
+  }
+  return runTransaction(db, async (tx): Promise<DuelSettlement> => {
+    const earlier = (await tx.get(receipt)).data()
+    if (earlier) return settled(earlier)
+    const [u, r, a, b, g] = await Promise.all([user, record, area, board, global].map((ref) => tx.get(ref)))
+    const profile = u.data() as UserProfile
+    const { displayName } = profile
+    const state = (a.data() as UserArea) ?? emptyArea()
+    const stats = duelStatsToday((r.data() as UserDuelStats) ?? emptyDuelStats(), day)
+    const next = applyDuelResult(stats, outcome, rival, day)
+    const { awarded, limit, reward } = calculateDuelReward({
+      outcome,
+      fullRewardsToday: stats.dayCount,
+      pairRewardsToday: stats.pairCounts[rival] ?? 0,
+      areaState: state,
+      items: def.items,
+    })
+    const result: DuelSettlement = {
+      outcome,
+      awarded,
+      limit,
+      reward,
+      rating: next?.rating ?? stats.rating,
+      ratingChange: next ? next.rating - stats.rating : 0,
+    }
+    tx.set(receipt, { ...result, areaId: def.id, opponentUid: rival, ts: serverTimestamp() })
+    if (next) {
+      tx.set(record, { ...next, lastDuelId: duel.id })
+      tx.set(doc(db, 'leaderboard', 'duel', 'entries', uid), {
+        displayName,
+        rating: next.rating,
+        wins: next.wins,
+      })
+      if (next.wins > 0) tx.set(doc(user, 'badges', 'duel'), { count: next.wins })
+    }
+    if (result.awarded) {
+      const previous = (b.data() as LeaderboardEntry) ?? { power: 0, earned: 0 }
+      const aggregate = (g.data() as LeaderboardEntry) ?? { power: 0, earned: 0 }
+      const points = { power: state.power, earned: previous.earned + reward.areaToken }
+      tx.update(user, { coin: profile.coin + reward.coin, lastActiveAt: serverTimestamp() })
+      tx.set(area, { ...state, tokens: state.tokens + reward.areaToken }, { merge: true })
+      tx.set(board, { ...points, score: points.power + points.earned, displayName })
+      tx.set(global, { ...totals(aggregate, previous, points), displayName })
+    }
+    return result
+  }).catch(async (error) => {
+    // A second tab may have settled it meanwhile; the rules then refuse this attempt.
+    const earlier = (await getDoc(receipt)).data()
+    if (earlier) return settled(earlier)
+    throw error
+  })
+}
+
+/**
+ * Pays a closed duel exactly once, however often it is called. Both clients must have reported
+ * the same scores. Safe to retry when it rejects because the opponent has not confirmed yet.
+ */
+export async function settleDuel(
+  duelId: string,
+  preset?: { area: AreaDef; duel: DuelDef },
+): Promise<DuelSettlement> {
+  const uid = services().auth.currentUser?.uid
+  if (!uid) throw new Error('Giriş gerekli.')
+  const { outcome, duel } = await awaitVerdict(duelId, preset?.duel)
+  if (outcome === 'void' || outcome === 'disputed') {
+    return { outcome, awarded: false, limit: null, reward: { coin: 0, areaToken: 0 }, ratingChange: 0 }
+  }
+  const def = preset?.area ?? (await import('./areaLoader.ts')).loadArea(duel.areaId)
+  const result = await commitDuel(uid, duel, outcome, def)
+  // Receipts make these idempotent too, so a retry after a lost connection fills the gaps.
+  const answers = Object.entries(duel.answers[uid] ?? {})
+  if (answers.length) {
+    const content = preset?.duel ?? (await (await import('./duelLoader.ts')).loadDuel(duel.areaId))
+    for (const [roundId, { choice }] of answers) {
+      const option = content.rounds.find((round) => round.id === roundId)?.options[choice]
+      if (!option) continue
+      await commitResult(uid, ['duel', duelId, roundId].join('-'), {
+        result: { areaId: duel.areaId, taskType: 'dialogue', correct: option.quality >= 2 },
+        at: duel.createdAt,
+      })
+    }
+  }
+  return result
 }
 
 export async function syncProgress(uid: string, storage?: Storage) {

@@ -23,6 +23,15 @@ export {
   resolveDuelWinner,
 } from './duel.ts'
 export type { DuelWinner } from './duel.ts'
+export {
+  applyDuelResult,
+  duelBadges,
+  DUEL_BADGE_WINS,
+  DUEL_RATING_CHANGE,
+  DUEL_START_RATING,
+  emptyDuelStats,
+} from './duelStats.ts'
+export type { DuelBadge } from './duelStats.ts'
 export type { ActivityTimestamp, DustyAreaState } from './streak.ts'
 export {
   clearAreaDustAfterTask,

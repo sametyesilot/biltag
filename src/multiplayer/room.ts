@@ -97,9 +97,11 @@ export function joinRoom(areaId: AreaId, invite?:string) {
       profile = (await getDoc(profileRef)).data() as UserProfile
     }
     const area = (await getDoc(doc(profileRef,'areas',areaId))).data() as UserArea | undefined
+    // Remembered "do not disturb" choice; a missing rule must not block the seat.
+    const dnd = await get(ref(realtime,'duelPrefs/' + user.uid + '/dnd')).then(s => s.val() === true,() => false)
     const session = await claimSeat(realtime, areaId, user.uid, {
       displayName: profile.displayName, avatar: profile.avatar, power: area?.power ?? 0,
-      placed: area?.placed ?? {}, status: 'idle', online: true, level:profile.level,
+      placed: area?.placed ?? {}, status: 'idle', online: true, level:profile.level, dnd,
     },invite)
     publish(session)
     void visitArea(user.uid,areaId).catch(error=>console.warn('Alan ziyareti kaydedilemedi',error.code))

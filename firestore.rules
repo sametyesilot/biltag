@@ -29,6 +29,58 @@ service cloud.firestore {
         allow create: if own(uid) && request.resource.data.count == 1;
         allow update: if own(uid) && request.resource.data.count == resource.data.count + 1;
       }
+      // Win count behind the 5/25/100 duel badges; always equal to the duel record.
+      match /badges/duel {
+        allow get: if own(uid);
+        allow create, update: if own(uid) && request.resource.data.keys().hasOnly(['count'])
+          && request.resource.data.count == getAfter(/databases/$(database)/documents/users/$(uid)/duel/stats).data.wins;
+      }
+      // One receipt per duel: created once, never changed, so a duel cannot be settled twice.
+      match /duelReceipts/{id} {
+        allow get: if own(uid);
+        allow create: if own(uid) && validReceipt(request.resource.data);
+        function validReceipt(d) {
+          return d.keys().hasOnly(['outcome','awarded','limit','reward','rating','ratingChange','areaId','opponentUid','ts'])
+            && d.outcome in ['win','draw','loss'] && d.awarded is bool && area(d.areaId)
+            && d.opponentUid is string && d.opponentUid != uid && d.ts == request.time
+            && amount(d.reward.coin) && amount(d.reward.areaToken)
+            && (d.awarded ? d.reward.coin <= (d.outcome == 'win' ? 25 : 5) && d.reward.areaToken <= (d.outcome == 'win' ? 12 : 2)
+              : d.reward.coin == 0 && d.reward.areaToken == 0)
+            // A paid duel uses up one of the pair's 3; after the day's first 8 only half is paid.
+            && (!d.awarded || record().lastDuelId == id && (record().dayCount <= 8
+              || d.reward.coin <= (d.outcome == 'win' ? 12 : 2) && d.reward.areaToken <= (d.outcome == 'win' ? 6 : 1)));
+        }
+        function record() {
+          return getAfter(/databases/$(database)/documents/users/$(uid)/duel/stats).data;
+        }
+      }
+      match /duel/stats {
+        allow get: if own(uid);
+        allow create: if own(uid) && step(request.resource.data,
+          {'rating':1000,'wins':0,'losses':0,'streak':0,'dayKey':'','dayCount':0,'pairCounts':{}});
+        allow update: if own(uid) && step(request.resource.data, resource.data);
+        function receiptPath(id) { return /databases/$(database)/documents/users/$(uid)/duelReceipts/$(id); }
+        function today(key) {
+          return key.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}') && request.time.date() ==
+            timestamp.date(int(key.split('-')[0]), int(key.split('-')[1]), int(key.split('-')[2]));
+        }
+        function step(d, old) {
+          let receipt = getAfter(receiptPath(d.lastDuelId)).data;
+          let rival = receipt.opponentUid;
+          let same = d.dayKey == old.dayKey;
+          let pairs = same ? old.pairCounts : {};
+          let win = receipt.outcome == 'win' ? 1 : 0;
+          let loss = receipt.outcome == 'loss' ? 1 : 0;
+          return d.keys().hasOnly(['rating','wins','losses','streak','dayKey','dayCount','pairCounts','lastDuelId'])
+            && !exists(receiptPath(d.lastDuelId)) && today(d.dayKey)
+            && d.wins == old.wins + win && d.losses == old.losses + loss
+            && d.streak == (win == 1 ? old.streak + 1 : (loss == 1 ? 0 : old.streak))
+            && d.rating == (win == 1 ? old.rating + 16 : (loss == 0 ? old.rating : (old.rating > 8 ? old.rating - 8 : 0)))
+            && d.dayCount == (same ? old.dayCount : 0) + 1
+            && d.pairCounts.diff(pairs).affectedKeys().hasOnly([rival])
+            && d.pairCounts[rival] == pairs.get(rival, 0) + 1 && d.pairCounts[rival] <= 3;
+        }
+      }
       match /statReceipts/{id} {
         allow get: if own(uid);
         allow create: if own(uid) && area(request.resource.data.areaId)
@@ -115,7 +167,14 @@ service cloud.firestore {
     match /leaderboard/{id}/entries/{uid} {
       allow get: if request.auth != null;
       allow list: if request.auth != null && request.query.limit <= 50;
-      allow create, update: if own(uid) && (area(id) || id == 'global') && validEntry(request.resource.data);
+      allow create, update: if own(uid) && ((area(id) || id == 'global') && validEntry(request.resource.data)
+        || id == 'duel' && validDuelEntry(request.resource.data));
+      function validDuelEntry(d) {
+        let record = getAfter(/databases/$(database)/documents/users/$(uid)/duel/stats).data;
+        return d.keys().hasOnly(['displayName','rating','wins']) && named(d)
+          && d.rating == record.rating && d.wins == record.wins
+          && d.displayName == get(/databases/$(database)/documents/users/$(uid)).data.displayName;
+      }
       function validEntry(d) {
         return d.keys().hasOnly(['displayName','earned','power','score']) && named(d)
           && amount(d.earned) && amount(d.power) && d.score == d.power + d.earned

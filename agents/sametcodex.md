@@ -74,16 +74,16 @@
 > Sıra: **T-18 (herkes bekliyor, ilk 30 dk) → T-19 → T-20 → T-21 → T-22 → T-23**. Tipleri PROJE.md'deki sözleşmeden birebir al.
 - [x] **T-18 (ÖNCELİK 1):** `src/types/duel.ts`: `DuelMode, DuelStatus, DuelRound, RoleCard, DuelDef, DuelSession` + `UserDuelStats`; `@/types`'tan export. Presence'a `status: 'duel'` ve `dnd` ekle. Bitince *İstekler*'e `sametcodex → herkes: duel tipleri hazır` yaz.
   > Model: GPT-6 Codex — sözleşme ve entegrasyon doğrulaması
-- [ ] **T-19:** `src/multiplayer/duel.ts` (RTDB): `sendInvite(toUid, mode)`, `useDuelInbox()` (15 sn `expiresAt`), `respondInvite(duelId, accept)`, `useDuel(duelId)` → `{ session, me, opponent }`, `submitAnswer(duelId, roundId, choice, ms)`, `advanceRound()` (host tek yetkili), `finishDuel()`, `setDnd(bool)`. Kopma: `onDisconnect` + 10 sn zaman aşımı → `forfeit`. Engelli/DND kontrolü gönderimde. Birim + emülatör testi.
-  > Model: GPT-6 Codex — sözleşme ve entegrasyon doğrulaması
-- [ ] **T-20:** Kuşak-B/C için keşif: `usePlayersInArea(areaId)` → alandaki tüm odalardaki `idle` oyuncular (displayName, seviye, dnd); düello **davet edilebilirlik** süzgeci. Misafir oturumu koltuk tüketmez (`duelGuests/{uid}`).
-  > Model: GPT-6 Codex — sözleşme ve entegrasyon doğrulaması
-- [ ] **T-21:** Kurallar (RTDB + Firestore) ve **kötüye kullanım**: yalnız taraflar kendi cevabını yazar; skor üst sınırı (tur başı ≤ 35); sonuç iki istemcide uyuşmazsa ödül yok; günlük 8 tam ödül + ikili başına 3 ödüllü maç (`users/{uid}/duel.dayKey/dayCount/pairCounts`); rate-limit davet (dakikada 5). Emülatör testleri (6 istemci).
-  > Model: GPT-6 Codex — sözleşme ve entegrasyon doğrulaması
-- [ ] **T-22:** Düello ödülü: `progress.ts` içine idempotent `settleDuel(duelId)` (katılım +5c/+2j, kazanan +20c/+8j — `applyBonuses` %25 sınırı, günlük/ikili azaltma, alan jetonu = düello alanının jetonu) + `recordTaskResult` (stats) entegrasyonu; yunuscodex T-10 `duelRewards.ts`'i çağır (hazır değilse yerel sürüm, TODO).
-  > Model: GPT-6 Codex — sözleşme ve entegrasyon doğrulaması
-- [ ] **T-23:** `useLeaderboard('duel')` ve `leaderboard/duel/entries` (rating, wins); `users/{uid}/duel` okuma/yazma + rozet sayaçları (5/25/100). *İstekler*'e `→ yunusanti` notu.
-  > Model: GPT-6 Codex — sözleşme ve entegrasyon doğrulaması
+- [x] **T-19:** `src/multiplayer/duel.ts` (RTDB): `sendInvite(toUid, mode)`, `useDuelInbox()` (15 sn `expiresAt`), `respondInvite(duelId, accept)`, `useDuel(duelId)` → `{ session, me, opponent }`, `submitAnswer(duelId, roundId, choice, ms)`, `advanceRound()` (host tek yetkili), `finishDuel()`, `setDnd(bool)`. Kopma: `onDisconnect` + 10 sn zaman aşımı → `forfeit`. Engelli/DND kontrolü gönderimde. Birim + emülatör testi.
+  > Model: Claude Opus 5.5 (yunusclaude, Yunus devri) — güvenlik kuralı ve eşzamanlılık ağırlıklı iş.
+- [x] **T-20:** Kuşak-B/C için keşif: `usePlayersInArea(areaId)` → alandaki tüm odalardaki `idle` oyuncular (displayName, seviye, dnd); düello **davet edilebilirlik** süzgeci. Misafir oturumu koltuk tüketmez (`duelGuests/{uid}`).
+  > Model: Claude Opus 5.5 (yunusclaude, Yunus devri) — güvenlik kuralı ve eşzamanlılık ağırlıklı iş.
+- [x] **T-21:** Kurallar (RTDB + Firestore) ve **kötüye kullanım**: yalnız taraflar kendi cevabını yazar; skor üst sınırı (tur başı ≤ 35); sonuç iki istemcide uyuşmazsa ödül yok; günlük 8 tam ödül + ikili başına 3 ödüllü maç (`users/{uid}/duel.dayKey/dayCount/pairCounts`); rate-limit davet (dakikada 5). Emülatör testleri (6 istemci).
+  > Model: Claude Opus 5.5 (yunusclaude, Yunus devri) — güvenlik kuralı ve eşzamanlılık ağırlıklı iş.
+- [x] **T-22:** Düello ödülü: `progress.ts` içine idempotent `settleDuel(duelId)` (katılım +5c/+2j, kazanan +20c/+8j — `applyBonuses` %25 sınırı, günlük/ikili azaltma, alan jetonu = düello alanının jetonu) + `recordTaskResult` (stats) entegrasyonu; yunuscodex T-10 `duelRewards.ts`'i çağır (hazır değilse yerel sürüm, TODO).
+  > Model: Claude Opus 5.5 (yunusclaude, Yunus devri) — güvenlik kuralı ve eşzamanlılık ağırlıklı iş.
+- [x] **T-23:** `useLeaderboard('duel')` ve `leaderboard/duel/entries` (rating, wins); `users/{uid}/duel` okuma/yazma + rozet sayaçları (5/25/100). *İstekler*'e `→ yunusanti` notu.
+  > Model: Claude Opus 5.5 (yunusclaude, Yunus devri) — güvenlik kuralı ve eşzamanlılık ağırlıklı iş.
 
 ### Claude'dan devredilen içerik görevleri (2026-12-19) — düello altyapı görevlerinden (T-18..T-23) **sonra**; `> Model:` yaz
 - [ ] **T-24 (eski C-10 — 3.03 + 1.05):** `content/areas/room.json` içine **dijital güvenlik senaryosu** (güçlü şifre, oltalama mesajı, sahte haber; A2/B1, 5 görev, mevcut `ScenarioDef`/`TaskDef` sözleşmesi, `reward` dengesi diğer senaryolara göre). Tüm `content/areas/*.json`'da NPC'leri tara: **kadın rol modeller** (mühendis, doktor, kaptan...) ve isim/rol çeşitliliği yoksa ekle/değiştir. `validate.py` temiz.
