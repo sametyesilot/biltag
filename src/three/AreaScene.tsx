@@ -23,6 +23,7 @@ import { FpsWatch } from './FpsWatch.tsx'
 import { useKidsMode } from './kidsMode.ts'
 import { LiteAreaScene } from './lite/LiteAreaScene.tsx'
 import { useLiteMode } from './lite/useLiteMode.ts'
+import { MentorCharacter } from './MentorCharacter.tsx'
 import { useCameraMode } from './useCameraMode.ts'
 
 export interface AreaContentProps {
@@ -150,6 +151,10 @@ export function AreaContent({
           lowDetail={lowDetail}
           hideHeadAccessories={hideHeadIn1P}
         />
+      )}
+
+      {isOwnSeat && !dimmed && !lowDetail && (
+        <MentorCharacter kidsMode={kidsMode} dimmed={dimmed} />
       )}
 
       {children}

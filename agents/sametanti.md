@@ -37,5 +37,5 @@
   > Model: Gemini 4 Hydrogen (High) — Tema turu kartları ve SVG Yetenek Profili radar grafiği için orta kademe.
 - [x] **T-13:** `TeacherPage`/`ParentReportPage` mock verisini `@/teacher` servisleriyle değiştir (`createClass`, `joinClass`, `getClassSummary`, `getParentReport`); hafif mod/çocuk modu anahtarlarını yunusanti T-11 ayar paneline bağlamak için ona bilgi ver.
   > Model: Gemini 4 Hydrogen (High) — @/teacher Firestore servis entegrasyonu ve demo fallback yönetimi için orta kademe.
-- [ ] **T-14 (BEKLİYOR: yunusclaude T-10):** `mentor.glb`'yi AreaScene köşesine yerleştir ("konuşma"/"işaret" animasyonu, Mentor butonuyla tetiklenir); Çocuk Modu'nda sevimli varyant.
-  > Model: Gemini 4 Hydrogen (High) — mentor.glb sahne yerleşimi ve animasyon tetikleme için orta kademe.
+- [x] **T-14 (BEKLİYOR: yunusclaude T-10):** `mentor.glb`'yi AreaScene köşesine yerleştir ("konuşma"/"işaret" animasyonu, Mentor butonuyla tetiklenir); Çocuk Modu'nda sevimli varyant.
+  > Model: Gemini 4 Hydrogen (High) — mentor.glb sahne yerleşimi ve animasyon tetikleme için orta kademe. (Not: `/models/mentor.glb` ve `/models/mentor-cute.glb` gelince otomatik yüklenir; gelene kadar prosedürel 3D mentor + çocuk modu sevimli varyant çalışır.)

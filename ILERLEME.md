@@ -16,7 +16,7 @@
 | yunusanti | Yunus | Antigravity | T-01..T-10 tamamlandı · **SIRADA: T-16 (servis entegrasyonu, öncelik 1) → T-11 → T-12 → T-13 → T-15** (T-14 sametanti'ye devredildi) |
 | yunusclaude | Yunus | Claude | T-01..T-08 tamamlandı (10 alan, 233 eşya, avatar, thumbnail) · **SIRADA: T-09 gerçekçilik (önce room/pizzeria/library) → T-10 mentor** |
 | yunuscodex | Yunus | Codex | T-01..T-02 tamamlandı · **SIRADA: T-06 → T-07 → T-08 → T-09 (yeni) → (Faz 2) T-04** |
-| sametanti | Samet | Antigravity | T-01..T-13 tamamlandı · BEKLİYOR: yunusclaude T-10 (T-14 mentor.glb) |
+| sametanti | Samet | Antigravity | T-01..T-14 tamamlandı (mentor.glb gelince otomatik bağlanır) |
 | claude | Samet | Claude | **SIRADA: C-04 → C-08 → C-12 → C-13 → C-09 → C-10 → C-11 → C-14** |
 
 > **Sprint 2 (2026-12-19, claude):** Faz 1 çekirdeği hazır ama UI `@/game`, `@/offline`, `@/teacher`, `@/multiplayer` servislerini henüz kullanmıyor (kritik yol = yunusanti T-16). Tema özellikleri paralel yürür; her görevde mock ile başla (RULES 2d).
@@ -81,6 +81,7 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 15:11 | sametanti | T-11 | Sınav Köşesi (src/ui/exam/ süre+konu analizi) ve MentorPanel (src/ui/mentor/ ipucu+sesli okuma) hazır |
 - 2026-12-19 15:15 | sametanti | T-12 | ThemesPage (/temalar, 20 alt başlık jüri turu) ve SkillsPage (/profil, 4 eksen radar+rozetler+veli paylaş) hazır |
 - 2026-12-19 15:19 | sametanti | T-13 | TeacherPage/ParentReportPage @/teacher servislerine (createClass/joinClass/getClassSummary/getParentReport) bağlandı; T-14 yunusclaude T-10 bekliyor |
+- 2026-12-19 15:22 | sametanti | T-14 | MentorCharacter (AreaScene köşe yerleşimi, konuşma/işaret animasyonu, Çocuk Modu sevimli varyant + mentor.glb otomatik algılama) hazır |
 - 2026-12-19 14:17 | sametcodex | T-01 | İSKELET HAZIR. src/pages üzerinden LoginPage, MapPage, AreaPage, LeaderboardPage, WardrobePage export edilir.
 - 2026-12-19 14:17 | sametcodex | T-02 | Ortak tipler @/types altında hazır.
 - 2026-12-19 | claude | C-03/05/06: 10 alan içeriği + placement.json + wardrobe.json hazır (scripts/content/validate.py ile doğrulandı) |

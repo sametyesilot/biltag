@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { HelpCircle, RefreshCw, Sparkles, Volume2, X } from 'lucide-react'
 import type { AreaDef, TaskDef } from '@/types'
-import { speakEnglishWord } from '@/three/kidsMode'
+import { speakEnglishWord, triggerMentorAction } from '@/three'
 import { buildMentorTip } from './mentorUtils.ts'
 
 export interface MentorPanelProps {
@@ -56,6 +56,9 @@ export function MentorPanel({
   function handleOpenToggle() {
     const next = !open
     setOpen(next)
+    if (next) {
+      triggerMentorAction('talk')
+    }
     const shouldSpeak = autoReadAloud ?? readAccessibilitySpeechSetting()
     if (next && shouldSpeak && tip.phrase) {
       speakEnglishWord(tip.phrase.en)
@@ -65,6 +68,7 @@ export function MentorPanel({
   function handleNextTip() {
     const nextIdx = tipIndex + 1
     setTipIndex(nextIdx)
+    triggerMentorAction('point')
     const shouldSpeak = autoReadAloud ?? readAccessibilitySpeechSetting()
     if (shouldSpeak && areaDef.phrases.length > 0) {
       const nextPhrase = areaDef.phrases[nextIdx % areaDef.phrases.length]

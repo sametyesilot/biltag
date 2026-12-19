@@ -35,6 +35,13 @@ export {
   computeSeatDetailLevel,
 } from './performanceUtils.ts'
 export type { SeatDetailLevel } from './performanceUtils.ts'
+export { MentorCharacter, useMentorTrigger } from './MentorCharacter.tsx'
+export {
+  triggerMentorAction,
+  pickMentorClipName,
+  resolveMentorPlacement,
+} from './mentorCharacterUtils.ts'
+export type { MentorAction, MentorTriggerState } from './mentorCharacterUtils.ts'
 export {
   useKidsMode,
   setKidsMode,
