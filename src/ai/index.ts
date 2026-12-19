@@ -9,6 +9,13 @@ import {
 } from '../game/adaptive.ts'
 import { normalizeAnswer } from '../game/tasks.ts'
 
+export {
+  matchAnswerToReferences,
+  retrieveHint,
+  type BilgeAnswerMatch,
+  type BilgeHintMatch,
+} from './bilgeEmbedding.ts'
+
 const MODEL = 'gemini-3.8-flash'
 
 function getModel(systemInstruction: string, responseJsonSchema?: Record<string, unknown>) {
