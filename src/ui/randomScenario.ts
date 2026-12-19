@@ -477,7 +477,7 @@ export function generateRandomScenario({
 
   const fallbackNpc = areaDef.scenarios[Math.floor(rng() * Math.max(1, areaDef.scenarios.length))]?.npc ?? {
     role: 'Rehber',
-    name: 'BilTAG Mentor',
+    name: 'EduLife Mentor',
     persona: 'Destekleyici İngilizce pratik rehberi',
   }
 

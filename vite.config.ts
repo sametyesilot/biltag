@@ -76,8 +76,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'BilTAG',
-        short_name: 'BilTAG',
+        name: 'EduLife',
+        short_name: 'EduLife',
+        icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
         display: 'standalone',
         start_url: '/',
         theme_color: '#0b101b',
