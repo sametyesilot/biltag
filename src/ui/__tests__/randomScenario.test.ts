@@ -31,6 +31,17 @@ describe('T-35 Random Scenario & Dynamic Word Generator', () => {
   const roomVocab = loadJson<{ words: LevelVocabWord[] }>('content/vocabulary/room.json').words
   const roomDuel = loadJson<DuelDef>('content/duels/room.json')
 
+  it('adds one sentence to say aloud only where the browser can listen, never as the first task', () => {
+    for (let seed = 1; seed <= 40; seed += 1) {
+      const input = { areaDef: roomArea, levelWords: roomVocab, duelRounds: roomDuel.rounds, rng: makeSeededRng(seed) }
+      const { tasks } = generateRandomScenario({ ...input, speaking: true })
+      assert.equal(tasks.length, 5)
+      assert.equal(tasks.filter((t) => t.type === 'speaking').length, 1)
+      assert.notEqual(tasks[0].type, 'speaking')
+      assert.ok(generateRandomScenario(input).tasks.every((t) => t.type !== 'speaking'))
+    }
+  })
+
   it('generates varied 5-task scenarios whose answers pass checkAnswer', () => {
     const usedKeys = new Set<string>()
     const set1 = generateRandomScenario({

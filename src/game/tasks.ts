@@ -13,7 +13,7 @@ export function normalizeAnswer(value: string) {
 }
 
 export function checkAnswer(task: TaskDef, answer: number | string) {
-  if (task.type === 'dialogue') return false
+  if (task.type === 'dialogue' || task.type === 'speaking') return false
   if (task.type === 'choice' || task.type === 'listening') return task.answer === answer
   if (typeof answer !== 'string') return false
   const normalized = normalizeAnswer(answer)

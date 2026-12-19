@@ -140,6 +140,12 @@ export const accessibilityActions = {
     emit(false)
   },
 
+  stopSpeaking() {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel()
+    stopVoice()
+    accessibilityActions.clearSubtitle()
+  },
+
   /** `text` dizi verilirse parçalar sırayla okunur (kelime, ardından örnek cümle). */
   speak(text: string | readonly string[], opts?: { lang?: string; rate?: number; force?: boolean }) {
     const parts = (typeof text === 'string' ? [text] : text).map((part) => part.trim()).filter(Boolean)

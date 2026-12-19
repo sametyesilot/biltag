@@ -7,6 +7,7 @@ const TASK_TYPE_ORDER: readonly TaskDef['type'][] = [
   'objectName',
   'fillBlank',
   'dialogue',
+  'speaking',
   'choice',
 ]
 const LEVEL_ORDER: readonly NonNullable<ScenarioDef['level']>[] = ['A1', 'A2', 'B1', 'B2']

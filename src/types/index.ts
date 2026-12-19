@@ -33,7 +33,9 @@ export type TaskDef =
   | { type: 'objectName'; itemId: string; answer: string[]; reward: Reward }
   | { type: 'listening'; audioText: string; question: string; options: string[]; answer: number; reward: Reward }
   /** `sentenceTr` and `hint` (Turkish) feed the step-by-step hints; `hint` must not contain the answer. */
-  | { type: 'fillBlank'; sentence: string; sentenceTr?: string; hint?: string; answer: string[]; reward: Reward };
+  | { type: 'fillBlank'; sentence: string; sentenceTr?: string; hint?: string; answer: string[]; reward: Reward }
+  /** Say the sentence aloud. Only generated tasks use it, and only where the browser can listen. */
+  | { type: 'speaking'; text: string; textTr: string; reward: Reward };
 export interface Reward { coin: number; areaToken: number }
 
 export interface WardrobeItem {        // content/wardrobe.json → items[]

@@ -46,13 +46,14 @@ test('rastgele görevlerde okunan her şey kayıtlı sesten gelir', () => {
   for (const id of ['room', 'kitchen', 'transit', 'school', 'library', 'cafe', 'pizzeria', 'market', 'gym', 'pharmacy']) {
     const input = { areaDef: read(`areas/${id}.json`), levelWords: read(`vocabulary/${id}.json`).words, duelRounds: read(`duels/${id}.json`).rounds }
     for (let set = 0; set < 60; set += 1) {
-      for (const task of generateRandomScenario(input).tasks) {
+      for (const task of generateRandomScenario({ ...input, speaking: true }).tasks) {
         const spoken: (string | null)[] = []
         if (task.type === 'choice') {
           spoken.push(questionSpeech(task.question, true), ...task.options.map((o) => optionSpeech(o, true)))
           if (/Türkçesi nedir/.test(task.question)) assert.ok(spoken[0], task.question)
         }
         if (task.type === 'listening') spoken.push(task.audioText)
+        if (task.type === 'speaking') spoken.push(task.text)
         if (task.type === 'fillBlank') spoken.push(blankSpeech(task.sentence))
         if (task.type === 'objectName') spoken.push(input.areaDef.items.find((i: { id: string }) => i.id === task.itemId).nameEn)
         for (const text of spoken) if (text && !hasVoice(text)) silent.add(text)

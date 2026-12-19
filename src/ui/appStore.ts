@@ -101,6 +101,7 @@ function mapTaskToAxis(type: TaskDef['type']): TalentAxis {
     case 'fillBlank':
       return 'vocabulary'
     case 'dialogue':
+    case 'speaking':
       return 'dialogue'
     case 'choice':
       return 'reading'

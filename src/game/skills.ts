@@ -50,6 +50,7 @@ export function skillAxisForTask(type: TaskDef['type']): SkillAxis {
     case 'fillBlank':
       return 'vocabulary'
     case 'dialogue':
+    case 'speaking':
       return 'dialogue'
     case 'choice':
       return 'reading'

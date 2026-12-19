@@ -16,6 +16,8 @@ import { useHint } from '@/multiplayer/safety'
 import { appActions, useAppStore } from './appStore'
 import { accessibilityActions } from './accessibility'
 import { TaskHints } from './TaskHints'
+import { SpeakingTask } from './SpeakingTask'
+import { canListen } from './speechInput'
 import { taskHints } from './hintSteps.ts'
 import { blankSpeech, optionSpeech, questionSpeech } from './taskSpeech'
 import { FreeDialogueBox } from './FreeDialogueBox'
@@ -82,6 +84,7 @@ export function TaskPanel({
   const [randomScenario, setRandomScenario] = useState<GeneratedScenario>(() =>
     generateRandomScenario({
       areaDef,
+      speaking: canListen(),
       userLevel: preferEasy ? 'A1' : (state.user.level ?? 'A1'),
       usedKeys: usedRandomKeysRef.current,
       setNumber: 1,
@@ -190,6 +193,7 @@ export function TaskPanel({
     setRandomScenario(
       generateRandomScenario({
         areaDef,
+        speaking: canListen(),
         userLevel: level,
         usedKeys: usedRandomKeysRef.current,
         setNumber: 1,
@@ -205,6 +209,7 @@ export function TaskPanel({
         setRandomScenario(
           generateRandomScenario({
             areaDef,
+            speaking: canListen(),
             levelWords: pool.levelWords,
             duelRounds: pool.duelRounds,
             userLevel: level,
@@ -226,6 +231,7 @@ export function TaskPanel({
     const pool = randomPool.areaId === areaDef.id ? randomPool : { levelWords: [], duelRounds: [] }
     const nextScenario = generateRandomScenario({
       areaDef,
+      speaking: canListen(),
       levelWords: pool.levelWords,
       duelRounds: pool.duelRounds,
       userLevel: preferEasy ? 'A1' : (state.user.level ?? 'A1'),
@@ -527,9 +533,11 @@ export function TaskPanel({
                   />
                   <span className="text-right text-sm font-semibold tabular-nums leading-tight text-gold">
                     +{activeTask.reward.coin} coin
-                    <span className="block text-xs font-normal text-white/70">
-                      {t('task.wrongCost')} −{WRONG_ANSWER_COST}
-                    </span>
+                    {activeTask.type !== 'speaking' && (
+                      <span className="block text-xs font-normal text-white/70">
+                        {t('task.wrongCost')} −{WRONG_ANSWER_COST}
+                      </span>
+                    )}
                   </span>
                 </div>
                 {taskIdx === 0 && <p className="text-[0.95rem] leading-snug text-white/75">{activeScenario.goal}</p>}
@@ -773,6 +781,19 @@ export function TaskPanel({
                     })}
                   </div>
                 </div>
+              )}
+
+              {activeTask.type === 'speaking' && (
+                <SpeakingTask
+                  key={activeTaskKey + activeTask.text}
+                  task={activeTask}
+                  completed={taskCompleted}
+                  onPass={() => {
+                    appActions.recordTaskOutcome('speaking', true)
+                    grantReward(activeTask.reward)
+                  }}
+                  onSkip={handleAdvanceTask}
+                />
               )}
 
               {/* TASK TYPE 5: DIALOGUE (T-30 @/ai useFreeDialogue + Safe Scripted Fallback) */}

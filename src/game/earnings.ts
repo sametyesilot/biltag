@@ -43,4 +43,5 @@ export const DRILL_REWARDS = {
   fillBlank: { coin: 15, areaToken: 6 },
   objectName: { coin: 14, areaToken: 6 },
   dialogue: { coin: 18, areaToken: 8 },
+  speaking: { coin: 18, areaToken: 8 },
 }

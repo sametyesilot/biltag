@@ -1,4 +1,5 @@
 import { DRILL_REWARDS } from '../game/earnings.ts'
+import { isSpeakable } from './speechMatch.ts'
 import type { AreaDef, DuelRound, ScenarioDef, TaskDef } from '../types/index.ts'
 
 export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2'
@@ -32,6 +33,8 @@ export interface GenerateRandomScenarioInput {
   usedKeys?: Set<string>
   taskCount?: number
   setNumber?: number
+  /** The browser can listen, so one task of the set is said aloud. */
+  speaking?: boolean
   rng?: () => number
 }
 
@@ -335,6 +338,21 @@ function makeListeningTask(
   }
 }
 
+function makeSpeakingTask(
+  areaDef: AreaDef,
+  vocabPool: readonly UnifiedVocab[],
+  usedKeys: Set<string>,
+  scenarioUsedKeys: Set<string>,
+  rng: () => number,
+): TaskDef | null {
+  const entries = [
+    ...areaDef.phrases.map((p) => ({ key: phraseKey(p.en), text: p.en.trim(), tr: p.tr.trim() })),
+    ...vocabPool.map((v) => ({ key: v.key, text: v.example, tr: v.exampleTr ?? '' })),
+  ].filter((entry) => entry.tr && isSpeakable(entry.text))
+  const target = takeFresh(entries, (e) => [e.key], usedKeys, scenarioUsedKeys, rng)
+  return target && { type: 'speaking', text: target.text, textTr: target.tr, reward: BASE_REWARDS.speaking }
+}
+
 function makeSituationTask(
   areaDef: AreaDef,
   duelRounds: readonly DuelRound[],
@@ -428,6 +446,7 @@ export function generateRandomScenario({
   usedKeys = new Set<string>(),
   taskCount = 5,
   setNumber = 1,
+  speaking = false,
   rng = Math.random,
 }: GenerateRandomScenarioInput): GeneratedScenario {
   const allVocab = buildUnifiedVocab(areaDef, levelWords)
@@ -457,6 +476,8 @@ export function generateRandomScenario({
   )
 
   const tasks: TaskDef[] = []
+  const spoken = speaking ? makeSpeakingTask(areaDef, vocabPool, usedKeys, scenarioUsedKeys, rng) : null
+  if (spoken) taskCount -= 1
   for (const build of builders) {
     if (tasks.length >= taskCount) break
     const task = build()
@@ -474,6 +495,9 @@ export function generateRandomScenario({
     if (!fallback) break
     tasks.push(fallback)
   }
+
+  // Never first: the learner warms up on another task.
+  if (spoken) tasks.splice(1 + Math.floor(rng() * tasks.length), 0, spoken)
 
   const fallbackNpc = areaDef.scenarios[Math.floor(rng() * Math.max(1, areaDef.scenarios.length))]?.npc ?? {
     role: 'Rehber',

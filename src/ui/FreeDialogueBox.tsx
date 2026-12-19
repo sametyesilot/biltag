@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Mic, Send } from 'lucide-react'
 import { CHOICE, CHOICE_IDLE, FIELD, ICON, Listen, PRIMARY } from './room/kit'
 import type { Reward, ScenarioDef, TaskDef } from '@/types'
 import { useFreeDialogue } from '@/ai'
+import { accessibilityActions } from './accessibility'
+import { listenOnce } from './speechInput'
 
 type DialogueTask = Extract<TaskDef, { type: 'dialogue' }>
 
@@ -27,6 +29,7 @@ export function FreeDialogueBox({
   const [preferScripted, setPreferScripted] = useState(false)
   const [input, setInput] = useState('')
   const [isListeningMic, setIsListeningMic] = useState(false)
+  const microphone = useRef<ReturnType<typeof listenOnce> | null>(null)
   const [lastChoiceFeedback, setLastChoiceFeedback] = useState<{
     ok: boolean
     text: string
@@ -36,6 +39,8 @@ export function FreeDialogueBox({
     setInput('')
     setLastChoiceFeedback(null)
     setPreferScripted(false)
+    setIsListeningMic(false)
+    return () => microphone.current?.abort()
   }, [task, scenario])
 
   useEffect(() => {
@@ -69,37 +74,14 @@ export function FreeDialogueBox({
   }
 
   function handleMicInput() {
-    type SpeechRecCtor = new () => {
-      lang: string
-      interimResults: boolean
-      onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
-      onend: (() => void) | null
-      onerror: (() => void) | null
-      start: () => void
-    }
-    const win = window as unknown as {
-      SpeechRecognition?: SpeechRecCtor
-      webkitSpeechRecognition?: SpeechRecCtor
-    }
-    const Rec = win.SpeechRecognition ?? win.webkitSpeechRecognition
-    if (!Rec) {
-      onFeedback?.({
-        ok: false,
-        text: 'Tarayıcın sesli tanımayı desteklemiyor; yazarak devam et.',
-      })
-      return
-    }
-    const recognition = new Rec()
-    recognition.lang = 'en-US'
-    recognition.interimResults = false
+    if (isListeningMic) return
+    accessibilityActions.stopSpeaking()
     setIsListeningMic(true)
-    recognition.onresult = (event) => {
-      const transcript = event.results[0]?.[0]?.transcript ?? ''
-      if (transcript) setInput(transcript)
-    }
-    recognition.onend = () => setIsListeningMic(false)
-    recognition.onerror = () => setIsListeningMic(false)
-    recognition.start()
+    microphone.current = listenOnce({
+      onHeard: ([best]) => setInput(best),
+      onError: (text) => onFeedback?.({ ok: false, text }),
+      onEnd: () => setIsListeningMic(false),
+    })
   }
 
   return (

@@ -18,6 +18,7 @@ const skills: Record<TaskResult['taskType'], SkillType> = {
   reading: 'reading',
   listening: 'listening',
   dialogue: 'dialogue',
+  speaking: 'dialogue',
   objectName: 'vocabulary',
   fillBlank: 'vocabulary',
   vocabulary: 'vocabulary',

@@ -39,6 +39,7 @@ export function MentorPanel({
       return currentTask.question
     }
     if (currentTask.type === 'fillBlank') return currentTask.sentence
+    if (currentTask.type === 'speaking') return currentTask.text
     return currentTask.itemId
   }, [currentTask])
 
