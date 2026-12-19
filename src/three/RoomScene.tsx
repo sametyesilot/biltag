@@ -4,8 +4,8 @@ import { Canvas } from '@react-three/fiber'
 import { ContactShadows, Environment, Html } from '@react-three/drei'
 import * as THREE from 'three'
 import type { AreaDef, AreaId, RoomPlayer } from '@/types'
-import { resolveAreaDef } from './areaContent.ts'
-import { getEnvironmentPresetForTime } from './areaSceneUtils.ts'
+import { resolveAreaWithMarkers } from './areaContent.ts'
+import { getEnvironmentPresetForTime, SEAT_SPACING } from './areaSceneUtils.ts'
 import { AreaContent } from './AreaScene.tsx'
 import { AvatarModel } from './Avatar.tsx'
 import { CameraRig } from './CameraRig.tsx'
@@ -43,8 +43,8 @@ export function RoomScene({
   renderSeatOverlay,
   controls,
 }: RoomSceneProps) {
-  const areaDef = useMemo(
-    () => resolveAreaDef(areaId, explicitAreaDef),
+  const { areaDef, markers } = useMemo(
+    () => resolveAreaWithMarkers(areaId, explicitAreaDef),
     [areaId, explicitAreaDef],
   )
   const seatViews = useMemo(
@@ -64,7 +64,7 @@ export function RoomScene({
         shadows
         dpr={[1, 1.5]}
         camera={{
-          position: [activeSeat * 6, 1.8, 3.4],
+          position: [activeSeat * SEAT_SPACING, 1.8, 3.4],
           fov: 50,
           near: 0.1,
           far: 150,
@@ -112,6 +112,11 @@ export function RoomScene({
                     <AvatarModel
                       avatar={player.avatar}
                       status={player.status}
+                      position={[
+                        markers.seat[0],
+                        markers.seat[1] - 0.48,
+                        markers.seat[2],
+                      ]}
                       lowDetail={detail.lowDetail}
                     />
                     {detail.showLabel && (
@@ -135,9 +140,9 @@ export function RoomScene({
           })}
 
           <ContactShadows
-            position={[((seats - 1) * 6) / 2, 0.002, 0]}
+            position={[((seats - 1) * SEAT_SPACING) / 2, 0.002, 0]}
             opacity={0.38}
-            scale={seats * 7}
+            scale={seats * 5}
             frames={2}
             resolution={512}
             blur={2.2}
@@ -145,7 +150,9 @@ export function RoomScene({
           />
         </Suspense>
 
-        {controls ?? <CameraRig ownSeat={activeSeat} totalSeats={seats} />}
+        {controls ?? (
+          <CameraRig ownSeat={activeSeat} totalSeats={seats} markers={markers} />
+        )}
       </Canvas>
     </div>
   )

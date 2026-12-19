@@ -1,3 +1,4 @@
+import type { AreaMarkers } from './areaSceneUtils.ts'
 import { SEAT_SPACING } from './areaSceneUtils.ts'
 
 export type CameraMode = '1P' | '3P' | 'room'
@@ -15,6 +16,11 @@ export interface CameraState {
 export interface CameraPose {
   position: [number, number, number]
   target: [number, number, number]
+}
+
+const DEFAULT_MARKERS: AreaMarkers = {
+  seat: [0, 0.48, 0.62],
+  camera1p: [0, 1.18, 0.58],
 }
 
 let state: CameraState = {
@@ -88,15 +94,22 @@ export function computeCameraPose(
   yawOffsetRad: number = 0,
   pitchOffsetRad: number = 0,
   spacing: number = SEAT_SPACING,
+  markers: AreaMarkers = DEFAULT_MARKERS,
 ): CameraPose {
   const seatX = seatIndex * spacing
+  const cam1p = markers.camera1p
+  const seatPt = markers.seat
 
   if (mode === '1P') {
     const { yaw, pitch } = clampHeadAngles(yawOffsetRad, pitchOffsetRad)
-    const eye: [number, number, number] = [seatX, 1.18, 0.52]
+    const eye: [number, number, number] = [
+      seatX + cam1p[0],
+      cam1p[1],
+      cam1p[2],
+    ]
     const lookDistance = 1.6
     const targetX = eye[0] + Math.sin(yaw) * lookDistance
-    const targetY = eye[1] - 0.16 + Math.sin(pitch) * lookDistance
+    const targetY = eye[1] - 0.14 + Math.sin(pitch) * lookDistance
     const targetZ = eye[2] - Math.cos(yaw) * lookDistance
     return {
       position: eye,
@@ -106,13 +119,13 @@ export function computeCameraPose(
 
   if (mode === '3P') {
     return {
-      position: [seatX + 1.15, 1.75, 2.35],
-      target: [seatX, 0.85, -0.1],
+      position: [seatX + seatPt[0] + 1.05, seatPt[1] + 1.25, seatPt[2] + 1.85],
+      target: [seatX + seatPt[0], seatPt[1] + 0.35, seatPt[2] - 0.7],
     }
   }
 
   return {
-    position: [seatX, 2.45, 4.9],
-    target: [seatX, 0.78, -0.2],
+    position: [seatX, 2.35, 4.4],
+    target: [seatX, 0.85, -0.6],
   }
 }

@@ -49,9 +49,9 @@ describe('cameraStore (T-03)', () => {
     const p3 = computeCameraPose('3P', 2, 0, 0)
     const room = computeCameraPose('room', 2, 0, 0)
 
-    assert.equal(p1.position[0], 12)
+    assert.equal(p1.position[0], 8)
     assert.ok(p3.position[2] > p1.position[2])
     assert.ok(room.position[2] > p3.position[2])
-    assert.equal(room.target[0], 12)
+    assert.equal(room.target[0], 8)
   })
 })

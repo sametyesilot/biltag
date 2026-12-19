@@ -35,11 +35,16 @@ export {
   computeSeatDetailLevel,
 } from './performanceUtils.ts'
 export type { SeatDetailLevel } from './performanceUtils.ts'
-export { resolveAreaDef } from './areaContent.ts'
+export { resolveAreaDef, resolveAreaWithMarkers } from './areaContent.ts'
 export {
   SEAT_SPACING,
   resolvePlacedItems,
+  resolveHiddenBaseNodes,
   getSlotWorldPosition,
   getRarityAccentColor,
 } from './areaSceneUtils.ts'
-export type { ResolvedSlotItem } from './areaSceneUtils.ts'
+export type {
+  ResolvedSlotItem,
+  AreaMarkers,
+  AreaSlotWithReplaces,
+} from './areaSceneUtils.ts'

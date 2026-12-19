@@ -4,9 +4,10 @@ import { Canvas } from '@react-three/fiber'
 import { ContactShadows, Environment } from '@react-three/drei'
 import * as THREE from 'three'
 import type { AreaDef, AreaId, Avatar } from '@/types'
-import { resolveAreaDef } from './areaContent.ts'
+import { resolveAreaWithMarkers } from './areaContent.ts'
 import {
   getEnvironmentPresetForTime,
+  resolveHiddenBaseNodes,
   resolvePlacedItems,
 } from './areaSceneUtils.ts'
 import { detectNewlyPlacedSlots } from './itemInteractionUtils.ts'
@@ -52,14 +53,19 @@ export function AreaContent({
   onItemHover,
   children,
 }: AreaContentProps) {
-  const areaDef = useMemo(
-    () => resolveAreaDef(areaId, explicitAreaDef),
+  const { areaDef, markers } = useMemo(
+    () => resolveAreaWithMarkers(areaId, explicitAreaDef),
     [areaId, explicitAreaDef],
   )
 
   const resolvedItems = useMemo(
     () => resolvePlacedItems(areaDef, placed),
     [areaDef, placed],
+  )
+
+  const hiddenBaseNodes = useMemo(
+    () => resolveHiddenBaseNodes(areaDef.slots, placed),
+    [areaDef.slots, placed],
   )
 
   const prevPlacedRef = useRef<Record<string, string>>(placed)
@@ -92,6 +98,7 @@ export function AreaContent({
         castShadow={!lowDetail}
         receiveShadow={!lowDetail}
         dimmed={dimmed}
+        hiddenNodes={hiddenBaseNodes}
         fallback={<BaseAreaPlaceholder dimmed={dimmed} />}
       />
 
@@ -118,7 +125,15 @@ export function AreaContent({
         )
       })}
 
-      {avatar && <AvatarModel avatar={avatar} status={avatarStatus} dimmed={dimmed} />}
+      {avatar && (
+        <AvatarModel
+          avatar={avatar}
+          status={avatarStatus}
+          position={[markers.seat[0], markers.seat[1] - 0.48, markers.seat[2]]}
+          dimmed={dimmed}
+          lowDetail={lowDetail}
+        />
+      )}
 
       {children}
     </group>
@@ -141,8 +156,8 @@ export function AreaScene({
   children,
   ...rest
 }: AreaSceneProps) {
-  const areaDef = useMemo(
-    () => resolveAreaDef(areaId, explicitAreaDef),
+  const { areaDef, markers } = useMemo(
+    () => resolveAreaWithMarkers(areaId, explicitAreaDef),
     [areaId, explicitAreaDef],
   )
   const envPreset = getEnvironmentPresetForTime(areaDef.timeOfDay)
@@ -194,7 +209,7 @@ export function AreaScene({
           )}
         </Suspense>
 
-        {controls ?? <CameraRig ownSeat={0} totalSeats={1} />}
+        {controls ?? <CameraRig ownSeat={0} totalSeats={1} markers={markers} />}
       </Canvas>
     </div>
   )

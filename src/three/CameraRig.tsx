@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import gsap from 'gsap'
 import * as THREE from 'three'
+import type { AreaMarkers } from './areaSceneUtils.ts'
 import {
   clampHeadAngles,
   computeCameraPose,
@@ -13,9 +14,14 @@ import { useCameraMode } from './useCameraMode.ts'
 export interface CameraRigProps {
   ownSeat?: number
   totalSeats?: number
+  markers?: AreaMarkers
 }
 
-export function CameraRig({ ownSeat = 0, totalSeats = 5 }: CameraRigProps) {
+export function CameraRig({
+  ownSeat = 0,
+  totalSeats = 5,
+  markers,
+}: CameraRigProps) {
   const { camera, gl } = useThree()
   const { mode, focusedSeat } = useCameraMode()
 
@@ -31,7 +37,7 @@ export function CameraRig({ ownSeat = 0, totalSeats = 5 }: CameraRigProps) {
   // Reset 1P head turn when switching modes or seats
   useEffect(() => {
     headAnglesRef.current = { yaw: 0, pitch: 0 }
-    const pose = computeCameraPose(mode, focusedSeat, 0, 0)
+    const pose = computeCameraPose(mode, focusedSeat, 0, 0, undefined, markers)
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -59,7 +65,7 @@ export function CameraRig({ ownSeat = 0, totalSeats = 5 }: CameraRigProps) {
       tweenPos.kill()
       tweenTarget.kill()
     }
-  }, [camera, mode, focusedSeat])
+  }, [camera, mode, focusedSeat, markers])
 
   // 1P limited head rotation (±60°) on pointer drag without moving position
   useEffect(() => {
@@ -81,7 +87,14 @@ export function CameraRig({ ownSeat = 0, totalSeats = 5 }: CameraRigProps) {
         headAnglesRef.current.pitch - dy * 0.0035,
       )
       headAnglesRef.current = next
-      const pose = computeCameraPose('1P', focusedSeat, next.yaw, next.pitch)
+      const pose = computeCameraPose(
+        '1P',
+        focusedSeat,
+        next.yaw,
+        next.pitch,
+        undefined,
+        markers,
+      )
       lookTargetRef.current.set(pose.target[0], pose.target[1], pose.target[2])
     }
     const onPointerUp = () => {
@@ -96,7 +109,7 @@ export function CameraRig({ ownSeat = 0, totalSeats = 5 }: CameraRigProps) {
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerup', onPointerUp)
     }
-  }, [gl, mode, focusedSeat])
+  }, [gl, mode, focusedSeat, markers])
 
   // Room mode keyboard ArrowLeft / ArrowRight seat sliding
   useEffect(() => {

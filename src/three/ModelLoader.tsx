@@ -99,16 +99,23 @@ function LoadedGltfMesh({
   castShadow = true,
   receiveShadow = true,
   dimmed = false,
+  hiddenNodes = [],
 }: {
   url: string
   castShadow?: boolean
   receiveShadow?: boolean
   dimmed?: boolean
+  hiddenNodes?: string[]
 }) {
   const gltf = useGLTF(url, true, true)
+  const hiddenKey = hiddenNodes.join('|')
   const cloned = useMemo(() => {
+    const hiddenSet = new Set(hiddenKey ? hiddenKey.split('|') : [])
     const copy: Object3D = gltf.scene.clone(true)
     copy.traverse((node) => {
+      if (node.name && hiddenSet.has(node.name)) {
+        node.visible = false
+      }
       if ('isMesh' in node && node.isMesh) {
         node.castShadow = castShadow
         node.receiveShadow = receiveShadow
@@ -124,7 +131,7 @@ function LoadedGltfMesh({
       }
     })
     return copy
-  }, [gltf.scene, castShadow, receiveShadow, dimmed])
+  }, [gltf.scene, castShadow, receiveShadow, dimmed, hiddenKey])
 
   return <primitive object={cloned} />
 }
@@ -255,12 +262,14 @@ export function SafeModel({
   castShadow = true,
   receiveShadow = true,
   dimmed = false,
+  hiddenNodes = [],
 }: {
   url?: string
   fallback: ReactNode
   castShadow?: boolean
   receiveShadow?: boolean
   dimmed?: boolean
+  hiddenNodes?: string[]
 }) {
   const available = useModelAvailable(url)
 
@@ -276,6 +285,7 @@ export function SafeModel({
           castShadow={castShadow}
           receiveShadow={receiveShadow}
           dimmed={dimmed}
+          hiddenNodes={hiddenNodes}
         />
       </Suspense>
     </ModelErrorBoundary>

@@ -2,6 +2,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   resolvePlacedItems,
+  resolveHiddenBaseNodes,
   isValidGlbResponse,
   getSlotWorldPosition,
 } from '../areaSceneUtils.ts'
@@ -72,8 +73,19 @@ describe('areaSceneUtils (T-01)', () => {
     assert.equal(isValidGlbResponse(null), false)
   })
 
-  it('offsets seat world positions cleanly along X axis', () => {
-    assert.deepEqual(getSlotWorldPosition([1, 2, 3], 0, 6), [1, 2, 3])
-    assert.deepEqual(getSlotWorldPosition([1, 2, 3], 2, 6), [13, 2, 3])
+  it('offsets seat world positions cleanly along X axis using 4m spacing', () => {
+    assert.deepEqual(getSlotWorldPosition([1, 2, 3], 0), [1, 2, 3])
+    assert.deepEqual(getSlotWorldPosition([1, 2, 3], 2), [9, 2, 3])
+  })
+
+  it('collects replaced base node names for occupied slots', () => {
+    const hidden = resolveHiddenBaseNodes(
+      [
+        { id: 'chair', position: [0, 0, 0], accepts: ['seat'], replaces: 'chair_default' },
+        { id: 'desk', position: [0, 1, 0], accepts: ['screen'] },
+      ],
+      { chair: 'gaming-chair' },
+    )
+    assert.deepEqual(hidden, ['chair_default'])
   })
 })

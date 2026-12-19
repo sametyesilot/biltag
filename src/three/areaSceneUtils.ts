@@ -1,9 +1,18 @@
 import type { AreaDef, ItemDef, Rarity } from '../types/index.ts'
 
-export const SEAT_SPACING = 6
+export const SEAT_SPACING = 4
+
+export type AreaSlotWithReplaces = AreaDef['slots'][number] & {
+  replaces?: string
+}
+
+export interface AreaMarkers {
+  seat: [number, number, number]
+  camera1p: [number, number, number]
+}
 
 export interface ResolvedSlotItem {
-  slot: AreaDef['slots'][number]
+  slot: AreaSlotWithReplaces
   item: ItemDef
   position: [number, number, number]
   rotation: [number, number, number]
@@ -19,7 +28,7 @@ export function resolvePlacedItems(
   }
 
   const resolved: ResolvedSlotItem[] = []
-  for (const slot of areaDef.slots) {
+  for (const slot of areaDef.slots as AreaSlotWithReplaces[]) {
     const itemId = placed[slot.id]
     if (!itemId) continue
     const item = itemById.get(itemId)
@@ -32,6 +41,19 @@ export function resolvePlacedItems(
     })
   }
   return resolved
+}
+
+export function resolveHiddenBaseNodes(
+  slots: AreaSlotWithReplaces[],
+  placed: Record<string, string> = {},
+): string[] {
+  const hidden: string[] = []
+  for (const slot of slots) {
+    if (slot.replaces && placed[slot.id]) {
+      hidden.push(slot.replaces)
+    }
+  }
+  return hidden
 }
 
 export function isValidGlbResponse(contentType: string | null): boolean {

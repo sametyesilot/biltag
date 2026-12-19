@@ -37,12 +37,12 @@ describe('roomSceneUtils (T-02)', () => {
     assert.equal(seats[1].seatIndex, 1)
     assert.equal(seats[1].isEmpty, true)
     assert.equal(seats[1].player, null)
-    assert.deepEqual(seats[1].position, [6, 0, 0])
+    assert.deepEqual(seats[1].position, [4, 0, 0])
 
     assert.equal(seats[3].seatIndex, 3)
     assert.equal(seats[3].isEmpty, false)
     assert.equal(seats[3].player?.status, 'solving')
-    assert.deepEqual(seats[3].position, [18, 0, 0])
+    assert.deepEqual(seats[3].position, [12, 0, 0])
   })
 
   it('treats offline players as empty seats', () => {
