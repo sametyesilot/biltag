@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { gradeDuelChat, scoreChat } from './index.ts'
+import { gradeDuelChat, mayContainPersonalData, scoreChat } from './index.ts'
 import { recordDuelChatLearning } from '../game/duelChat.ts'
 import { emptySkillStats } from '../game/skills.ts'
 
@@ -60,4 +60,10 @@ test('Gemini duel grading returns a local result when contact details are presen
   assert.equal(result.score, 10)
   assert.deepEqual(result.matchedPhrases, ['could i see the menu'])
   assert.equal(typeof result.feedback, 'string')
+})
+
+test('PII guard blocks contact details and personal introductions before Gemini calls', () => {
+  assert.equal(mayContainPersonalData([{ speaker: 'self', text: 'My name is Deniz.' }]), true)
+  assert.equal(mayContainPersonalData([{ speaker: 'self', text: 'Email me at learner@example.com.' }]), true)
+  assert.equal(mayContainPersonalData([{ speaker: 'self', text: 'Could I have a return ticket, please?' }]), false)
 })
