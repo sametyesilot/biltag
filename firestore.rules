@@ -1,1 +1,44 @@
-rules_version = '2'; service cloud.firestore { match /databases/{database}/documents { match /{path=**} { allow read, write: if false; } } }
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function own(uid) { return request.auth != null && request.auth.uid == uid; }
+    function area(id) {
+      return id in ['room','kitchen','transit','school','library','cafe','pizzeria','market','gym','pharmacy'];
+    }
+    function amount(n) { return n is int && n >= 0 && n <= 1000000000; }
+    function named(d) {
+      return d.displayName is string && d.displayName.size() > 0 && d.displayName.size() <= 80;
+    }
+    match /users/{uid} {
+      allow get: if own(uid);
+      allow create, update: if own(uid) && validProfile(request.resource.data)
+        && (resource != null || (request.resource.data.coin == 100 && request.resource.data.level == null
+          && request.resource.data.streak == 0));
+      function validProfile(d) {
+        return d.keys().hasOnly(['displayName','coin','level','streak','lastActiveAt','avatar'])
+          && named(d) && amount(d.coin) && amount(d.streak)
+          && d.level in [null,'A1','A2','B1','B2'] && d.lastActiveAt is timestamp
+          && d.avatar.hair is string && d.avatar.outfitIds is list;
+      }
+      match /areas/{id} {
+        allow read: if own(uid);
+        allow create, update: if own(uid) && area(id) && validArea(request.resource.data);
+        function validArea(d) {
+          return d.keys().hasOnly(['tokens','power','placed','owned','completedScenarios'])
+            && amount(d.tokens) && amount(d.power) && d.placed is map
+            && d.owned is list && d.completedScenarios is list;
+        }
+      }
+    }
+    match /leaderboard/{id}/entries/{uid} {
+      allow get: if request.auth != null;
+      allow list: if request.auth != null && request.query.limit <= 50;
+      allow create, update: if own(uid) && (area(id) || id == 'global') && validEntry(request.resource.data);
+      function validEntry(d) {
+        return d.keys().hasOnly(['displayName','earned','power','score']) && named(d)
+          && amount(d.earned) && amount(d.power) && d.score == d.power + d.earned
+          && d.displayName == get(/databases/$(database)/documents/users/$(uid)).data.displayName;
+      }
+    }
+  }
+}

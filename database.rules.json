@@ -1,0 +1,98 @@
+{
+  "rules": {
+    "chatLimits": {
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && newData.exists() && (!data.exists() || data.child('ts').val() + 1000 <= now)",
+        ".validate": "newData.hasChildren(['id','area','room','ts']) && newData.child('ts').val() === now && newData.child('id').isString()"
+      }
+    },
+    "rooms": {
+      "$area": {
+        "$room": {
+          ".validate": "$area.matches(/^(room|kitchen|transit|school|library|cafe|pizzeria|market|gym|pharmacy)$/) && $room.matches(/^room-[1-9][0-9]*$/)",
+          "seats": {
+            ".read": "auth != null",
+            "$seat": {
+              ".write": "auth != null && (!data.exists() || data.val() === auth.uid) && (!newData.exists() || newData.val() === auth.uid)",
+              ".validate": "$seat.matches(/^[0-4]$/) && newData.parent().parent().child('players').child(auth.uid).child('seat').val() + '' === $seat"
+            }
+          },
+          "players": {
+            ".read": "auth != null",
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && (!data.exists() || !newData.exists() || newData.child('seat').val() === data.child('seat').val())",
+              ".validate": "newData.hasChildren(['seat','displayName','avatar','power','status','online']) && newData.parent().parent().child('seats').child(newData.child('seat').val() + '').val() === auth.uid",
+              "seat": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4"
+              },
+              "displayName": {
+                ".validate": "newData.isString() && newData.val().length <= 80"
+              },
+              "avatar": {
+                ".validate": "newData.child('hair').isString()"
+              },
+              "power": {
+                ".validate": "newData.isNumber() && newData.val() >= 0"
+              },
+              "status": {
+                ".validate": "newData.val() === 'idle' || newData.val() === 'solving'"
+              },
+              "placed": {
+                "$slot": {
+                  ".validate": "newData.isString()"
+                }
+              },
+              "online": {
+                ".validate": "newData.val() === true"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "chat": {
+            ".read": "auth != null && data.parent().child('players').child(auth.uid).exists()",
+            "$id": {
+              ".write": "auth != null && !data.exists() && data.parent().parent().child('players').child(auth.uid).exists()",
+              ".validate": "newData.hasChildren(['uid','text','ts']) && newData.child('uid').val() === auth.uid && newData.child('ts').val() === now && newData.parent().parent().parent().parent().parent().child('chatLimits').child(auth.uid).child('id').val() === $id && newData.parent().parent().parent().parent().parent().child('chatLimits').child(auth.uid).child('ts').val() === now && newData.parent().parent().parent().parent().parent().child('chatLimits').child(auth.uid).child('room').val() === $room && newData.parent().parent().parent().parent().parent().child('chatLimits').child(auth.uid).child('area').val() === $area",
+              "text": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+              },
+              "uid": {
+                ".validate": "newData.isString()"
+              },
+              "ts": {
+                ".validate": "newData.isNumber()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "reactions": {
+            ".read": "auth != null && data.parent().child('players').child(auth.uid).exists()",
+            "$id": {
+              ".write": "auth != null && !data.exists() && data.parent().parent().child('players').child(auth.uid).exists()",
+              ".validate": "newData.hasChildren(['from','to','emoji','ts']) && newData.child('from').val() === auth.uid && newData.child('ts').val() === now && newData.child('to').isString() && data.parent().parent().child('players').child(newData.child('to').val()).exists()",
+              "emoji": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 16"
+              },
+              "from": {
+                ".validate": "newData.isString()"
+              },
+              "to": {
+                ".validate": "newData.isString()"
+              },
+              "ts": {
+                ".validate": "newData.isNumber()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

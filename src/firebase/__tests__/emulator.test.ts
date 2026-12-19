@@ -1,0 +1,59 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { initializeApp, deleteApp } from 'firebase/app'
+import { getAuth, connectAuthEmulator, signInAnonymously } from 'firebase/auth'
+import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, updateDoc } from 'firebase/firestore'
+import { getDatabase, connectDatabaseEmulator, get, ref, set, update, serverTimestamp, goOffline } from 'firebase/database'
+import { loginAsGuest, ensureProfile, updateLeaderboard } from '../index.ts'
+import { claimSeat, joinRoom, leaveRoom, sendChat, sendReaction } from '../../multiplayer/index.ts'
+
+const enabled = process.env.GCLOUD_PROJECT === 'demo-biltag'
+test('Firebase ownership, concurrent seats, disconnect, chat and totals', {skip:!enabled,timeout:35000},async t=>{
+  const clients = Array.from({length:6},(_,i)=>{
+    const app = initializeApp({projectId:'demo-biltag',apiKey:'demo-key',databaseURL:'https://demo-biltag-default-rtdb.firebaseio.com'},i ? 'client'+i : '[DEFAULT]')
+    const auth=getAuth(app),db=getFirestore(app),rt=getDatabase(app)
+    connectAuthEmulator(auth,'http://127.0.0.1:19099',{disableWarnings:true})
+    connectFirestoreEmulator(db,'127.0.0.1',18080)
+    connectDatabaseEmulator(rt,'127.0.0.1',19000)
+    return {app,auth,db,rt}
+  })
+  t.after(async()=>{ await Promise.all(clients.map(c=>deleteApp(c.app))) })
+  const [a,b] = clients
+  await assert.rejects(getDoc(doc(a.db,'users','stranger')))
+  const user=await loginAsGuest()
+  await Promise.all(clients.slice(1).map(c=>signInAnonymously(c.auth)))
+  const profile=doc(a.db,'users',user.uid)
+  assert.equal((await getDoc(profile)).get('coin'),100)
+  await updateDoc(profile,{coin:95})
+  await ensureProfile(user)
+  assert.equal((await getDoc(profile)).get('coin'),95)
+  await assert.rejects(setDoc(doc(b.db,'users',user.uid),{coin:1}))
+  await updateLeaderboard('room',{power:5,earned:10})
+  await updateLeaderboard('room',{power:5,earned:10})
+  await updateLeaderboard('cafe',{power:5,earned:2})
+  assert.equal((await getDoc(doc(a.db,'leaderboard/global/entries',user.uid))).get('score'),22)
+  await assert.rejects(updateDoc(doc(b.db,'leaderboard/global/entries',user.uid),{score:0}))
+  const player={displayName:'Test',avatar:{hair:'default',outfitIds:[]},placed:{},power:0,status:'idle',online:true} as const
+  const sessions=await Promise.all(clients.map(c=>claimSeat(c.rt,'room',c.auth.currentUser!.uid,player)))
+  assert.equal(new Set(sessions.map(s=>s.path+'/'+s.seat)).size,6)
+  assert.equal(sessions.filter(s=>s.roomId==='room-1').length,5)
+  const first=sessions[0]
+  await assert.rejects(set(ref(b.rt, first.path+'/players/'+user.uid+'/power'),77))
+  goOffline(a.rt)
+  const slot=ref(b.rt,first.path+'/seats/'+first.seat)
+  for(let i=0;i<40 && (await get(slot)).exists();i++) await new Promise(resolve=>setTimeout(resolve,100))
+  assert.equal((await get(slot)).exists(),false)
+  const {goOnline}=await import('firebase/database')
+  goOnline(a.rt)
+  const session=await joinRoom('cafe')
+  await sendChat('hello')
+  await assert.rejects(sendChat('again'))
+  const ts=serverTimestamp()
+  await assert.rejects(update(ref(a.rt),{
+    ['chatLimits/'+user.uid]:{id:'fast',ts,room:session.roomId,area:'cafe'},
+    [session.path+'/chat/fast']:{uid:user.uid,text:'second',ts},
+  }))
+  await sendReaction(user.uid,'👍')
+  await assert.rejects(set(ref(a.rt,session.path+'/chat/forged'),{uid:user.uid,text:'test',ts:1}))
+  await leaveRoom()
+})
