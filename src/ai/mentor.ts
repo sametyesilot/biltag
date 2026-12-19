@@ -16,6 +16,7 @@ export const AREA_TR: Record<AreaId, string> = {
   school: 'Okul',
   library: 'Kütüphane',
   cafe: 'Kafe',
+  car: 'Araba',
   pizzeria: 'Pizzacı',
   market: 'Market',
   gym: 'Spor Salonu',
