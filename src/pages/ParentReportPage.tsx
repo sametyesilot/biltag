@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 import {
@@ -11,22 +11,84 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react'
+import { firebaseConfigured } from '@/firebase'
+import { getParentReport } from '@/teacher'
 import { getStoredParentReports } from './TeacherPage'
+import type { ParentReportSummary } from './TeacherPage'
+
+const LIVE_TOKEN_REGEX = /^[a-f0-9]{32}$/
 
 export function ParentReportPage() {
   const { token } = useParams<{ token: string }>()
+  const [liveReport, setLiveReport] = useState<ParentReportSummary | null>(null)
+  const [loadingLive, setLoadingLive] = useState(false)
+  const [liveNotFound, setLiveNotFound] = useState(false)
 
-  const report = useMemo(() => {
-    const reports = getStoredParentReports()
+  useEffect(() => {
+    if (!token || !LIVE_TOKEN_REGEX.test(token) || !firebaseConfigured) {
+      setLiveReport(null)
+      setLiveNotFound(false)
+      return
+    }
+
+    let cancelled = false
+    setLoadingLive(true)
+    setLiveNotFound(false)
+
+    getParentReport(token)
+      .then((data) => {
+        if (cancelled) return
+        if (!data) {
+          setLiveNotFound(true)
+          return
+        }
+        const tasks = typeof data.tasks === 'number' ? data.tasks : 0
+        const streak = typeof data.streak === 'number' ? data.streak : 0
+        const words: string[] = Array.isArray(data.words)
+          ? data.words.filter((w): w is string => typeof w === 'string')
+          : []
+        setLiveReport({
+          token,
+          studentName: 'BilTAG Öğrencisi',
+          className: '7 Günlük Paylaşılan Özet',
+          level: 'A2',
+          weekRange: 'Son 7 Gün',
+          tasksCompleted: tasks,
+          streak,
+          power: tasks * 15,
+          daysInactive: streak > 0 ? 0 : 1,
+          strongestSkill: 'Düzenli Haftalık Pratik',
+          focusNote:
+            streak > 0
+              ? 'Düzenli pratik harika gidiyor! Günlük kısa diyalog senaryolarıyla seri devam ettirilebilir.'
+              : 'Bu hafta yeni kelimeleri pekiştirmek için günde 5 dakikalık kısa bir senaryo tamamlanabilir.',
+          learnedWords: words.map((w) => ({
+            en: w,
+            tr: 'Haftalık pratik kelimesi',
+            area: 'BilTAG',
+          })),
+        })
+      })
+      .catch(() => {
+        if (!cancelled) setLiveNotFound(true)
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingLive(false)
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [token])
+
+  const reports = useMemo(() => getStoredParentReports(), [])
+  const fallbackReport = useMemo(() => {
     if (token && reports[token]) return reports[token]
     return reports['demo-zeynep']
-  }, [token])
+  }, [token, reports])
 
-  const isValidKnownToken = useMemo(() => {
-    if (!token) return true
-    const reports = getStoredParentReports()
-    return Boolean(reports[token])
-  }, [token])
+  const report = liveReport ?? fallbackReport
+  const isKnownDemo = Boolean(!token || reports[token] || liveReport)
 
   return (
     <div className="relative min-h-[100dvh] bg-[#070a12] px-4 py-12 text-slate-50 sm:px-8">
@@ -36,7 +98,6 @@ export function ParentReportPage() {
       </div>
 
       <main className="relative z-10 mx-auto max-w-2xl">
-        {/* Top brand bar (no login required) */}
         <div className="mb-6 flex items-center justify-between">
           <Link
             to="/"
@@ -49,14 +110,20 @@ export function ParentReportPage() {
           </Link>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/12 px-3 py-1 text-[11px] text-emerald-200">
             <CheckCircle2 className="h-3.5 w-3.5" />
-            Giriş gerektirmez
+            {liveReport ? 'Canlı 7 Günlük Rapor' : 'Giriş gerektirmez'}
           </span>
         </div>
 
-        {!isValidKnownToken && (
+        {loadingLive && (
+          <div className="mb-4 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-4 py-2.5 text-xs text-indigo-200">
+            Canlı haftalık rapor yükleniyor...
+          </div>
+        )}
+
+        {(!isKnownDemo || liveNotFound) && !loadingLive && (
           <div className="mb-4 rounded-xl border border-amber-400/35 bg-amber-500/15 px-4 py-2.5 text-xs text-amber-200">
-            Paylaşılan rapor kodu (<span className="font-mono">{token}</span>) bulunamadı;
-            örnek haftalık özet gösteriliyor.
+            Paylaşılan rapor kodu (<span className="font-mono">{token}</span>) bulunamadı
+            veya süresi dolmuş; örnek haftalık özet gösteriliyor.
           </div>
         )}
 
@@ -66,7 +133,6 @@ export function ParentReportPage() {
           transition={{ duration: 0.3 }}
           className="hud-glass-strong rounded-3xl p-6 sm:p-8"
         >
-          {/* Student Banner */}
           <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center">
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-2 text-xs text-indigo-300">
@@ -94,7 +160,6 @@ export function ParentReportPage() {
             </div>
           </div>
 
-          {/* Weekly Metrics */}
           <div className="my-6 grid grid-cols-3 gap-3">
             <div className="rounded-2xl border border-white/10 bg-slate-900/65 p-3.5 text-center">
               <Award className="mx-auto h-4 w-4 text-sky-400" />
@@ -119,31 +184,35 @@ export function ParentReportPage() {
             </div>
           </div>
 
-          {/* Learned Vocabulary */}
           <section className="mb-6">
             <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
               <BookOpen className="h-4 w-4 text-amber-400" />
               Bu Hafta Öğrenilen Kelimeler
             </h2>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {report.learnedWords.map((w) => (
-                <div
-                  key={w.en}
-                  className="flex items-center justify-between rounded-xl border border-white/10 bg-slate-900/55 px-3.5 py-2.5 text-xs"
-                >
-                  <div>
-                    <p className="font-semibold text-white">{w.en}</p>
-                    <p className="text-slate-400">{w.tr}</p>
+            {report.learnedWords.length > 0 ? (
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {report.learnedWords.map((w) => (
+                  <div
+                    key={w.en}
+                    className="flex items-center justify-between rounded-xl border border-white/10 bg-slate-900/55 px-3.5 py-2.5 text-xs"
+                  >
+                    <div>
+                      <p className="font-semibold text-white">{w.en}</p>
+                      <p className="text-slate-400">{w.tr}</p>
+                    </div>
+                    <span className="rounded-full bg-white/8 px-2 py-0.5 text-[10px] text-slate-300">
+                      {w.area}
+                    </span>
                   </div>
-                  <span className="rounded-full bg-white/8 px-2 py-0.5 text-[10px] text-slate-300">
-                    {w.area}
-                  </span>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <p className="rounded-xl border border-white/10 bg-slate-900/45 px-4 py-3 text-xs text-slate-400">
+                Bu hafta henüz kelime kaydı oluşmadı.
+              </p>
+            )}
           </section>
 
-          {/* Teacher / AI Recommendation */}
           <section
             className={`rounded-2xl border p-4 text-xs leading-relaxed ${
               report.daysInactive >= 3

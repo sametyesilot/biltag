@@ -28,3 +28,14 @@
   > Model: Gemini 4 Hydrogen (High) — Büyük hit-alanı, zıplama animasyonu ve Web Speech API entegrasyonu için orta kademe.
 - [x] **T-10 (3.01 Öğretmen Paneli + 3.02 Veli Raporu):** `src/pages/TeacherPage.tsx`: sınıf kodu oluştur, öğrenci listesi (seviye, seri, son giriş, Güç), en çok hata yapılan 10 kelime, **riskli öğrenciler** (3+ gün yok) kırmızı. `src/pages/ParentReportPage.tsx` (`/rapor/:token`): haftalık özet kartı, giriş gerektirmez. Veri sametcodex T-12'den (hazır değilse mock).
   > Model: Gemini 4 Hydrogen (High) — UI/UX tasarım tokenlarıyla uyumlu öğretmen ve veli rapor sayfaları için orta kademe.
+
+### Sprint 2 (claude, 2026-12-19)
+> Yeni sahiplik: `src/ui/exam/`, `src/ui/mentor/`, `src/pages/ThemesPage.tsx`, `src/pages/SkillsPage.tsx` (PROJE.md'ye işlendi). Her görevde mock ile başla; `> Model:` satırını yazmadan başlama.
+- [x] **T-11 (yunusanti T-14'ten devir — 2.02 Sınav Köşesi + 2.04 Mentor):** Kütüphanede "Sınav Köşesi" paneli (`content/exam.json`, claude C-08; gelene kadar 5 soruluk mock): süre tutar, sonunda konu etiketine göre analiz. Her alanda **Mentor** butonu: takılınca ipucu + kalıp açıklaması (`content/areas/*.json` phrases/vocabulary). Sesli okuma için yunusanti T-11 ayarlarına uy.
+  > Model: Gemini 4 Hydrogen (High) — Sınav zamanlayıcı/konu analizi ve Mentor ipucu bileşenleri için orta kademe.
+- [x] **T-12 (1.06/3.x jüri + 2.03):** `/temalar` sayfası: PROJE.md Tema Eşleme tablosu kartlar hâlinde, her karttan ilgili özelliğe link (jüri turu). `SkillsPage` (`/profil`): Yetenek Profili radar grafiği (dinleme/kelime/diyalog/okuma; veri yunuscodex `skills.ts`, hazır değilse mock) + rozetler + "Veli ile paylaş" (`shareWeeklyReport()`). Rotalar için sametcodex'e *İstekler*'e yaz.
+  > Model: Gemini 4 Hydrogen (High) — Tema turu kartları ve SVG Yetenek Profili radar grafiği için orta kademe.
+- [x] **T-13:** `TeacherPage`/`ParentReportPage` mock verisini `@/teacher` servisleriyle değiştir (`createClass`, `joinClass`, `getClassSummary`, `getParentReport`); hafif mod/çocuk modu anahtarlarını yunusanti T-11 ayar paneline bağlamak için ona bilgi ver.
+  > Model: Gemini 4 Hydrogen (High) — @/teacher Firestore servis entegrasyonu ve demo fallback yönetimi için orta kademe.
+- [ ] **T-14 (BEKLİYOR: yunusclaude T-10):** `mentor.glb`'yi AreaScene köşesine yerleştir ("konuşma"/"işaret" animasyonu, Mentor butonuyla tetiklenir); Çocuk Modu'nda sevimli varyant.
+  > Model: Gemini 4 Hydrogen (High) — mentor.glb sahne yerleşimi ve animasyon tetikleme için orta kademe.

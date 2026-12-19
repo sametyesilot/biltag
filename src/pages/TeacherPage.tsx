@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import {
@@ -10,12 +10,16 @@ import {
   GraduationCap,
   KeyRound,
   Plus,
+  RefreshCw,
   Share2,
   ShieldAlert,
+  UserPlus,
   Users,
   Zap,
 } from 'lucide-react'
 import type { ScenarioDef } from '@/types'
+import { firebaseConfigured, useAuth } from '@/firebase'
+import { createClass, getClassSummary, joinClass } from '@/teacher'
 import { FloatingNav } from '@/ui/FloatingNav'
 
 export interface TeacherStudent {
@@ -55,6 +59,7 @@ export interface ParentReportSummary {
 }
 
 export const REPORT_STORAGE_KEY = 'biltag-parent-reports-v1'
+const CLASS_CODE_STORAGE_KEY = 'biltag-teacher-class-code-v1'
 
 export const MOCK_STUDENTS: TeacherStudent[] = [
   {
@@ -212,31 +217,111 @@ export function getStoredParentReports(): Record<string, ParentReportSummary> {
   return map
 }
 
-function generateClassCode(): string {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-  let suffix = ''
-  for (let i = 0; i < 4; i++) {
-    suffix += chars[Math.floor(Math.random() * chars.length)]
+function generateLocalClassCode(): string {
+  const chars = 'ABCDEF0123456789'
+  let code = ''
+  for (let i = 0; i < 10; i++) {
+    code += chars[Math.floor(Math.random() * chars.length)]
   }
-  return `BT-${suffix}`
+  return code
+}
+
+function formatDaysLabel(days: number): string {
+  if (days <= 0) return 'Bugün'
+  if (days === 1) return 'Dün'
+  return `${days} gün önce`
 }
 
 export function TeacherPage() {
+  const { user: authUser } = useAuth()
   const [className, setClassName] = useState('9-A İngilizce')
-  const [classCode, setClassCode] = useState('BT-7K9M')
+  const [classCode, setClassCode] = useState(() => {
+    if (typeof window === 'undefined') return 'A1B2C3D4E5'
+    return window.localStorage.getItem(CLASS_CODE_STORAGE_KEY) || 'A1B2C3D4E5'
+  })
+  const [joinCodeInput, setJoinCodeInput] = useState('')
+  const [statusMessage, setStatusMessage] = useState<string | null>(null)
   const [onlyAtRisk, setOnlyAtRisk] = useState(false)
   const [copiedId, setCopiedId] = useState<string | null>(null)
+  const [loadingLive, setLoadingLive] = useState(false)
+  const [usingLive, setUsingLive] = useState(false)
+  const [liveStudents, setLiveStudents] = useState<TeacherStudent[] | null>(null)
+  const [liveMistakes, setLiveMistakes] = useState<WordMistake[] | null>(null)
 
-  const students = MOCK_STUDENTS
+  const canUseLiveTeacher = Boolean(firebaseConfigured && authUser)
+
+  async function refreshClassSummary(codeToLoad: string) {
+    if (!canUseLiveTeacher || !/^[A-F0-9]{10}$/.test(codeToLoad)) return
+    setLoadingLive(true)
+    try {
+      const res = await getClassSummary(codeToLoad)
+      const mappedStudents: TeacherStudent[] = res.students.map((s) => {
+        const lastMs = typeof s.lastActiveAt === 'number' ? s.lastActiveAt : 0
+        const daysInactive =
+          lastMs > 0
+            ? Math.max(0, Math.floor((Date.now() - lastMs) / 86_400_000))
+            : s.risk
+              ? 3
+              : 0
+        const lvl =
+          s.level === 'A1' || s.level === 'A2' || s.level === 'B1' || s.level === 'B2'
+            ? s.level
+            : 'A1'
+        return {
+          uid: s.uid,
+          displayName: String(s.displayName || 'Öğrenci'),
+          level: lvl,
+          streak: typeof s.streak === 'number' ? s.streak : 0,
+          daysInactive,
+          lastSeenLabel: lastMs > 0 ? formatDaysLabel(daysInactive) : 'Bilinmiyor',
+          power: typeof s.power === 'number' ? s.power : 0,
+          completedTasksThisWeek: 0,
+          reportToken: 'demo-zeynep',
+          learnedWords: [],
+        }
+      })
+
+      if (mappedStudents.length > 0) {
+        setLiveStudents(mappedStudents)
+        setUsingLive(true)
+      }
+      if (res.topMistakes.length > 0) {
+        setLiveMistakes(
+          res.topMistakes.map((m) => ({
+            word: m.word,
+            meaningTr: 'Sınıf hata kaydı',
+            areaName: 'Genel',
+            mistakes: m.count,
+            accuracyPct: Math.max(25, 100 - Math.min(75, m.count * 3)),
+          })),
+        )
+      }
+    } catch {
+      // Stay gracefully on demo list when classroom has no server record yet.
+    } finally {
+      setLoadingLive(false)
+    }
+  }
+
+  useEffect(() => {
+    if (canUseLiveTeacher) {
+      void refreshClassSummary(classCode)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [canUseLiveTeacher, classCode])
+
+  const students = liveStudents ?? MOCK_STUDENTS
+  const mistakes = liveMistakes ?? TOP_10_MISTAKES
+
   const atRiskCount = useMemo(
     () => students.filter((s) => s.daysInactive >= 3).length,
     [students],
   )
   const avgPower = useMemo(
     () =>
-      Math.round(
-        students.reduce((sum, s) => sum + s.power, 0) / students.length,
-      ),
+      students.length > 0
+        ? Math.round(students.reduce((sum, s) => sum + s.power, 0) / students.length)
+        : 0,
     [students],
   )
   const visibleStudents = useMemo(
@@ -244,9 +329,48 @@ export function TeacherPage() {
     [students, onlyAtRisk],
   )
 
-  function handleCreateCode() {
-    const next = generateClassCode()
-    setClassCode(next)
+  async function handleCreateCode() {
+    setStatusMessage(null)
+    if (canUseLiveTeacher) {
+      try {
+        const next = await createClass()
+        setClassCode(next)
+        window.localStorage.setItem(CLASS_CODE_STORAGE_KEY, next)
+        setStatusMessage(`Canlı sınıf kodu oluşturuldu: ${next}`)
+        return
+      } catch (err) {
+        setStatusMessage(
+          err instanceof Error ? err.message : 'Canlı sınıf oluşturulamadı.',
+        )
+      }
+    }
+    const localCode = generateLocalClassCode()
+    setClassCode(localCode)
+    try {
+      window.localStorage.setItem(CLASS_CODE_STORAGE_KEY, localCode)
+    } catch {
+      // Ignore storage errors.
+    }
+    setStatusMessage(`Demo sınıf kodu oluşturuldu: ${localCode}`)
+  }
+
+  async function handleJoinClass() {
+    const trimmed = joinCodeInput.trim().toUpperCase()
+    if (!trimmed) return
+    setStatusMessage(null)
+    if (!canUseLiveTeacher) {
+      setStatusMessage('Sınıfa katılmak için önce giriş yapmalısın.')
+      return
+    }
+    try {
+      const joined = await joinClass(trimmed)
+      setStatusMessage(`${joined} sınıfına katıldın!`)
+      setJoinCodeInput('')
+    } catch (err) {
+      setStatusMessage(
+        err instanceof Error ? err.message : 'Sınıfa katılınamadı.',
+      )
+    }
   }
 
   function handleCopy(id: string, text: string) {
@@ -284,12 +408,22 @@ export function TeacherPage() {
       <FloatingNav />
 
       <main className="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-28 md:px-8">
-        {/* Header & Class Code Generator */}
-        <header className="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <header className="mb-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-indigo-200">
-              <GraduationCap className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Öğretmen Paneli</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-indigo-200">
+                <GraduationCap className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <span>Öğretmen Paneli</span>
+              </div>
+              <span
+                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                  usingLive
+                    ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
+                    : 'border-white/15 bg-white/5 text-slate-300'
+                }`}
+              >
+                {usingLive ? 'Canlı Sınıf Verisi' : 'Demo Modu'}
+              </span>
             </div>
             <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl font-[var(--font-heading)]">
               Sınıf Takibi & Risk Analizi
@@ -300,17 +434,17 @@ export function TeacherPage() {
             </p>
           </div>
 
-          <div className="hud-glass flex flex-wrap items-center gap-3 rounded-2xl p-3">
+          <div className="hud-glass flex flex-wrap items-center gap-2.5 rounded-2xl p-3">
             <input
               type="text"
               value={className}
               onChange={(e) => setClassName(e.target.value)}
               aria-label="Sınıf adı"
-              className="w-36 rounded-xl border border-white/15 bg-slate-900/80 px-3 py-2 text-xs font-medium text-white outline-none focus:border-indigo-400"
+              className="w-32 rounded-xl border border-white/15 bg-slate-900/80 px-3 py-2 text-xs font-medium text-white outline-none focus:border-indigo-400"
             />
-            <div className="flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-2">
+            <div className="flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-3 py-2">
               <KeyRound className="h-4 w-4 text-emerald-300" />
-              <span className="font-mono text-sm font-bold tracking-wider text-emerald-200">
+              <span className="font-mono text-xs font-bold tracking-wider text-emerald-200">
                 {classCode}
               </span>
               <button
@@ -328,14 +462,50 @@ export function TeacherPage() {
             </div>
             <button
               type="button"
-              onClick={handleCreateCode}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500 cursor-pointer"
+              onClick={() => void handleCreateCode()}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500 cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               Yeni Sınıf Kodu
             </button>
+            {canUseLiveTeacher && (
+              <button
+                type="button"
+                disabled={loadingLive}
+                onClick={() => void refreshClassSummary(classCode)}
+                title="Sınıf özetini yenile"
+                className="rounded-xl border border-white/15 bg-white/8 p-2 text-slate-200 hover:bg-white/15 cursor-pointer"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${loadingLive ? 'animate-spin' : ''}`} />
+              </button>
+            )}
           </div>
         </header>
+
+        {/* Student Join Class Bar */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-900/60 px-4 py-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <UserPlus className="h-4 w-4 text-sky-400" />
+            <span className="text-slate-300">Öğrenci misin? Sınıf koduyla katıl:</span>
+            <input
+              type="text"
+              value={joinCodeInput}
+              onChange={(e) => setJoinCodeInput(e.target.value)}
+              placeholder="10 haneli sınıf kodu"
+              className="w-44 rounded-lg border border-white/15 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-white uppercase outline-none focus:border-sky-400"
+            />
+            <button
+              type="button"
+              onClick={() => void handleJoinClass()}
+              className="rounded-lg bg-sky-600 px-3 py-1.5 font-semibold text-white hover:bg-sky-500 cursor-pointer"
+            >
+              Sınıfa Katıl
+            </button>
+          </div>
+          {statusMessage && (
+            <span className="font-medium text-emerald-300">{statusMessage}</span>
+          )}
+        </div>
 
         {/* Summary KPI Strip */}
         <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -487,7 +657,7 @@ export function TeacherPage() {
             </div>
 
             <div className="space-y-2.5">
-              {TOP_10_MISTAKES.map((item, idx) => (
+              {mistakes.map((item, idx) => (
                 <div
                   key={item.word}
                   className="rounded-xl border border-white/10 bg-slate-900/60 px-3 py-2.5"

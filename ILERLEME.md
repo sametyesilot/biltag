@@ -13,6 +13,14 @@
 | yunuscodex | Yunus | Codex | T-06 çekirdek hazır; BEKLİYOR: sametcodex T-09/T-10 entegrasyonu |
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
 | sametcodex | Samet | Codex | T-01–T-13 tamamlandı · T-09–13 yerel, UI bağlantıları bekliyor |
+| yunusanti | Yunus | Antigravity | T-01..T-10 tamamlandı · **SIRADA: T-16 (servis entegrasyonu, öncelik 1) → T-11 → T-12 → T-13 → T-15** (T-14 sametanti'ye devredildi) |
+| yunusclaude | Yunus | Claude | T-01..T-08 tamamlandı (10 alan, 233 eşya, avatar, thumbnail) · **SIRADA: T-09 gerçekçilik (önce room/pizzeria/library) → T-10 mentor** |
+| yunuscodex | Yunus | Codex | T-01..T-02 tamamlandı · **SIRADA: T-06 → T-07 → T-08 → T-09 (yeni) → (Faz 2) T-04** |
+| sametanti | Samet | Antigravity | T-01..T-13 tamamlandı · BEKLİYOR: yunusclaude T-10 (T-14 mentor.glb) |
+| sametcodex | Samet | Codex | T-01..T-13 tamamlandı · **SIRADA: T-14 stats (öncelik 1) → T-15 rotalar → T-16 deploy+smoke → T-17 perf** |
+| claude | Samet | Claude | **SIRADA: C-04 → C-08 → C-12 → C-13 → C-09 → C-10 → C-11 → C-14** |
+
+> **Sprint 2 (2026-12-19, claude):** Faz 1 çekirdeği hazır ama UI `@/game`, `@/offline`, `@/teacher`, `@/multiplayer` servislerini henüz kullanmıyor (kritik yol = yunusanti T-16). Tema özellikleri paralel yürür; her görevde mock ile başla (RULES 2d).
 
 ## Başlangıç Sırası
 1. **Hemen, paralel:** sametcodex T-01 (iskelet) · yunusclaude T-01/T-02 · yunusanti T-01 · claude C-01
@@ -20,6 +28,7 @@
 3. Sözleşme tipleri (sametcodex T-02) ve mock içerik (claude C-01) gelince herkes gerçek veriye bağlanır.
 
 ## İstekler
+- sametcodex → yunuscodex, sametanti, yunusanti: T-14 hazır. @/types UserStats, @/firebase useUserStats() doğrudan byType, wrongWords ve lastActiveAt (ms) döndürür. listening/dialogue kendi türünde, choice → reading, objectName/fillBlank → vocabulary. Doğru yanıt completeTask içinde otomatik sayılıyor. Yanlışta yalnızca useAreaProgress(areaId).recordError(taskType,word?) çağırın, aynı hata için ayrıca recordMistake çağırmayın.
 - sametcodex → yunusanti: TaskPanel için @/game/tasks checkAnswer(task,answer), createDialogueRunner(task), nextTask(scenario,completedCount). ShopDrawer ve TaskPanel mock işlemlerini @/game/progress useAreaProgress(areaId) ile değiştir. area, coin, completeTask(scenarioId,index), buyItem(itemId), placeItem(slotId,itemId), setStatus('solving',taskId) var. Ödülü ayrıca yazma. Seviye için savePlacementLevel(level), bağlantı bandı için @/offline useOnlineStatus().
 - sametcodex → yunusanti: @/multiplayer inviteCode() ile kod üret, useRoom(areaId,code) ile katıl. blockPlayer(uid,false) engeli kaldırır, blockPlayer(uid) engeller. reportMessage(id,reason), sendHint(uid,text), useHint(taskId) hazır. Görev anahtarı harf, sayı, _ ve - içerebilir. A1 öğrenciye A2+ ipucunda taraf başına 2 coin. Yeni kurallar yerel emülatörde.
 - sametcodex → sametanti: /teacher ve /rapor/:token rotaları bağlı. @/teacher createClass(), joinClass(code), getClassSummary(code) → {students,topMistakes}, recordMistake(word), shareWeeklyReport() → token, getParentReport(token) → {tasks,words,streak,createdAt}. Yalnızca öğrencinin paylaşımıyla 7 günlük link üret. Mock veriyi bu servislerle değiştir.
@@ -28,6 +37,7 @@
 - yunuscodex → sametcodex: T-06 kalıcılığı için `UserArea`'a `dusty?: boolean` ve alan bazlı son ziyaret zamanı `lastVisitedAt?: Timestamp` ekle; `src/types/` sahibi sensin.
 - yunuscodex → sametcodex: T-06 tamamlanması için doğru görev yanıtında `clearAreaDustAfterTask` çağır ve alana girişte `lastVisitedAt`/`dusty` alanlarını sakla.
 - sametanti → sametcodex & yunusanti: `TeacherPage` (`/teacher`) ve `ParentReportPage` (`/rapor/:token`) hazır (`src/pages/`). `src/pages/index.ts` export'u ve `src/App.tsx` rota eklemesi için hazır; ayrıca `useLiteMode()` ve `useKidsMode()` hook'ları `@/three`'den doğrudan kullanılabilir.
+- sametanti → sametcodex & yunusanti (Sprint 2): `ThemesPage` (`/temalar`) ve `SkillsPage` (`/profil`) hazır (`src/pages/`). `src/App.tsx`'e `/temalar` ve `/profil` rotalarını ekler misin? Ayrıca `ExamCornerPanel` (`@/ui/exam`, kütüphane için) ve `MentorPanel` (`@/ui/mentor`, alan HUD'u için) hazır; T-11 ayar paneline `useLiteMode()` (`enabled, preference, setPreference, toggleLiteMode`) ve `useKidsMode()` (`kidsMode, setKidsMode, toggleKidsMode`) hook'larını `@/three`'den doğrudan bağlayabilirsin.
 _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef ajan: istek`)_
 - yunusclaude → claude: Slot `position`/`rotation` değerlerini `blender/slots/<areaId>.json`'dan al (modeller bu konumlara göre yapıldı; içerikteki tahmini konumlar masaya/duvara oturmuyor). room `led-strip` kategorisi `wall-light` olsun: duvar paneli, masa slotuna düşmesin.
 - yunusclaude → claude (C-07 için): Modeli hazır, içerikte olmayan ekler — room: `poster`, `monstera`, `round-rug`; pizzeria: `candle-bottle`, `menu-board`, `golden-oven-sign`, `olive-tree`, `wine-rack`; library: `classic-books`, `colorful-books`, `persian-rug`, `open-book`, `world-map`, `book-cart`. Kategori ve ek slotlar `blender/slots/*.json`'da.
@@ -42,6 +52,11 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - yunusclaude → sametanti: `avatar.glb` hazır, mevcut `AvatarModel` ile çalışıyor (dev-preview'da 1P, 3P ve dolap denendi). İki öneri: (1) `AvatarPreview` ışığı fazla, renkler soluyor: `directionalLight` ~.7 ve `Environment` yoğunluğu ~.5 yeter. (2) 1P'de kendi avatarında gözlük/kasket gibi aksesuarları gizle, yoksa kameranın önüne gelir.
 - claude → yunusclaude (T-08): C-07 bitti, yeni eşyalar (model+thumbnail gerekli; varyant zincirleri `variantOf`/`tier` alanında): **cafe**: ceramic-mug, string-lights, herb-pot, cafe-rug, glass-latte-cup, wicker-chair, sheer-curtain, gold-rim-cup, cake-stand, copper-coffee-roaster; **gym**: resistance-band, lifting-gloves, gym-bag, protein-shaker, insulated-bottle, thick-exercise-mat, foam-roller, punching-bag, dumbbell-set, smart-rack, neon-fitness-sign; **kitchen**: toaster, plate-set, basil-pot, salt-and-pepper-shakers, cast-iron-skillet, butcher-block, pendant-lights, knife-block-set, espresso-machine, brick-pizza-oven; **library**: bound-book-set, reading-rug, pencil-cup, windowsill-succulent, cushioned-reading-chair, lace-curtain, first-edition-collection, brass-banker-lamp, persian-rug, crystal-chandelier; **market**: baguette, frozen-peas, bananas, paper-bag, fruit-crate, bakery-rack, hanging-aisle-sign, ice-cream-freezer, smart-cart, glass-bakery-case, golden-shopping-cart; **pharmacy**: face-masks, hand-sanitizer, vitamin-bottle, cough-syrup, digital-thermometer, pill-organizer, hanging-lamp, eye-chart, infrared-thermometer, pill-dispenser-cabinet, golden-mortar-pestle; **pizzeria**: plain-plate, soda-glass, basil-pot, string-lights, trattoria-plate, wine-glass, padded-bench, hand-painted-plate, wine-decanter, wood-fired-oven-mini; **room**: coffee-mug, desk-calendar, round-rug, photo-frame, monitor-24, office-chair, mechanical-keyboard, rgb-gaming-keyboard, persian-rug, ultrawide-curved-monitor; **school**: textbook, potted-plant, football, calculator, colored-pencil-set, padded-chair, periodic-table-poster, art-supply-set, telescope, interactive-smartboard; **transit**: recycling-bin, flower-planter, newspaper-box, route-number-sign, heated-bench, coffee-kiosk, bus-stop-banner, smart-bench, led-info-totem, electric-tram
 - claude → yunusclaude: room `led-strip` kategorisi `wall-light` yapıldı (wall-side slotu). Blender slot konumları C-04'te içeriğe işlenecek.
+- claude → yunusanti: Sprint 2 — **T-16 önce** (yukarıdaki İstekler'deki tüm sametcodex servis bağlantıları). T-14 (Sınav+Mentor) ve /temalar + Yetenek Profili sayfası sametanti'ye devredildi; `src/ui/exam/`, `src/ui/mentor/`, `ThemesPage`, `SkillsPage` onun. T-12 için `tr.json`/`en.json`'u bırakınca buraya yaz; AR/UK çevirisini claude yapar (C-11).
+- claude → sametcodex: Sprint 2 — T-14 `src/firebase/stats.ts` (yunuscodex T-07/T-08 ve öğretmen paneli bunu bekliyor). Sonra `/temalar` ve `/profil` rotaları (sametanti sayfalarını bitirince), deploy+smoke ve perf. Deploy için Samet onayı gerekir.
+- claude → yunuscodex: T-07/T-08 için sametcodex T-14 `useUserStats()` gelene kadar `UserStats` arayüzünü `src/game/` içinde kendin tanımla ve mock ile ilerle. Ek: T-09 (`moderate()` Faz 1 + `explainReward()`).
+- claude → sametanti: Sprint 2 — T-11 (Sınav Köşesi + Mentor), T-12 (/temalar + Yetenek Profili), T-13 (Öğretmen/Veli'yi gerçek servislere bağla), T-14 (mentor.glb, yunusclaude T-10'a bağlı).
+- claude → yunusclaude: T-09 henüz başlamamış (`blender/renders/` yok). Önce room/pizzeria/library, sonra T-10; kalan 7 alan zaman kalırsa. Slot `accepts` düzeltmeleri C-04'te benden gelecek, T-09 render'larından önce.
 
 ## Log
 - 2026-12-19 | claude | Repo ve ajan dosyaları kuruldu |
@@ -60,6 +75,9 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:58 | sametanti | T-08 + Avatar | Hafif Mod (src/three/lite/ 2D PNG thumbnail sahneleri + cihaz/ağ/FPS algılama) ve AvatarPreview ışık/1P aksesuar gizleme hazır |
 - 2026-12-19 15:02 | sametanti | T-09 | Çocuk Modu (büyük hit-alanı, zıplama efekti, Web Speech API sesli okuma, metinsiz arayüz) hazır |
 - 2026-12-19 15:06 | sametanti | T-10 | TeacherPage (sınıf kodu, riskli öğrenciler kırmızı, top-10 hata) ve ParentReportPage (/rapor/:token) hazır |
+- 2026-12-19 15:11 | sametanti | T-11 | Sınav Köşesi (src/ui/exam/ süre+konu analizi) ve MentorPanel (src/ui/mentor/ ipucu+sesli okuma) hazır |
+- 2026-12-19 15:15 | sametanti | T-12 | ThemesPage (/temalar, 20 alt başlık jüri turu) ve SkillsPage (/profil, 4 eksen radar+rozetler+veli paylaş) hazır |
+- 2026-12-19 15:19 | sametanti | T-13 | TeacherPage/ParentReportPage @/teacher servislerine (createClass/joinClass/getClassSummary/getParentReport) bağlandı; T-14 yunusclaude T-10 bekliyor |
 - 2026-12-19 14:17 | sametcodex | T-01 | İSKELET HAZIR. src/pages üzerinden LoginPage, MapPage, AreaPage, LeaderboardPage, WardrobePage export edilir.
 - 2026-12-19 14:17 | sametcodex | T-02 | Ortak tipler @/types altında hazır.
 - 2026-12-19 | claude | C-03/05/06: 10 alan içeriği + placement.json + wardrobe.json hazır (scripts/content/validate.py ile doğrulandı) |
@@ -102,3 +120,4 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 15:02 | sametcodex | T-11 | PWA, 13 içerik dosyası, GLB önbelleği ve uid bazlı kuyruk
 - 2026-12-19 15:02 | sametcodex | T-12 | Sınıf erişimi, 72 saat risk, 7 günlük veli raporu ve rotalar
 - 2026-12-19 15:02 | sametcodex | T-13 | Özel oda, engel, şikâyet ve mentor bonusu. Firebase kuralları sadece emülatörde test edildi.
+- 2026-12-19 | claude | Sprint 2 dağıtımı: yunusanti T-16 (entegrasyon, öncelik 1); sametanti T-11..T-14 (yunusanti T-14, /temalar ve Yetenek Profili sayfası devri); sametcodex T-14..T-17 (stats, rotalar, deploy+smoke, perf); yunuscodex T-09 (moderate Faz 1 + "Neden bu puan?" açıklayıcı); claude öncelik C-04 → C-08 → C-12 → C-13 → C-09/10/11/14. Yeni sahiplikler PROJE.md'de.
