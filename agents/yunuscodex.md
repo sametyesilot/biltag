@@ -71,3 +71,6 @@
 
 - [x] **T-36 (Bilge embedding yerel servis prototipi):** Kullanıcının sağladığı `Bilge-embedding-1B` arşivini Git dışında tut; yerel FastAPI servisiyle (a) öğrenci cevabını beklenen cevaplarla anlamsal benzerlik açısından eşleştir, (b) hazır ipuçları arasından soruya en uygununu getir. `src/ai` altında API istemcisi ve servis kullanım dokümanı ekle; bu embedding modelinin cevap/ipuç üretmediğini açık tut.
   > Model: GPT-6 (orta reasoning) — Python inference servisi ve TypeScript istemci sözleşmesinin birlikte tasarlanması orta kapsamlı entegrasyondur.
+
+- [x] **T-37 (soru tekrarı incelemesi):** Rastgele soru üreticisinde kelime kullanım anahtarlarının görev türüne göre ayrıldığını bul (`en2tr`, `tr2en`, `listen:ex`, `blank`); bu yüzden aynı kelime tek set içinde farklı biçimlerde tekrarlanabiliyor. Çözüm önerisini `ILERLEME.md` üzerinden `src/ui/` sahibi yunusanti'ye ilet.
+  > Model: GPT-6 mini (düşük reasoning) — mevcut üretici ve veri akışını okuyarak tekrar kaynağını belirlemek sınırlı kapsamlı incelemedir.
