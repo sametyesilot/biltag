@@ -24,7 +24,7 @@ export function PlacementPage() {
   const state = useAppStore()
   const current = state.user.uid === user?.uid ? state.user.level : null
   const all = useMemo(() => getPlacementQuestions(), [])
-  const [full, setFull] = useState(false)
+  const [full, setFull] = useState(true)
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<Record<number, number>>({})
   const [result, setResult] = useState<{ level: Level; welcome: boolean } | null>(null)

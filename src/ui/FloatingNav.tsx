@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Accessibility, LogOut } from 'lucide-react'
-import { logout, useAuth } from '@/firebase'
+import { logout, useAdaptiveUser, useAuth } from '@/firebase'
 import { useOnlineStatus } from '@/offline'
 import { useAppStore } from './appStore'
 import { accessibilityActions, useAccessibility } from './accessibility'
 import { useI18n } from './i18n'
 import { skyForTime } from './daySky'
+import { MistakesPanel } from './MistakesPanel'
 import { SettingsPanel } from './SettingsPanel'
 import { SubtitleBar } from './SubtitleBar'
 
@@ -23,10 +24,13 @@ export function FloatingNav() {
   const navigate = useNavigate()
   const { user } = useAppStore()
   const { user: firebaseUser } = useAuth()
+  const adaptive = useAdaptiveUser()
   const isOnline = useOnlineStatus()
   const { reducedMotion } = useAccessibility()
   const { lang, t } = useI18n()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [mistakesOpen, setMistakesOpen] = useState(false)
+  const reviewCount = adaptive.reviewQueue?.length ?? 0
 
   useEffect(() => {
     const [sky, glow] = skyForTime(new Date().toTimeString().slice(0, 5))
@@ -84,6 +88,18 @@ export function FloatingNav() {
                 </Link>
               )
             })}
+            <button
+              type="button"
+              onClick={() => setMistakesOpen(true)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-sm text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <span>Yanlışlarım</span>
+              {reviewCount > 0 && (
+                <span className="rounded-full bg-amber-400/20 px-1.5 py-0.5 text-xs font-semibold tabular-nums text-amber-200">
+                  {reviewCount}
+                </span>
+              )}
+            </button>
           </nav>
 
           <div className="ms-auto flex items-center gap-3 text-sm sm:gap-5">
@@ -182,10 +198,37 @@ export function FloatingNav() {
                 </Link>
               </motion.div>
             ))}
+            <motion.div
+              initial={{ opacity: 0, y: reducedMotion ? 0 : 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              transition={{
+                delay: reducedMotion ? 0 : 0.05 * NAV_ITEMS.length,
+                duration: reducedMotion ? 0 : 0.3,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false)
+                  setMistakesOpen(true)
+                }}
+                className="display inline-flex cursor-pointer items-center gap-3 text-4xl text-white"
+              >
+                <span>Yanlışlarım</span>
+                {reviewCount > 0 && (
+                  <span className="rounded-full bg-amber-400/20 px-3 py-1 text-base font-semibold tabular-nums text-amber-200">
+                    {reviewCount}
+                  </span>
+                )}
+              </button>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
+      <MistakesPanel open={mistakesOpen} onClose={() => setMistakesOpen(false)} />
       <SettingsPanel />
       <SubtitleBar />
     </>
