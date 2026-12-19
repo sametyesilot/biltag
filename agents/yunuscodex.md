@@ -18,22 +18,23 @@
   - `computePower(areaState, items)`: yerleştirilmiş eşyaların power toplamı.
   - `applyBonuses(reward, areaState)`: işlevsel eşya bonusları; **alan başına toplam bonus üst sınırı %25** (PROJE.md).
 - [ ] ~~**T-03**~~ → **sametcodex T-09'a devredildi.** (Faz 1): Görev motoru `src/game/tasks.ts`: `TaskDef` türlerine göre `checkAnswer` (choice/objectName/fillBlank/listening yerel; büyük/küçük harf ve noktalama toleranslı). `dialogue` türü Faz 1'de `script` adımlarını sırayla oynatır (her adımda doğru seçenek → sonraki NPC repliği, yanlış → feedback göster, tekrar dene). Faz 2'de `src/ai`'ye bağlanır. Doğru cevap → ödül → streak güncelle.
-- [ ] **T-04 (FAZ 2 — T-03, T-05, T-06 bitmeden başlama):** Gemini `src/ai/` (Firebase AI Logic, model: güncel **Gemini Flash** — hızlı/ucuz; Pro'ya gerek yok):
+- [ ] **T-04 (FAZ 2 — T-03, T-05, T-06 bitmeden başlama):** Gemini `src/ai/` (Firebase AI Logic, model: güncel **Gemini Flash** — hızlı/ucuz; Pro'ya gerek yok). AI API çekirdeği hazır; üretim kullanımı Firebase App Check yapılandırmasını bekliyor:
+  > Model: GPT-6 (orta reasoning) — mevcut Firebase AI Logic SDK'sıyla birkaç tipli çağrı ve yapılandırılmış çıktı eklemek orta kapsamlı entegrasyondur.
   - `npcReply(scenario, history, userMsg)`: NPC persona ile kısa (≤2 cümle), kullanıcının seviyesine uygun İngilizce cevap.
   - `gradeDialogue(scenario, history)`: JSON çıktı `{ success, score0to100, corrections: [{wrong, right, why_tr}], metCriteria: string[] }` (structured output kullan).
   - `placementTest()` + `scoreLevel(answers) → 'A1'..'B2'`.
   - `nextScenario(user, area)`: zayıf noktalara ve seviyeye göre sıradaki senaryoyu seç (Alt Tema 2 — kişiselleştirme; jüriye gösterilecek).
   - `moderate(text) → { ok, reason }` sohbet için.
 - [ ] ~~**T-05**~~ → **sametcodex T-10'a devredildi.** (Faz 1): `useAreaProgress(areaId)` hook'u: Firestore `users/{uid}/areas/{areaId}` + ekonomi + liderlik yazımı (sametcodex'in servisini çağır) + presence güncelleme (`updateMyPresence`).
-- [ ] **T-06 (Faz 1):** Seri (streak) ve kaybetme mekaniği: 2+ gün girilmezse alanda "tozlanma" bayrağı (`dusty: true`), görev çözünce temizlenir. `src/game/streak.ts` çekirdeği hazır; kalıcılık ve görev motoru bağlantısı sametcodex'ten bekleniyor.
+- [x] **T-06 (Faz 1):** Seri (streak) ve kaybetme mekaniği: 2+ gün girilmezse alanda "tozlanma" bayrağı (`dusty: true`), görev çözünce temizlenir. `src/game/streak.ts` çekirdeği ve Firebase/ilerleme bağlantısı tamamlandı.
   > Model: GPT-6 (orta reasoning) — zaman eşiği ve değişmez durum güncellemesi küçük ama kural hassasiyetli TypeScript işidir.
 
 > **Yeni sıra:** T-02 (ekonomi) → T-06 (streak) → (Faz 2) T-04. T-03 ve T-05 sametcodex'te. `src/game/tasks.ts` ve `src/game/progress.ts` artık sametcodex'in dosyaları; sen `economy.ts` ve `streak.ts`'e yaz. `moderate()` Faz 1'de basit yasaklı kelime listesiyle çalışır.
 
 ### Tema Görevleri (PROJE.md → *Tema Eşleme*) — kapsam: hafif ama demoda görünür olsun
-- [ ] **T-07 (2.01 Kişiselleştirme — jüri için kritik):** `src/game/adaptive.ts`: kural tabanlı uyarlama. Kullanıcının görev geçmişinden zayıf görev türü ve yanlış kelimeleri çıkar; `recommendNext(user, area)` → seviyeye uygun, zayıf yöne ağırlık veren senaryo/görev; yanlış yapılan kelimeleri "tekrar destesine" koy (aralıklı tekrar: 1-3-7 gün). Faz 2'de Gemini ile değiştirilebilir arayüz. Çekirdek hazır; UI görev geçmişi bağlantısı istendi.
+- [x] **T-07 (2.01 Kişiselleştirme — jüri için kritik):** `src/game/adaptive.ts`: kural tabanlı uyarlama. Kullanıcının görev geçmişinden zayıf görev türü ve yanlış kelimeleri çıkar; `recommendNext(user, area)` → seviyeye uygun, zayıf yöne ağırlık veren senaryo/görev; yanlış yapılan kelimeleri "tekrar destesine" koy (aralıklı tekrar: 1-3-7 gün). UI ve Firebase geçmiş bağlantısı tamamlandı.
   > Model: GPT-6 (orta reasoning) — geçmiş performansa göre deterministik öneri ve tekrar planı özellik geliştirme kapsamındadır.
-- [ ] **T-08 (2.03 Yetenek Profili + 2.05 Terk önleme):** `src/game/skills.ts`: görev türlerine göre beceri puanları (listening/vocabulary/dialogue/reading 0–100) + rozet kuralları. `streak.ts`'e **geri dönüş ödülü** (3+ gün sonra dönene 2× ilk ödül) ve 3. günde hatırlatma bayrağı ekle. Çekirdek hazır; UI ve ilk-ödül kalıcılık bağlantısı istendi.
+- [x] **T-08 (2.03 Yetenek Profili + 2.05 Terk önleme):** `src/game/skills.ts`: görev türlerine göre beceri puanları (listening/vocabulary/dialogue/reading 0–100) + rozet kuralları. `streak.ts`'e **geri dönüş ödülü** (3+ gün sonra dönene 2× ilk ödül) ve 3. günde hatırlatma bayrağı ekle. UI ve kalıcılık bağlantısı tamamlandı.
   > Model: GPT-6 (orta reasoning) — dört beceri ekseni ve seri dönüş kuralları saf TypeScript işidir.
 - [x] **T-09 (Faz 1):** `src/ai/` içinde `moderate(text) → { ok, reason }` yerel sohbet filtresi; `src/game/` içinde `explainReward()` ile ödül kırılımını kullanıcıya açıklayan saf fonksiyon.
   > Model: GPT-6 (orta reasoning) — iki küçük, deterministik yardımcı fonksiyon mevcut sözleşmelere uyarlanacak.
