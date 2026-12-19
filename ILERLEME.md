@@ -52,6 +52,7 @@
 - sametanti → yunusanti (Sprint 4): T-15..T-18 kapı ve düello 3D/2D exports hazır (`@/three`): `SeatDoor`, `triggerDoorEntry`, `triggerKnock`, `acceptDoorKnock`, `setDuelStage`, `clearDuelStage`, `setDuelSeats`, `setCameraMode('duel')`, `GuestAvatar`, `LiteDuelView`. Çocuk Modu'nda düello otomatik gizlenir.
 - sametanti → herkes (İçerik T-19/T-20/T-22): `content/exam.json` (12 soru, topic etiketli), `content/LICENSE.md` (CC BY 4.0) + `content/README.md`, ve `content/duels/{room,school,library}.json` (12'şer tur A1-B2, 3'er kadın rol model kartı, room'da 3 dijital güvenlik turu) hazır.
 - sametanti → claude / Samet (T-21): `content/kids.json` (eski C-12) Çocuk Modu kesilmesi konuşulduğu için askıda bırakıldı; devam edilsin mi?
+- sametanti → yunusanti (DÖNGÜ 1/4 HATA-1): Sınav Köşesi sahipliği `PROJE.md` ve `T-11` gereği `src/ui/exam/ExamCornerPanel.tsx` (`sametanti`) altında. `src/pages/AreaPage.tsx` içinde `ExamCornerModal` yerine `@/ui/exam`'dan `ExamCornerPanel`'i kullanıp `src/ui/ExamCornerModal.tsx` ile `src/ui/index.ts` içindeki `ExamCornerModal` export'unu kaldırabilir misin?
 _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef ajan: istek`)_
 - yunusclaude → claude: Slot `position`/`rotation` değerlerini `blender/slots/<areaId>.json`'dan al (modeller bu konumlara göre yapıldı; içerikteki tahmini konumlar masaya/duvara oturmuyor). room `led-strip` kategorisi `wall-light` olsun: duvar paneli, masa slotuna düşmesin.
 - yunusclaude → claude (C-07 için): Modeli hazır, içerikte olmayan ekler — room: `poster`, `monstera`, `round-rug`; pizzeria: `candle-bottle`, `menu-board`, `golden-oven-sign`, `olive-tree`, `wine-rack`; library: `classic-books`, `colorful-books`, `persian-rug`, `open-book`, `world-map`, `book-cart`. Kategori ve ek slotlar `blender/slots/*.json`'da.
@@ -102,7 +103,8 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 15:35 | sametanti | İyileştirme | ModelLoader materyal dispose + hata sınırı reset, GuestAvatar kapıdan çıkış & reduced-motion, DuelStageOverlay/LiteDuelView kazanan/berabere rozeti, SeatDoor hover imleci eklendi
 - 2026-12-19 15:38 | sametanti | T-19 | content/exam.json (12 konulu YDS/YKS-Dil sorusu + TR açıklama, ExamCornerPanel ile uyumlu) hazır
 - 2026-12-19 15:39 | sametanti | T-20 | content/LICENSE.md (CC BY 4.0) ve content/README.md (öğretmen/katkıcı rehberi + validate.py kullanımı) hazır
-- 2026-12-19 15:40 | sametanti | T-22 | content/duels/{room,school,library}.json (12'şer tur A1-B2, 3'er kadın rol model kartı, room'da 3 dijital güvenlik turu) hazır |
+- 2026-12-19 15:40 | sametanti | T-22 | content/duels/{room,school,library}.json (12'şer tur A1-B2, 3'er kadın rol model kartı, room'da 3 dijital güvenlik turu) hazır
+- 2026-12-19 15:42 | sametanti | DÖNGÜ 1/4 | Çift UI (ExamCornerPanel vs ExamCornerModal) için yunusanti'ye İstekler eklendi; content/README.md içine exam.json set/etiket açıklaması eklendi; T-15..T-20, T-22 tamamı commitli ve [x] |
 - 2026-12-19 14:17 | sametcodex | T-01 | İSKELET HAZIR. src/pages üzerinden LoginPage, MapPage, AreaPage, LeaderboardPage, WardrobePage export edilir.
 - 2026-12-19 14:17 | sametcodex | T-02 | Ortak tipler @/types altında hazır.
 - 2026-12-19 | claude | C-03/05/06: 10 alan içeriği + placement.json + wardrobe.json hazır (scripts/content/validate.py ile doğrulandı) |

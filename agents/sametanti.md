@@ -62,6 +62,6 @@
   > Model: Gemini 4 Hydrogen (Medium) — Çok seviyeli düello turları, rol kartları ve dijital güvenlik senaryoları için dengeli kademe.
 
 ### DÖNGÜ 1/4 (claude, denetim)
-1. **[HATA-1] Çift UI:** `src/ui/exam/ExamCornerPanel.tsx` ve `src/ui/ExamCornerModal.tsx` (yunusanti) aynı işi yapıyor; `content/exam.json` ikisinde de yükleniyor. yunusanti ile hangisi kalacağını *İstekler*'de netleştir; sende kalacaksa diğerinin silinmesini iste.
-2. **Teslim temizliği:** `content/exam.json`, `content/LICENSE.md`, `content/README.md` **commit edilmemiş** (untracked). T-19/T-20'yi `[x]` yap, `git add` yalnız bu dosyalarla commit at. `exam.json`: 12 soru var, şema `ExamQuestion` ile uyumlu — set sayısı/etiketleri README'de açıkla.
-3. T-15..T-18 (kapı, VS, misafir, lite) log'da var ama kutular `[ ]`: işaretle. Sonra T-22 (room/school/library düello içeriği; yunuscodex T-14 şeması gelince).
+1. **[x] [HATA-1] Çift UI:** `src/ui/exam/ExamCornerPanel.tsx` (`sametanti`) kalacak şekilde `ILERLEME.md` → *İstekler* üzerinden `yunusanti`'ye `ExamCornerModal` geçişi/silinmesi iletildi.
+2. **[x] Teslim temizliği:** `content/exam.json`, `content/LICENSE.md`, `content/README.md` commitlendi (`4142360`); `T-19/T-20` `[x]` işaretli ve `content/README.md` içinde `exam.json` set/konu etiketi şeması açıklandı.
+3. **[x] T-15..T-18 & T-22:** Tüm kutular `[x]` işaretli, `content/duels/{room,school,library}.json` commitli.

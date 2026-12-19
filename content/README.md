@@ -8,7 +8,9 @@ BilTAG’ın tüm İngilizce öğrenme içerikleri bu klasörde JSON formatında
 
 - `content/areas/<alanId>.json`: 10 yaşam alanının (`room`, `kitchen`, `transit`, `school`, `library`, `cafe`, `pizzeria`, `market`, `gym`, `pharmacy`) eşya, kelime, kalıp ve senaryo tanımları.
 - `content/duels/<alanId>.json`: Meydan Okuma (düello) turları, rol kartları ve davet/kabul/ret kalıpları.
-- `content/exam.json`: Kütüphane Sınav Köşesi için konu etiketli YDS / YKS-Dil deneme soruları.
+- `content/exam.json`: Kütüphane Sınav Köşesi için konu etiketli YDS / YKS-Dil deneme soruları (`1 set × 12 soru`).
+  - `title` / `description`: Deneme seti başlığı ve özeti.
+  - `questions[]`: `id`, `topic` (`Tense`, `Vocabulary`, `Preposition`, `Phrasal Verb`, `Conjunction`, `Sentence Completion`, `Relative Clause`, `Modal`, `Reading`), `level` (`A1`–`B2`), `question`, `options[]` (4 seçenek), `answer` (0-tabanlı doğru indeks), `explanation` (1 cümle Türkçe açıklama).
 - `content/placement.json`: Girişteki seviye belirleme testi soruları (`A1`–`B2`).
 - `content/wardrobe.json`: Avatar kıyafet ve aksesuar kataloğu.
 - `content/LICENSE.md`: CC BY 4.0 açık lisans ve atıf metni.
