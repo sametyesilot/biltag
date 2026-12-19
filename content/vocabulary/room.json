@@ -115,12 +115,12 @@
       "pos": "noun",
       "level": "A1",
       "tr": "bilgisayar",
-      "example": "Aaah!! My computer is broken!",
-      "exampleTr": "Eyvah!! Bilgisayarım bozuldu!",
+      "example": "I can't repair the computer.",
+      "exampleTr": "Bilgisayarı tamir edemem.",
       "tatoeba": {
-        "en": 1910,
-        "enBy": "AlanF_US",
-        "tr": 1060069,
+        "en": 249796,
+        "enBy": "CK",
+        "tr": 1191657,
         "trBy": "duran"
       }
     },
@@ -155,11 +155,6 @@
         "enBy": "CK",
         "tr": 1315202,
         "trBy": "duran"
-      },
-      "voa": {
-        "line": "She is short. She has straight, light hair.",
-        "lesson": "Lesson 15: I Love People-Watching!",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-15-i-love-people-watching/3343720.html"
       }
     },
     {
@@ -439,18 +434,13 @@
       "pos": "noun",
       "level": "B1",
       "tr": "erişim",
-      "example": "News can be accessed on your computer.",
-      "exampleTr": "Bilgisayarınızda habere erişilebilir.",
+      "example": "Every student has access to the library.",
+      "exampleTr": "Her öğrencinin kütüphaneye erişimi vardır.",
       "tatoeba": {
-        "en": 681562,
-        "enBy": "Source_VOA",
-        "tr": 1726115,
+        "en": 21361,
+        "enBy": "CK",
+        "tr": 1755220,
         "trBy": "duran"
-      },
-      "voa": {
-        "line": "Access Information Sources",
-        "lesson": "Review of Level 2 Lessons 6 - 10",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-review-lesson-6-10/4079032.html"
       }
     },
     {

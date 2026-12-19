@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { BookOpen, GraduationCap, Lightbulb, Volume2, X } from 'lucide-react'
 import type { AreaDef } from '@/types'
 import { accessibilityActions } from './accessibility'
+import { LevelWords } from './mentor/LevelWords'
 
 interface MentorModalProps {
   open: boolean
@@ -81,7 +82,7 @@ export function MentorModal({ open, areaDef, onClose }: MentorModalProps) {
                 }`}
               >
                 <BookOpen className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>Anahtar Kelimeler ({areaDef.vocabulary.length})</span>
+                <span>Anahtar Kelimeler</span>
               </button>
             </div>
 
@@ -109,30 +110,7 @@ export function MentorModal({ open, areaDef, onClose }: MentorModalProps) {
                       </button>
                     </div>
                   ))
-                : areaDef.vocabulary.map((word, i) => (
-                    <div
-                      key={`${word.en}-${i}`}
-                      className="flex items-start justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3.5"
-                    >
-                      <div className="space-y-1">
-                        <p className="text-sm font-bold text-white">
-                          {word.en}{' '}
-                          <span className="font-normal text-slate-300">— {word.tr}</span>
-                        </p>
-                        <p className="text-xs italic text-slate-400">&ldquo;{word.example}&rdquo;</p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          accessibilityActions.speak(`${word.en}. ${word.example}`, { force: true })
-                        }
-                        aria-label={`${word.en} kelimesini dinle`}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
-                      >
-                        <Volume2 className="h-4 w-4" strokeWidth={1.5} />
-                      </button>
-                    </div>
-                  ))}
+                : <LevelWords key={areaDef.id} areaDef={areaDef} />}
             </div>
           </motion.div>
         </motion.div>

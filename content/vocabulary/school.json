@@ -110,13 +110,13 @@
       "pos": "verb",
       "level": "A1",
       "tr": "okumak",
-      "example": "We learn to read and write.",
-      "exampleTr": "Okumayı yazmayı öğren.",
+      "example": "I'm reading a book on American history.",
+      "exampleTr": "Amerikan tarihi hakkında bir kitap okuyorum.",
       "tatoeba": {
-        "en": 22787,
+        "en": 1155811,
         "enBy": "CM",
-        "tr": 1306919,
-        "trBy": "duran"
+        "tr": 1652326,
+        "trBy": "freefighter"
       },
       "voa": {
         "line": "Are you reading the news? Hi!",
@@ -155,11 +155,6 @@
         "enBy": "CarpeLanam",
         "tr": 5187097,
         "trBy": "Gulo_Luscus"
-      },
-      "voa": {
-        "line": "I want to learn more about them.",
-        "lesson": "Lesson 25: Watch Out!",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-25-watch-out/3431138.html"
       }
     },
     {
@@ -186,13 +181,13 @@
       "pos": "noun",
       "level": "A2",
       "tr": "sınav",
-      "example": "He failed to take the exam.",
-      "exampleTr": "Sınava giremedi.",
+      "example": "I have to pass this exam.",
+      "exampleTr": "Ben bu sınavı geçmek zorundayım.",
       "tatoeba": {
-        "en": 263487,
-        "enBy": "CH",
-        "tr": 1315250,
-        "trBy": "duran"
+        "en": 1744984,
+        "enBy": "Amastan",
+        "tr": 4103887,
+        "trBy": "deyta"
       }
     },
     {
@@ -207,11 +202,6 @@
         "enBy": "CK",
         "tr": 1545980,
         "trBy": "duran"
-      },
-      "voa": {
-        "line": "making mistakes; failing and moving on",
-        "lesson": "Review of Level 2 Lessons 21-25",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-review-of-lessons-21-to-25/4340525.html"
       }
     },
     {
@@ -219,13 +209,13 @@
       "pos": "verb",
       "level": "A2",
       "tr": "geçmek",
-      "example": "Some read books just to pass time.",
-      "exampleTr": "Bazıları yalnızca zaman geçsin diye kitap okurlar.",
+      "example": "I passed one test, but failed the other.",
+      "exampleTr": "Bir sınavı geçtim ama diğerinde başarısız oldum.",
       "tatoeba": {
-        "en": 40851,
-        "enBy": "sundown",
-        "tr": 355657,
-        "trBy": "Denizar"
+        "en": 2731233,
+        "enBy": "Amastan",
+        "tr": 4740964,
+        "trBy": "duran"
       },
       "voa": {
         "line": "Did you pass the test the first time?",
@@ -245,11 +235,6 @@
         "enBy": "CK",
         "tr": 4555503,
         "trBy": "deyta"
-      },
-      "voa": {
-        "line": "making mistakes; failing and moving on",
-        "lesson": "Review of Level 2 Lessons 21-25",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-review-of-lessons-21-to-25/4340525.html"
       }
     },
     {
@@ -325,11 +310,6 @@
         "enBy": "CK",
         "tr": 1629306,
         "trBy": "duran"
-      },
-      "voa": {
-        "line": "Use Background Knowledge",
-        "lesson": "Review of Level 2 Lessons 6 - 10",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-review-lesson-6-10/4079032.html"
       }
     },
     {
@@ -499,11 +479,6 @@
         "enBy": "CK",
         "tr": 1082040,
         "trBy": "duran"
-      },
-      "voa": {
-        "line": "Agent Nouns, New occupations, Evaluating People's Activities",
-        "lesson": "Review of Level 2 Lessons 1 - 5",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-leve-2-review-of-lessons-1-5/4058114.html"
       }
     },
     {
@@ -539,12 +514,12 @@
       "pos": "noun",
       "level": "B2",
       "tr": "özel öğretmen",
-      "example": "He is a tutor for the math department.",
-      "exampleTr": "O, matematik bölümü için bir öğretmen.",
+      "example": "Tom needs a tutor.",
+      "exampleTr": "Tom'un bir özel öğretmene ihtiyacı var.",
       "tatoeba": {
-        "en": 4261682,
-        "enBy": "orcrist",
-        "tr": 4262412,
+        "en": 5757869,
+        "enBy": "CM",
+        "tr": 5761229,
         "trBy": "duran"
       }
     },

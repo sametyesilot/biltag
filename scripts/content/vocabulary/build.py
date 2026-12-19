@@ -172,7 +172,7 @@ def main():
             p = pool[0]; used.add(key[0]); sentences.add(p[0])
             entry = {"en": c["en"], "pos": c["pos"], "level": level, "tr": c["tr"], "example": p[1], "exampleTr": p[4],
                      "tatoeba": {"en": int(p[0]), "enBy": p[2], "tr": int(p[3]), "trBy": p[5]}}
-            lines = [v for v in voa if c["en"] not in NO_VOA and v[1][-1] in ".?!" and 3 <= len(v[1].split()) <= 14 and re.search(rf"\b({'|'.join(map(re.escape, forms(c['en'])))})\b", v[1].lower())]
+            lines = [v for v in voa if c["en"] not in NO_VOA and v[1].endswith((".", "?", "!")) and 3 <= len(v[1].split()) <= 14 and re.search(rf"\b({'|'.join(map(re.escape, forms(c['en'])))})\b", v[1].lower())]
             if lines:
                 v = min(lines, key=lambda v: (-score(v[1], c["en"], c["pos"], level, area_words, anyform), v[3]))
                 entry["voa"] = {"line": v[1], "lesson": v[2], "url": v[3]}

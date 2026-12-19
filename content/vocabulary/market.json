@@ -25,13 +25,13 @@
       "pos": "noun",
       "level": "A1",
       "tr": "muz",
-      "example": "He has bought a banana case.",
-      "exampleTr": "O bir muz kutusu satın aldı.",
+      "example": "The banana is sweet.",
+      "exampleTr": "Muz tatlıdır.",
       "tatoeba": {
-        "en": 2197639,
-        "enBy": "Tximist",
-        "tr": 4788682,
-        "trBy": "deyta"
+        "en": 2478247,
+        "enBy": "al_ex_an_der",
+        "tr": 2880336,
+        "trBy": "Efsun"
       },
       "voa": {
         "line": "I made my favorite recipe: peanut-butter-banana pancakes!",
@@ -134,12 +134,12 @@
       "pos": "noun",
       "level": "A1",
       "tr": "para",
-      "example": "Was the money actually paid?",
-      "exampleTr": "Para gerçekten ödenildi mi?",
+      "example": "What shall we buy with that money?",
+      "exampleTr": "O para ile ne alalım?",
       "tatoeba": {
-        "en": 18589,
-        "enBy": "piksea",
-        "tr": 1060756,
+        "en": 68726,
+        "enBy": "CN",
+        "tr": 1645301,
         "trBy": "duran"
       },
       "voa": {
@@ -160,11 +160,6 @@
         "enBy": "paulstiles91",
         "tr": 5021871,
         "trBy": "duran"
-      },
-      "voa": {
-        "line": "Hi, Anna. Do you have the shopping list?",
-        "lesson": "Lesson 35: Let’s Make Dinner!",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-35-lets-make-dinner/3571922.html"
       }
     },
     {
@@ -268,11 +263,6 @@
         "enBy": "CM",
         "tr": 5196100,
         "trBy": "duran"
-      },
-      "voa": {
-        "line": "See, I lost my wallet and I'm stuck downtown and I --",
-        "lesson": "Lesson 43: Time for Plan B",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-43-time-for-plan-b/3666458.html"
       }
     },
     {
@@ -369,12 +359,12 @@
       "pos": "adjective",
       "level": "B1",
       "tr": "olgun",
-      "example": "The apple is not quite ripe yet.",
-      "exampleTr": "Elma henüz oldukça olgun değildir.",
+      "example": "These plums are ripe.",
+      "exampleTr": "Bu erikler olgun.",
       "tatoeba": {
-        "en": 49729,
+        "en": 60568,
         "enBy": "CK",
-        "tr": 1414152,
+        "tr": 1265084,
         "trBy": "duran"
       }
     },

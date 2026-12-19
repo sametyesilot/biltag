@@ -6,13 +6,13 @@
       "pos": "noun",
       "level": "A1",
       "tr": "doktor",
-      "example": "The doctor administered medicine to the patient.",
-      "exampleTr": "Doktor ilacı hastaya verdi.",
+      "example": "The doctor works in a hospital.",
+      "exampleTr": "Doktor hastanede çalışır.",
       "tatoeba": {
-        "en": 27997,
-        "enBy": "CK",
-        "tr": 5434475,
-        "trBy": "duran"
+        "en": 462676,
+        "enBy": "lukaszpp",
+        "tr": 5315266,
+        "trBy": "deyta"
       },
       "voa": {
         "line": "Thanks, Ms. Weaver. I'll call right now. I'm calling my doctor.",
@@ -44,12 +44,12 @@
       "pos": "noun",
       "level": "A1",
       "tr": "hastane",
-      "example": "The doctor works in a hospital.",
-      "exampleTr": "Doktor hastanede çalışır.",
+      "example": "The nurses are in the hospital.",
+      "exampleTr": "Hemşireler hastanededirler.",
       "tatoeba": {
-        "en": 462676,
-        "enBy": "lukaszpp",
-        "tr": 5315266,
+        "en": 2779124,
+        "enBy": "mraz",
+        "tr": 5382179,
         "trBy": "deyta"
       }
     },
@@ -96,12 +96,12 @@
       "pos": "noun",
       "level": "A1",
       "tr": "baş, kafa",
-      "example": "I have a head cold.",
-      "exampleTr": "Baş nezlem var.",
+      "example": "Does your head still hurt?",
+      "exampleTr": "Başın hâlâ ağrıyor mu?",
       "tatoeba": {
-        "en": 318209,
-        "enBy": "CM",
-        "tr": 2046312,
+        "en": 6887033,
+        "enBy": "Hybrid",
+        "tr": 3100215,
         "trBy": "duran"
       },
       "voa": {
@@ -134,13 +134,13 @@
       "pos": "noun",
       "level": "A1",
       "tr": "diş",
-      "example": "My teeth chattered with cold.",
-      "exampleTr": "Dişlerim soğuktan birbirine vurdu.",
+      "example": "My tooth hurts badly.",
+      "exampleTr": "Dişim çok kötü ağrıyor.",
       "tatoeba": {
-        "en": 21142,
-        "enBy": "speedwell",
-        "tr": 5594488,
-        "trBy": "duran"
+        "en": 2688154,
+        "enBy": "Joseph",
+        "tr": 4745112,
+        "trBy": "deyta"
       },
       "voa": {
         "line": "Oh Pete, there's something between your teeth.",
@@ -195,13 +195,13 @@
       "pos": "noun",
       "level": "A2",
       "tr": "kan",
-      "example": "The sight of blood turned his stomach.",
-      "exampleTr": "Kan görme onun midesini bulandırdı.",
+      "example": "My blood group is A+.",
+      "exampleTr": "Kan grubum A+.",
       "tatoeba": {
-        "en": 238760,
-        "enBy": "CM",
-        "tr": 5566689,
-        "trBy": "duran"
+        "en": 1502316,
+        "enBy": "gleki",
+        "tr": 2038249,
+        "trBy": "aliata_adam"
       },
       "voa": {
         "line": "Now, let's talk about your blood test. Your cholesterol is really low.",
@@ -345,12 +345,12 @@
       "pos": "verb",
       "level": "B1",
       "tr": "dinlenmek",
-      "example": "The doctor ordered me to rest fully.",
-      "exampleTr": "Doktor bana tam bir dinlenme emretti.",
+      "example": "His doctor ordered him to rest.",
+      "exampleTr": "Doktoru ona dinlenmesini emretti.",
       "tatoeba": {
-        "en": 27967,
-        "enBy": "Lumi_alt",
-        "tr": 4574109,
+        "en": 27938,
+        "enBy": "CK",
+        "tr": 1371195,
         "trBy": "duran"
       },
       "voa": {
@@ -378,12 +378,12 @@
       "pos": "noun",
       "level": "B1",
       "tr": "yara",
-      "example": "His wounded leg began to bleed again.",
-      "exampleTr": "Onun yaralı bacağı tekrar kanamaya başladı.",
+      "example": "The wound has not healed yet.",
+      "exampleTr": "Yara henüz iyileşmedi.",
       "tatoeba": {
-        "en": 287445,
+        "en": 46574,
         "enBy": "CK",
-        "tr": 1699854,
+        "tr": 1331027,
         "trBy": "duran"
       }
     },
@@ -406,12 +406,12 @@
       "pos": "verb",
       "level": "B1",
       "tr": "iyileşmek",
-      "example": "He is seriously ill and unlikely to recover.",
-      "exampleTr": "O, ağır hasta ve iyileşmesi olasılığı yok.",
+      "example": "The doctor told me that I would recover soon.",
+      "exampleTr": "Doktor bana yakında iyileşeceğimi söyledi.",
       "tatoeba": {
-        "en": 299361,
+        "en": 27976,
         "enBy": "CK",
-        "tr": 1847387,
+        "tr": 1910995,
         "trBy": "duran"
       }
     },
@@ -448,13 +448,13 @@
       "pos": "verb",
       "level": "B1",
       "tr": "kanamak",
-      "example": "The wound started to bleed.",
-      "exampleTr": "Yara kanamaya başladı.",
+      "example": "His wounded leg began to bleed again.",
+      "exampleTr": "Onun yaralı bacağı tekrar kanamaya başladı.",
       "tatoeba": {
-        "en": 2753625,
-        "enBy": "MarijnKp",
-        "tr": 5330311,
-        "trBy": "deyta"
+        "en": 287445,
+        "enBy": "CK",
+        "tr": 1699854,
+        "trBy": "duran"
       }
     },
     {

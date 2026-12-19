@@ -1,7 +1,7 @@
 # Seviyeli Kelime Listesi
 
 10 yaşam alanı için A1–B2 arası 377 kelime. Kelimeler alan dosyalarındaki `vocabulary[]` ile çakışmaz.
-**Uygulama bu klasörü henüz okumuyor**; bağlayacak ekran aşağıdaki kaynakları da göstermeli.
+Uygulamada: oda → Mentor → Anahtar Kelimeler (`src/ui/mentor/LevelWords.tsx`); kaynaklar listenin altında ve kartlarda gösterilir.
 
 | Alan | Kaynak |
 | :--- | :--- |

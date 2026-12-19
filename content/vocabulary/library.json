@@ -6,13 +6,13 @@
       "pos": "noun",
       "level": "A1",
       "tr": "hikâye",
-      "example": "I found the story interesting.",
-      "exampleTr": "Hikayeyi ilginç buldum.",
+      "example": "Who told you the story?",
+      "exampleTr": "Sana hikayeyi kim anlattı?",
       "tatoeba": {
-        "en": 254635,
-        "enBy": "Eldad",
-        "tr": 3496481,
-        "trBy": "deyta"
+        "en": 276309,
+        "enBy": "CK",
+        "tr": 767458,
+        "trBy": "kyusufsami"
       },
       "voa": {
         "line": "This story is very sad.",
@@ -25,16 +25,16 @@
       "pos": "noun",
       "level": "A1",
       "tr": "sayfa",
-      "example": "Read the bottom of the page.",
-      "exampleTr": "Sayfanın altını oku.",
+      "example": "Please copy this page.",
+      "exampleTr": "Lütfen bu sayfayı kopyalayın.",
       "tatoeba": {
-        "en": 34031,
+        "en": 60551,
         "enBy": "CK",
-        "tr": 930169,
+        "tr": 1269516,
         "trBy": "duran"
       },
       "voa": {
-        "line": "What do you mean \"page 1?\"",
+        "line": "Well, we saw everything on page 1 of the list.",
         "lesson": "Lesson 45: This Land is Your  Land",
         "url": "https://learningenglish.voanews.com/a/lesson-45-this-land-is-your-land/3710209.html"
       }
@@ -91,13 +91,13 @@
       "pos": "verb",
       "level": "A1",
       "tr": "bulmak",
-      "example": "He found the door closed.",
-      "exampleTr": "O, kapıyı kapalı buldu.",
+      "example": "I can't find the newspaper.",
+      "exampleTr": "Gazeteyi bulamıyorum.",
       "tatoeba": {
-        "en": 291896,
+        "en": 1992465,
         "enBy": "CM",
-        "tr": 2941225,
-        "trBy": "duran"
+        "tr": 4185137,
+        "trBy": "Miremir"
       },
       "voa": {
         "line": "Now, let's find another tourist!",
@@ -303,13 +303,13 @@
       "pos": "adjective",
       "level": "B1",
       "tr": "sessiz",
-      "example": "Her sorrow found expression in silent tears.",
-      "exampleTr": "Onun üzüntüsü sessiz gözyaşları içinde ifadesini buldu.",
+      "example": "He kept silent all day long.",
+      "exampleTr": "O, gün boyu sessiz kaldı.",
       "tatoeba": {
-        "en": 309650,
-        "enBy": "Dejo",
-        "tr": 5325431,
-        "trBy": "deyta"
+        "en": 288453,
+        "enBy": "CK",
+        "tr": 1332756,
+        "trBy": "duran"
       }
     },
     {
@@ -373,13 +373,13 @@
       "pos": "noun",
       "level": "B1",
       "tr": "şiir",
-      "example": "His poetry does not translate into Japanese.",
-      "exampleTr": "Onun şiiri Japoncaya çevrilmiyor.",
+      "example": "I don't write poetry.",
+      "exampleTr": "Ben şiir yazmam.",
       "tatoeba": {
-        "en": 286510,
+        "en": 5265298,
         "enBy": "CK",
-        "tr": 1753780,
-        "trBy": "freefighter"
+        "tr": 5265341,
+        "trBy": "duran"
       },
       "voa": {
         "line": "Yes! I can recite poetry.",
@@ -434,12 +434,12 @@
       "pos": "noun",
       "level": "B2",
       "tr": "çeviri",
-      "example": "I have read many of his novels in translation.",
-      "exampleTr": "Ben onun çevirideki romanlarının çoğunu okudum.",
+      "example": "Will you help me with the translation?",
+      "exampleTr": "Bana çeviride yardım eder misin?",
       "tatoeba": {
-        "en": 260673,
-        "enBy": "CM",
-        "tr": 4526497,
+        "en": 4823893,
+        "enBy": "whitefishglobal",
+        "tr": 4860838,
         "trBy": "duran"
       }
     },
@@ -448,13 +448,13 @@
       "pos": "noun",
       "level": "B2",
       "tr": "kaynak, referans",
-      "example": "I can't find any reference to it.",
-      "exampleTr": "Buna herhangi bir referans bulamıyorum.",
+      "example": "A dictionary is an excellent reference book.",
+      "exampleTr": "Bir sözlük mükemmel bir başvuru kitabıdır.",
       "tatoeba": {
-        "en": 5726491,
-        "enBy": "CM",
-        "tr": 6037215,
-        "trBy": "deyta"
+        "en": 264902,
+        "enBy": "CK",
+        "tr": 1844871,
+        "trBy": "duran"
       }
     },
     {

@@ -6,12 +6,12 @@
       "pos": "noun",
       "level": "A1",
       "tr": "otobüs",
-      "example": "The bus has just left.",
-      "exampleTr": "Otobüs az önce ayrıldı.",
+      "example": "I'm waiting for the bus.",
+      "exampleTr": "Otobüs bekliyorum.",
       "tatoeba": {
-        "en": 35302,
+        "en": 255413,
         "enBy": "CK",
-        "tr": 1072313,
+        "tr": 1280336,
         "trBy": "duran"
       },
       "voa": {
@@ -25,18 +25,13 @@
       "pos": "noun",
       "level": "A1",
       "tr": "tren",
-      "example": "No train would wait for passengers.",
-      "exampleTr": "Hiçbir tren, yolcular için beklemez.",
+      "example": "The train left the station on time.",
+      "exampleTr": "Tren zamanında istasyondan ayrıldı.",
       "tatoeba": {
-        "en": 2900452,
-        "enBy": "AlanF_US",
-        "tr": 4806568,
-        "trBy": "deyta"
-      },
-      "voa": {
-        "line": "How long have you been training?",
-        "lesson": "Lesson 51: A Good Habit",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-51-a-good-habit/3773577.html"
+        "en": 279204,
+        "enBy": "CK",
+        "tr": 1659951,
+        "trBy": "duran"
       }
     },
     {
@@ -146,11 +141,6 @@
         "enBy": "Amastan",
         "tr": 5469910,
         "trBy": "duran"
-      },
-      "voa": {
-        "line": "That's right! My nationality is Bangladeshi.",
-        "lesson": "Lesson 16: Where Are You From?",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-16-where-are-you-from/3355849.html"
       }
     },
     {
@@ -158,13 +148,13 @@
       "pos": "verb",
       "level": "A1",
       "tr": "beklemek",
-      "example": "I waited for the bus.",
-      "exampleTr": "Otobüsü bekledim.",
+      "example": "No train would wait for passengers.",
+      "exampleTr": "Hiçbir tren, yolcular için beklemez.",
       "tatoeba": {
-        "en": 2230905,
-        "enBy": "CM",
-        "tr": 4680504,
-        "trBy": "duran"
+        "en": 2900452,
+        "enBy": "AlanF_US",
+        "tr": 4806568,
+        "trBy": "deyta"
       },
       "voa": {
         "line": "It's time! It's time! I can't wait!",
@@ -248,13 +238,13 @@
       "pos": "noun",
       "level": "A2",
       "tr": "trafik",
-      "example": "The road was clear of traffic.",
-      "exampleTr": "Yol trafiğe açıktı.",
+      "example": "I'm waiting at the traffic lights.",
+      "exampleTr": "Trafik ışıklarında bekliyorum.",
       "tatoeba": {
-        "en": 44668,
-        "enBy": "CK",
-        "tr": 1068873,
-        "trBy": "duran"
+        "en": 11018099,
+        "enBy": "sundown",
+        "tr": 11018507,
+        "trBy": "deyta"
       }
     },
     {
@@ -276,13 +266,13 @@
       "pos": "noun",
       "level": "A2",
       "tr": "yön",
-      "example": "Gabriel walked in the direction of the woods.",
-      "exampleTr": "Gabriel orman yönünde yürüdü.",
+      "example": "He has no sense of direction.",
+      "exampleTr": "Onun yön duygusu yoktur.",
       "tatoeba": {
-        "en": 11764299,
-        "enBy": "Amastan",
-        "tr": 11764998,
-        "trBy": "deyta"
+        "en": 303651,
+        "enBy": "CK",
+        "tr": 1363076,
+        "trBy": "duran"
       }
     },
     {
@@ -472,13 +462,13 @@
       "pos": "noun",
       "level": "B2",
       "tr": "motosiklet",
-      "example": "He's got not only a motorbike but also a car.",
-      "exampleTr": "O sadece bir motosiklete değil fakat aynı zamanda bir arabaya da sahip.",
+      "example": "It is dangerous to ride a motorbike without a helmet.",
+      "exampleTr": "Motosiklete kasksız binmek tehlikelidir.",
       "tatoeba": {
-        "en": 292364,
-        "enBy": "CM",
-        "tr": 4079438,
-        "trBy": "duran"
+        "en": 33865,
+        "enBy": "Zifre",
+        "tr": 3237323,
+        "trBy": "deyta"
       }
     },
     {
@@ -486,13 +476,13 @@
       "pos": "noun",
       "level": "B2",
       "tr": "tünel",
-      "example": "The train roared through the tunnel.",
-      "exampleTr": "Tren tünelden uğuldadı.",
+      "example": "The tunnel was closed to traffic.",
+      "exampleTr": "Tünel trafiğe kapandı.",
       "tatoeba": {
-        "en": 326136,
-        "enBy": "sundown",
-        "tr": 1067946,
-        "trBy": "duran"
+        "en": 3872945,
+        "enBy": "Amastan",
+        "tr": 4783167,
+        "trBy": "deyta"
       }
     },
     {

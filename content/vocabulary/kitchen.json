@@ -6,13 +6,13 @@
       "pos": "noun",
       "level": "A1",
       "tr": "yumurta",
-      "example": "The egg won't cook in warm water.",
-      "exampleTr": "Yumurta sıcak suda pişmeyecek.",
+      "example": "I didn't buy any eggs.",
+      "exampleTr": "Ben hiç yumurta satın almadım.",
       "tatoeba": {
-        "en": 2844695,
-        "enBy": "mervert1",
-        "tr": 5602723,
-        "trBy": "duran"
+        "en": 6049319,
+        "enBy": "CK",
+        "tr": 6050097,
+        "trBy": "deyta"
       },
       "voa": {
         "line": "Anna, where are the eggs?",
@@ -84,11 +84,6 @@
         "enBy": "CK",
         "tr": 1309543,
         "trBy": "duran"
-      },
-      "voa": {
-        "line": "No, not really. They don't live in these waters.",
-        "lesson": "Lesson 27: Fish out of Water",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-27/4374632.html"
       }
     },
     {
@@ -219,13 +214,13 @@
       "pos": "noun",
       "level": "A2",
       "tr": "çatal",
-      "example": "Place the bread and butter plate above the fork.",
-      "exampleTr": "Çatalı ekmek ve tereyağı tabağı üzerine koy.",
+      "example": "Bring me another fork, please.",
+      "exampleTr": "Lütfen bana başka bir çatal getirin.",
       "tatoeba": {
-        "en": 5335442,
-        "enBy": "Hybrid",
-        "tr": 5342804,
-        "trBy": "duran"
+        "en": 3258948,
+        "enBy": "CM",
+        "tr": 3316273,
+        "trBy": "deyta"
       }
     },
     {
@@ -360,12 +355,12 @@
       "pos": "verb",
       "level": "B1",
       "tr": "erimek, eritmek",
-      "example": "Ice salt is used to melt snow.",
-      "exampleTr": "Buz tuzu karı eritmek için kullanılır.",
+      "example": "The snow is melting.",
+      "exampleTr": "Kar eriyor.",
       "tatoeba": {
-        "en": 3602909,
-        "enBy": "Hybrid",
-        "tr": 3799785,
+        "en": 4501023,
+        "enBy": "CK",
+        "tr": 4667714,
         "trBy": "duran"
       }
     },
@@ -393,13 +388,13 @@
       "pos": "verb",
       "level": "B1",
       "tr": "tadına bakmak, tadı olmak",
-      "example": "Add salt and pepper to taste.",
-      "exampleTr": "Tat vermek için tuz ve biber ilave et.",
+      "example": "Taste this and tell me what you think.",
+      "exampleTr": "Şunun tadına bakıp yorumlasana.",
       "tatoeba": {
-        "en": 64499,
+        "en": 8080338,
         "enBy": "CK",
-        "tr": 5485975,
-        "trBy": "duran"
+        "tr": 8080365,
+        "trBy": "soliloquist"
       },
       "voa": {
         "line": "Anna! Mmm! Hey, this tastes good! Anna, you made it work!",
@@ -426,13 +421,13 @@
       "pos": "adjective",
       "level": "B1",
       "tr": "acı",
-      "example": "The taste of love is bitter.",
-      "exampleTr": "Aşkın tadı acıdır.",
+      "example": "This tea is too bitter.",
+      "exampleTr": "Bu çay çok acı.",
       "tatoeba": {
-        "en": 326271,
-        "enBy": "CM",
-        "tr": 3692410,
-        "trBy": "deyta"
+        "en": 1064226,
+        "enBy": "CK",
+        "tr": 1276977,
+        "trBy": "duran"
       }
     },
     {
@@ -440,13 +435,13 @@
       "pos": "adjective",
       "level": "B1",
       "tr": "çürük, bozuk",
-      "example": "Last one in is a rotten egg.",
-      "exampleTr": "Sona kalan çürük yumurta.",
+      "example": "These apples are rotten.",
+      "exampleTr": "Bu elmalar çürümüş.",
       "tatoeba": {
-        "en": 3723738,
-        "enBy": "CM",
-        "tr": 4053014,
-        "trBy": "User20656"
+        "en": 1096341,
+        "enBy": "CK",
+        "tr": 1204820,
+        "trBy": "duran"
       }
     },
     {

@@ -91,12 +91,12 @@
       "pos": "noun",
       "level": "A1",
       "tr": "kadın garson",
-      "example": "This is your waitress uniform.",
-      "exampleTr": "Bu senin garson üniforman.",
+      "example": "Ask the waitress for the menu.",
+      "exampleTr": "Menü için garsona sor.",
       "tatoeba": {
-        "en": 705284,
-        "enBy": "Zifre",
-        "tr": 3496328,
+        "en": 2258124,
+        "enBy": "_undertoad",
+        "tr": 5343663,
         "trBy": "deyta"
       }
     },
@@ -105,12 +105,12 @@
       "pos": "noun",
       "level": "A1",
       "tr": "yemek, tabak",
-      "example": "After eating dinner, I washed the dishes.",
-      "exampleTr": "Yemeği yedikten sonra bulaşıkları yıkadım.",
+      "example": "Have you ever eaten this dish?",
+      "exampleTr": "Hiç bu yemeği yedin mi?",
       "tatoeba": {
-        "en": 5119437,
-        "enBy": "jhomel",
-        "tr": 5121475,
+        "en": 1717631,
+        "enBy": "Amastan",
+        "tr": 3875562,
         "trBy": "duran"
       },
       "voa": {
@@ -145,11 +145,6 @@
         "enBy": "CK",
         "tr": 4335791,
         "trBy": "duran"
-      },
-      "voa": {
-        "line": "Here's Piper, Pete. Please pay attention, Pete.",
-        "lesson": "Lesson 4: Run Away With the Circus!",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-4-run-away-with-the-circus/4034187.html"
       }
     },
     {
@@ -164,11 +159,6 @@
         "enBy": "CK",
         "tr": 4173527,
         "trBy": "deyta"
-      },
-      "voa": {
-        "line": "Okay. If I had to choose, I'",
-        "lesson": "Lesson 24: I Feel Super!",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-24/4307612.html"
       }
     },
     {
@@ -345,12 +335,12 @@
       "pos": "noun",
       "level": "B1",
       "tr": "iştah",
-      "example": "Save your appetite for the big dinner.",
-      "exampleTr": "İştahınızı büyük bir akşam yemeği için saklayın.",
+      "example": "I have a good appetite this morning.",
+      "exampleTr": "Bu sabah iyi bir iştahım var.",
       "tatoeba": {
-        "en": 54379,
+        "en": 242186,
         "enBy": "CK",
-        "tr": 1035376,
+        "tr": 1672446,
         "trBy": "duran"
       }
     },
@@ -420,13 +410,13 @@
       "pos": "noun",
       "level": "B2",
       "tr": "sirke",
-      "example": "You catch more flies with honey than with vinegar.",
-      "exampleTr": "Balla sirkeyle yakaladığından daha çok sinek yakalarsın.",
+      "example": "The vinegar is in the fridge.",
+      "exampleTr": "Sirke buzdolabında.",
       "tatoeba": {
-        "en": 3123766,
-        "enBy": "Theocracy",
-        "tr": 1204424,
-        "trBy": "duran"
+        "en": 8373987,
+        "enBy": "Amastan",
+        "tr": 8374359,
+        "trBy": "soliloquist"
       }
     },
     {
@@ -481,13 +471,13 @@
       "pos": "verb",
       "level": "B2",
       "tr": "çiğnemek",
-      "example": "He bit off more than he could chew.",
-      "exampleTr": "O, çiğneyebileceğinden daha fazlasını ısırdı.",
+      "example": "It is hard for me to chew.",
+      "exampleTr": "Çiğnemek benim için zordur.",
       "tatoeba": {
-        "en": 302423,
-        "enBy": "CK",
-        "tr": 1456742,
-        "trBy": "duran"
+        "en": 2566204,
+        "enBy": "VirtuOZ",
+        "tr": 5376762,
+        "trBy": "deyta"
       }
     },
     {
@@ -537,18 +527,13 @@
       "pos": "noun",
       "level": "B2",
       "tr": "tavsiye, öneri",
-      "example": "My recommendation is that you invest in government bonds.",
-      "exampleTr": "Benim tavsiyem devlet tahvillerine yatırım yapmandır.",
+      "example": "Do you have a recommendation?",
+      "exampleTr": "Bir tavsiyen var mı?",
       "tatoeba": {
-        "en": 252686,
-        "enBy": "CM",
-        "tr": 5127231,
+        "en": 2643402,
+        "enBy": "CK",
+        "tr": 4916127,
         "trBy": "duran"
-      },
-      "voa": {
-        "line": "Describing a place; Asking for & giving recommendations",
-        "lesson": "Review of Level 2 Lessons 6 - 10",
-        "url": "https://learningenglish.voanews.com/a/lets-learn-english-review-lesson-6-10/4079032.html"
       }
     },
     {

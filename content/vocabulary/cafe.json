@@ -25,12 +25,12 @@
       "pos": "noun",
       "level": "A1",
       "tr": "çay",
-      "example": "I've never drank milk with tea.",
-      "exampleTr": "Ben hiç sütü çayla birlikte içmedim.",
+      "example": "Would you like some tea or coffee?",
+      "exampleTr": "Biraz çay veya kahve ister misiniz?",
       "tatoeba": {
-        "en": 1580167,
-        "enBy": "fanty",
-        "tr": 4826103,
+        "en": 813321,
+        "enBy": "CM",
+        "tr": 3310669,
         "trBy": "deyta"
       }
     },
@@ -341,12 +341,12 @@
       "pos": "noun",
       "level": "B1",
       "tr": "tat, aroma",
-      "example": "Do you like caramel-flavored ice cream?",
-      "exampleTr": "Karamel aromalı dondurmayı sever misin?",
+      "example": "My favorite flavor of ice cream is chocolate.",
+      "exampleTr": "En sevdiğim dondurma lezzeti çikolatadır.",
       "tatoeba": {
-        "en": 4161110,
-        "enBy": "mervert1",
-        "tr": 4241499,
+        "en": 6433468,
+        "enBy": "CK",
+        "tr": 6481452,
         "trBy": "duran"
       },
       "voa": {
@@ -388,12 +388,12 @@
       "pos": "noun",
       "level": "B1",
       "tr": "buhar",
-      "example": "The engine is driven by steam.",
-      "exampleTr": "Motor buharla hareket ettirilir.",
+      "example": "When water boils, it turns into steam.",
+      "exampleTr": "Su kaynadığında buhara dönüşür.",
       "tatoeba": {
-        "en": 50618,
-        "enBy": "CK",
-        "tr": 5702178,
+        "en": 5260038,
+        "enBy": "pinkfreud",
+        "tr": 5261505,
         "trBy": "duran"
       }
     },
@@ -416,13 +416,13 @@
       "pos": "verb",
       "level": "B1",
       "tr": "karıştırmak",
-      "example": "She stirred the milk into her coffee.",
-      "exampleTr": "Kahvesine süt karıştırdı.",
+      "example": "He stirred his coffee with a spoon.",
+      "exampleTr": "Kahvesini bir kaşıkla karıştırdı.",
       "tatoeba": {
-        "en": 310796,
-        "enBy": "CK",
-        "tr": 1708984,
-        "trBy": "duran"
+        "en": 7391143,
+        "enBy": "CH",
+        "tr": 8279198,
+        "trBy": "tulin"
       }
     },
     {
@@ -430,13 +430,13 @@
       "pos": "noun",
       "level": "B1",
       "tr": "tanıdık",
-      "example": "He has many acquaintances but few friends.",
-      "exampleTr": "Onun birçok tanıdıklar ancak birkaç arkadaşı var.",
+      "example": "An old acquaintance sent me a letter.",
+      "exampleTr": "Eski bir tanıdık bana mektup gönderdi.",
       "tatoeba": {
-        "en": 284878,
-        "enBy": "CM",
-        "tr": 5654696,
-        "trBy": "duran"
+        "en": 6146166,
+        "enBy": "sundown",
+        "tr": 6148756,
+        "trBy": "grindeldore"
       }
     },
     {
@@ -486,13 +486,13 @@
       "pos": "noun",
       "level": "B2",
       "tr": "kakao",
-      "example": "Too much cocoa can mess with your head.",
-      "exampleTr": "Aşırı kakao kafanızı bulandırabilir.",
+      "example": "How about a cup of cocoa?",
+      "exampleTr": "Bir bardak kakaoya ne dersin?",
       "tatoeba": {
-        "en": 503577,
-        "enBy": "saeb",
-        "tr": 4848958,
-        "trBy": "dursun"
+        "en": 62158,
+        "enBy": "CK",
+        "tr": 1284396,
+        "trBy": "duran"
       }
     },
     {
