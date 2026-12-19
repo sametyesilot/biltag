@@ -11,7 +11,7 @@ export interface FreeDialogueBoxProps {
   scenario: ScenarioDef
   completed: boolean
   onComplete: (reward: Reward) => void
-  onWrongChoice: () => void
+  onWrongChoice: (text: string) => void
   onFeedback?: (msg: { ok: boolean; text: string }) => void
 }
 
@@ -56,10 +56,11 @@ export function FreeDialogueBox({
 
   function handleChoose(idx: number) {
     if (completed) return
+    const text = ai.choices[idx]?.text ?? String(idx)
     const res = ai.chooseFallback(idx)
     setLastChoiceFeedback({ ok: res.correct, text: res.feedback })
     if (!res.correct) {
-      onWrongChoice()
+      onWrongChoice(text)
       return
     }
     if (res.done) {

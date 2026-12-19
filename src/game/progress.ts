@@ -15,7 +15,7 @@ import { updateMyPresence, useSession } from '../multiplayer/room.ts'
 import { awaitVerdict, opponentOf, serverNow } from '../multiplayer/duel.ts'
 import { calculateDuelReward, type DuelOutcome } from './duelRewards.ts'
 import { applyDuelResult, duelDay, duelStatsToday, emptyDuelStats } from './duelStats.ts'
-import { DRILL_REWARDS, earn, nextStreak, shownStreak } from './earnings.ts'
+import { DRILL_REWARDS, WRONG_ANSWER_COST, earn, nextStreak, shownStreak } from './earnings.ts'
 import { outbox } from '../offline/index.ts'
 import { taskReward } from './tasks.ts'
 import type {
@@ -467,7 +467,7 @@ export function useAreaProgress(areaId: AreaId) {
     nextTasks: next?.tasks,
     error,
     recordError: (taskType: PendingResult['result']['taskType'], word?: string) =>
-      recordTaskResult({ areaId, taskType, correct: false, word }),
+      recordTaskResult({ areaId, taskType, correct: false, word, penalty: WRONG_ANSWER_COST }),
     completeTask: (scenario: string, index: number) => submit({ type: 'solve', scenario, index }),
     buyItem: (item: string) => submit({ type: 'buy', item }),
     placeItem: (slot: string, item: string) => submit({ type: 'place', slot, item }),

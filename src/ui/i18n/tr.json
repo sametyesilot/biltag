@@ -82,6 +82,8 @@
   "task.goal": "Hedef",
   "task.correct": "Harika! Doğru cevap.",
   "task.tryAgain": "Tekrar dene — en doğal ifadeyi seç.",
+  "task.wrongCost": "yanlışta",
+  "task.noCoinLost": "Coinin bittiği için kayıp yok.",
   "task.next": "Sonraki Görev",
   "task.finish": "Senaryoyu Bitir",
   "task.whyScore": "Neden bu puan?",

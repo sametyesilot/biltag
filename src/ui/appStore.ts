@@ -433,6 +433,12 @@ export const appActions = {
     emit()
   },
 
+  /** Local demo only; a signed-in account pays in Firestore (commitResult). */
+  loseCoins(amount: number) {
+    state = { ...state, user: { ...state.user, coin: Math.max(0, state.user.coin - amount) } }
+    emit()
+  },
+
   recordTaskOutcome(taskType: TaskDef['type'], correct: boolean) {
     const axis = mapTaskToAxis(taskType)
     const prev = state.talents[axis]

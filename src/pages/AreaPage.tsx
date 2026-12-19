@@ -26,6 +26,7 @@ import { firebaseConfigured, useAuth } from '@/firebase'
 import { DEFAULT_AVATAR } from '@/game/avatar'
 import { calculateDuelReward } from '@/game/duelRewards'
 import type { DuelOutcome } from '@/game/duelRewards'
+import { WRONG_ANSWER_COST } from '@/game/earnings'
 import { examReward, useAreaProgress } from '@/game/progress'
 import { useOnlineStatus } from '@/offline'
 import {
@@ -325,6 +326,8 @@ export function AreaPage() {
     async (taskType: TaskDef['type'], word?: string) => {
       if (useLiveProgress) {
         await progressRecordError(taskType, word)
+      } else {
+        appActions.loseCoins(WRONG_ANSWER_COST)
       }
     },
     [progressRecordError, useLiveProgress],

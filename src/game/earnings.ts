@@ -28,6 +28,11 @@ export function earn(profile: Earner, amount: number, today: string) {
   return { granted, fields: { coin: profile.coin + granted, earnDay: today, earnToday: before + granted } }
 }
 
+/** Coins lost for every wrong answer, until the task is solved. The balance never goes below zero. */
+export const WRONG_ANSWER_COST = 2
+
+export const coinsLost = (balance: number, cost = WRONG_ANSWER_COST) => Math.max(0, Math.min(cost, balance))
+
 /** Pay for randomly generated tasks (src/ui/randomScenario.ts). */
 export const DRILL_REWARDS = {
   choice: { coin: 12, areaToken: 5 },

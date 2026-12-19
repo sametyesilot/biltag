@@ -82,6 +82,8 @@
   "task.goal": "الهدف",
   "task.correct": "رائع! إجابة صحيحة.",
   "task.tryAgain": "حاول مرة أخرى — اختر التعبير الأنسب.",
+  "task.wrongCost": "عند الخطأ",
+  "task.noCoinLost": "لا توجد لديك عملات لتخسرها.",
   "task.next": "المهمة التالية",
   "task.finish": "إنهاء السيناريو",
   "task.whyScore": "لماذا هذه النقاط؟",

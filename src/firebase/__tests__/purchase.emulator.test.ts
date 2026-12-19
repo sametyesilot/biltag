@@ -8,6 +8,7 @@ import { connectFirestoreEmulator, doc, getDoc, getFirestore, setDoc, updateDoc 
 import { commitProgress, savePlacementLevel } from '../../game/progress.ts'
 import type { AreaDef, UserProfile } from '../../types/index.ts'
 import { ensureProfile, watchProfile } from '../client.ts'
+import { commitResult } from '../stats.ts'
 import { visitArea } from '../visit.ts'
 
 // Run: npx firebase-tools emulators:exec --project demo-biltag --only auth,firestore,database "node --test --test-force-exit <this file>"
@@ -138,6 +139,21 @@ test('Shop purchase passes the Firestore rules', { skip: !enabled, timeout: 60_0
       { earnToday: 0, earnDay: '2020-01-01' },
     ])
       await assert.rejects(updateDoc(user, forged), /PERMISSION_DENIED/, JSON.stringify(forged))
+  })
+
+  await t.test('a wrong answer costs coins once, and never below zero', async () => {
+    const { uid } = await login()
+    const coin = async () => (await getDoc(doc(db, 'users', uid))).get('coin')
+    const wrong = { result: { areaId: def.id, taskType: 'choice' as const, correct: false, penalty: 2 }, at: Date.now() }
+    await commitResult(uid, 'wrong-1', wrong)
+    await commitResult(uid, 'wrong-1', wrong)
+    assert.equal(await coin(), 98)
+    await commitResult(uid, 'free', { ...wrong, result: { ...wrong.result, penalty: undefined } })
+    assert.equal(await coin(), 98)
+    await updateDoc(doc(db, 'users', uid), { coin: 1 })
+    await commitResult(uid, 'wrong-2', wrong)
+    await commitResult(uid, 'wrong-3', wrong)
+    assert.equal(await coin(), 0)
   })
 
   await t.test('validation stays strict', async () => {

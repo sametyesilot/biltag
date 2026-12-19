@@ -109,6 +109,8 @@ export interface TaskResult {
   taskType: TaskDef['type'] | SkillType
   correct: boolean
   word?: string
+  /** Coins a wrong answer costs. */
+  penalty?: number
 }
 
 export type * from './duel'

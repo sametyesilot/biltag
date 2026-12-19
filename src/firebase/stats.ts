@@ -8,9 +8,10 @@ import {
   serverTimestamp,
   type Transaction,
 } from 'firebase/firestore'
+import { coinsLost } from '../game/earnings.ts'
 import { services, useAuth } from './client.ts'
 import { outbox } from '../offline/index.ts'
-import type { SkillType, TaskResult, UserStats } from '../types/index.ts'
+import type { SkillType, TaskResult, UserProfile, UserStats } from '../types/index.ts'
 
 const skills: Record<TaskResult['taskType'], SkillType> = {
   choice: 'reading',
@@ -110,10 +111,14 @@ export type PendingResult = { result: TaskResult; at: number }
 export async function commitResult(uid: string, id: string, { result, at }: PendingResult) {
   const { db, auth } = services()
   if (auth.currentUser?.uid !== uid) throw new Error('Oturum değişti.')
-  const receipt = doc(db, 'users', uid, 'statReceipts', id)
+  const user = doc(db, 'users', uid)
+  const receipt = doc(user, 'statReceipts', id)
   await runTransaction(db, async (tx) => {
     if ((await tx.get(receipt)).exists()) return
+    const profile = result.penalty ? ((await tx.get(user)).data() as UserProfile | undefined) : undefined
     await writeStats(tx, uid, result, at)
+    const lost = profile ? coinsLost(profile.coin, result.penalty) : 0
+    if (profile && lost) tx.update(user, { coin: profile.coin - lost })
     tx.set(receipt, { areaId: result.areaId, ts: serverTimestamp() })
   })
 }

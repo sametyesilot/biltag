@@ -14,7 +14,8 @@ import {
 } from 'lucide-react'
 import type { AreaDef, DuelRound, Reward, ScenarioDef, TaskDef, UserArea } from '@/types'
 import { applyBonuses, explainReward, MAX_AREA_TOKEN_BOOST } from '@/game/economy'
-import { checkAnswer } from '@/game/tasks'
+import { WRONG_ANSWER_COST, coinsLost } from '@/game/earnings'
+import { checkAnswer, normalizeAnswer } from '@/game/tasks'
 import { useHint } from '@/multiplayer/safety'
 import { appActions, useAppStore } from './appStore'
 import { accessibilityActions } from './accessibility'
@@ -109,6 +110,9 @@ export function TaskPanel({
   // Choice / Listening state
   const [selectedOption, setSelectedOption] = useState<number | null>(null)
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null)
+  // Wrong answers of this task that were already paid for: tapping the same one again is free.
+  const paidFor = useRef(new Set<string>())
+  const [lost, setLost] = useState<number | null>(null)
   const [showTranscript, setShowTranscript] = useState(false)
   const [isSpeaking, setIsSpeaking] = useState(false)
 
@@ -242,6 +246,8 @@ export function TaskPanel({
     setSaveError(null)
     setSelectedOption(null)
     setFeedback(null)
+    paidFor.current.clear()
+    setLost(null)
     setTextInput('')
     setHintVisible(false)
     setShowTranscript(false)
@@ -273,8 +279,17 @@ export function TaskPanel({
     }
   }
 
+  /** Every different wrong answer costs a little until the task is solved. */
+  function payForMistake(answer: string, taskType: TaskDef['type'], word?: string) {
+    if (paidFor.current.has(answer)) return
+    paidFor.current.add(answer)
+    setLost(coinsLost(state.user.coin))
+    void Promise.resolve(onRecordError?.(taskType, word)).catch(() => {})
+  }
+
   function grantReward(reward: Reward) {
     if (taskCompleted) return
+    setLost(null)
     setTaskCompleted(true)
     if (onCompleteTask && activeScenario) {
       void save(reward)
@@ -312,7 +327,7 @@ export function TaskPanel({
       setFeedback({ ok: true, text: explanation || t('task.correct') })
       grantReward(reward)
     } else {
-      void Promise.resolve(onRecordError?.(taskType)).catch(() => {})
+      payForMistake(String(originalIdx), taskType)
       setFeedback({ ok: false, text: t('task.tryAgain') })
     }
   }
@@ -325,7 +340,7 @@ export function TaskPanel({
       setFeedback({ ok: true, text: `Doğru! ("${accepted[0]}")` })
       grantReward(reward)
     } else {
-      void Promise.resolve(onRecordError?.(taskType, accepted[0])).catch(() => {})
+      payForMistake(normalizeAnswer(textInput), taskType, accepted[0])
       setFeedback({
         ok: false,
         text: 'Tam eşleşmedi. Yazımını kontrol edip tekrar dene veya ipucu al.',
@@ -514,7 +529,12 @@ export function TaskPanel({
                       />
                     ))}
                   </div>
-                  <span className="text-sm font-semibold tabular-nums text-[#ffd479]">+{activeTask.reward.coin} coin</span>
+                  <span className="text-right text-sm font-semibold tabular-nums leading-tight text-[#ffd479]">
+                    +{activeTask.reward.coin} coin
+                    <span className="block text-xs font-normal text-white/70">
+                      {t('task.wrongCost')} −{WRONG_ANSWER_COST}
+                    </span>
+                  </span>
                 </div>
                 {taskIdx === 0 && <p className="text-[0.95rem] leading-snug text-white/75">{activeScenario.goal}</p>}
                 {peerHint && (
@@ -821,15 +841,20 @@ export function TaskPanel({
                     appActions.recordTaskOutcome('dialogue', true)
                     grantReward(reward)
                   }}
-                  onWrongChoice={() => {
+                  onWrongChoice={(text) => {
                     appActions.recordTaskOutcome('dialogue', false)
-                    void Promise.resolve(onRecordError?.('dialogue')).catch(() => {})
+                    payForMistake(text, 'dialogue')
                   }}
                   onFeedback={setFeedback}
                 />
               )}
 
               {/* Feedback Banner */}
+              {lost !== null && (
+                <p role="status" className="text-sm font-semibold tabular-nums text-rose-300">
+                  {lost > 0 ? `−${lost} coin` : t('task.noCoinLost')}
+                </p>
+              )}
               {feedback && (
                 <div
                   className={`flex items-start gap-2 rounded-xl border px-3 py-2.5 text-xs ${

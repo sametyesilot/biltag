@@ -82,6 +82,8 @@
   "task.goal": "Goal",
   "task.correct": "Great! Correct answer.",
   "task.tryAgain": "Try again — pick the most natural expression.",
+  "task.wrongCost": "if wrong",
+  "task.noCoinLost": "You have no coins left to lose.",
   "task.next": "Next Task",
   "task.finish": "Finish Scenario",
   "task.whyScore": "Why this score?",
