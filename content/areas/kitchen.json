@@ -9,9 +9,9 @@
     {
       "id": "stove-top",
       "position": [
-        -0.8,
-        0.9,
-        -0.6
+        -0.75,
+        0.905,
+        -1.68
       ],
       "accepts": [
         "cookware"
@@ -20,9 +20,9 @@
     {
       "id": "counter-center",
       "position": [
-        0,
+        0.05,
         0.9,
-        -0.7
+        -1.68
       ],
       "accepts": [
         "appliance"
@@ -31,9 +31,9 @@
     {
       "id": "counter-right",
       "position": [
-        0.8,
+        0.75,
         0.9,
-        -0.6
+        -1.68
       ],
       "accepts": [
         "utensil",
@@ -43,9 +43,9 @@
     {
       "id": "island-top",
       "position": [
-        0,
+        -0.35,
         0.95,
-        0.1
+        -0.15
       ],
       "accepts": [
         "prep",
@@ -56,9 +56,9 @@
     {
       "id": "wall-shelf",
       "position": [
-        0.7,
+        0.5,
         1.6,
-        -0.95
+        -1.89
       ],
       "accepts": [
         "storage",
@@ -68,33 +68,31 @@
     {
       "id": "wall-hooks",
       "position": [
-        -0.7,
-        1.7,
-        -0.95
+        -0.55,
+        1.6,
+        -1.89
       ],
       "accepts": [
-        "utensil",
-        "cookware"
+        "utensil"
       ]
     },
     {
       "id": "floor-right",
       "position": [
-        1.3,
-        0,
-        -0.4
+        1.55,
+        0.0,
+        -1.62
       ],
       "accepts": [
-        "furniture",
-        "appliance"
+        "furniture"
       ]
     },
     {
       "id": "counter-left",
       "position": [
-        -1.3,
+        -1.5,
         0.9,
-        -0.5
+        -1.62
       ],
       "accepts": [
         "gadget",
@@ -105,9 +103,9 @@
     {
       "id": "dining-table",
       "position": [
-        1.0,
-        0.8,
-        0.8
+        1.35,
+        0.75,
+        0.0
       ],
       "accepts": [
         "tableware"
@@ -116,25 +114,23 @@
     {
       "id": "window-sill",
       "position": [
-        -1.2,
-        1.0,
-        -0.95
+        -1.45,
+        1.135,
+        -1.85
       ],
       "accepts": [
-        "herb",
-        "produce"
+        "herb"
       ]
     },
     {
       "id": "ceiling",
       "position": [
-        0,
-        2.5,
-        0
+        -0.35,
+        2.66,
+        0.0
       ],
       "accepts": [
-        "lighting",
-        "cookware"
+        "lighting"
       ]
     }
   ],

@@ -10,8 +10,8 @@
       "id": "sign-pole",
       "position": [
         -1.2,
-        0,
-        -0.6
+        0.0,
+        -0.48
       ],
       "accepts": [
         "signage"
@@ -20,31 +20,43 @@
     {
       "id": "shelter-back",
       "position": [
-        0,
-        0,
-        -0.9
+        0.0,
+        0.0,
+        0.27
       ],
       "accepts": [
         "structure"
-      ]
+      ],
+      "replaces": "shelter_default"
     },
     {
       "id": "bench-spot",
       "position": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "rotation": [
         0,
-        0,
-        -0.3
+        3.1416,
+        0
       ],
       "accepts": [
         "seating"
-      ]
+      ],
+      "replaces": "bench_default"
     },
     {
       "id": "machine-spot",
       "position": [
-        1.1,
+        -1.72,
+        0.0,
+        0.15
+      ],
+      "rotation": [
         0,
-        -0.5
+        1.5708,
+        0
       ],
       "accepts": [
         "machine"
@@ -53,21 +65,25 @@
     {
       "id": "wall-board",
       "position": [
-        0.6,
+        -2.0,
         1.6,
-        -0.95
+        1.0
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
       ],
       "accepts": [
-        "wall-decor",
-        "signage"
+        "wall-decor"
       ]
     },
     {
       "id": "lamp-post",
       "position": [
-        -1.4,
-        0,
-        0.1
+        -1.72,
+        0.0,
+        -0.46
       ],
       "accepts": [
         "lighting",
@@ -77,9 +93,9 @@
     {
       "id": "curb-left",
       "position": [
-        -0.9,
-        0,
-        0.6
+        -1.0,
+        -0.08,
+        -1.3
       ],
       "accepts": [
         "vehicle"
@@ -88,21 +104,25 @@
     {
       "id": "curb-right",
       "position": [
-        0.9,
-        0,
-        0.6
+        1.0,
+        -0.08,
+        -1.3
       ],
       "accepts": [
-        "vehicle",
-        "utility"
+        "vehicle"
       ]
     },
     {
       "id": "planter-spot",
       "position": [
-        -1.2,
+        -1.6,
+        0.0,
+        1.45
+      ],
+      "rotation": [
         0,
-        0.8
+        1.5708,
+        0
       ],
       "accepts": [
         "greenery"
@@ -111,25 +131,28 @@
     {
       "id": "kiosk-spot",
       "position": [
-        1.2,
+        1.55,
+        0.0,
+        0.15
+      ],
+      "rotation": [
         0,
-        0.6
+        -1.5708,
+        0
       ],
       "accepts": [
-        "kiosk",
-        "machine"
+        "kiosk"
       ]
     },
     {
       "id": "overhead",
       "position": [
-        0,
-        2.4,
-        -0.5
+        0.0,
+        2.655,
+        -0.55
       ],
       "accepts": [
-        "banner",
-        "lighting"
+        "banner"
       ]
     }
   ],

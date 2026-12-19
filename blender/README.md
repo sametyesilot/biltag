@@ -29,4 +29,5 @@ blender -b --python blender/preview.py -- <areaId> <cikti.png> [--empty]
 - CC0 kaynaklar (git'e girmez, üretimden önce bir kez): `python3 blender/fetch.py`. Taranmış modeller `blender/scans.py`, liste `public/models/CREDITS.md`
 - Kontrol render'ı: `blender -b --factory-startup --python blender/render_check.py -- <areaId> [--items [id]]` → `blender/renders/`, puanlar `REVIEW.md`
 - Bütçe: alan ≤ 80k, eşya ≤ 8k üçgen
+- Slotları içeriğe işle: `python3 blender/sync_slots.py` (`--check` yalnız karşılaştırır)
 - Denetim: `python3 blender/verify.py`

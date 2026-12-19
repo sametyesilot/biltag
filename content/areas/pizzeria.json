@@ -9,9 +9,9 @@
     {
       "id": "table-center",
       "position": [
-        0,
-        0.75,
-        -0.2
+        0.0,
+        0.755,
+        -0.17
       ],
       "accepts": [
         "food"
@@ -20,9 +20,9 @@
     {
       "id": "table-left",
       "position": [
-        -0.6,
-        0.75,
-        -0.1
+        -0.46,
+        0.755,
+        -0.14
       ],
       "accepts": [
         "condiment",
@@ -32,9 +32,9 @@
     {
       "id": "table-right",
       "position": [
-        0.6,
-        0.75,
-        -0.1
+        0.43,
+        0.755,
+        -0.14
       ],
       "accepts": [
         "food",
@@ -44,9 +44,9 @@
     {
       "id": "table-cloth",
       "position": [
-        0,
-        0.76,
-        0.1
+        0.0,
+        0.75,
+        0.0
       ],
       "accepts": [
         "table-linen"
@@ -55,31 +55,38 @@
     {
       "id": "seat-front",
       "position": [
+        0.0,
+        0.0,
+        0.78
+      ],
+      "rotation": [
         0,
-        0,
-        0.7
+        3.1416,
+        0
       ],
       "accepts": [
         "seat"
-      ]
+      ],
+      "replaces": "chair_player"
     },
     {
       "id": "seat-side",
       "position": [
-        1.2,
-        0,
-        -0.3
+        0.0,
+        0.0,
+        -0.82
       ],
       "accepts": [
         "seat"
-      ]
+      ],
+      "replaces": "chair_guest"
     },
     {
       "id": "wall-back",
       "position": [
-        0,
+        -0.6,
         1.8,
-        -0.95
+        -2.0
       ],
       "accepts": [
         "wall-decor"
@@ -88,9 +95,9 @@
     {
       "id": "ceiling",
       "position": [
-        0,
-        2.4,
-        -0.1
+        0.0,
+        2.66,
+        0.0
       ],
       "accepts": [
         "lighting"
@@ -99,20 +106,21 @@
     {
       "id": "floor-left",
       "position": [
-        -1.3,
-        0,
-        -0.5
+        -1.5,
+        0.0,
+        -1.6
       ],
       "accepts": [
-        "gadget"
+        "gadget",
+        "furniture"
       ]
     },
     {
       "id": "table-edge-left",
       "position": [
-        -0.9,
-        0.75,
-        0.15
+        -0.14,
+        0.755,
+        0.29
       ],
       "accepts": [
         "tableware",
@@ -122,9 +130,9 @@
     {
       "id": "table-edge-right",
       "position": [
-        0.9,
-        0.75,
-        0.15
+        0.2,
+        0.755,
+        0.29
       ],
       "accepts": [
         "drink",
@@ -134,13 +142,40 @@
     {
       "id": "window-sill",
       "position": [
-        -1.4,
-        1.0,
-        -0.9
+        0.9,
+        0.985,
+        -1.85
       ],
       "accepts": [
-        "window-decor",
-        "gadget"
+        "window-decor"
+      ]
+    },
+    {
+      "id": "wall-side",
+      "position": [
+        -2.0,
+        1.65,
+        0.1
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "floor-right",
+      "position": [
+        1.45,
+        0.0,
+        -1.4
+      ],
+      "accepts": [
+        "plant",
+        "furniture"
       ]
     }
   ],
@@ -483,6 +518,20 @@
         "type": "areaComplete",
         "value": 1
       }
+    },
+    {
+      "id": "olive-tree",
+      "areaId": "pizzeria",
+      "nameEn": "olive tree",
+      "nameTr": "zeytin ağacı",
+      "category": "plant",
+      "model": "/models/items/pizzeria/olive-tree.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 95,
+        "areaToken": 10
+      },
+      "power": 15
     }
   ],
   "vocabulary": [
