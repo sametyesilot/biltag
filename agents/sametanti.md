@@ -20,3 +20,8 @@
   > Model: Gemini 4 Hydrogen (High) — 1P hover etiketi, tıklama kontrolü ve yeni eşya parıltı/scale animasyonu için orta kademe.
 - [x] **T-06:** Performans: modelleri `useGLTF.preload`, Draco/meshopt sıkıştırma, 5 sahnede 60 fps hedefi; uzak koltuklarda düşük detay.
   > Model: Gemini 4 Hydrogen (High) — Güvenli preload, Draco/meshopt decoder kurulumu ve uzak koltuk LOD/gölge optimizasyonu için orta kademe.
+
+### Tema Görevleri (PROJE.md → *Tema Eşleme*) — kapsam: hafif ama demoda görünür olsun
+- [ ] **T-08 (1.02 Hafif Mod):** `src/three/lite/`: cihaz/bağlantı zayıfsa (`navigator.connection.saveData`, `effectiveType` 2g/3g, `deviceMemory` ≤ 2, düşük FPS) ya da ayardan seçilince 3D yerine **2D sahne**: alan arka planı + slotlara yerleştirilmiş thumbnail'lar (yunusclaude'un PNG'leri). Aynı tıklama/etkileşim API'si.
+- [ ] **T-09 (1.08 Çocuk Modu):** 3D sahnede çocuk modu: eşyalar büyük hit-alanı, dokununca zıplama efekti + İngilizcesini sesli söyle (Web Speech API), metin yok. İçerik `content/kids.json` (claude C-12).
+- [ ] **T-10 (3.01 Öğretmen Paneli + 3.02 Veli Raporu):** `src/pages/TeacherPage.tsx`: sınıf kodu oluştur, öğrenci listesi (seviye, seri, son giriş, Güç), en çok hata yapılan 10 kelime, **riskli öğrenciler** (3+ gün yok) kırmızı. `src/pages/ParentReportPage.tsx` (`/rapor/:token`): haftalık özet kartı, giriş gerektirmez. Veri sametcodex T-12'den (hazır değilse mock).

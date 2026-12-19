@@ -33,3 +33,10 @@
   - Karta tıklayınca detay paneli: `<ItemPreview size="detail" />` + ad (EN/TR), kelimenin örnek cümlesi, nadirlik, fiyat, Güç katkısı, bonus etiketi, "Satın al" ve "Alanımda dene".
   - **Alanımda dene:** satın almadan eşyayı geçici olarak kendi alanındaki uygun slota koyup 3D sahnede gösterir; "Vazgeç" ile geri alır (presence'a yazılmaz, sadece yerel).
   - Yükseltme zincirlerinde "Sonraki seviye" rozeti ve kilitli efsanevilerde açılma şartı.
+
+### Tema Görevleri (PROJE.md → *Tema Eşleme*) — kapsam: hafif ama demoda görünür olsun
+- [ ] **T-11 (1.01 Erişilebilirlik):** Ayarlar paneli: sesli okuma (Web Speech API, `en-US`; her NPC repliği/kelime/seçenek yanında 🔊), altyazı aç/kapa, yüksek kontrast teması, disleksi dostu font (OpenDyslexic/Atkinson Hyperlegible), azaltılmış hareket (motion/gsap kapat), tam klavye gezinme + görünür focus. Ayarlar `localStorage`.
+- [ ] **T-12 (1.04 Dil Bariyeri):** i18n altyapısı (`react-i18next` ya da basit sözlük): arayüz dili **TR / EN / AR (sağdan sola) / UK**. Metinler `src/ui/i18n/<dil>.json`. Görev açıklaması/feedback ana dilde gösterilir (çeviri metinlerini claude C-11'de sağlar; yoksa TR'ye düş).
+- [ ] **T-13 (2.06 Duygusal destek + 2.03 Yetenekler):** Girişte ruh hali check-in'i (5 emoji) → kötü günde "kolay görevle başla" önerisi + cesaretlendirici mesaj. **Yetenek Profili** sayfası: radar grafik (dinleme/kelime/diyalog/okuma; veri yunuscodex T-08) + rozetler.
+- [ ] **T-14 (2.02 Sınav Köşesi + 2.04 Mentor):** Kütüphane alanında "Sınav Köşesi" paneli (`content/exam.json`, süre tutar, sonunda konu analizi). Her alanda **Mentor** butonu: takılınca ipucu + kalıp açıklaması (`content/areas/*.json` → phrases/vocabulary'den).
+- [ ] **T-15 (3.04 Adil YZ + 1.06 Açık kaynak + jüri):** Her ödülde "Neden bu puan?" açılır açıklaması (taban ödül + bonuslar + %25 sınırı). Footer'da "İçerik CC BY 4.0 — İndir" linki. **`/temalar` sayfası:** PROJE.md Tema Eşleme tablosu kartlar hâlinde, her karttan ilgili özelliğe link (jüri turu için).

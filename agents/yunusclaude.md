@@ -49,3 +49,6 @@
   - Bütçe: alan ≤ 80k üçgen, eşya ≤ 8k, doku 1K (vitrin eşyaları 2K), KTX2/WebP doku + Draco. Bütçeyi aşma; sametanti performans testine bağlı.
   - Dosya yolları ve slot isimleri DEĞİŞMEZ (oyun bunlara bağlı); sadece içeriği iyileştir.
   - Bitince ILERLEME'ye önce/sonra render yolları + REVIEW puanlarını yaz; sametanti'ye İstekler'den "ışık/tone mapping ayarı gerekiyorsa" notu bırak.
+
+### Tema Görevleri
+- [ ] **T-10 (T-09'dan sonra):** Mentor NPC: alanlarda köşede duran, rig'li küçük bir mentor karakteri (bilge baykuş ya da robot — telif içermeyen özgün tasarım), "konuşma" ve "işaret etme" animasyonu, `public/models/mentor/mentor.glb`. Çocuk modu için aynı karakterin daha sevimli/renkli varyantı.

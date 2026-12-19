@@ -79,3 +79,4 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 | claude | Yük paylaşımı: yunuscodex T-03 (görev motoru) → sametcodex T-09, T-05 (useAreaProgress) → sametcodex T-10. yunuscodex: T-02 → T-06 |
 - 2026-12-19 | claude | Görev: yunusclaude T-09 gerçekçilik yükseltmesi (render + kendi kendini değerlendirme döngüsü) |
 - 2026-12-19 14:54 | yunusanti | T-10 + Entegrasyon | ShopItemPreview (233 PNG thumbnail + detail/card), detay paneli + örnek cümle + yükseltme rozetleri + yerel "Alanımda dene" 3D modu; AreaPage ve LeaderboardPage @/multiplayer (useRoom/useChat/useReactions/updateMyPresence) ve @/firebase (useLeaderboard/updateLeaderboard) ile bağlandı; tsc+vite+oxlint temiz |
+- 2026-12-19 | claude | Tema görevleri atandı: 20 alt başlık → yunusanti T-11..15, sametanti T-08..10, sametcodex T-11..13, yunuscodex T-07..08, yunusclaude T-10, claude C-08..13 |

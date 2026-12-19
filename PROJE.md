@@ -16,6 +16,35 @@
 - Sadece Duolingo tipi soru (boşluk doldurma vb.) **değil**: gerçek hayat senaryoları (sipariş verme, kitap ödünç alma, sınıfta konuşma...) üzerinden öğrenme.
 - Hırs döngüsü: çöz → puan kazan → eşya/kıyafet al → başkalarıyla kıyasla → daha çok çöz.
 
+## Tema Eşleme — 20 Alt Başlığın Hepsine Dokunuş
+Ana odak Alt Tema 2; diğer alt başlıklara **hafif ama görünür** birer özellikle değinilir. Jüri sunumunda `/temalar` sayfası bu tabloyu gösterir.
+
+| Alt başlık | Üründeki karşılığı | Sorumlu |
+|---|---|---|
+| **1 · Engelsiz Erişim — "Kim dışarıda kalıyor?"** | | |
+| 01 Erişilebilir Öğrenme | Erişilebilirlik paneli: her NPC repliği/kelime için sesli okuma (Web Speech API), altyazı, yüksek kontrast, disleksi dostu font, klavyeyle tam kullanım, azaltılmış hareket | yunusanti |
+| 02 Dezavantajlı Bölgelere Erişim | **Hafif Mod:** zayıf cihaz/yavaş internet algılanınca 3D yerine thumbnail tabanlı 2D sahne; düşük veri | sametanti |
+| 03 Kriz Anında Kesintisiz Eğitim | **Çevrimdışı mod (PWA):** içerik ve modeller önbellekte, görevler internetsiz çözülür, ilerleme bağlantı gelince senkronlanır | sametcodex |
+| 04 Dil Bariyerini Aşmak | Arayüz ve açıklama dili seçimi: **Türkçe / Arapça / Ukraynaca / İngilizce** (göçmen ve mülteci öğrenciler); açıklamalar ana dilde | yunusanti (altyapı) + claude (çeviri) |
+| 05 Kız Çocuklarının Eğitimi | **Güvenli oda:** takma ad, fotoğrafsız avatar, sohbette engelle/şikâyet et, sadece arkadaşlar odası; NPC'lerde kadın rol modeller (mühendis, doktor, kaptan) | sametcodex (güvenlik) + claude (NPC) |
+| 06 Açık Eğitim Kaynakları | Tüm içerik `content/` altında **CC BY 4.0** açık JSON; "İçeriği indir" butonu, öğretmenler kendi alanını ekleyebilir | claude + yunusanti |
+| 07 Sanal Laboratuvar | Sanal alanların kendisi = **dil laboratuvarı**; gerçek hayat senaryolarının güvenli provası | (ürünün özü) |
+| 08 Erken Çocukluk Eğitimi | **Çocuk Modu:** sadece resim + ses, eşyaya dokun → İngilizcesini duy, büyük butonlar, okuma gerektirmez | sametanti (3D) + claude (içerik) |
+| **2 · Her Öğrenciye Kendi Yolu — "Öğrenci nasıl başarılı olur ve sistemden kopmaz?" (ANA ODAK)** | | |
+| 01 Kişiselleştirilmiş Eğitim | Seviye testi + kural tabanlı uyarlama: hata yapılan görev türü/kelime tekrar gelir, seviyeye uygun senaryo önerilir ("Senin için sıradaki") | yunuscodex |
+| 02 Ücretsiz Sınav Hazırlığı | Kütüphanede **Sınav Köşesi:** YDS/YKS-Dil tarzı ücretsiz deneme setleri, süre tutma, konu analizi | claude (içerik) + yunusanti (UI) |
+| 03 Görünmeyen Yetenekler | **Yetenek Profili:** dinleme/kelime/diyalog/okuma başarılarından güçlü yön radar grafiği + rozetler ("Doğal Konuşmacı", "Keskin Kulak") | yunuscodex (hesap) + yunusanti (UI) |
+| 04 Herkese Bir Mentor | **Mentor NPC** (her alanda takılınca ipucu/açıklama; Faz 2'de Gemini) + **akran mentor:** üst seviye oyuncu odadaki yeni oyuncuya yardım edince Mentor rozeti | yunusanti + sametcodex |
+| 05 Okul Terkini Önleme | Seri, tozlanma, **geri dönüş ödülü**, 3 gün yoksa nazik hatırlatma, "risk" işareti öğretmen panelinde | yunuscodex + sametcodex |
+| 06 Duygusal ve Sosyal Destek | Girişte **ruh hali check-in'i** (emoji); kötü günde kolay görev + cesaretlendirici mesaj; sadece olumlu tepkiler | yunusanti |
+| 07 Mesleki ve Teknik Eğitim | **Meslek Modu:** her alanda çalışan rolü (barista, kasiyer, eczacı teknisyeni, kütüphaneci) — iş İngilizcesi senaryoları | claude (içerik) |
+| 08 Hayat Boyu Öğrenme | Genel kitle, günlük hayat alanları, A1→B2; yetişkin senaryoları (iş görüşmesi, doktor) | (ürünün özü) |
+| **3 · Adil ve Güçlü Eğitim Ekosistemi — "Eşitliği sağlayacak sistem nasıl kurulur?"** | | |
+| 01 Öğretmeni Güçlendiren YZ | **Öğretmen Paneli:** sınıf kodu ile öğrenci ekleme, öğrenci bazlı ilerleme, en çok hata yapılan kelimeler, riskli öğrenciler | sametcodex (veri) + sametanti (sayfa) |
+| 02 Ailenin Eğitime Katılımı | **Veli raporu:** öğrencinin paylaşabildiği haftalık özet linki (çözülen görev, seri, öğrenilen kelimeler) | sametcodex + sametanti |
+| 03 Dijital Okuryazarlık | Oda alanında **dijital güvenlik senaryosu** (güçlü şifre, oltalama mesajı, sahte haber); sohbette güvenlik ipuçları | claude (içerik) |
+| 04 Adil Yapay Zekâ | Kazanmak için para yok, bonus üst sınırı %25; **"Neden bu puan?"** şeffaf açıklama; çeşitli NPC'ler; aksan cezalandırılmaz | yunusanti (UI) + yunuscodex |
+
 ## Sanal Alanlar — "Bir Günün Rotası"
 Alanlar, **sıradan bir insanın bir günde gittiği en temel yerlerdir.** Amaç: o yerdeki **gerçek diyalogları, kelimeleri ve kalıpları** öğretmek.
 Her alanın **kendine özgü senaryoları/soruları** ve **kendine özgü mağaza eşyaları** vardır. **Tüm alanlar demoda açıktır; "yakında" kilidi yoktur.**
@@ -111,6 +140,8 @@ Alan senaryosuna bağlı, karışık türler:
 | `src/ui/`, `src/pages/`, `src/styles/` | yunusanti |
 | `blender/` (scriptler), `public/models/` (`.glb`) | yunusclaude |
 | `content/` (alan veri dosyaları), `scripts/content/` | claude |
+| `src/pages/TeacherPage.tsx`, `src/pages/ParentReportPage.tsx`, `src/three/lite/` | sametanti |
+| `src/offline/`, `src/teacher/` (veri servisi) | sametcodex |
 
 ## Ortak Sözleşmeler (herkes buna uyar; sahibi: sametcodex → `src/types/`)
 ```ts
@@ -185,3 +216,4 @@ interface PlacementQuestion { level: 'A1'|'A2'|'B1'|'B2'; question: string; opti
 - 2026-12-19: Alanlar "bir günün rotası" olarak yeniden düzenlendi, hepsi açık. Pizzacı = müşteri rolü, yemek yapma = Mutfak. Sohbet + emoji + kıyasla eklendi. Teknoloji kesinleşti (React/Vite/R3F + Firebase + Gemini). Liderlik: toplam sıralama.
 - 2026-12-19: Kamera 3 mod (1P/3P/oda), klasör sahipliği ve ortak sözleşmeler eklendi.
 - 2026-12-19: API kredisi yok → içerik ana ajan tarafından sohbette üretilir; Gemini Faz 2'ye alındı. `dialogue` görevine hazır `script` eklendi.
+- 2026-12-19: Tema eşleme: 3 alt temanın 20 alt başlığına özellik eşlendi.

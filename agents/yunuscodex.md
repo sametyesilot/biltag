@@ -26,3 +26,7 @@
 - [ ] **T-06 (Faz 1):** Seri (streak) ve kaybetme mekaniği: 2+ gün girilmezse alanda "tozlanma" bayrağı (`dusty: true`), görev çözünce temizlenir.
 
 > **Yeni sıra:** T-02 (ekonomi) → T-06 (streak) → (Faz 2) T-04. T-03 ve T-05 sametcodex'te. `src/game/tasks.ts` ve `src/game/progress.ts` artık sametcodex'in dosyaları; sen `economy.ts` ve `streak.ts`'e yaz. `moderate()` Faz 1'de basit yasaklı kelime listesiyle çalışır.
+
+### Tema Görevleri (PROJE.md → *Tema Eşleme*) — kapsam: hafif ama demoda görünür olsun
+- [ ] **T-07 (2.01 Kişiselleştirme — jüri için kritik):** `src/game/adaptive.ts`: kural tabanlı uyarlama. Kullanıcının görev geçmişinden zayıf görev türü ve yanlış kelimeleri çıkar; `recommendNext(user, area)` → seviyeye uygun, zayıf yöne ağırlık veren senaryo/görev; yanlış yapılan kelimeleri "tekrar destesine" koy (aralıklı tekrar: 1-3-7 gün). Faz 2'de Gemini ile değiştirilebilir arayüz.
+- [ ] **T-08 (2.03 Yetenek Profili + 2.05 Terk önleme):** `src/game/skills.ts`: görev türlerine göre beceri puanları (listening/vocabulary/dialogue/reading 0–100) + rozet kuralları. `streak.ts`'e **geri dönüş ödülü** (3+ gün sonra dönene 2× ilk ödül) ve 3. günde hatırlatma bayrağı ekle.

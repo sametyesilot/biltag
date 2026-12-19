@@ -45,3 +45,8 @@
   - Görev ödülü → coin/token ekle (transaction); satın alma/yerleştirme → yunuscodex'in `buyItem`/`placeItem`/`computePower`'ını çağır (hazır değilse basit yerel sürüm, TODO).
   - Her değişiklikte liderlik tablosu (`leaderboard/{areaId}` + `global`) ve `updateMyPresence({ power, placed, status })`.
   - Bitince ShopDrawer ve TaskPanel'in mock verisini gerçek hook'a bağlamak için yunusanti'ye *İstekler*'e not yaz.
+
+### Tema Görevleri (PROJE.md → *Tema Eşleme*) — kapsam: hafif ama demoda görünür olsun
+- [ ] **T-11 (1.03 Çevrimdışı mod):** `src/offline/`: PWA (`vite-plugin-pwa`): `content/`, thumbnail'lar ve ziyaret edilen alanların `.glb`'leri önbelleğe; Firestore offline persistence; çevrimdışıyken görev çözülebilir, ilerleme kuyruğa yazılır, bağlantı gelince senkron. Üstte "Çevrimdışısın — ilerlemen kaydediliyor" bandı için `useOnlineStatus()` export et.
+- [ ] **T-12 (3.01/3.02 + 2.05):** `src/teacher/`: `classes/{code}` (öğretmen uid, öğrenci uid listesi), öğrencinin sınıfa kodla katılması; öğretmen için öğrenci özeti sorgusu; **risk** = 3+ gün girmemiş. Veli raporu: öğrenci "paylaş" deyince `reports/{token}` (salt-okunur haftalık özet). Güvenlik kurallarına ekle.
+- [ ] **T-13 (1.05 Güvenli oda + 2.04 Akran mentor):** Sohbette engelle/şikâyet et (`rooms/.../reports`), engellenen kişinin mesajı gizlenir; "sadece arkadaşlar" özel oda (davet kodu). Akran mentor: A2+ oyuncu odadaki A1 oyuncunun görevine "ipucu gönder" diyebilir → ikisine de bonus coin, mentora rozet sayacı.
