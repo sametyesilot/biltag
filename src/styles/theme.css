@@ -148,3 +148,13 @@
     color: var(--color-text);
   }
 }
+
+/* Eşya/kıyafet küçük resminin zemini: koyu modeller (saç, siyah koltuk) kaybolmasın diye ortası aydınlık. */
+.item-stage {
+  background: radial-gradient(
+    circle at 50% 44%,
+    color-mix(in srgb, var(--stage, #94a3b8) 30%, #64748b) 0%,
+    #334155 48%,
+    #172033 100%
+  );
+}

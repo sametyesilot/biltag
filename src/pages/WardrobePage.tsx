@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { motion } from 'motion/react'
 import { Check, Coins, Lock, Shirt, Sparkles } from 'lucide-react'
 import type { WardrobeItem } from '@/types'
@@ -26,6 +27,12 @@ export function WardrobePage() {
   const [slotFilter, setSlotFilter] = useState<SlotFilter>('all')
   const [pose, setPose] = useState<'idle' | 'solving'>('idle')
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null)
+
+  useEffect(() => {
+    if (!notice) return
+    const timer = window.setTimeout(() => setNotice(null), 3500)
+    return () => window.clearTimeout(timer)
+  }, [notice])
 
   const filtered = useMemo(
     () =>
@@ -67,50 +74,46 @@ export function WardrobePage() {
       <FloatingNav />
 
       <main className="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-28 md:px-8">
-        <header className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <header className="mb-6 flex sm:mb-10 flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/12 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-violet-200">
+            <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/12 px-3.5 py-1 text-xs font-medium uppercase tracking-[0.18em] text-violet-200">
               <Shirt className="h-3.5 w-3.5" strokeWidth={1.5} />
               <span>3D Avatar Dolabı</span>
             </div>
-            <h1 className="text-4xl font-bold tracking-tight text-white font-[var(--font-heading)]">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-[var(--font-heading)]">
               Karakterini Özelleştir
             </h1>
-            <p className="text-sm text-slate-300">
+            <p className="max-w-2xl text-sm text-slate-300 sm:text-base">
               Kıyafetler tüm odalarda diğer oyunculara anlık görünür ve kıyaslamada Stil Puanı
               kazandırır.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/35 bg-indigo-500/15 px-4 py-2 text-xs font-bold text-indigo-200 font-[var(--font-mono)]">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-500/20 px-4 py-2 text-sm font-bold tabular-nums text-indigo-100">
               <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
               Stil Puanı: {styleScore}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-500/15 px-4 py-2 text-xs font-bold text-amber-200 font-[var(--font-mono)]">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-500/20 px-4 py-2 text-sm font-bold tabular-nums text-amber-200">
               <Coins className="h-3.5 w-3.5 text-amber-400" strokeWidth={1.5} />
               {user.coin} Coin
             </span>
           </div>
         </header>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:gap-8">
           {/* Left: Live 3D Avatar Preview */}
-          <section className="lg:col-span-5">
-            <div className="sticky top-28 rounded-[2rem] border border-white/10 bg-white/[0.04] p-2">
-              <div className="rounded-[calc(2rem-0.5rem)] bg-[#101727] p-5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)] flex flex-col gap-4">
+          <section className="z-20 lg:col-span-5 max-lg:[@media(min-height:740px)]:sticky max-lg:[@media(min-height:740px)]:top-20">
+            <div className="rounded-[1.75rem] border border-white/12 bg-[#101727] p-3 shadow-[0_18px_40px_rgba(4,7,14,0.55)] sm:p-5 lg:sticky lg:top-28">
+              <div className="flex flex-col gap-3 lg:gap-4">
                 <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-[11px] uppercase tracking-wider text-slate-400">Canlı 3D</p>
-                    <h2 className="text-base font-bold text-white font-[var(--font-heading)]">
-                      {user.displayName}
-                    </h2>
-                  </div>
-                  <div className="flex rounded-full border border-white/12 bg-white/[0.04] p-1 text-[11px]">
+                  <h2 className="truncate text-base font-bold text-white">{user.displayName}</h2>
+                  <div role="group" aria-label="Duruş" className="flex rounded-full bg-white/[0.07] p-1 text-sm">
                     <button
                       type="button"
+                      aria-pressed={pose === 'idle'}
                       onClick={() => setPose('idle')}
-                      className={`rounded-full px-3 py-1 font-medium cursor-pointer ${
+                      className={`min-h-9 rounded-full px-3.5 font-medium cursor-pointer ${
                         pose === 'idle' ? 'bg-indigo-600 text-white' : 'text-slate-300'
                       }`}
                     >
@@ -118,8 +121,9 @@ export function WardrobePage() {
                     </button>
                     <button
                       type="button"
+                      aria-pressed={pose === 'solving'}
                       onClick={() => setPose('solving')}
-                      className={`rounded-full px-3 py-1 font-medium cursor-pointer ${
+                      className={`min-h-9 rounded-full px-3.5 font-medium cursor-pointer ${
                         pose === 'solving' ? 'bg-indigo-600 text-white' : 'text-slate-300'
                       }`}
                     >
@@ -129,17 +133,17 @@ export function WardrobePage() {
                 </div>
 
                 <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b]">
-                  <AvatarPreview avatar={user.avatar} status={pose} className="h-80 w-full" />
+                  <AvatarPreview avatar={user.avatar} status={pose} className="h-56 w-full sm:h-64 lg:h-96" />
                 </div>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="hidden flex-wrap gap-1.5 lg:flex">
                   {Array.from(equippedSet).map((id) => {
                     const item = catalog.find((c) => c.id === id)
                     if (!item) return null
                     return (
                       <span
                         key={id}
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] capitalize ${RARITY_META[item.rarity].className}`}
+                        className={`rounded-full border px-2.5 py-0.5 text-xs capitalize ${RARITY_META[item.rarity].className}`}
                       >
                         {item.nameTr}
                       </span>
@@ -152,120 +156,135 @@ export function WardrobePage() {
 
           {/* Right: Wardrobe Catalog */}
           <section className="lg:col-span-7 flex flex-col gap-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                {SLOT_TABS.map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setSlotFilter(tab.id)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                      slotFilter === tab.id
-                        ? 'bg-indigo-600 text-white'
-                        : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-              {notice && (
-                <span
-                  className={`text-xs font-medium ${
-                    notice.ok ? 'text-emerald-300' : 'text-rose-300'
+            <div role="group" aria-label="Kıyafet türüne göre süz" className="flex flex-wrap gap-2">
+              {SLOT_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={slotFilter === tab.id}
+                  onClick={() => setSlotFilter(tab.id)}
+                  className={`min-h-10 cursor-pointer rounded-full px-4 text-sm font-medium transition-colors ${
+                    slotFilter === tab.id
+                      ? 'bg-indigo-600 text-white'
+                      : 'bg-white/[0.07] text-slate-200 hover:bg-white/15'
                   }`}
                 >
-                  {notice.text}
-                </span>
-              )}
+                  {tab.label}
+                </button>
+              ))}
             </div>
 
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
               {filtered.map((item) => {
                 const rarity = RARITY_META[item.rarity]
                 const isOwned = user.ownedWardrobe.includes(item.id)
                 const isEquipped = equippedSet.has(item.id)
                 const lock = appActions.isItemUnlocked(item)
-                const canAfford = user.coin >= item.price.coin
+                const missingCoin = Math.max(0, item.price.coin - user.coin)
 
                 return (
-                  <motion.div
+                  <motion.article
                     key={item.id}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    className={`flex flex-col justify-between gap-3 rounded-2xl border p-4 ${rarity.className}`}
+                    className={`flex flex-col gap-2.5 rounded-2xl border bg-white/[0.04] p-2.5 ${
+                      isEquipped ? 'ring-2 ring-emerald-400/70' : ''
+                    }`}
+                    style={{ borderColor: `${rarity.color}66` }}
                   >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="rounded-full border border-current/30 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
-                          {rarity.labelTr}
-                        </span>
-                        <span className="text-xs font-bold text-indigo-200 font-[var(--font-mono)]">
-                          +{item.style} Stil
-                        </span>
-                      </div>
-                      <div className="flex h-24 w-full items-center justify-center rounded-xl border border-white/10 bg-[#0b101b]/90 p-2">
-                        <img
-                          src={`/models/thumbs/wardrobe/${item.id}.png`}
-                          alt={item.nameTr}
-                          loading="lazy"
-                          onError={(e) => {
-                            e.currentTarget.style.display = 'none'
-                          }}
-                          className="h-20 w-20 object-contain"
-                        />
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-bold text-white font-[var(--font-heading)] capitalize">
-                          {item.nameTr}
-                        </h3>
-                        <p className="text-xs text-slate-300/80">{item.nameEn}</p>
-                      </div>
-                      {!lock.unlocked && (
-                        <p className="flex items-center gap-1.5 rounded-lg border border-amber-400/30 bg-black/35 px-2.5 py-1.5 text-[11px] text-amber-200">
-                          <Lock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
-                          <span>{lock.reason}</span>
-                        </p>
+                    <div
+                      className="item-stage flex h-28 w-full items-center justify-center rounded-xl border border-white/10"
+                      style={{ '--stage': rarity.color } as CSSProperties}
+                    >
+                      <img
+                        src={`/models/thumbs/wardrobe/${item.id}.png`}
+                        alt=""
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none'
+                        }}
+                        className="h-24 w-24 object-contain"
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs font-medium">
+                      <span style={{ color: rarity.textColor }}>{rarity.labelTr}</span>
+                      {item.style > 0 && (
+                        <span className="tabular-nums text-indigo-200">+{item.style} Stil</span>
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-white/10 pt-3">
-                      <span className="text-xs font-bold text-amber-300 font-[var(--font-mono)]">
-                        {item.price.coin === 0 ? 'Ücretsiz' : `${item.price.coin} Coin`}
+                    <div className="flex-1">
+                      <h3 className="text-sm font-bold capitalize leading-snug text-white">
+                        {item.nameTr}
+                      </h3>
+                      <p className="text-xs text-slate-300">{item.nameEn}</p>
+                    </div>
+
+                    {!isOwned && (
+                      <p className="flex flex-wrap items-center gap-x-2 text-sm">
+                        <span className="inline-flex items-center gap-1 font-semibold tabular-nums text-amber-300">
+                          <Coins className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                          {item.price.coin}
+                          <span className="sr-only">Coin</span>
+                        </span>
+                        {!lock.unlocked ? (
+                          <span className="inline-flex items-start gap-1 text-xs text-amber-200">
+                            <Lock className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                            {lock.reason}
+                          </span>
+                        ) : (
+                          missingCoin > 0 && (
+                            <span className="text-xs text-rose-300">{missingCoin} eksik</span>
+                          )
+                        )}
+                      </p>
+                    )}
+
+                    {isEquipped ? (
+                      <span className="inline-flex min-h-11 items-center justify-center gap-1.5 text-sm font-semibold text-emerald-300">
+                        <Check className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                        Üzerinde
                       </span>
-
-                      {isEquipped ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-3 py-1 text-[11px] font-semibold text-emerald-200">
-                          <Check className="h-3 w-3" strokeWidth={2} />
-                          Üzerinde
-                        </span>
-                      ) : isOwned ? (
-                        <button
-                          type="button"
-                          onClick={() => handleSelectItem(item)}
-                          className="rounded-full bg-indigo-600 px-3.5 py-1.5 text-[11px] font-semibold text-white hover:bg-indigo-500 cursor-pointer"
-                        >
-                          Giy
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          disabled={!lock.unlocked || !canAfford}
-                          onClick={() => handleSelectItem(item)}
-                          className="rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#0b101b] hover:bg-slate-200 disabled:opacity-35 cursor-pointer"
-                        >
-                          {!lock.unlocked ? 'Kilitli' : 'Satın Al'}
-                        </button>
-                      )}
-                    </div>
-                  </motion.div>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={!isOwned && (!lock.unlocked || missingCoin > 0)}
+                        onClick={() => handleSelectItem(item)}
+                        aria-label={`${item.nameTr}: ${isOwned ? 'giy' : lock.unlocked ? 'satın al' : 'kilitli'}`}
+                        className={`min-h-11 cursor-pointer rounded-full px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-slate-300 ${
+                          isOwned
+                            ? 'bg-indigo-600 text-white hover:bg-indigo-500'
+                            : 'bg-white text-[#0b101b] hover:bg-slate-200'
+                        }`}
+                      >
+                        {isOwned ? 'Giy' : lock.unlocked ? 'Satın Al' : 'Kilitli'}
+                      </button>
+                    )}
+                  </motion.article>
                 )
               })}
             </div>
           </section>
         </div>
       </main>
+
+      <div
+        role="status"
+        className="pointer-events-none fixed inset-x-4 bottom-5 flex justify-center"
+        style={{ zIndex: 'var(--z-modal)' }}
+      >
+        {notice && (
+          <p
+            className={`hud-glass-strong rounded-2xl px-5 py-3 text-sm font-semibold first-letter:uppercase ${
+              notice.ok ? 'text-emerald-200' : 'text-rose-200'
+            }`}
+          >
+            {notice.text}
+          </p>
+        )}
+      </div>
       <OpenLicenseFooter />
     </div>
   )

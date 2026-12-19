@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { CSSProperties } from 'react'
 import { Box } from 'lucide-react'
 import type { ItemDef } from '@/types'
 import { RARITY_META } from '@/styles/tailwind-theme'
@@ -20,44 +21,30 @@ export function ShopItemPreview({ item, size, className = '' }: ShopItemPreviewP
   const rarity = RARITY_META[item.rarity]
   const thumbUrl = `/models/thumbs/${item.areaId}/${item.id}.png`
 
-  const containerHeight = size === 'detail' ? 'h-48 sm:h-56' : 'h-28'
+  const detail = size === 'detail'
 
   return (
     <div
-      className={`relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0b101b]/90 ${containerHeight} ${className}`}
+      className={`item-stage relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 ${
+        detail ? 'h-44 sm:h-56' : 'h-28'
+      } ${className}`}
+      style={{ '--stage': rarity.color } as CSSProperties}
     >
-      {/* Subtle rarity studio spotlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-30"
-        style={{
-          background: `radial-gradient(circle at 50% 60%, ${rarity.color}55 0%, transparent 70%)`,
-        }}
-      />
-
       {!imgError ? (
         <img
           src={thumbUrl}
-          alt={item.nameTr}
-          loading={size === 'detail' ? 'eager' : 'lazy'}
+          alt=""
+          loading={detail ? 'eager' : 'lazy'}
           onError={() => setImgError(true)}
-          className={`relative z-10 object-contain transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-            size === 'detail'
-              ? 'h-40 w-40 sm:h-48 sm:w-48 hover:scale-105'
-              : 'h-24 w-24 group-hover:scale-105'
+          className={`object-contain transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+            detail ? 'h-40 w-40 sm:h-52 sm:w-52' : 'h-24 w-24 group-hover:scale-105'
           }`}
         />
       ) : (
-        <div className="relative z-10 flex flex-col items-center gap-1.5 text-slate-400">
-          <Box className={size === 'detail' ? 'h-10 w-10' : 'h-7 w-7'} strokeWidth={1.5} />
-          <span className="text-[10px] font-[var(--font-mono)]">{item.id}</span>
+        <div className="flex flex-col items-center gap-1.5 text-slate-200">
+          <Box className={detail ? 'h-10 w-10' : 'h-7 w-7'} strokeWidth={1.5} aria-hidden="true" />
+          <span className="text-xs">Görsel yüklenemedi</span>
         </div>
-      )}
-
-      {size === 'detail' && (
-        <span className="pointer-events-none absolute bottom-2 right-2 rounded-full border border-white/12 bg-black/55 px-2.5 py-0.5 text-[10px] text-slate-300 font-[var(--font-mono)]">
-          3D Model Hazır
-        </span>
       )}
     </div>
   )

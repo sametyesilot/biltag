@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import {
+  ArrowLeft,
   ArrowUpCircle,
   BookOpen,
   Check,
@@ -51,6 +52,43 @@ function formatEffectBadge(effect: NonNullable<ItemDef['effect']>): string {
   }
 }
 
+/** `counter-right` → `Counter right`: slot adları İngilizce kalır, teknik yazımı kalkar. */
+function slotLabel(id: string): string {
+  const text = id.replace(/-/g, ' ')
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
+function PriceTag({
+  item,
+  tokenName,
+  showUnits = false,
+}: {
+  item: ItemDef
+  tokenName: string
+  showUnits?: boolean
+}) {
+  const unitClass = showUnits ? '' : 'sr-only'
+  if (item.price.coin === 0 && item.price.areaToken === 0) {
+    return <span className="font-semibold text-emerald-300">Ücretsiz</span>
+  }
+  return (
+    <span className="inline-flex items-center gap-2 font-semibold tabular-nums">
+      <span className="inline-flex items-center gap-1 text-amber-300">
+        <Coins className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+        {item.price.coin}
+        <span className={unitClass}>Coin</span>
+      </span>
+      {item.price.areaToken > 0 && (
+        <span className="inline-flex items-center gap-1 text-cyan-300">
+          <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+          {item.price.areaToken}
+          <span className={unitClass}>{tokenName}</span>
+        </span>
+      )}
+    </span>
+  )
+}
+
 export function ShopDrawer({
   open,
   areaDef,
@@ -69,6 +107,57 @@ export function ShopDrawer({
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
   const [placingItem, setPlacingItem] = useState<ItemDef | null>(null)
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null)
+  // lg altında liste ve ayrıntı aynı yeri paylaşır; lg ve üstünde ikisi yan yana görünür.
+  const [detailOpen, setDetailOpen] = useState(false)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const escapeRef = useRef<() => void>(() => {})
+
+  useEffect(() => {
+    escapeRef.current = () => {
+      if (placingItem) setPlacingItem(null)
+      else if (detailOpen && !window.matchMedia('(min-width: 1024px)').matches) setDetailOpen(false)
+      else onClose()
+    }
+  })
+
+  // Pencere açılınca odak içeri girer, Tab içeride döner, kapanınca açan düğmeye geri gider.
+  useEffect(() => {
+    if (!open) return
+    const opener = document.activeElement as HTMLElement | null
+    dialogRef.current?.focus()
+
+    function onKeyDown(e: KeyboardEvent) {
+      const dialog = dialogRef.current
+      if (!dialog) return
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        escapeRef.current()
+        return
+      }
+      if (e.key !== 'Tab') return
+      const focusable = [...dialog.querySelectorAll<HTMLElement>('button:not(:disabled)')].filter(
+        (el) => el.offsetParent !== null,
+      )
+      if (focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+      const outside = !dialog.contains(active) || active === dialog
+      if (e.shiftKey && (outside || active === first)) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (outside || active === last)) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      opener?.focus()
+    }
+  }, [open])
 
   const filteredItems = useMemo(() => {
     return rarityFilter === 'all'
@@ -147,7 +236,7 @@ export function ShopDrawer({
       setNotice({ ok: false, text: result.error ?? 'Satın alma başarısız.' })
       return
     }
-    setNotice({ ok: true, text: `${item.nameTr} alındı! Şimdi bir slota yerleştir.` })
+    setNotice({ ok: true, text: `${item.nameTr} alındı! Şimdi yerini seç.` })
     setPlacingItem(item)
   }
 
@@ -183,10 +272,16 @@ export function ShopDrawer({
   const selectedOwned = selectedItem ? ownedSet.has(selectedItem.id) : false
   const selectedPlaced = selectedItem ? placedItemIds.has(selectedItem.id) : false
   const selectedUpgrade = selectedItem ? getUpgradeBadge(selectedItem) : null
-  const selectedCanAfford = selectedItem
-    ? coinBalance >= selectedItem.price.coin &&
-      userArea.tokens >= selectedItem.price.areaToken
-    : false
+  const missingCoin = Math.max(0, (selectedItem?.price.coin ?? 0) - coinBalance)
+  const missingToken = Math.max(0, (selectedItem?.price.areaToken ?? 0) - userArea.tokens)
+  const selectedCanAfford = missingCoin === 0 && missingToken === 0
+
+  function selectItem(id: string) {
+    setSelectedItemId(id)
+    setPlacingItem(null)
+    setNotice(null)
+    setDetailOpen(true)
+  }
 
   return (
     <AnimatePresence>
@@ -196,344 +291,344 @@ export function ShopDrawer({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 flex items-center justify-center bg-black/70 p-3 sm:p-5 backdrop-blur-sm"
+          className="fixed inset-0 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-5"
           style={{ zIndex: 'var(--z-modal)' }}
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.97 }}
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="shop-title"
+            tabIndex={-1}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="hud-glass-strong flex max-h-[90dvh] w-full max-w-6xl flex-col overflow-hidden rounded-[1.75rem] text-slate-100"
+            className="hud-glass-strong flex h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-t-3xl text-slate-100 outline-none sm:h-[90dvh] sm:rounded-3xl"
           >
-            {/* Header */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-indigo-400/35 bg-indigo-500/15 text-indigo-300">
-                  <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
+            {/* Başlık + bakiye */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-white/10 px-4 py-3.5 sm:px-6">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-indigo-500/20 text-indigo-200 sm:flex">
+                  <ShoppingBag className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
                 </span>
-                <div>
-                  <h2 className="text-lg font-bold text-white font-[var(--font-heading)]">
-                    {areaDef.name} Mağazası
-                  </h2>
-                  <p className="text-xs text-slate-400">
-                    Karta tıkla, incele, alanında dene veya satın alıp yerleştir
-                  </p>
-                </div>
+                <h2 id="shop-title" className="truncate text-lg font-bold text-white sm:text-xl">
+                  {areaDef.name} Mağazası
+                </h2>
               </div>
 
-              <div className="flex items-center gap-2.5 sm:gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/12 px-3 py-1 text-xs font-bold text-amber-200 font-[var(--font-mono)] tabular-nums">
-                  <Coins className="h-3.5 w-3.5 text-amber-400" strokeWidth={1.5} />
+              <div className="flex items-center gap-2 max-sm:order-last max-sm:w-full">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-500/15 px-3 py-1.5 text-sm font-bold tabular-nums text-amber-200">
+                  <Coins className="h-4 w-4 text-amber-400" strokeWidth={1.5} aria-hidden="true" />
                   {coinBalance} Coin
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-500/12 px-3 py-1 text-xs font-bold text-cyan-200 font-[var(--font-mono)] tabular-nums">
-                  <Sparkles className="h-3.5 w-3.5 text-cyan-300" strokeWidth={1.5} />
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-cyan-500/15 px-3 py-1.5 text-sm font-bold tabular-nums text-cyan-200">
+                  <Sparkles className="h-4 w-4 text-cyan-300" strokeWidth={1.5} aria-hidden="true" />
                   {userArea.tokens} {areaDef.tokenName}
                 </span>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Mağazayı kapat"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-white/[0.05] text-slate-300 hover:bg-white/10 cursor-pointer"
-                >
-                  <X className="h-4 w-4" strokeWidth={1.5} />
-                </button>
               </div>
+
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Mağazayı kapat"
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/[0.07] text-slate-200 transition-colors hover:bg-white/15"
+              >
+                <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+              </button>
             </div>
 
-            {/* Rarity Filter + Status Notice */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 px-5 py-3 sm:px-6">
-              <div className="flex flex-wrap gap-1.5">
-                {RARITY_FILTERS.map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => setRarityFilter(f.id)}
-                    className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                      rarityFilter === f.id
-                        ? 'bg-indigo-600 text-white'
-                        : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10'
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-              {notice && (
-                <span
-                  className={`text-xs font-medium ${
-                    notice.ok ? 'text-emerald-300' : 'text-rose-300'
-                  }`}
+            <div className="relative grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-12">
+              {/* Liste */}
+              <div
+                className={`min-h-0 flex-col lg:col-span-7 lg:flex ${detailOpen ? 'hidden' : 'flex'}`}
+              >
+                <div
+                  role="group"
+                  aria-label="Nadirliğe göre süz"
+                  className="flex flex-wrap gap-2 px-4 pb-1 pt-4 sm:px-6"
                 >
-                  {notice.text}
-                </span>
-              )}
-            </div>
-
-            {/* Slot Picker Banner */}
-            {placingItem && (
-              <div className="border-b border-indigo-400/30 bg-indigo-500/15 px-5 py-3 sm:px-6">
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold text-indigo-100">
-                    <MapPin className="h-4 w-4 text-indigo-300" strokeWidth={1.5} />
-                    <span>
-                      &ldquo;{placingItem.nameTr}&rdquo; için yerleştirmek istediğin slotu seç:
-                    </span>
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setPlacingItem(null)}
-                    className="text-xs text-slate-300 hover:text-white cursor-pointer"
-                  >
-                    Vazgeç
-                  </button>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {getCompatibleSlots(placingItem).map((slot) => {
-                    const occupiedId = userArea.placed[slot.id]
-                    const occupiedItem = areaDef.items.find((i) => i.id === occupiedId)
+                  {RARITY_FILTERS.map((f) => {
+                    const count =
+                      f.id === 'all'
+                        ? areaDef.items.length
+                        : areaDef.items.filter((i) => i.rarity === f.id).length
+                    const active = rarityFilter === f.id
                     return (
                       <button
-                        key={slot.id}
+                        key={f.id}
                         type="button"
-                        onClick={() => void handlePlaceInSlot(placingItem, slot.id)}
-                        className="rounded-xl border border-indigo-300/40 bg-[#0f1626] px-3.5 py-2 text-xs text-white transition-colors hover:bg-indigo-600 cursor-pointer"
+                        aria-pressed={active}
+                        onClick={() => setRarityFilter(f.id)}
+                        className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors ${
+                          active
+                            ? 'bg-indigo-600 text-white'
+                            : 'bg-white/[0.07] text-slate-200 hover:bg-white/15'
+                        }`}
                       >
-                        <span className="font-[var(--font-mono)] font-semibold">{slot.id}</span>
-                        {occupiedItem && (
-                          <span className="ml-1.5 text-[10px] text-amber-300">
-                            (Üstüne: {occupiedItem.nameTr})
-                          </span>
-                        )}
+                        {f.label}
+                        <span className={`tabular-nums ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
+                          {count}
+                        </span>
                       </button>
                     )
                   })}
                 </div>
-              </div>
-            )}
 
-            {/* Split Body: Left Item Grid + Right Detail Inspector */}
-            <div className="grid flex-1 grid-cols-1 overflow-hidden lg:grid-cols-12">
-              {/* Item Cards Grid */}
-              <div className="grid grid-cols-1 gap-3 overflow-y-auto p-5 sm:grid-cols-2 lg:col-span-7 xl:grid-cols-3">
-                {filteredItems.map((item) => {
-                  const rarity = RARITY_META[item.rarity]
-                  const isOwned = ownedSet.has(item.id)
-                  const isPlaced = placedItemIds.has(item.id)
-                  const isSelected = selectedItem?.id === item.id
-                  const lock = appActions.isItemUnlocked(item)
-                  const upgrade = getUpgradeBadge(item)
+                <div className="grid min-h-0 flex-1 auto-rows-max grid-cols-2 gap-3 overflow-y-auto px-4 pb-6 pt-3 sm:grid-cols-3 sm:px-6 lg:grid-cols-2 xl:grid-cols-3">
+                  {filteredItems.map((item) => {
+                    const rarity = RARITY_META[item.rarity]
+                    const isSelected = selectedItem?.id === item.id
+                    const lock = appActions.isItemUnlocked(item)
+                    const upgrade = getUpgradeBadge(item)
 
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setSelectedItemId(item.id)}
-                      className={`group flex flex-col justify-between gap-2.5 rounded-2xl border p-3 text-left transition-all duration-200 cursor-pointer ${
-                        rarity.className
-                      } ${
-                        isSelected
-                          ? 'ring-2 ring-indigo-400 scale-[1.01]'
-                          : 'hover:border-white/35'
-                      }`}
-                    >
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="rounded-full border border-current/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
-                            {rarity.labelTr}
-                          </span>
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => selectItem(item.id)}
+                        className={`group flex cursor-pointer flex-col gap-2.5 rounded-2xl border bg-white/[0.04] p-2.5 text-start transition-colors duration-200 hover:bg-white/[0.09] ${
+                          isSelected ? 'lg:ring-2 lg:ring-indigo-400' : ''
+                        }`}
+                        style={{ borderColor: `${rarity.color}66` }}
+                      >
+                        <ShopItemPreview item={item} size="card" />
+
+                        <div className="flex flex-wrap items-center gap-x-2 text-xs font-medium">
+                          <span style={{ color: rarity.textColor }}>{rarity.labelTr}</span>
                           {upgrade && (
-                            <span
-                              className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                                upgrade.isNext
-                                  ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/40'
-                                  : 'bg-white/10 text-slate-200'
-                              }`}
-                            >
-                              <ArrowUpCircle className="h-2.5 w-2.5" strokeWidth={1.75} />
+                            <span className={upgrade.isNext ? 'text-emerald-300' : 'text-slate-400'}>
                               {upgrade.label}
                             </span>
                           )}
                         </div>
 
-                        <ShopItemPreview item={item} size="card" />
-
-                        <div>
-                          <h3 className="truncate text-xs font-bold text-white font-[var(--font-heading)] capitalize">
+                        <div className="flex-1">
+                          <h3 className="text-sm font-bold capitalize leading-snug text-white">
                             {item.nameTr}
                           </h3>
-                          <p className="truncate text-[11px] text-slate-300/80">{item.nameEn}</p>
+                          <p className="text-xs text-slate-300">{item.nameEn}</p>
                         </div>
-                      </div>
 
-                      <div className="flex items-center justify-between border-t border-white/10 pt-2 text-[11px] font-[var(--font-mono)]">
-                        <span className="text-amber-300">
-                          {item.price.coin}C
-                          {item.price.areaToken > 0 && (
-                            <span className="ml-1 text-cyan-300">+{item.price.areaToken}J</span>
+                        <div className="flex min-h-5 items-center justify-between gap-2 text-sm">
+                          {placedItemIds.has(item.id) ? (
+                            <span className="inline-flex items-center gap-1 font-medium text-emerald-300">
+                              <Check className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                              Takılı
+                            </span>
+                          ) : ownedSet.has(item.id) ? (
+                            <span className="font-medium text-indigo-200">Sende var</span>
+                          ) : (
+                            <PriceTag item={item} tokenName={areaDef.tokenName} />
                           )}
-                        </span>
-                        {!lock.unlocked ? (
-                          <Lock className="h-3.5 w-3.5 text-amber-300" strokeWidth={1.5} />
-                        ) : isPlaced ? (
-                          <span className="inline-flex items-center gap-0.5 text-[10px] text-emerald-300">
-                            <Check className="h-3 w-3" strokeWidth={2} />
-                            Takılı
-                          </span>
-                        ) : isOwned ? (
-                          <span className="text-[10px] text-indigo-300">Sahip</span>
-                        ) : (
-                          <span className="text-emerald-300">+{item.power}</span>
-                        )}
-                      </div>
-                    </button>
-                  )
-                })}
-              </div>
-
-              {/* Detail Panel (T-10) */}
-              <div className="border-t border-white/10 bg-[#0d1424]/85 p-5 overflow-y-auto lg:col-span-5 lg:border-l lg:border-t-0 flex flex-col justify-between gap-5">
-                {selectedItem ? (
-                  <>
-                    <div className="space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span
-                          className={`rounded-full border px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${RARITY_META[selectedItem.rarity].className}`}
-                        >
-                          {RARITY_META[selectedItem.rarity].labelTr}
-                        </span>
-                        <div className="flex items-center gap-2">
-                          {selectedUpgrade && (
-                            <span
-                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                                selectedUpgrade.isNext
-                                  ? 'border border-emerald-400/45 bg-emerald-500/20 text-emerald-200'
-                                  : 'border border-white/15 bg-white/10 text-slate-200'
-                              }`}
-                            >
-                              <ArrowUpCircle className="h-3 w-3" strokeWidth={1.5} />
-                              {selectedUpgrade.label}
+                          {!lock.unlocked && (
+                            <span className="text-amber-300">
+                              <Lock className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                              <span className="sr-only">Kilitli</span>
                             </span>
                           )}
-                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-emerald-200 font-[var(--font-mono)]">
-                            <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.5} />+
-                            {selectedItem.power} Güç
-                          </span>
                         </div>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              {/* Ayrıntı: kaydırılan içerik + altta sabit eylem çubuğu */}
+              <div
+                className={`min-h-0 flex-col border-white/10 bg-[#0d1424] lg:col-span-5 lg:flex lg:border-s ${
+                  detailOpen ? 'flex' : 'hidden'
+                }`}
+              >
+                {selectedItem ? (
+                  <>
+                    <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-6">
+                      <button
+                        type="button"
+                        onClick={() => setDetailOpen(false)}
+                        className="-ms-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-2 text-sm font-medium text-slate-200 hover:text-white lg:hidden"
+                      >
+                        <ArrowLeft className="h-4 w-4 rtl:rotate-180" strokeWidth={1.75} aria-hidden="true" />
+                        Tüm eşyalar
+                      </button>
+
+                      <ShopItemPreview item={selectedItem} size="detail" key={selectedItem.id} />
+
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <h3 className="text-xl font-bold capitalize text-white">
+                            {selectedItem.nameTr}
+                          </h3>
+                          <p className="text-base text-indigo-200">{selectedItem.nameEn}</p>
+                        </div>
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-3 py-1 text-sm font-bold tabular-nums text-emerald-200">
+                          <ShieldCheck className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                          <bdi dir="ltr">+{selectedItem.power}</bdi> Güç
+                        </span>
                       </div>
 
-                      <ShopItemPreview item={selectedItem} size="detail" />
-
-                      <div>
-                        <h3 className="text-xl font-bold text-white font-[var(--font-heading)] capitalize">
-                          {selectedItem.nameTr}
-                        </h3>
-                        <p className="text-sm font-medium text-indigo-200">{selectedItem.nameEn}</p>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium">
+                        <span style={{ color: RARITY_META[selectedItem.rarity].textColor }}>
+                          {RARITY_META[selectedItem.rarity].labelTr}
+                        </span>
+                        {selectedUpgrade && (
+                          <span
+                            className={`inline-flex items-center gap-1 ${
+                              selectedUpgrade.isNext ? 'text-emerald-300' : 'text-slate-300'
+                            }`}
+                          >
+                            <ArrowUpCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                            {selectedUpgrade.label}
+                          </span>
+                        )}
                       </div>
 
-                      {/* Vocabulary Example Sentence */}
-                      <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 space-y-1">
-                        <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                          <BookOpen className="h-3.5 w-3.5 text-indigo-300" strokeWidth={1.5} />
-                          <span>Örnek Cümle</span>
+                      <div className="space-y-1 rounded-2xl bg-white/[0.05] p-4">
+                        <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
+                          <BookOpen className="h-4 w-4 text-indigo-300" strokeWidth={1.5} aria-hidden="true" />
+                          Örnek cümle
                         </p>
-                        {selectedVocab ? (
-                          <>
-                            <p className="text-xs italic text-slate-100 leading-relaxed">
-                              &ldquo;{selectedVocab.example}&rdquo;
-                            </p>
-                            <p className="text-[11px] text-slate-400">
-                              {selectedVocab.en} = {selectedVocab.tr}
-                            </p>
-                          </>
-                        ) : (
-                          <p className="text-xs italic text-slate-200 leading-relaxed">
-                            &ldquo;I placed a new {selectedItem.nameEn.toLowerCase()} in my{' '}
-                            {areaDef.nameEn.toLowerCase()}.&rdquo;
+                        <p lang="en" dir="ltr" className="text-base leading-relaxed text-white">
+                          {selectedVocab
+                            ? selectedVocab.example
+                            : `I placed a new ${selectedItem.nameEn.toLowerCase()} in my ${areaDef.nameEn.toLowerCase()}.`}
+                        </p>
+                        {selectedVocab && (
+                          <p className="text-sm text-slate-300">
+                            {selectedVocab.en} = {selectedVocab.tr}
                           </p>
                         )}
                       </div>
 
-                      {/* Bonus & Lock Info */}
                       {selectedItem.effect && (
-                        <div className="rounded-xl border border-emerald-400/35 bg-emerald-500/12 px-3.5 py-2 text-xs font-semibold text-emerald-200">
-                          Özel Bonus: {formatEffectBadge(selectedItem.effect)}
-                        </div>
+                        <p className="rounded-2xl bg-emerald-500/12 px-4 py-3 text-sm font-semibold text-emerald-200">
+                          Özel bonus: {formatEffectBadge(selectedItem.effect)}
+                        </p>
                       )}
 
                       {selectedLock && !selectedLock.unlocked && (
-                        <div className="flex items-center gap-2 rounded-xl border border-amber-400/35 bg-amber-500/12 px-3.5 py-2.5 text-xs text-amber-200">
-                          <Lock className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-                          <span>Kilit açılma şartı: {selectedLock.reason}</span>
-                        </div>
+                        <p className="flex items-center gap-2 rounded-2xl bg-amber-500/12 px-4 py-3 text-sm text-amber-200">
+                          <Lock className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                          Kilidi açmak için: {selectedLock.reason}
+                        </p>
                       )}
                     </div>
 
-                    {/* Price + Actions */}
-                    <div className="space-y-3 border-t border-white/10 pt-4">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-slate-400">Fiyat</span>
-                        <div className="flex items-center gap-3 font-[var(--font-mono)] font-bold">
-                          <span className="text-amber-300">{selectedItem.price.coin} Coin</span>
-                          {selectedItem.price.areaToken > 0 && (
-                            <span className="text-cyan-300">
-                              {selectedItem.price.areaToken} {areaDef.tokenName}
-                            </span>
-                          )}
+                    <div className="shrink-0 space-y-3 border-t border-white/10 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:px-6">
+                      <p
+                        role="status"
+                        className={`text-sm font-medium first-letter:uppercase empty:hidden ${
+                          notice?.ok ? 'text-emerald-300' : 'text-rose-300'
+                        }`}
+                      >
+                        {notice?.text}
+                      </p>
+
+                      {placingItem ? (
+                        <div>
+                          <div className="mb-2 flex items-center justify-between gap-2">
+                            <p className="flex items-center gap-1.5 text-sm font-semibold text-white">
+                              <MapPin className="h-4 w-4 text-indigo-300" strokeWidth={1.5} aria-hidden="true" />
+                              Nereye koyalım?
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => setPlacingItem(null)}
+                              className="min-h-11 cursor-pointer px-2 text-sm text-slate-300 hover:text-white"
+                            >
+                              Vazgeç
+                            </button>
+                          </div>
+                          <div className="flex max-h-44 flex-wrap gap-2 overflow-y-auto p-0.5">
+                            {getCompatibleSlots(placingItem).map((slot) => {
+                              const occupiedItem = areaDef.items.find(
+                                (i) => i.id === userArea.placed[slot.id],
+                              )
+                              return (
+                                <button
+                                  key={slot.id}
+                                  type="button"
+                                  data-slot={slot.id}
+                                  onClick={() => void handlePlaceInSlot(placingItem, slot.id)}
+                                  className="min-h-11 cursor-pointer rounded-xl bg-indigo-500/25 px-4 py-1.5 text-start text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
+                                >
+                                  {slotLabel(slot.id)}
+                                  {occupiedItem && (
+                                    <span className="block text-xs font-normal text-amber-200">
+                                      {occupiedItem.id === placingItem.id
+                                        ? 'Şu an burada'
+                                        : `${occupiedItem.nameTr} kalkar`}
+                                    </span>
+                                  )}
+                                </button>
+                              )
+                            })}
+                          </div>
                         </div>
-                      </div>
-
-                      <div className="flex flex-col sm:flex-row gap-2.5">
-                        {/* Try in Room (Local Only — never writes presence) */}
-                        <button
-                          type="button"
-                          onClick={() => handleTryItem(selectedItem)}
-                          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-indigo-400/45 bg-indigo-500/15 px-4 py-2.5 text-xs font-semibold text-indigo-100 transition-colors hover:bg-indigo-500/25 cursor-pointer"
-                        >
-                          <Eye className="h-4 w-4" strokeWidth={1.5} />
-                          <span>Alanımda Dene</span>
-                        </button>
-
-                        {selectedPlaced ? (
-                          <button
-                            type="button"
-                            onClick={() => setPlacingItem(selectedItem)}
-                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-emerald-400/45 bg-emerald-500/20 px-4 py-2.5 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/30 cursor-pointer"
-                          >
-                            <Check className="h-4 w-4" strokeWidth={2} />
-                            <span>Slot Değiştir</span>
-                          </button>
-                        ) : selectedOwned ? (
-                          <button
-                            type="button"
-                            onClick={() => setPlacingItem(selectedItem)}
-                            className="inline-flex flex-1 items-center justify-center rounded-full bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
-                          >
-                            Slota Yerleştir
-                          </button>
-                        ) : (
-                          <button
-                            type="button"
-                            disabled={!selectedLock?.unlocked || !selectedCanAfford}
-                            onClick={() => void handleBuy(selectedItem)}
-                            className="inline-flex flex-1 items-center justify-center rounded-full bg-white px-4 py-2.5 text-xs font-bold text-[#0b101b] hover:bg-slate-200 disabled:opacity-35 cursor-pointer"
-                          >
-                            {!selectedLock?.unlocked
-                              ? 'Kilitli'
-                              : selectedCanAfford
-                                ? 'Satın Al'
-                                : 'Yetersiz Bakiye'}
-                          </button>
-                        )}
-                      </div>
+                      ) : (
+                        <>
+                          {!selectedOwned && (
+                            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-base">
+                              <PriceTag item={selectedItem} tokenName={areaDef.tokenName} showUnits />
+                              {selectedLock?.unlocked && !selectedCanAfford && (
+                                <span className="text-sm text-rose-300">
+                                  {[
+                                    missingCoin > 0 && `${missingCoin} Coin`,
+                                    missingToken > 0 && `${missingToken} ${areaDef.tokenName}`,
+                                  ]
+                                    .filter(Boolean)
+                                    .join(' ve ')}{' '}
+                                  eksik, görev çözerek kazan
+                                </span>
+                              )}
+                            </div>
+                          )}
+                          <div className="flex gap-2.5">
+                            {/* Yalnız yerelde gösterir, odaya yazmaz */}
+                            <button
+                              type="button"
+                              onClick={() => handleTryItem(selectedItem)}
+                              className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-white/10 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+                            >
+                              <Eye className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                              Alanımda Dene
+                            </button>
+                            {selectedOwned ? (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setNotice(null)
+                                  setPlacingItem(selectedItem)
+                                }}
+                                className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"
+                              >
+                                {selectedPlaced ? 'Yerini Değiştir' : 'Yerleştir'}
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                disabled={!selectedLock?.unlocked || !selectedCanAfford}
+                                onClick={() => void handleBuy(selectedItem)}
+                                className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-full bg-white px-4 text-sm font-bold text-[#0b101b] transition-colors hover:bg-slate-200 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-slate-300"
+                              >
+                                {!selectedLock?.unlocked
+                                  ? 'Kilitli'
+                                  : selectedCanAfford
+                                    ? 'Satın Al'
+                                    : 'Yetersiz Bakiye'}
+                              </button>
+                            )}
+                          </div>
+                        </>
+                      )}
                     </div>
                   </>
                 ) : (
-                  <p className="text-xs text-slate-400">
-                    Detaylarını görmek için sol taraftan bir eşya seç.
+                  <p className="p-6 text-sm text-slate-300">
+                    Ayrıntısını görmek için bir eşya seç.
                   </p>
                 )}
               </div>

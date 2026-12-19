@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import {
   Accessibility,
+  ArrowRight,
   ArrowUpRight,
   Box,
   CheckCircle2,
@@ -31,6 +32,14 @@ type FlowStep = 'landing' | 'placement' | 'result'
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const
 
+// Giriş vitrini: uygulamadan alınmış, eşyaları yerleşik mekân görüntüleri
+const STAGE_AREAS = [
+  { id: 'pizzeria', label: 'Pizzacı' },
+  { id: 'library', label: 'Kütüphane' },
+  { id: 'room', label: 'Oda' },
+  { id: 'cafe', label: 'Kafe' },
+] as const
+
 const LEVEL_DESCRIPTIONS: Record<'A1' | 'A2' | 'B1' | 'B2', string> = {
   A1: 'Temel günlük kalıplar, tanışma ve basit diyaloglarla hızlı başlangıç rotası hazırlandı.',
   A2: 'Günlük rutin, sipariş verme ve yol sorma senaryolarıyla akıcı pratik rotası hazırlandı.',
@@ -47,6 +56,7 @@ export function LoginPage() {
 
   const [step, setStep] = useState<FlowStep>('landing')
   const [show3DAvatar, setShow3DAvatar] = useState(false)
+  const [stageArea, setStageArea] = useState<(typeof STAGE_AREAS)[number]['id']>('pizzeria')
   const [nameInput, setNameInput] = useState(firebaseUser?.displayName || user.displayName)
   const [authBusy, setAuthBusy] = useState<'google' | 'guest' | null>(null)
   const [authError, setAuthError] = useState<string | null>(null)
@@ -173,7 +183,7 @@ export function LoginPage() {
       </header>
 
       {/* Main Editorial Split Layout */}
-      <main className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 md:py-24 lg:grid-cols-12 lg:gap-14 md:px-10">
+      <main className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 px-4 py-10 md:py-16 lg:grid-cols-12 lg:gap-14 md:px-10">
         {/* Left Column: Editorial Headline + Auth */}
         <motion.section
           initial={{ opacity: 0, y: 24 }}
@@ -181,7 +191,7 @@ export function LoginPage() {
           transition={{ duration: 0.65, ease: EASE_OUT }}
           className="lg:col-span-7 flex flex-col gap-7"
         >
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/12 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-indigo-200">
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/12 px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-indigo-200">
             <Sparkles className="h-3.5 w-3.5 text-indigo-300" strokeWidth={1.5} aria-hidden="true" />
             <span>{t('login.eyebrow')}</span>
           </div>
@@ -217,7 +227,7 @@ export function LoginPage() {
                   onChange={(e) => setNameInput(e.target.value)}
                   placeholder="Örn. Yunus"
                   maxLength={24}
-                  className="w-full rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-indigo-400/60 focus:outline-none"
+                  className="w-full rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-400 transition-colors focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/60"
                 />
               </div>
 
@@ -227,7 +237,7 @@ export function LoginPage() {
                   type="button"
                   disabled={authBusy !== null}
                   onClick={() => void handleStartAuth('google')}
-                  className="group flex flex-1 items-center justify-between gap-3 rounded-full bg-indigo-600 pl-6 pr-2 py-2 text-sm font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-indigo-500 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+                  className="group flex flex-1 items-center justify-between gap-3 rounded-full bg-indigo-600 ps-6 pe-2 py-2 text-sm font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-indigo-500 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
                 >
                   <span className="flex items-center gap-2.5">
                     <Globe className="h-4 w-4 text-indigo-200" strokeWidth={1.5} aria-hidden="true" />
@@ -250,7 +260,10 @@ export function LoginPage() {
               </div>
 
               {authError && (
-                <p className="rounded-xl border border-rose-400/35 bg-rose-500/12 px-3.5 py-2 text-xs text-rose-200">
+                <p
+                  role="alert"
+                  className="rounded-xl border border-rose-400/35 bg-rose-500/12 px-3.5 py-2.5 text-sm text-rose-200"
+                >
                   {authError}
                 </p>
               )}
@@ -321,66 +334,78 @@ export function LoginPage() {
                     transition={{ duration: 0.3, ease: EASE_OUT }}
                     className="flex h-full flex-col gap-5"
                   >
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-[11px] uppercase tracking-[0.16em] text-indigo-300">
-                          Canlı 3D Avatar
-                        </p>
-                        <h2 className="text-lg font-semibold text-white font-[var(--font-heading)]">
-                          Kendi Alanın &amp; Karakterin
-                        </h2>
-                      </div>
-                      <span className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-[11px] font-medium text-emerald-200">
-                        Çevrimiçi Hazır
-                      </span>
-                    </div>
+                    <h2 className="text-lg font-semibold text-white">Kendi Alanın &amp; Karakterin</h2>
 
                     <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b]">
                       {show3DAvatar ? (
                         <Suspense
                           fallback={
-                            <div className="flex h-72 w-full items-center justify-center text-xs text-slate-400">
+                            <div className="flex h-72 w-full items-center justify-center text-sm text-slate-300 sm:h-80">
                               3D Avatar yükleniyor...
                             </div>
                           }
                         >
-                          <LazyAvatarPreview avatar={user.avatar} status="idle" className="h-72 w-full" />
+                          <LazyAvatarPreview avatar={user.avatar} status="idle" className="h-72 w-full sm:h-80" />
                         </Suspense>
                       ) : (
-                        <div className="relative flex h-72 w-full flex-col items-center justify-center gap-4 bg-[radial-gradient(circle_at_50%_40%,rgba(99,102,241,0.22),transparent_68%)] p-6">
-                          <div className="flex items-center gap-3">
-                            {['hair-short', 'top-hoodie', 'shoes-gold-sneakers'].map((id) => (
-                              <img
-                                key={id}
-                                src={`/models/thumbs/wardrobe/${id}.png`}
-                                alt={id}
-                                loading="lazy"
-                                className="h-20 w-20 rounded-2xl border border-white/10 bg-[#101727]/85 object-contain p-2 shadow-lg"
-                              />
-                            ))}
-                          </div>
+                        <div className="relative h-72 w-full sm:h-80">
+                          <img
+                            src={`/models/thumbs/areas/${stageArea}.webp`}
+                            alt={STAGE_AREAS.find((a) => a.id === stageArea)?.label ?? ''}
+                            width={640}
+                            height={400}
+                            className="h-full w-full object-cover"
+                          />
                           <button
                             type="button"
                             onClick={() => setShow3DAvatar(true)}
-                            className="inline-flex items-center gap-2 rounded-full border border-indigo-400/45 bg-indigo-500/20 px-4 py-2 text-xs font-semibold text-indigo-100 transition-colors hover:bg-indigo-500/35 cursor-pointer"
+                            className="absolute bottom-3 end-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[rgba(11,16,27,0.82)] px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
                           >
                             <Box className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                            <span>3D Avatarı Canlı İncele</span>
+                            3D karakteri incele
                           </button>
                         </div>
                       )}
-                      <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/10 bg-[rgba(11,16,27,0.78)] px-3.5 py-2 backdrop-blur-md">
-                        <span className="text-xs text-slate-300">
-                          {show3DAvatar ? 'Sürükleyerek 360° incele' : 'Hızlı yükleme · İsteğe bağlı 3D'}
-                        </span>
-                        <span className="text-xs font-semibold text-amber-300 font-[var(--font-mono)]">
-                          +30 Coin Başlangıç
-                        </span>
-                      </div>
+                      {show3DAvatar && (
+                        <p className="pointer-events-none absolute inset-x-3 bottom-3 rounded-xl bg-[rgba(11,16,27,0.82)] px-3.5 py-2 text-center text-sm text-slate-200">
+                          Sürükleyerek 360° incele
+                        </p>
+                      )}
                     </div>
 
-                    <div className="flex items-center justify-between rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 text-xs text-slate-300">
-                      <span>Kısa seviye testi ile A1–B2 seviyeni belirle</span>
+                    <div role="group" aria-label="Mekân önizlemesi" className="grid grid-cols-4 gap-2">
+                      {STAGE_AREAS.map((a) => {
+                        const active = !show3DAvatar && stageArea === a.id
+                        return (
+                          <button
+                            key={a.id}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => {
+                              setStageArea(a.id)
+                              setShow3DAvatar(false)
+                            }}
+                            className={`cursor-pointer overflow-hidden rounded-xl border-2 text-xs font-medium transition-colors ${
+                              active
+                                ? 'border-indigo-400 text-white'
+                                : 'border-transparent text-slate-300 hover:border-white/25 hover:text-white'
+                            }`}
+                          >
+                            <img
+                              src={`/models/thumbs/areas/${a.id}.webp`}
+                              alt=""
+                              width={640}
+                              height={400}
+                              className="h-14 w-full rounded-lg object-cover"
+                            />
+                            <span className="block truncate py-1">{a.label}</span>
+                          </button>
+                        )
+                      })}
+                    </div>
+
+                    <div className="flex items-center justify-between rounded-2xl gap-3 bg-white/[0.05] px-4 py-2 text-sm text-slate-200">
+                      <span>Kısa testle A1–B2 seviyeni belirle</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -389,9 +414,10 @@ export function LoginPage() {
                           setAnswers({})
                           setStep('placement')
                         }}
-                        className="font-semibold text-indigo-300 hover:text-indigo-200 cursor-pointer"
+                        className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap font-semibold text-indigo-200 hover:text-white"
                       >
-                        Teste Başla →
+                        Teste Başla
+                        <ArrowRight className="h-4 w-4 rtl:rotate-180" strokeWidth={1.75} aria-hidden="true" />
                       </button>
                     </div>
                   </motion.div>
@@ -408,7 +434,7 @@ export function LoginPage() {
                   >
                     <div className="flex flex-col gap-4">
                       <div className="flex items-center justify-between">
-                        <span className="rounded-full border border-indigo-400/35 bg-indigo-500/15 px-3 py-1 text-[11px] font-semibold text-indigo-200 font-[var(--font-mono)]">
+                        <span className="rounded-full border border-indigo-400/35 bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-200 font-[var(--font-mono)]">
                           Soru {questionIndex + 1} / {activeQuestions.length} · {currentQuestion.level}
                         </span>
                         <button
@@ -447,7 +473,7 @@ export function LoginPage() {
                             className="group flex items-center justify-between rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3.5 text-left text-sm font-medium text-slate-100 transition-all duration-200 hover:border-indigo-400/60 hover:bg-indigo-500/15 active:scale-[0.99] cursor-pointer"
                           >
                             <span>{opt}</span>
-                            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/15 text-[11px] font-[var(--font-mono)] text-slate-400 group-hover:border-indigo-300 group-hover:text-indigo-200">
+                            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/15 text-xs font-[var(--font-mono)] text-slate-400 group-hover:border-indigo-300 group-hover:text-indigo-200">
                               {String.fromCharCode(65 + idx)}
                             </span>
                           </button>
@@ -455,18 +481,18 @@ export function LoginPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-white/8 pt-4 text-xs">
+                    <div className="flex items-center justify-between border-t border-white/8 pt-2 text-sm">
                       <button
                         type="button"
                         onClick={() => setStep('landing')}
-                        className="text-slate-400 hover:text-slate-200 cursor-pointer"
+                        className="min-h-11 text-slate-300 hover:text-slate-200 cursor-pointer"
                       >
                         ← Geri dön
                       </button>
                       <button
                         type="button"
                         onClick={handleSkipPlacement}
-                        className="text-slate-400 hover:text-indigo-300 cursor-pointer"
+                        className="min-h-11 text-slate-300 hover:text-indigo-300 cursor-pointer"
                       >
                         Testi atla (A2) →
                       </button>
@@ -505,7 +531,7 @@ export function LoginPage() {
                     <button
                       type="button"
                       onClick={() => navigate('/map')}
-                      className="group flex items-center gap-3 rounded-full bg-indigo-600 pl-7 pr-2 py-2 text-sm font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-indigo-500 active:scale-[0.98] cursor-pointer"
+                      className="group flex items-center gap-3 rounded-full bg-indigo-600 ps-7 pe-2 py-2 text-sm font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-indigo-500 active:scale-[0.98] cursor-pointer"
                     >
                       <span>Günün Rotasına Geç</span>
                       <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
