@@ -430,3 +430,91 @@ export async function nextScenario(
     return fallback
   }
 }
+
+/* ───────────── Canlı sohbet düellosu: tek cevabın puanı ───────────── */
+
+export interface ChatReplyGrade {
+  points: number // 0..20 (uygunluk 0..12 + İngilizce 0..8)
+  relevance: number // 0..12: karşı tarafın son cümlesine ne kadar uygun
+  english: number // 0..8: dil doğruluğu ve doğallık
+  note: string // kısa Türkçe gerekçe
+}
+
+const STOP = new Set('a an the is are am was were be to of in on at for and or but i you he she it we they my your me do does did can could would will what where when how why who this that with have has had not no yes'.split(' '))
+const words = (s: string) => normalizeAnswer(s).split(' ').filter(Boolean)
+
+/** Yerel puanlama: yapay zekâ yoksa ya da gecikirse oyun durmaz. */
+export function localChatReplyGrade(previous: string | null, reply: string, targetPhrases: readonly string[] = []): ChatReplyGrade {
+  const w = words(reply)
+  const text = reply.trim()
+  // İngilizce: uzunluk, büyük harfle başlama, noktalama, Türkçe karakter olmaması, tekrar etmeme
+  let english = 0
+  if (w.length >= 3) english += 3
+  if (w.length >= 6) english += 1
+  if (/^[A-Z]/.test(text)) english += 1
+  if (/[.!?]$/.test(text)) english += 1
+  if (!/[çğıöşüÇĞİÖŞÜ]/.test(text)) english += 2
+  if (new Set(w).size < w.length * 0.6) english -= 2
+  english = Math.max(0, Math.min(8, english))
+  let relevance = 0
+  let note = ''
+  if (!previous) {
+    relevance = w.length >= 3 ? 10 : 5 // açılış cümlesi
+    note = 'Sohbeti başlattın.'
+  } else {
+    const prevWords = new Set(words(previous).filter((x) => !STOP.has(x) && x.length > 2))
+    const shared = w.filter((x) => prevWords.has(x)).length
+    const asked = /\?\s*$/.test(previous.trim())
+    const answers = /^(yes|no|sure|of course|i |i'm|i am|my |it's|it is|we |that|thanks|thank you|okay|ok|sorry|well|because)/i.test(text)
+    relevance = Math.min(12, shared * 3 + (asked && answers ? 6 : 0) + (asked && !answers && w.length >= 4 ? 2 : 0) + (!asked && w.length >= 4 ? 3 : 0))
+    note = relevance >= 8 ? 'Karşındakine uygun cevap verdin.' : relevance >= 4 ? 'Cevabın konuyla kısmen ilgili.' : 'Cevabın karşındakinin söylediğiyle ilgili değil.'
+  }
+  const bonus = targetPhrases.some((p) => normalizeAnswer(text).includes(normalizeAnswer(p))) ? 2 : 0
+  const points = Math.min(20, relevance + english + bonus)
+  return { points, relevance, english, note }
+}
+
+const CHAT_REPLY_SCHEMA = {
+  type: 'OBJECT',
+  properties: { relevance: { type: 'INTEGER' }, english: { type: 'INTEGER' }, note: { type: 'STRING' } },
+  required: ['relevance', 'english', 'note'],
+}
+
+/**
+ * Bir sohbet cevabını puanlar: karşı tarafın son cümlesine uygunluk (0-12) + İngilizce (0-8).
+ * Gemini 2.5 sn içinde cevap vermezse ya da kişisel veri şüphesi varsa yerel puan kullanılır.
+ */
+export async function gradeChatReply(
+  previous: string | null,
+  reply: string,
+  context: { situation?: string; targetPhrases?: readonly string[] } = {},
+): Promise<ChatReplyGrade> {
+  const local = localChatReplyGrade(previous, reply, context.targetPhrases)
+  if (mayContainPersonalData([{ speaker: 'self', text: reply }])) return local
+  try {
+    const model = getModel(
+      'You grade one turn of an English conversation practice between two learners. ' +
+        'relevance (0-12): does the reply fit what the other person just said (answers their question, stays on topic, natural continuation)? An opening line with no previous message gets up to 12 if it is a natural conversation starter for the situation. ' +
+        'english (0-8): grammar, word choice and naturalness for a learner. ' +
+        'note: one short, encouraging Turkish sentence explaining the score (mention the main mistake if any). Do not infer personal details.',
+      CHAT_REPLY_SCHEMA,
+    )
+    let timeout: ReturnType<typeof setTimeout> | undefined
+    try {
+      const result = await Promise.race([
+        model.generateContent(JSON.stringify({ situation: context.situation ?? '', previous: previous?.slice(0, 300) ?? null, reply: reply.slice(0, 300) })),
+        new Promise<never>((_, reject) => { timeout = setTimeout(() => reject(new Error('timeout')), 2500) }),
+      ])
+      const v = JSON.parse(result.response.text()) as { relevance?: unknown; english?: unknown; note?: unknown }
+      const relevance = Math.max(0, Math.min(12, Math.round(Number(v.relevance))))
+      const english = Math.max(0, Math.min(8, Math.round(Number(v.english))))
+      if (!Number.isFinite(relevance) || !Number.isFinite(english) || typeof v.note !== 'string') return local
+      const bonus = local.points - local.relevance - local.english
+      return { relevance, english, points: Math.min(20, relevance + english + bonus), note: v.note.slice(0, 160) }
+    } finally {
+      if (timeout !== undefined) clearTimeout(timeout)
+    }
+  } catch {
+    return local
+  }
+}

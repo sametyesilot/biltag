@@ -34,7 +34,7 @@ export function normalizeDuel(id: string, value: Partial<DuelSession>): DuelSess
 function roundSeconds(duel: DuelSession, def: DuelDef) {
   const id = duel.roundIds[duel.round]
   return duel.mode === 'chat'
-    ? (def.roleCards.find((card) => card.id === id)?.durationSec ?? 60)
+    ? Math.max(240, def.roleCards.find((card) => card.id === id)?.durationSec ?? 60) // sırayla 10 mesaja yetecek süre
     : (def.rounds.find((round) => round.id === id)?.timeLimitSec ?? 15)
 }
 

@@ -20,6 +20,7 @@ import {
 } from './duelRules.ts'
 
 export * from './duelRules.ts'
+import { readChatScores } from './duelChat.ts'
 
 const at = (path: string) => ref(services().realtime, path)
 const duelRef = (id: string) => at('duels/' + safeKey(id))
@@ -155,7 +156,8 @@ export function submitAnswer(duelId: string, roundId: string, choice: number, ms
 }
 
 async function totals(duel: DuelSession, def?: DuelDef) {
-  if (duel.mode === 'chat') return { [duel.hostUid]: 0, [duel.guestUid]: 0 }
+  // Sohbet düellosu: her mesajın puanı mesajla birlikte yazılır; toplamı iki taraf aynı veriden hesaplar.
+  if (duel.mode === 'chat') return readChatScores(duel)
   return tallyDuel(duel, await content(duel.areaId, def))
 }
 /** Host only. The rules accept nothing but "current round + 1", so a repeated call cannot skip a round. */

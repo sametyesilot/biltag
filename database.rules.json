@@ -319,6 +319,15 @@
           ".validate": false
         }
       }
+    },
+    "duelChat": {
+      "$id": {
+        ".read": "auth != null && (root.child('duels').child($id).child('hostUid').val() === auth.uid || root.child('duels').child($id).child('guestUid').val() === auth.uid)",
+        "$n": {
+          ".write": "auth != null && !data.exists() && root.child('duels').child($id).child('mode').val() === 'chat' && root.child('duels').child($id).child('status').val() === 'active' && $n.matches(/^[0-9]$/) && (($n.matches(/^[02468]$/) && root.child('duels').child($id).child('hostUid').val() === auth.uid) || ($n.matches(/^[13579]$/) && root.child('duels').child($id).child('guestUid').val() === auth.uid)) && ($n === '0' || ($n === '1' && data.parent().child('0').exists()) || ($n === '2' && data.parent().child('1').exists()) || ($n === '3' && data.parent().child('2').exists()) || ($n === '4' && data.parent().child('3').exists()) || ($n === '5' && data.parent().child('4').exists()) || ($n === '6' && data.parent().child('5').exists()) || ($n === '7' && data.parent().child('6').exists()) || ($n === '8' && data.parent().child('7').exists()) || ($n === '9' && data.parent().child('8').exists()))",
+          ".validate": "newData.hasChildren(['uid','text','points','relevance','english','note','ts']) && newData.child('uid').val() === auth.uid && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 240 && newData.child('points').isNumber() && newData.child('points').val() >= 0 && newData.child('points').val() <= 20 && newData.child('relevance').isNumber() && newData.child('relevance').val() >= 0 && newData.child('relevance').val() <= 12 && newData.child('english').isNumber() && newData.child('english').val() >= 0 && newData.child('english').val() <= 8 && newData.child('note').isString() && newData.child('note').val().length <= 160 && newData.child('ts').val() === now"
+        }
+      }
     }
   }
 }

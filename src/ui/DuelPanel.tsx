@@ -1,3 +1,4 @@
+import { LiveChatDuel } from './LiveChatDuel'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import {
@@ -620,6 +621,7 @@ export function DuelPanel({
   }
 
   const liveStatus = live.session?.status
+  const myUidForChat = live.session ? (live.isHost ? live.session.hostUid : live.session.guestUid) : null
   const myDisplayName = isLiveSession
     ? (live.me?.displayName ?? selfPlayer.displayName)
     : selfPlayer.displayName
@@ -964,9 +966,23 @@ export function DuelPanel({
                   <span>Rol Pratiğini Tamamla &amp; Katılım Ödülü Al</span>
                 </button>
               ) : (
+<<<<<<< Updated upstream
                 <p className="text-center text-xs text-slate-400">
                   Oda sohbetinden rolünü oyna — süre bitince katılım ödülü otomatik işlenir.
                 </p>
+=======
+                live.session && myUidForChat ? (
+                  <LiveChatDuel
+                    duel={live.session}
+                    myUid={myUidForChat}
+                    myName={myDisplayName}
+                    oppName={oppDisplayName}
+                    situation={`${live.isHost ? activeRoleCard.roleA.role : activeRoleCard.roleB.role}: ${live.isHost ? activeRoleCard.roleA.goal : activeRoleCard.roleB.goal}`}
+                    openingHint={live.isHost ? activeRoleCard.openingLine : undefined}
+                    targetPhrases={(live.isHost ? activeRoleCard.roleA : activeRoleCard.roleB).targetPhrases}
+                  />
+                ) : null
+>>>>>>> Stashed changes
               )}
             </div>
           )}

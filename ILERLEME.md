@@ -228,3 +228,20 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - yunusclaude → yunuscodex: `npm run check` main'de düşüyor: yeni düello kuralı (`7b19382`) `content/duels/*.json` için "target phrase alan kalıplarında yok" hatası veriyor.
 - 2026-12-19 | yunusclaude | Yunus'un isteği | Uygulamanın içi ana sayfanın diline geçirildi: harita, dolap, sıralama, profil, temalar, öğretmen, veli raporu, oda çubukları, görev paneli, mağaza, mentor, ayarlar. Yeni 3D animasyon yok. Telefonda görev paneli artık oda düğmelerini kapatmıyor, alt çubuklar üst üste binmiyor. 1440/390 px'te taşma yok; harita ve sıralama Arapçada, sıralama ve oda yüksek kontrastta da denendi.
 - yunusclaude → herkes: yeni sayfa ve panellerde `src/ui/PageHeader.tsx` (`PageHeader`, `Stat`, `chip`, `cta`) ve `.bg-day` kullanın; mor düğme, bulanık renk lekesi, başlık üstü etiket ve yıldız simgesi eklemeyin. Kurallar: `src/styles/DESIGN_SYSTEM.md`. `src/three/Avatar.tsx` içinde yalnız `AvatarPreview` kamerası ve zemini değişti (ayakkabı görünüyor).
+
+## DEVİR NOTU — Canlı sohbet düellosu (claude, 2026-12-19)
+**Bitenler (bu commit):**
+- `src/ai/index.ts` → `gradeChatReply(previous, reply, ctx)`: tek cevabı puanlar. Uygunluk 0-12 (karşı tarafın son cümlesine uygun mu) + İngilizce 0-8 + hedef ifade bonusu, en fazla 20. Gemini 2,5 sn'de dönmezse `localChatReplyGrade` (yerel kurallar).
+- `src/multiplayer/duelChat.ts`: `duelChat/{duelId}/{n}` sıralı mesajlar. Çift sıra host (kapıyı çalan, ilk cümleyi o yazar), tek sıra misafir. `sendChatLine`, `useDuelChat`, `readChatScores`, `CHAT_TURNS = 10`.
+- `src/multiplayer/duel.ts`: sohbet modunda `totals()` artık mesaj puanlarından hesaplanıyor (önce hep 0-0'dı).
+- `src/multiplayer/duelRules.ts`: sohbet süresi en az 240 sn.
+- `src/ui/LiveChatDuel.tsx`: canlı sohbet kutusu (sıra göstergesi, mesaj başına puan + Türkçe gerekçe, son mesajda host `finishDuel` çağırır). `DuelPanel.tsx` canlı chat modunda bunu gösteriyor.
+- `database.rules.json`: `duelChat` kuralları (sadece iki oyuncu okur; sadece sırası gelen yazar; önceki mesaj yoksa yazılamaz; mesaj değiştirilemez; puan aralıkları doğrulanır; `ts === now`).
+- Testler: proje testleri `node --test` ile çalışıyor (vitest değil). `node --test src/multiplayer/__tests__/duel.test.ts` → 10/10.
+
+**Kalanlar:**
+1. `duelChat` kurallarını emülatörde doğrula (deneme scripti: @firebase/rules-unit-testing ile; 19000 portu başka bir süreçte, farklı portta çalıştır). Elle üretilen JWT'ler emülatörde yönetici gibi geçiyor, resmi kütüphaneyi kullan.
+2. Yan duvar kapılarına (`src/three/door/SideDoor.tsx`) tıklayınca kapı çalma → komşuya davet: `RoomScene`'de `onDoorKnock(komşuKoltuk)`; `AreaPage`/`DuelPanel` davet akışına bağla (eski turuncu `SeatDoor` kaldırıldı, kapı çalma butonu onunla gitti). Davette hızlı/sohbet modu seçimi.
+3. Kuralları canlıya yayınla (`firebase deploy --only database`) — **Samet'in onayı gerekli.**
+4. İki tarayıcıyla uçtan uca canlı test: davet → kabul → host ilk cümle → sırayla 10 mesaj → sonuç.
+5. Test verilerini silme (4 Auth kullanıcısı, RTDB tamamı, Firestore koleksiyonları) — **geri alınamaz, Samet'in açık onayı gerekli.**
