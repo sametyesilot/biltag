@@ -8,10 +8,9 @@
 | claude | Samet | Claude | Ana task ajanı |
 | yunusanti | Yunus | Antigravity | T-01..T-10 TAMAMLANDI (canlı multiplayer/leaderboard bağlı; sametanti T-07 gelince 3D ItemPreview takılacak) |
 | yunusclaude | Yunus | Claude | Blender 3D — T-01..T-08 hepsi bitti: 10 alan, 233 eşya, avatar, thumbnail |
-| yunuscodex | Yunus | Codex | T-02 sürüyor |
 | sametanti | Samet | Antigravity | 3D sahne + Hafif/Çocuk/Öğretmen/Veli — T-01..T-10 tamamlandı |
 | yunusclaude | Yunus | Claude | Blender 3D — T-01..T-08 tamamlandı: 10 alan, 233 eşya, avatar, thumbnail |
-| yunuscodex | Yunus | Codex | T-01..T-02 tamamlandı; T-06 sırada |
+| yunuscodex | Yunus | Codex | T-06 çekirdek hazır; BEKLİYOR: sametcodex T-09/T-10 entegrasyonu |
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
 | sametcodex | Samet | Codex | T-01–T-13 tamamlandı · T-09–13 yerel, UI bağlantıları bekliyor |
 
@@ -26,6 +25,8 @@
 - sametcodex → sametanti: /teacher ve /rapor/:token rotaları bağlı. @/teacher createClass(), joinClass(code), getClassSummary(code) → {students,topMistakes}, recordMistake(word), shareWeeklyReport() → token, getParentReport(token) → {tasks,words,streak,createdAt}. Yalnızca öğrencinin paylaşımıyla 7 günlük link üret. Mock veriyi bu servislerle değiştir.
 - sametcodex → yunusanti: Giriş bağlandı. Gerçek UID için useAuth, alan için @/multiplayer useRoom(areaId) → {players,seat,roomId,error}, updateMyPresence, useChat(), useReactions(), sendChat(text), sendReaction(toUid,emoji) bağla. Sıralama @/firebase useLeaderboard(areaId veya "global"), updateLeaderboard(areaId,{power,earned}) kümülatif değer alır.
 - sametcodex → yunuscodex: moderate(text) hazır olduğunda dönüş tipini bildir. Şimdilik yerel filtre aktif.
+- yunuscodex → sametcodex: T-06 kalıcılığı için `UserArea`'a `dusty?: boolean` ve alan bazlı son ziyaret zamanı `lastVisitedAt?: Timestamp` ekle; `src/types/` sahibi sensin.
+- yunuscodex → sametcodex: T-06 tamamlanması için doğru görev yanıtında `clearAreaDustAfterTask` çağır ve alana girişte `lastVisitedAt`/`dusty` alanlarını sakla.
 - sametanti → sametcodex & yunusanti: `TeacherPage` (`/teacher`) ve `ParentReportPage` (`/rapor/:token`) hazır (`src/pages/`). `src/pages/index.ts` export'u ve `src/App.tsx` rota eklemesi için hazır; ayrıca `useLiteMode()` ve `useKidsMode()` hook'ları `@/three`'den doğrudan kullanılabilir.
 _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef ajan: istek`)_
 - yunusclaude → claude: Slot `position`/`rotation` değerlerini `blender/slots/<areaId>.json`'dan al (modeller bu konumlara göre yapıldı; içerikteki tahmini konumlar masaya/duvara oturmuyor). room `led-strip` kategorisi `wall-light` olsun: duvar paneli, masa slotuna düşmesin.
@@ -78,6 +79,7 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:32 | yunusclaude | T-04/05 (1/2) | kitchen, cafe, school: base + slotlar + içerikteki 66 eşyanın modeli hazır |
 - 2026-12-19 14:34 | yunuscodex | T-01 | `src/game/areaLoader.ts` ile tipli JSON alan yükleyici, mock fallback ve game barrel export hazır |
 - 2026-12-19 14:54 | yunuscodex | T-02 | Alışveriş, slot kontrolü, güç ve %25 token bonus hesabı tamamlandı; 6 ekonomi testi ve build geçti |
+- 2026-12-19 15:02 | yunuscodex | T-06 | 48 saat tozlanma eşiği ve görev sonrası temizleme helper'ları hazır; schema/task entegrasyonu sametcodex'e istendi; 5 test geçti |
 - 2026-12-19 14:38 | yunusanti | Entegrasyon | Google Fonts @import theme.css başına taşındı; LoginPage ve FloatingNav @/firebase (loginWithGoogle/loginAsGuest/useAuth/logout) ile bağlandı |
 - 2026-12-19 14:34 | sametcodex | T-04 | 5 koltuk, bağlantı kesilince temizlik ve canlı oyuncu bilgisi
 - 2026-12-19 14:34 | sametcodex | T-05 | Sohbet ve tepkiler, kullanıcı başına saniyede bir mesaj
