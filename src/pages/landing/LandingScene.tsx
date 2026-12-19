@@ -119,6 +119,7 @@ interface WalkPlan {
   enter: readonly [number, number] // story aralığı: [yürümeye başla, oturmuş ol]
   exit?: readonly [number, number] // story aralığı: [kalk, kapıdan çık]
   seatedClip: 'typing' | 'rest'
+  seatY?: number // oturma yüksekliği (araba koltuğu gibi zeminden yüksekse)
   progress?: (p: ScrollPhases) => number // varsayılan: story // rest: modelin kendi oturuş pozu (animasyon karışmasına bağlı değil)
 }
 
@@ -236,7 +237,7 @@ function WalkingAvatar({ phases, avatar, plan }: { phases: PhasesRef; avatar: { 
     }
     if (sit) {
       // Model oturur pozda modellendi: animasyon yoksa doğrudan o poza dön (her karede, kesin).
-      if (!action) { rest.forEach((q, bone) => bone.quaternion.copy(q)); g.position.y = 0 }
+      if (!action) { rest.forEach((q, bone) => bone.quaternion.copy(q)); g.position.y = (plan.seatY ?? 0) * smooth(turnEnd, b, story) }
       return
     }
 
@@ -655,12 +656,15 @@ function Traffic({ phases }: { phases: PhasesRef }) {
   const bubbleEls = useRef<(HTMLDivElement | null)[]>([])
   const carZ = useMemo(() => OTHER_CARS.map((c) => c.z), [])
   const offset = useRef(0)
+  const door = useRef<THREE.Group>(null)
   const sky = useRef<THREE.HemisphereLight>(null)
   const sun = useRef<THREE.DirectionalLight>(null)
   const plan = useMemo<WalkPlan>(() => ({
     // Kaldırımdan arabanın yolcu kapısına, sonra koltuğa.
-    path: [V3(2.7, -3.2), V3(2.6, 0.2), V3(1.3, 0.25)],
+    // Arkadan gelir, açılan yolcu kapısının boşluğundan koltuğa oturur.
+    path: [V3(2.7, 3.2), V3(2.45, 1.0), V3(1.35, 0.4)],
     seat: () => V3(0.42, 0.25),
+    seatY: 0.25, // sürücüyle aynı koltuk yüksekliği: ayaklar gövdenin altından çıkmaz
     seatYaw: 0,
     enter: DRIVE.board,
     seatedClip: 'rest',
@@ -691,10 +695,19 @@ function Traffic({ phases }: { phases: PhasesRef }) {
       if (carZ[i] > 30) carZ[i] -= 100
       c.position.z = carZ[i]
     })
+    // Yolcu kapısı yolcu yaklaşınca açılır, oturunca kapanır.
+    if (door.current) {
+      const [a0, a1] = DRIVE.board
+      const open = smooth(a0 + (a1 - a0) * 0.45, a0 + (a1 - a0) * 0.62, d) * (1 - smooth(a1 - 0.005, a1 + 0.03, d))
+      door.current.rotation.y = 1.15 * open // dışarı doğru açılır
+    }
     BUBBLES_CAR.forEach((b, i) => {
       const el = bubbleEls.current[i]
       if (!el) return
-      const v = smooth(b.at, b.at + 0.025, d) * (1 - smooth(DRIVE.win - 0.02, DRIVE.win + 0.01, d))
+      // Aynı kişinin sonraki baloncuğu gelince öncekisi söner: baloncuklar üst üste binmez.
+      const next = BUBBLES_CAR.slice(i + 1).find((n) => n.who === b.who)
+      const until = next ? next.at : DRIVE.win
+      const v = smooth(b.at, b.at + 0.025, d) * (1 - smooth(until - 0.02, until, d))
       el.style.opacity = String(v)
       el.style.transform = `translate(-50%, -100%) translateY(${(1 - v) * 14}px)`
     })
@@ -739,6 +752,17 @@ function Traffic({ phases }: { phases: PhasesRef }) {
       {/* Bizim Togg: şoför sensin, yolcu kaldırımdan biner */}
       <group position={[OUR_LANE, 0, 0]}>
         <ToggCar color="red" />
+        {/* Yolcu kapısı: ön kenarından menteşeli, gövde rengiyle; kapalıyken gövdeye oturur */}
+        <group ref={door} position={[0.985, 0, -0.32]}>
+          <mesh position={[0.02, 0.76, 0.55]} castShadow>
+            <boxGeometry args={[0.06, 0.6, 1.1]} />
+            <meshPhysicalMaterial color="#b3122a" metalness={0.55} roughness={0.22} clearcoat={1} />
+          </mesh>
+          <mesh position={[0.06, 0.9, 0.85]}>
+            <boxGeometry args={[0.03, 0.03, 0.16]} />
+            <meshStandardMaterial color="#d9dde3" metalness={1} roughness={0.2} />
+          </mesh>
+        </group>
         <AvatarModel avatar={PLAYER_AVATAR} status="solving" position={[-0.42, 0.25, 0.25]} rotation={[0, 0, 0]} />
         <WalkingAvatar phases={phases} avatar={PASSENGER} plan={plan} />
         {BUBBLES_CAR.map((b, i) => (
@@ -753,9 +777,9 @@ function Traffic({ phases }: { phases: PhasesRef }) {
   )
 }
 const BUBBLES_CAR = [
-  { at: DRIVE.bubbles[0], who: 'Deniz', me: false, text: 'Quick! How do you say "sağa dön"?', pos: [1.6, 2.0, -0.4] as [number, number, number] },
+  { at: DRIVE.bubbles[0], who: 'Kerem', me: false, text: 'Quick! How do you say "sağa dön"?', pos: [1.6, 2.0, -0.4] as [number, number, number] },
   { at: DRIVE.bubbles[1], who: 'Sen', me: true, text: 'Turn right at the next light!', pos: [1.6, 1.35, 0.6] as [number, number, number] },
-  { at: DRIVE.bubbles[2], who: 'Deniz', me: false, text: 'Correct! 1 – 0 for you 🏁', pos: [1.6, 2.0, -0.4] as [number, number, number] },
+  { at: DRIVE.bubbles[2], who: 'Kerem', me: false, text: 'Correct! 1 – 0 for you 🏁', pos: [1.6, 2.0, -0.4] as [number, number, number] },
 ]
 
 /** Trafik sahnesinde kamera bizim arabayı izler. */

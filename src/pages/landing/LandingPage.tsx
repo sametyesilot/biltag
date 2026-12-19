@@ -419,7 +419,7 @@ export function LandingPage() {
               <p className="mt-5 max-w-[30ch] text-lg text-white/75">Arabanla trafiğe çık. Yol tarifi, tabelalar, trafik kelimeleri: hepsi yolda öğrenilir.</p>
             </Caption>
             <Caption id="trafik-1" className="top-[16vh]" hidden>
-              <h2 className="max-w-[13ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Bir oyuncu arabana bindi.</h2>
+              <h2 className="max-w-[13ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Biri arabana biniyor.</h2>
               <p className="mt-5 max-w-[30ch] text-lg text-white/75">Biri arabana binince düello başlar. Yolculuk boyunca sırayla soru sorarsınız.</p>
             </Caption>
             <Caption id="trafik-2" className="top-[16vh]" hidden>
@@ -437,7 +437,7 @@ export function LandingPage() {
         <section className="relative flex min-h-[100dvh] flex-col justify-end px-6 pb-16 md:px-14">
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#06060d]/90 via-[#06060d]/55 to-transparent" />
           <div className="relative">
-            <h2 className="max-w-[16ch] text-[clamp(2.6rem,6vw,5.5rem)] font-bold leading-[0.94] tracking-[-0.045em]">Yarın sabah odan dolu olsun.</h2>
+            <h2 className="max-w-[16ch] text-[clamp(2.6rem,6vw,5.5rem)] font-bold leading-[0.94] tracking-[-0.045em]">Gününü İngilizce yaşamaya bugün başla.</h2>
             <div className="mt-8 flex flex-wrap items-center gap-5">
               {cta}
               {error && <p className="text-sm text-white" role="alert">{error}</p>}
