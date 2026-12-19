@@ -283,7 +283,7 @@ function Characters({ phases }: { phases: PhasesRef }) {
       <group ref={player}>
         <AvatarModel avatar={PLAYER_AVATAR} status="solving" position={[-0.35, 0, -0.95]} rotation={[0, 0, 0]} />
       </group>
-      <group ref={friend} position={[0.75, 0, -0.75]} rotation={[0, -Math.PI / 2, 0]}>
+      <group ref={friend} position={[0.42, 0, -0.75]} rotation={[0, -Math.PI / 2, 0]}>
         <Model url="/models/items/room/office-chair.glb" />
       </group>
       <WalkingFriend phases={phases} />
@@ -367,6 +367,30 @@ const NEIGHBOUR_AVATARS = [
   { outfitIds: ['hair-long', 'top-tshirt', 'bottom-jeans', 'shoes-sneakers', 'acc-glasses'], hair: 'hair-long' }, // +2
 ]
 const MERT = 2 // NEIGHBOUR_SEATS[2] = +1
+
+/** Düello mekânı: Pizzacı yükselir; sen ve Zeynep aynı masada karşılıklı oturursunuz. */
+function DuelArena({ phases, vsRef }: { phases: PhasesRef; vsRef: React.RefObject<HTMLDivElement | null> }) {
+  const ref = useRef<THREE.Group>(null)
+  useFrame(() => {
+    const g = ref.current
+    if (!g) return
+    const { seats, ring } = phases.current
+    const t = smooth(ODA.duel[0] + 0.03, ODA.duel[1] + 0.02, seats) * (1 - ringPresence(ring))
+    g.visible = t > 0.01
+    g.position.y = (1 - t) * -2.5
+    g.scale.setScalar(Math.max(0.001, 1.25 * t))
+  })
+  return (
+    <group ref={ref} position={[0, 0, -1]}>
+      <Suspense fallback={null}><AreaDiorama areaId="pizzeria" /></Suspense>
+      <AvatarModel avatar={PLAYER_AVATAR} status="duel" position={[0, 0, 0.78]} rotation={[0, 0, 0]} />
+      <AvatarModel avatar={NEIGHBOUR_AVATARS[ZEYNEP]} status="duel" position={[0, 0, -0.82]} rotation={[0, Math.PI, 0]} />
+      <Html position={[0, 1.55, 0]} center zIndexRange={[20, 10]}>
+        <div ref={vsRef} style={{ fontFamily: '"Geist Variable", system-ui, sans-serif', opacity: 0, pointerEvents: 'none', fontSize: 64, fontWeight: 800, letterSpacing: '-0.04em', color: '#fff', textShadow: '0 10px 40px rgba(0,0,0,.6)' }}>VS</div>
+      </Html>
+    </group>
+  )
+}
 const ZEYNEP = 1 // NEIGHBOUR_SEATS[1] = -1
 
 /** Hikâye odası + çevrimiçi oda sahnesi: komşular belirir, Mert neon alır, tepki uçar, düello, zafer. */
@@ -390,9 +414,11 @@ function StoryRoom({ phases, children }: { phases: PhasesRef; children?: React.R
     }
     // Düello: sen ve Zeynep ortada karşı karşıya döner, diğerleri aşağı iner.
     const d = smooth(ODA.duel[0], ODA.duel[1], seats) * (1 - smooth(0.97, 1, seats))
+    // Düello: tüm masalar aşağı iner, yerine düello mekânı (Pizzacı) yükselir.
     if (self.current) {
-      self.current.position.x = THREE.MathUtils.lerp(0, 1.6, d)
-      self.current.rotation.y = THREE.MathUtils.lerp(0, -0.5, d)
+      self.current.position.y = -d * 3
+      self.current.scale.setScalar(Math.max(0.001, 1 - d * 0.6))
+      self.current.visible = d < 0.98
     }
     const n = neighbours.current
     if (!n) return
@@ -400,15 +426,9 @@ function StoryRoom({ phases, children }: { phases: PhasesRef; children?: React.R
     n.children.forEach((child, i) => {
       const order = Math.abs(NEIGHBOUR_SEATS[i]) - 1
       const t = smooth(0.03 + order * 0.07, 0.13 + order * 0.07, seats)
-      const isRival = i === ZEYNEP
-      const sink = isRival ? 0 : d
-      child.position.set(
-        isRival ? THREE.MathUtils.lerp(NEIGHBOUR_SEATS[i] * SEAT_GAP, -1.6, d) : NEIGHBOUR_SEATS[i] * SEAT_GAP,
-        (1 - t) * -1.2 - sink * 3,
-        0,
-      )
-      child.rotation.y = isRival ? THREE.MathUtils.lerp(0, 0.5, d) : 0
-      child.scale.setScalar(Math.max(0.001, t * (1 - sink * 0.6)))
+      child.position.set(NEIGHBOUR_SEATS[i] * SEAT_GAP, (1 - t) * -1.2 - d * 3, 0)
+      child.scale.setScalar(Math.max(0.001, t * (1 - d * 0.6)))
+      child.visible = d < 0.98
     })
     // Mert'in neon tabelası iner.
     const nt = smooth(ODA.neon[0], ODA.neon[0] + 0.05, seats)
@@ -460,9 +480,7 @@ function StoryRoom({ phases, children }: { phases: PhasesRef; children?: React.R
           <div ref={emoji} style={{ ...bubble, fontSize: 44, filter: 'drop-shadow(0 8px 20px rgba(0,0,0,.5))' }}>🔥</div>
         </Html>
       </group>
-      <Html position={[0, 2.7, -1]} center zIndexRange={[20, 10]}>
-        <div ref={vs} style={{ ...bubble, fontSize: 64, fontWeight: 800, letterSpacing: '-0.04em', color: '#fff', textShadow: '0 10px 40px rgba(0,0,0,.6)' }}>VS</div>
-      </Html>
+      <DuelArena phases={phases} vsRef={vs} />
     </group>
   )
 }
@@ -538,7 +556,7 @@ const STORY: [number, THREE.Vector3, THREE.Vector3][] = [
 ]
 const RING_CAM = { pos: V(0, 3.4, 11), look: V(0, 1.4, 0) }
 const SEATS_CAM = { pos: V(0, 10, 17), look: V(0, 2.2, -1.2) }
-const DUEL_CAM = { pos: V(0, 5.6, 8.8), look: V(0, 0.7, -1.2) }
+const DUEL_CAM = { pos: V(3.2, 3.6, 3.6), look: V(0, 0.9, -1.1) }
 // Oda sahnesinde kamera olayın olduğu masaya gider: [başla, bitir, konum, bakış]
 const ODA_SHOTS: [number, number, THREE.Vector3, THREE.Vector3][] = [
   [0.27, 0.45, V(SEAT_GAP + 0.6, 2.6, 4.2), V(SEAT_GAP + 0.1, 1.5, -1.6)], // Mert ve neon

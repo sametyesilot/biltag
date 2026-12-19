@@ -381,7 +381,7 @@ export function LandingPage() {
             </Caption>
             <Caption id="oda-4" className="top-[16vh]" hidden>
               <h2 className="max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Aynı soru. İki oyuncu.</h2>
-              <p className="mt-5 max-w-[26ch] text-lg text-white/75">Doğru ve hızlı olan kazanır.</p>
+              <p className="mt-5 max-w-[26ch] text-lg text-white/75">Pizzacıda, aynı masada. Doğru ve hızlı olan kazanır.</p>
             </Caption>
             <Caption id="oda-5" className="top-[16vh]" hidden>
               <h2 className="max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Kazandın. Sıralamada yukarı.</h2>
