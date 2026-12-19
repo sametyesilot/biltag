@@ -16,23 +16,69 @@ TR = .82                   # tekerlek yanal konumu
 WR = .4                   # tekerlek yarıçapı
 
 
-def body_shell(paint, dark):
-    # Alt gövde: yuvarlatılmış ana hacim
-    box((W, L, .6), (0, 0, .66), paint, bevel=.16, seg=5)
-    # Kaput (öne doğru hafif eğimli) ve arka güverte
-    box((W - .06, 1.32, .16), (0, 1.5, .98), paint, rot=(-.07, 0, 0), bevel=.07, seg=4)
-    box((W - .06, .95, .18), (0, -1.72, 1.0), paint, rot=(.05, 0, 0), bevel=.08, seg=4)
-    # Açık kabinin yan duvarları (omuz çizgisi) ve arka koltuk arkası
+# Gövde kesitleri (önden arkaya): (y, yarı genişlik, alt z, üst z, köşe yarıçapı)
+SECTIONS = [
+    (2.27, .80, .40, .74, .12),
+    (2.18, .90, .32, .88, .16),
+    (1.95, .95, .29, .97, .18),
+    (1.40, .965, .28, 1.02, .18),
+    (.72, .97, .28, 1.08, .18),
+    (-.6, .97, .28, 1.09, .18),
+    (-1.55, .965, .28, 1.08, .18),
+    (-1.95, .95, .29, 1.04, .18),
+    (-2.17, .91, .33, .96, .16),
+    (-2.26, .84, .42, .86, .12),
+]
+CABIN = (-1.5, .72)   # açık kabinin y aralığı
+
+
+def loft(sections, m, n=6):
+    """Yuvarlatılmış dikdörtgen kesitleri y boyunca birleştiren kapalı gövde."""
+    bm = bmesh.new(); rings = []
+    for y, hw, zb, zt, r in sections:
+        pts = []
+        for cx, cz, a0 in ((hw - r, zt - r, 0), (-hw + r, zt - r, PI / 2), (-hw + r, zb + r, PI), (hw - r, zb + r, 1.5 * PI)):
+            for i in range(n + 1):
+                a = a0 + (PI / 2) * i / n
+                pts.append((cx + r * math.cos(a), y, cz + r * math.sin(a)))
+        rings.append([bm.verts.new(p) for p in pts])
+    k = len(rings[0])
+    for p, q in zip(rings, rings[1:]):
+        for i in range(k):
+            bm.faces.new((p[i], p[(i + 1) % k], q[(i + 1) % k], q[i]))
+    bm.faces.new(rings[0]); bm.faces.new(list(reversed(rings[-1])))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return lib._finish(bm, m, (0, 0, 0), (0, 0, 0), uv=None, smooth=50)
+
+
+def carve(ob, size, loc):
+    """Gövdeden kutu şeklinde boşluk oyar (açık kabin)."""
+    import bpy
+    me = bpy.data.meshes.new("cut"); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1)
+    bmesh.ops.scale(bm, vec=size, verts=bm.verts); bmesh.ops.translate(bm, vec=loc, verts=bm.verts); bm.to_mesh(me); bm.free()
+    cut = bpy.data.objects.new("cut", me); bpy.context.scene.collection.objects.link(cut)
+    mod = ob.modifiers.new("cabin", "BOOLEAN"); mod.operation = "DIFFERENCE"; mod.object = cut; mod.solver = "EXACT"
+    ev = ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    new = bpy.data.meshes.new_from_object(ev); ob.modifiers.clear(); ob.data = new
+    bpy.data.objects.remove(cut)
+
+
+def body_shell(paint, dark, chrome):
+    body = loft(SECTIONS, paint)
+    # Kabini üstten oy: yan duvarlar (omuz çizgisi) kalır
+    carve(body, (2 * .84, CABIN[1] - CABIN[0], 1.0), (0, (CABIN[0] + CABIN[1]) / 2, .62 + .5))
+    # Omuz çizgisi boyunca krom şerit
     for s in (-1, 1):
-        box((.13, 2.25, .22), (s * (W / 2 - .07), -.18, 1.02), paint, bevel=.05, seg=3)
-    # Alt kaplama (siyah), yan marşpiyel
-    box((W + .04, L - .3, .2), (0, 0, .32), dark, bevel=.06)
+        tube([(s * .93, CABIN[1], 1.085), (s * .935, -.4, 1.095), (s * .93, CABIN[0], 1.085)], .012, chrome)
+    # Siyah alt kaplama ve yan marşpiyel
     for s in (-1, 1):
-        box((.04, 2.1, .1), (s * (W / 2 + .01), 0, .42), dark, bevel=.02)
-    # Çamurluk kemerleri: tekerleğin üstünü saran siyah yay (jantı örtmez)
+        box((.06, 2.0, .16), (s * .965, 0, .38), dark, bevel=.03)
+    box((1.7, .5, .14), (0, 2.1, .36), dark, bevel=.04)
+    box((1.7, .45, .16), (0, -2.08, .38), dark, bevel=.04)
+    # Köşeli çamurluk kemerleri (Togg'un kaslı duruşu)
     for y in (WB, -WB):
         for s in (-1, 1):
-            tube([(s * (W / 2 + .015), y + math.cos(t) * (WR + .07), WR + math.sin(t) * (WR + .07)) for t in [PI * (.05 + .9 * i / 16) for i in range(17)]], .05, dark, seg=8)
+            tube([(s * .975, y + math.cos(t) * (WR + .08), WR + math.sin(t) * (WR + .08)) for t in [PI * (.02 + .96 * i / 18) for i in range(19)]], .055, dark, seg=8)
 
 
 def wheels(dark, rim, rim2):
@@ -49,37 +95,36 @@ def wheels(dark, rim, rim2):
 
 
 def front(chrome, dark, light, paint):
-    fy = L / 2 + .01
-    # Siyah ızgara zemini + krom çerçeve + dikey krom çubuklar (Togg'un imza ızgarası)
-    box((1.28, .04, .42), (0, fy, .64), dark, bevel=.02)
-    tube([(-.66, fy + .02, .86), (.66, fy + .02, .86), (.6, fy + .02, .42), (-.6, fy + .02, .42)], .018, chrome, closed=True)
-    for i in range(17):
-        x = -.58 + i * (1.16 / 16)
-        box((.028, .03, .38), (x, fy + .03, .64), chrome, bevel=.008)
-    # İnce LED farlar ve altta bumerang gündüz ışıkları
+    fy = 2.26
+    # Geniş trapez ızgara: farların arasını tamamen doldurur
+    box((1.56, .06, .42), (0, fy + .005, .63), dark, bevel=.03)
+    tube([(-.8, fy + .04, .84), (.8, fy + .04, .84), (.68, fy + .04, .42), (-.68, fy + .04, .42)], .018, chrome, closed=True)
+    for i in range(21):
+        x = -.72 + i * (1.44 / 20); h = .34 - abs(x) * .06
+        box((.022, .03, h), (x, fy + .045, .63), chrome, bevel=.007)
+    # İnce LED farlar ızgaranın üst köşelerinden yanlara uzanır
     for s in (-1, 1):
-        box((.42, .05, .05), (s * .66, fy - .02, .9), light, rot=(0, 0, s * -.12), bevel=.015)
-        tube([(s * .62, fy, .5), (s * .82, fy - .06, .5), (s * .88, fy - .14, .6)], .016, chrome)
-    # Alt hava girişi, plaka yeri
-    box((1.4, .06, .14), (0, fy - .02, .36), dark, bevel=.03)
-    box((.52, .02, .12), (0, fy + .02, .36), mat("plate", "#f4f4f4", .4), bevel=.01)
-    # Kaput önündeki elmas logo
-    box((.09, .02, .09), (0, fy + .02, .92), chrome, rot=(0, PI / 4, 0), bevel=.006)
+        tube([(s * .55, fy - .02, .86), (s * .8, fy - .05, .86), (s * .9, fy - .2, .84)], .022, light)
+        tube([(s * .66, fy - .02, .44), (s * .82, fy - .1, .47), (s * .88, fy - .26, .55)], .014, chrome)   # alt krom bumerang
+    box((1.3, .08, .1), (0, fy - .06, .35), dark, bevel=.03)                                            # alt hava girişi
+    box((.5, .02, .11), (0, fy + .01, .35), mat("plate", "#f4f4f4", .4), bevel=.01)
+    box((.08, .02, .08), (0, fy - .02, .9), chrome, rot=(0, PI / 4, 0), bevel=.005)                    # elmas logo
 
 
 def rear(dark, tail):
-    ry = -L / 2 - .01
-    box((W - .2, .04, .06), (0, ry, .92), tail, bevel=.015)       # boydan stop lambası
-    box((W - .1, .08, .2), (0, ry + .01, .42), dark, bevel=.04)    # tampon
-    box((.52, .02, .12), (0, ry - .02, .62), mat("plate", "#f4f4f4", .4), bevel=.01)
+    ry = -2.25
+    tube([(-.84, ry + .06, .9), (.84, ry + .06, .9)], .028, tail)                      # boydan stop lambası
+    for s in (-1, 1):
+        tube([(s * .84, ry + .06, .9), (s * .92, ry + .3, .92)], .026, tail)             # yanlara dönen uçlar
+    box((.5, .02, .11), (0, ry - .01, .62), mat("plate", "#f4f4f4", .4), bevel=.01)
 
 
 def cabin(dark, glass, leather, trim):
     # Ön cam: siyah çerçeve + eğimli cam (tavan yok)
-    tube([(-.82, .72, 1.08), (-.76, .42, 1.62), (.76, .42, 1.62), (.82, .72, 1.08)], .03, dark)
-    box((1.56, .52, .015), (0, .57, 1.34), glass, rot=(-.95, 0, 0), bevel=0)
+    tube([(-.86, .74, 1.09), (-.78, .36, 1.6), (.78, .36, 1.6), (.86, .74, 1.09)], .032, dark)
+    box((1.6, .6, .015), (0, .55, 1.345), glass, rot=(-.9, 0, 0), bevel=0)
     # Taban, gösterge paneli, direksiyon
-    box((W - .3, 2.2, .06), (0, -.2, .5), dark, bevel=.02)
+    box((1.66, 2.2, .06), (0, -.4, .62), dark, bevel=.02)
     box((W - .3, .42, .26), (0, .86, .95), dark, bevel=.06)
     box((1.2, .02, .16), (-.12, .66, 1.06), mat("screen", "#1b2433", .2, emit=.6), rot=(-.4, 0, 0), bevel=.01)
     tube([(-.42 + .17 * math.cos(a), .55 + .02 * math.sin(a), 1.0 + .17 * math.sin(a)) for a in [i * PI / 12 for i in range(24)]], .02, dark, closed=True)
@@ -94,13 +139,13 @@ def cabin(dark, glass, leather, trim):
     # Orta konsol, kapı içi kaplama
     box((.18, .8, .22), (0, -.05, .66), dark, bevel=.04)
     for s in (-1, 1):
-        box((.04, 1.9, .3), (s * (W / 2 - .15), -.2, .86), trim, bevel=.02)
+        box((.04, 2.1, .3), (s * .83, -.4, .9), trim, bevel=.02)
 
 
 def mirrors(paint, dark):
     for s in (-1, 1):
-        tube([(s * .82, .62, 1.08), (s * .98, .58, 1.12)], .015, dark)
-        box((.16, .08, .1), (s * 1.03, .57, 1.14), paint, bevel=.035, seg=3)
+        tube([(s * .9, .64, 1.1), (s * 1.02, .6, 1.14)], .015, dark)
+        box((.16, .08, .1), (s * 1.07, .59, 1.16), paint, bevel=.035, seg=3)
 
 
 def build(color):
@@ -115,7 +160,7 @@ def build(color):
     glass = mat("glass", "#9fb3c4", .02, alpha=.25)
     leather = mat("leather", "#e6dccb", .5, plain=True)
     trim = mat("trim", "#3a3633", .6, plain=True)
-    body_shell(paint, dark); wheels(dark, rim, rim2); front(chrome, dark, light, paint); rear(dark, tail)
+    body_shell(paint, dark, chrome); wheels(dark, rim, rim2); front(chrome, dark, light, paint); rear(dark, tail)
     cabin(dark, glass, leather, trim); mirrors(paint, dark)
     merge(f"togg_{color}")
     return paint
