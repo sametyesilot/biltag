@@ -1,7 +1,8 @@
 import type { AreaMarkers } from './areaSceneUtils.ts'
 import { SEAT_SPACING } from './areaSceneUtils.ts'
+import { computeDuelCameraPose } from './duel/duelUtils.ts'
 
-export type CameraMode = '1P' | '3P' | 'room'
+export type CameraMode = '1P' | '3P' | 'room' | 'duel'
 
 export const MAX_1P_YAW_RAD = (60 * Math.PI) / 180
 export const MAX_1P_PITCH_RAD = (30 * Math.PI) / 180
@@ -11,6 +12,7 @@ export interface CameraState {
   focusedSeat: number
   ownSeat: number
   totalSeats: number
+  duelSeats: [number, number]
 }
 
 export interface CameraPose {
@@ -28,6 +30,7 @@ let state: CameraState = {
   focusedSeat: 0,
   ownSeat: 0,
   totalSeats: 5,
+  duelSeats: [0, 1],
 }
 
 const listeners = new Set<() => void>()
@@ -65,6 +68,12 @@ export function setSeatBounds(ownSeat: number, totalSeats: number): void {
 export function setCameraMode(mode: CameraMode): void {
   const nextSeat = mode === 'room' ? state.focusedSeat : state.ownSeat
   state = { ...state, mode, focusedSeat: nextSeat }
+  emit()
+}
+
+export function setDuelSeats(hostSeat: number, opponentSeat: number): void {
+  const clamp = (s: number) => Math.max(0, Math.min(state.totalSeats - 1, s))
+  state = { ...state, duelSeats: [clamp(hostSeat), clamp(opponentSeat)] }
   emit()
 }
 
@@ -129,6 +138,10 @@ export function computeCameraPose(
       position: [seatX + seatPt[0] + 1.05, seatPt[1] + 1.25, seatPt[2] + 1.85],
       target: [seatX + seatPt[0], seatPt[1] + 0.35, seatPt[2] - 0.7],
     }
+  }
+
+  if (mode === 'duel') {
+    return computeDuelCameraPose(state.duelSeats[0], state.duelSeats[1], spacing)
   }
 
   return {

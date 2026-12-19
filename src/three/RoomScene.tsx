@@ -9,6 +9,13 @@ import { getEnvironmentPresetForTime, SEAT_SPACING } from './areaSceneUtils.ts'
 import { AreaContent } from './AreaScene.tsx'
 import { AvatarModel } from './Avatar.tsx'
 import { CameraRig } from './CameraRig.tsx'
+import { DuelStageOverlay, useDuelStage } from './duel/DuelStageOverlay.tsx'
+import {
+  resolveAvatarDuelOutcomeStatus,
+  shouldRenderDuelInScene,
+} from './duel/duelUtils.ts'
+import type { DuelStageState } from './duel/duelUtils.ts'
+import { GuestAvatar } from './duel/GuestAvatar.tsx'
 import { FpsWatch } from './FpsWatch.tsx'
 import { useKidsMode } from './kidsMode.ts'
 import { LiteRoomScene } from './lite/LiteRoomScene.tsx'
@@ -27,11 +34,13 @@ export interface RoomSceneProps {
   className?: string
   kidsMode?: boolean
   force3D?: boolean
+  duel?: DuelStageState
   highlightedItemId?: string | null
   recentlyPlacedItemId?: string | null
   onItemClick?: (itemId: string) => void
   onItemHover?: (itemId: string | null) => void
   onKidsSpeak?: (word: string) => void
+  onDoorKnock?: (seatIndex: number) => void
   renderSeatOverlay?: (seatIndex: number, player: RoomPlayer | null) => ReactNode
   controls?: ReactNode
 }
@@ -45,17 +54,22 @@ export function RoomScene({
   className = 'h-full w-full',
   kidsMode: explicitKidsMode,
   force3D = false,
+  duel: explicitDuel,
   highlightedItemId = null,
   recentlyPlacedItemId = null,
   onItemClick,
   onItemHover,
   onKidsSpeak,
+  onDoorKnock,
   renderSeatOverlay,
   controls,
 }: RoomSceneProps) {
   const { enabled: liteEnabled } = useLiteMode()
   const { kidsMode: storeKidsMode } = useKidsMode()
+  const storeDuel = useDuelStage()
+  const duel = explicitDuel ?? storeDuel
   const kidsMode = explicitKidsMode ?? storeKidsMode
+  const showDuel = shouldRenderDuelInScene(duel.active, kidsMode)
   const { areaDef, markers } = useMemo(
     () => resolveAreaWithMarkers(areaId, explicitAreaDef),
     [areaId, explicitAreaDef],
@@ -81,6 +95,7 @@ export function RoomScene({
         players={players}
         activeSeat={activeSeat}
         kidsMode={kidsMode}
+        duel={showDuel ? duel : undefined}
         highlightedItemId={highlightedItemId}
         recentlyPlacedItemId={recentlyPlacedItemId}
         onItemClick={onItemClick}
@@ -128,6 +143,13 @@ export function RoomScene({
           {seatViews.map(({ seatIndex, position, player, isEmpty }) => {
             const isOwnOrActiveSeat = seatIndex === activeSeat
             const detail = computeSeatDetailLevel(seatIndex, focusedSeat)
+            const isHostDuel = showDuel && seatIndex === duel.hostSeat
+            const isGuestDuel = showDuel && seatIndex === duel.opponentSeat
+            const avatarStatus = isHostDuel
+              ? resolveAvatarDuelOutcomeStatus(duel.winner, 'host')
+              : isGuestDuel
+                ? resolveAvatarDuelOutcomeStatus(duel.winner, 'guest')
+                : player?.status
 
             return (
               <AreaContent
@@ -136,6 +158,9 @@ export function RoomScene({
                 areaDef={areaDef}
                 placed={player?.placed ?? {}}
                 position={position}
+                seatIndex={seatIndex}
+                doorOccupied={!isEmpty}
+                onDoorKnock={onDoorKnock}
                 isOwnSeat={isOwnOrActiveSeat}
                 dimmed={isEmpty}
                 lowDetail={detail.lowDetail}
@@ -150,7 +175,7 @@ export function RoomScene({
                   <>
                     <AvatarModel
                       avatar={player.avatar}
-                      status={player.status}
+                      status={avatarStatus}
                       position={[
                         markers.seat[0],
                         markers.seat[1] - 0.48,
@@ -178,6 +203,17 @@ export function RoomScene({
               </AreaContent>
             )
           })}
+
+          {showDuel && <DuelStageOverlay duel={duel} />}
+          {showDuel && duel.isCrossAreaGuest && (
+            <GuestAvatar
+              visible={duel.active}
+              hostSeat={duel.hostSeat}
+              guestName={duel.guestName}
+              guestAvatar={duel.guestAvatar}
+              winner={duel.winner}
+            />
+          )}
 
           <ContactShadows
             position={[((seats - 1) * SEAT_SPACING) / 2, 0.002, 0]}

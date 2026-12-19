@@ -1,9 +1,13 @@
 import { useMemo } from 'react'
 import type { AreaDef, AreaId, RoomPlayer } from '@/types'
 import { resolveAreaWithMarkers } from '../areaContent.ts'
+import { useDuelStage } from '../duel/DuelStageOverlay.tsx'
+import { shouldRenderDuelInScene } from '../duel/duelUtils.ts'
+import type { DuelStageState } from '../duel/duelUtils.ts'
 import { buildRoomSeats } from '../roomSceneUtils.ts'
 import { useCameraMode } from '../useCameraMode.ts'
 import { LiteAreaScene } from './LiteAreaScene.tsx'
+import { LiteDuelView } from './LiteDuelView.tsx'
 
 export interface LiteRoomSceneProps {
   areaId?: AreaId
@@ -12,6 +16,7 @@ export interface LiteRoomSceneProps {
   players?: RoomPlayer[]
   activeSeat?: number
   kidsMode?: boolean
+  duel?: DuelStageState
   highlightedItemId?: string | null
   recentlyPlacedItemId?: string | null
   onItemClick?: (itemId: string) => void
@@ -27,6 +32,7 @@ export function LiteRoomScene({
   players = [],
   activeSeat = 0,
   kidsMode = false,
+  duel: explicitDuel,
   highlightedItemId = null,
   recentlyPlacedItemId = null,
   onItemClick,
@@ -43,6 +49,27 @@ export function LiteRoomScene({
     [seats, players],
   )
   const { mode, focusedSeat, focusSeat } = useCameraMode()
+  const storeDuel = useDuelStage()
+  const duel = explicitDuel ?? storeDuel
+
+  if (shouldRenderDuelInScene(duel.active, kidsMode)) {
+    const hostPlaced = seatViews[duel.hostSeat]?.player?.placed ?? {}
+    const guestPlaced =
+      typeof duel.opponentSeat === 'number'
+        ? (seatViews[duel.opponentSeat]?.player?.placed ?? {})
+        : {}
+    return (
+      <LiteDuelView
+        areaId={areaId}
+        areaDef={areaDef}
+        duel={duel}
+        hostPlaced={hostPlaced}
+        guestPlaced={guestPlaced}
+        kidsMode={kidsMode}
+        className={className}
+      />
+    )
+  }
 
   if (mode !== 'room') {
     const activePlayer =

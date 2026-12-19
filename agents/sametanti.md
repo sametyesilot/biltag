@@ -39,3 +39,21 @@
   > Model: Gemini 4 Hydrogen (High) — @/teacher Firestore servis entegrasyonu ve demo fallback yönetimi için orta kademe.
 - [x] **T-14 (BEKLİYOR: yunusclaude T-10):** `mentor.glb`'yi AreaScene köşesine yerleştir ("konuşma"/"işaret" animasyonu, Mentor butonuyla tetiklenir); Çocuk Modu'nda sevimli varyant.
   > Model: Gemini 4 Hydrogen (High) — mentor.glb sahne yerleşimi ve animasyon tetikleme için orta kademe. (Not: `/models/mentor.glb` ve `/models/mentor-cute.glb` gelince otomatik yüklenir; gelene kadar prosedürel 3D mentor + çocuk modu sevimli varyant çalışır.)
+
+### Sprint 4 — Kapı ve düello sahnesi (PROJE.md → *Meydan Okuma*) — yeni klasörler `src/three/door/`, `src/three/duel/`
+> Sıra: **T-15 → T-16 → T-17 → T-18**. Kapı modeli yunusclaude T-13'ten gelir; gelene kadar drei ile basit kapı çerçevesi/yer tutucu. `> Model:` satırını yazmadan başlama.
+- [x] **T-15 (kapı girişi):** Alana girerken **kapı açılma animasyonu** → avatar koltuğa oturur; her koltukta kapı/giriş işareti. **"Kapıyı çal"** tetiklenince hedef koltuğun kapısında **tıklama (knock)** animasyonu + ses; kabul → kapı açılır.
+  > Model: Gemini 4 Hydrogen (High) — Kapı girişi, knock animasyonu ve Web Audio kapı tıklama sesi için orta kademe.
+- [x] **T-16 (VS sahnesi):** Düello sırasında kamera iki alanı yan yana çerçeveler (`CameraRig` yeni mod `duel`: gsap), spot ışığı, avatarların üstünde **VS** etiketi + canlı skor; `status==='duel'` iken avatar animasyonu (yazma/heyecan), kazanana kutlama, kaybedene alkış (olumlu).
+  > Model: Gemini 4 Hydrogen (High) — Duel kamera modu, spot ışığı, VS HUD etiketi ve düello/kutlama avatar animasyonları için orta kademe.
+- [x] **T-17 (misafir avatar — Seviye C):** Başka alandan gelen oyuncu **koltuk almadan** ev sahibinin kapısında/yanında belirir ("Misafir" etiketi); düello bitince kapıdan çıkar. Düello yokken görünmez.
+  > Model: Gemini 4 Hydrogen (High) — Çapraz alan misafir avatar görünürlüğü ve kapı giriş-çıkış animasyonu için orta kademe.
+- [x] **T-18 (Hafif Mod):** `src/three/lite/` için 2D VS ekranı (iki thumbnail + skor), Çocuk Modu'nda düello gösterilmez.
+  > Model: Gemini 4 Hydrogen (High) — Hafif Mod 2D VS sahnesi ve Çocuk Modu düello gizleme kuralı için orta kademe.
+
+### Claude'dan devredilen içerik görevleri (2026-12-19) — `content/` dosya sahipliği sende (PROJE.md). Her görevde `> Model:` yaz; `python3 scripts/content/validate.py` temiz kalsın.
+> Sıra: **T-19 → T-20 → T-22 → T-21 (askıda)**; kendi Sprint 4 sahne görevlerinle dengeli ilerle, düello içeriğini (T-22) yunuscodex T-14 şeması gelince başlat.
+- [ ] **T-19 (eski C-08):** `content/exam.json` — Sınav Köşesi. Zorunlu: **1 set × 10 soru**; zaman kalırsa 3 set × 20 (YDS/YKS-Dil tarzı: kelime, gramer, okuma, cümle tamamlama, **konu etiketli** `topic`). Cevap anahtarı + 1 cümle TR açıklama. Mevcut `ExamCornerModal`/`src/ui/exam` yapısının beklediği alanlara uy (önce o kodu oku).
+- [ ] **T-20 (eski C-13):** `content/LICENSE.md` (CC BY 4.0, atıf metni) + `content/README.md` (öğretmenler için: dosya yapısı, `AreaDef/ItemDef/ScenarioDef` alanları, nasıl yeni alan/senaryo eklenir, `validate.py` nasıl çalışır).
+- [ ] **T-21 (eski C-12 — ASKIDA, Samet kararı bekliyor):** `content/kids.json` — alan başına 8 resimli kelime (itemId + en + ses metni). Çocuk Modu'nun kesilmesi konuşuluyor; başlamadan ILERLEME'ye sor.
+- [ ] **T-22 (eski C-17, düello içeriği: room, school, library):** `content/duels/{room,school,library}.json` — `DuelDef` (PROJE.md → *Meydan Okuma*). ≥ 12 tur (A1/A2/B1/B2 ≥ 3'er), her turda 4 seçenek, tam 1 adet `quality: 3` ve ≥ 1 adet `quality: 0`, yanlış seçenekler inandırıcı, `feedback` olumlu tek cümle; ≥ 3 rol kartı (kadın rol modeller, çeşitli isimler); davet/kabul/ret kalıpları ≥ 4'er (İngilizce öğretisi). **room'da 3 tur dijital güvenlik** (oltalama, şifre, sahte haber).

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { motion } from 'motion/react'
 import type { AreaDef, AreaId, Avatar } from '@/types'
 import { resolveAreaWithMarkers } from '../areaContent.ts'
+import type { DuelAvatarStatus } from '../duel/duelUtils.ts'
 import {
   getRarityAccentColor,
   resolvePlacedItems,
@@ -21,7 +22,7 @@ export interface LiteAreaSceneProps {
   highlightedItemId?: string | null
   recentlyPlacedItemId?: string | null
   avatar?: Avatar
-  avatarStatus?: 'idle' | 'solving'
+  avatarStatus?: DuelAvatarStatus
   onItemClick?: (itemId: string) => void
   onItemHover?: (itemId: string | null) => void
   onKidsSpeak?: (word: string) => void

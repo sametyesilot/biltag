@@ -19,6 +19,7 @@ export function useCameraMode() {
     focusedSeat: snapshot.focusedSeat,
     ownSeat: snapshot.ownSeat,
     totalSeats: snapshot.totalSeats,
+    duelSeats: snapshot.duelSeats,
     setCameraMode,
     focusSeat,
     stepSeat,

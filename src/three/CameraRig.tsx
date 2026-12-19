@@ -24,7 +24,7 @@ export function CameraRig({
   markers,
 }: CameraRigProps) {
   const { camera, gl } = useThree()
-  const { mode, focusedSeat } = useCameraMode()
+  const { mode, focusedSeat, duelSeats } = useCameraMode()
 
   const lookTargetRef = useRef(new THREE.Vector3(0, 0.9, -0.2))
   const headAnglesRef = useRef({ yaw: 0, pitch: 0 })
@@ -66,7 +66,7 @@ export function CameraRig({
       tweenPos.kill()
       tweenTarget.kill()
     }
-  }, [camera, mode, focusedSeat, markers])
+  }, [camera, mode, focusedSeat, duelSeats, markers])
 
   // 1P limited head rotation (±60°) on pointer drag without moving position
   useEffect(() => {

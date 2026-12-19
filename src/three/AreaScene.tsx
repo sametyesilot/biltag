@@ -19,6 +19,7 @@ import {
 import { InteractiveItem } from './ItemInteractive.tsx'
 import { AvatarModel } from './Avatar.tsx'
 import { CameraRig } from './CameraRig.tsx'
+import { SeatDoor } from './door/SeatDoor.tsx'
 import { FpsWatch } from './FpsWatch.tsx'
 import { useKidsMode } from './kidsMode.ts'
 import { LiteAreaScene } from './lite/LiteAreaScene.tsx'
@@ -35,6 +36,10 @@ export interface AreaContentProps {
   dimmed?: boolean
   lowDetail?: boolean
   kidsMode?: boolean
+  seatIndex?: number
+  showDoor?: boolean
+  doorOccupied?: boolean
+  onDoorKnock?: (seatIndex: number) => void
   highlightedItemId?: string | null
   recentlyPlacedItemId?: string | null
   avatar?: Avatar
@@ -54,6 +59,10 @@ export function AreaContent({
   dimmed = false,
   lowDetail = false,
   kidsMode: explicitKidsMode,
+  seatIndex = 0,
+  showDoor = true,
+  doorOccupied = true,
+  onDoorKnock,
   highlightedItemId = null,
   recentlyPlacedItemId = null,
   avatar,
@@ -155,6 +164,17 @@ export function AreaContent({
 
       {isOwnSeat && !dimmed && !lowDetail && (
         <MentorCharacter kidsMode={kidsMode} dimmed={dimmed} />
+      )}
+
+      {showDoor && !lowDetail && (
+        <SeatDoor
+          seatIndex={seatIndex}
+          isOwnSeat={isOwnSeat}
+          occupied={doorOccupied}
+          dimmed={dimmed}
+          showSign={!kidsMode}
+          onKnock={onDoorKnock}
+        />
       )}
 
       {children}

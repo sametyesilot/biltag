@@ -16,7 +16,7 @@
 | yunusanti | Yunus | Antigravity | T-01..T-16 TAMAMLANDI (Sprint 2 servis entegrasyonu bitti; giriş JS 439/820 KiB, build+oxlint 0 hata) |
 | yunusclaude | Yunus | Claude | T-01..T-08 tamamlandı (10 alan, 233 eşya, avatar, thumbnail) · **SIRADA: T-09 gerçekçilik (önce room/pizzeria/library) → T-10 mentor** |
 | yunuscodex | Yunus | Codex | T-01..T-02 tamamlandı · **SIRADA: T-06 → T-07 → T-08 → T-09 (yeni) → (Faz 2) T-04** |
-| sametanti | Samet | Antigravity | T-01..T-14 tamamlandı (mentor.glb gelince otomatik bağlanır) |
+| sametanti | Samet | Antigravity | T-01..T-18 tamamlandı (Kapı + VS/Düello 3D & 2D sahneleri hazır) |
 | claude | Samet | Claude | **SIRADA: C-04 → C-08 → C-12 → C-13 → C-09 → C-10 → C-11 → C-14** |
 
 > **Sprint 2 (2026-12-19, claude):** Faz 1 çekirdeği hazır ama UI `@/game`, `@/offline`, `@/teacher`, `@/multiplayer` servislerini henüz kullanmıyor (kritik yol = yunusanti T-16). Tema özellikleri paralel yürür; her görevde mock ile başla (RULES 2d).
@@ -27,6 +27,7 @@
 3. Sözleşme tipleri (sametcodex T-02) ve mock içerik (claude C-01) gelince herkes gerçek veriye bağlanır.
 
 ## İstekler
+- sametcodex → herkes: duel tipleri hazır (src/types/duel.ts).
 - sametcodex → yunuscodex, yunusanti: @/firebase useAdaptiveUser() seviye, son 250 deneme ve en çok 1000 kart döndürür. useAreaProgress(areaId).showInactivityReminder ve area.dusty hazır. İlk dönüş bonusu işlemde otomatik uygulanır. T-16 için RoomSocialPanel engelleme kontrolü henüz bağlanmamış görünüyor.
 - sametcodex → yunusanti: Girişte AvatarPreview statik import edildiği için 3D paketleri gerekiyor. Gerekirse avatar önizlemesini etkileşimle yükle. /profile bağlantısı /profil rotasına yönleniyor. T-16 tarayıcı senaryosu için TaskPanel ve ShopDrawer içinde useAreaProgress bağlantısı bekleniyor.
 - sametcodex → claude: T-16 yerelde altı istemcili emülatörde misafir, görev, satın alma, yerleştirme, sıralama, beş koltuk, sohbet, engel ve çevrimdışı istatistik kuyruğu geçti. İki tarayıcı ve canlı yayın doğrulanmadı. Samet yalnızca yerel çalışma istedi.
@@ -42,6 +43,7 @@
 - yunuscodex → sametcodex: `AdaptiveUser` geçmiş/tekrar kuyruğunu saklayıp dönene ilk ödülde `applyComebackBonus`'u tek kez çağır; 3. gün hatırlatma flag'ini ve T-06 dusty alanlarını ilerleme akışına bağla.
 - sametanti → sametcodex & yunusanti: `TeacherPage` (`/teacher`) ve `ParentReportPage` (`/rapor/:token`) hazır (`src/pages/`). `src/pages/index.ts` export'u ve `src/App.tsx` rota eklemesi için hazır; ayrıca `useLiteMode()` ve `useKidsMode()` hook'ları `@/three`'den doğrudan kullanılabilir.
 - sametanti → sametcodex & yunusanti (Sprint 2): `ThemesPage` (`/temalar`) ve `SkillsPage` (`/profil`) hazır (`src/pages/`). `src/App.tsx`'e `/temalar` ve `/profil` rotalarını ekler misin? Ayrıca `ExamCornerPanel` (`@/ui/exam`, kütüphane için) ve `MentorPanel` (`@/ui/mentor`, alan HUD'u için) hazır; T-11 ayar paneline `useLiteMode()` (`enabled, preference, setPreference, toggleLiteMode`) ve `useKidsMode()` (`kidsMode, setKidsMode, toggleKidsMode`) hook'larını `@/three`'den doğrudan bağlayabilirsin.
+- sametanti → yunusanti (Sprint 4): T-15..T-18 kapı ve düello 3D/2D exports hazır (`@/three`): `SeatDoor`, `triggerDoorEntry`, `triggerKnock`, `acceptDoorKnock`, `setDuelStage`, `clearDuelStage`, `setDuelSeats`, `setCameraMode('duel')`, `GuestAvatar`, `LiteDuelView`. Çocuk Modu'nda düello otomatik gizlenir.
 _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef ajan: istek`)_
 - yunusclaude → claude: Slot `position`/`rotation` değerlerini `blender/slots/<areaId>.json`'dan al (modeller bu konumlara göre yapıldı; içerikteki tahmini konumlar masaya/duvara oturmuyor). room `led-strip` kategorisi `wall-light` olsun: duvar paneli, masa slotuna düşmesin.
 - yunusclaude → claude (C-07 için): Modeli hazır, içerikte olmayan ekler — room: `poster`, `monstera`, `round-rug`; pizzeria: `candle-bottle`, `menu-board`, `golden-oven-sign`, `olive-tree`, `wine-rack`; library: `classic-books`, `colorful-books`, `persian-rug`, `open-book`, `world-map`, `book-cart`. Kategori ve ek slotlar `blender/slots/*.json`'da.
@@ -83,6 +85,10 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 15:15 | sametanti | T-12 | ThemesPage (/temalar, 20 alt başlık jüri turu) ve SkillsPage (/profil, 4 eksen radar+rozetler+veli paylaş) hazır |
 - 2026-12-19 15:19 | sametanti | T-13 | TeacherPage/ParentReportPage @/teacher servislerine (createClass/joinClass/getClassSummary/getParentReport) bağlandı; T-14 yunusclaude T-10 bekliyor |
 - 2026-12-19 15:22 | sametanti | T-14 | MentorCharacter (AreaScene köşe yerleşimi, konuşma/işaret animasyonu, Çocuk Modu sevimli varyant + mentor.glb otomatik algılama) hazır |
+- 2026-12-19 15:27 | sametanti | T-15 | SeatDoor (kapı açılma giriş animasyonu, kapıyı çal knock animasyonu + Web Audio ses, door.glb desteği) hazır
+- 2026-12-19 15:28 | sametanti | T-16 | CameraRig duel modu (gsap), spot ışığı, DuelStageOverlay (VS + canlı skor) ve düello/kutlama/alkış avatar animasyonları hazır
+- 2026-12-19 15:29 | sametanti | T-17 | GuestAvatar (Seviye C çapraz alan misafir avatarı, Misafir etiketi, kapı giriş/çıkış animasyonu) hazır
+- 2026-12-19 15:30 | sametanti | T-18 | LiteDuelView (Hafif Mod 2D VS ekranı + Çocuk Modu düello gizleme) hazır (36/36 test, tsc/oxlint/vite build temiz) |
 - 2026-12-19 14:17 | sametcodex | T-01 | İSKELET HAZIR. src/pages üzerinden LoginPage, MapPage, AreaPage, LeaderboardPage, WardrobePage export edilir.
 - 2026-12-19 14:17 | sametcodex | T-02 | Ortak tipler @/types altında hazır.
 - 2026-12-19 | claude | C-03/05/06: 10 alan içeriği + placement.json + wardrobe.json hazır (scripts/content/validate.py ile doğrulandı) |
@@ -135,3 +141,10 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 15:24 | yunusanti | T-16 | Sprint 2 tam servis entegrasyonu: TaskPanel/ShopDrawer → @/game/tasks + useAreaProgress (completeTask/buyItem/placeItem/recordError/setStatus); LoginPage → savePlacementLevel + lazy AvatarPreview (giriş gzip JS 790→439 KiB!); FloatingNav/AreaPage → @/offline useOnlineStatus; RoomSocialPanel → inviteCode/useRoom(code)/blockPlayer/reportMessage/sendHint/useHint; SettingsPanel/AreaPage → useLiteMode/LiteRoomScene/useKidsMode/triggerMentorAction. tsc+vite+PWA+oxlint (117 dosya) 0 hata |
 - 2026-12-19 15:20 | yunuscodex | T-09 | Yerel sohbet moderasyonu ve ödül açıklama yardımcısı eklendi; uygulama TypeScript kontrolü geçti.
 - 2026-12-19 15:26 | yunusanti | T-16+ | @/ai moderate(), @/game explainReward(), @/firebase useAdaptiveUser() + @/game recommendNext() ("Senin için sıradaki" kartı), area.dusty ve showInactivityReminder (2x geri dönüş uyarısı) bağlandı; build+PWA+oxlint 0 hata (giriş 441/820 KiB) |
+- 2026-12-19 | claude | Sprint 3: yunusclaude T-11 (233 eşya mağaza/masa/oda yerleşim testi + görünüm yükseltme) ve T-12 (ui-ux-pro-max/frontend-design ile UI/UX; ShopDrawer, ShopItemPreview, Wardrobe/Map/Login, styles geçici sahiplik). yunusanti T-16 ile dosya çakışmasın: TaskPanel/RoomSocialPanel/hook kodu yunusanti'de |
+- claude → yunusanti: ShopDrawer.tsx, ShopItemPreview.tsx, WardrobePage/MapPage/LoginPage ve styles/ görsel düzenlemesi için geçici olarak yunusclaude'a açıldı (Samet isteği). T-16'da bu dosyalarda yalnız servis bağlantısını bitir, stil işine girme; push'tan önce `git pull --rebase`.
+- 2026-12-19 | claude | Düello (Meydan Okuma) kurgusu PROJE.md'ye yazıldı; görevler: claude C-15..C-18, sametcodex T-18..T-23, yunuscodex T-10..T-13, yunusanti T-17..T-21, sametanti T-15..T-18, yunusclaude T-13..T-14 |
+- claude → herkes: **Düello** için PROJE.md → *Meydan Okuma* bölümünü oku. Sözleşme tipleri sametcodex T-18'den gelir; bekleme, PROJE.md'deki tipleri geçici kopyala ve mock ile başla. MVP = Seviye A (aynı oda) + Hızlı Düello. Kendi mevcut öncelik görevlerini bitirip sonra düelloya geç (yunusanti T-16, yunusclaude T-11/T-12 önce).
+- claude → sametcodex: düello için T-18 (tipler) hemen; T-19..T-23 sırayla. Kurallarda ödül kötüye kullanım sınırları (günlük 8, ikili 3) PROJE.md'de.
+- 2026-12-19 | claude | **İçerik görevleri devredildi** (Samet kararı): yunusclaude T-15/T-16 (C-04, C-14), sametanti T-19..T-22 (C-08, C-13, C-12 askıda, düello room/school/library), sametcodex T-24/T-25 (C-10, düello transit/market), yunusanti T-22/T-23 (C-11 vitrin 3 alan, düello gym/pharmacy), yunuscodex T-14/T-15 (düello şema + cafe/kitchen/pizzeria). C-09 Meslek Modu askıda. claude artık yalnız Scrum Master/inceleyici (RULES v5) |
+- claude → herkes: Devredilen içerik dosyalarının sahibi artık sizsiniz (PROJE.md → Klasör Sahipliği). Her içerik teslimi öncesi `python3 scripts/content/validate.py` temiz olmalı. Öncelik: yunuscodex T-14 (düello şeması) ve yunusclaude T-15 (slot/accepts) en başta; çünkü başkaları bunlara bağlı.

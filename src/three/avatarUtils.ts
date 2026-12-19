@@ -71,14 +71,18 @@ export function resolveAvatarAppearance(avatar?: Avatar): AvatarAppearance {
 
 export function pickAnimationClipName(
   clipNames: string[],
-  status: 'idle' | 'solving',
+  status: 'idle' | 'solving' | 'duel' | 'celebrate' | 'applaud',
 ): string | null {
   if (clipNames.length === 0) return null
 
   const targets =
-    status === 'solving'
+    status === 'solving' || status === 'duel'
       ? ['typing', 'solving', 'work', 'idle', 'sit']
-      : ['idle', 'sit', 'typing']
+      : status === 'celebrate'
+        ? ['celebrate', 'cheer', 'win', 'idle', 'sit']
+        : status === 'applaud'
+          ? ['applaud', 'clap', 'cheer', 'idle', 'sit']
+          : ['idle', 'sit', 'typing']
 
   for (const needle of targets) {
     const found = clipNames.find((name) => name.toLowerCase().includes(needle))

@@ -6,13 +6,14 @@ import * as THREE from 'three'
 import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import type { Avatar } from '@/types'
 import { applyGltfOutfitVisibility, pickAnimationClipName, resolveAvatarAppearance } from './avatarUtils.ts'
+import type { DuelAvatarStatus } from './duel/duelUtils.ts'
 import { useModelAvailable } from './ModelLoader.tsx'
 
 const AVATAR_GLB_URL = '/models/avatar/avatar.glb'
 
 export interface AvatarModelProps {
   avatar?: Avatar
-  status?: 'idle' | 'solving'
+  status?: DuelAvatarStatus
   position?: [number, number, number]
   rotation?: [number, number, number]
   scale?: number
@@ -29,7 +30,7 @@ function ProceduralSeatedAvatar({
   hideHeadAccessories = false,
 }: {
   avatar?: Avatar
-  status?: 'idle' | 'solving'
+  status?: DuelAvatarStatus
   dimmed?: boolean
   lowDetail?: boolean
   hideHeadAccessories?: boolean
@@ -48,18 +49,51 @@ function ProceduralSeatedAvatar({
 
     if (prefersReducedMotion) return
 
-    if (status === 'solving') {
+    if (status === 'solving' || status === 'duel') {
+      const speed = status === 'duel' ? 18 : 14
       if (torsoRef.current) {
-        torsoRef.current.rotation.x = 0.14 + Math.sin(t * 3) * 0.015
+        torsoRef.current.rotation.x = 0.14 + Math.sin(t * 3.5) * 0.02
       }
       if (headRef.current) {
         headRef.current.rotation.x = 0.15 + Math.sin(t * 2.5) * 0.04
       }
       if (leftArmRef.current) {
-        leftArmRef.current.rotation.x = -0.95 + Math.sin(t * 14) * 0.16
+        leftArmRef.current.rotation.x = -0.95 + Math.sin(t * speed) * 0.18
+        leftArmRef.current.rotation.z = 0
       }
       if (rightArmRef.current) {
-        rightArmRef.current.rotation.x = -0.95 + Math.cos(t * 14) * 0.16
+        rightArmRef.current.rotation.x = -0.95 + Math.cos(t * speed) * 0.18
+        rightArmRef.current.rotation.z = 0
+      }
+    } else if (status === 'celebrate') {
+      if (torsoRef.current) {
+        torsoRef.current.rotation.x = Math.sin(t * 5) * 0.06
+      }
+      if (headRef.current) {
+        headRef.current.rotation.y = Math.sin(t * 4) * 0.15
+      }
+      if (leftArmRef.current) {
+        leftArmRef.current.rotation.x = -2.4 + Math.sin(t * 8) * 0.25
+        leftArmRef.current.rotation.z = 0.25
+      }
+      if (rightArmRef.current) {
+        rightArmRef.current.rotation.x = -2.4 + Math.cos(t * 8) * 0.25
+        rightArmRef.current.rotation.z = -0.25
+      }
+    } else if (status === 'applaud') {
+      if (torsoRef.current) {
+        torsoRef.current.rotation.x = 0.05
+      }
+      if (headRef.current) {
+        headRef.current.rotation.x = Math.sin(t * 3) * 0.06
+      }
+      if (leftArmRef.current) {
+        leftArmRef.current.rotation.x = -1.1
+        leftArmRef.current.rotation.z = -0.35 + Math.abs(Math.sin(t * 10)) * 0.28
+      }
+      if (rightArmRef.current) {
+        rightArmRef.current.rotation.x = -1.1
+        rightArmRef.current.rotation.z = 0.35 - Math.abs(Math.sin(t * 10)) * 0.28
       }
     } else {
       if (torsoRef.current) {
@@ -71,9 +105,11 @@ function ProceduralSeatedAvatar({
       }
       if (leftArmRef.current) {
         leftArmRef.current.rotation.x = -0.35 + Math.sin(t * 1.4) * 0.04
+        leftArmRef.current.rotation.z = 0
       }
       if (rightArmRef.current) {
         rightArmRef.current.rotation.x = -0.35 - Math.sin(t * 1.4) * 0.04
+        rightArmRef.current.rotation.z = 0
       }
     }
   })
@@ -317,7 +353,7 @@ function RiggedGltfAvatar({
   hideHeadAccessories = false,
 }: {
   avatar?: Avatar
-  status?: 'idle' | 'solving'
+  status?: DuelAvatarStatus
   hideHeadAccessories?: boolean
 }) {
   const gltf = useGLTF(AVATAR_GLB_URL, true, true)
