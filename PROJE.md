@@ -87,13 +87,16 @@ Alan senaryosuna bağlı, karışık türler:
 - Frontend: **React + Vite + TypeScript**, Tailwind, shadcn/React Bits, motion/gsap/anime.js
 - 3D: **React Three Fiber + drei**; gerçekçi modeller `.glb` (Blender CLI + hazır modeller)
 - Backend: **Firebase** — Auth (giriş), Firestore (kullanıcı, envanter, liderlik tablosu), Realtime Database (oda, oyuncu görünürlüğü, sohbet, emoji)
-- Yapay zekâ: **Gemini API** (Firebase AI Logic üzerinden)
+- Yapay zekâ: **Gemini API** (Firebase AI Logic, ücretsiz Flash) — **Faz 2**. Faz 1'de uygulama tamamen statik içerikle çalışır.
 
-### Gemini Ne İçin Kullanılır
+### Fazlar
+- **Faz 1 (önce bitmeli):** Tüm oyun statik içerikle çalışır. İçerik (`content/areas/*.json`) ana ajan tarafından hazır üretilir; çalışma anında yapay zekâ çağrısı yok. `dialogue` görevleri Faz 1'de **dallanan hazır diyalog** olarak çalışır (NPC repliği + 3 cevap seçeneği).
+- **Faz 2 (Faz 1 bitince):** Gemini Flash (ücretsiz katman) ile serbest yapay zekâ sohbeti, serbest cevap puanlama, kişiselleştirme, moderasyon. API kredisi yok; ücretsiz kota sınırlıdır.
+
+### Gemini Ne İçin Kullanılır (Faz 2)
 1. **Diyalog karakterleri:** Garson, kütüphaneci, öğretmen, eczacı... Kullanıcı serbestçe konuşur, karakter senaryoya uygun cevap verir.
 2. **Serbest cevap puanlama:** Kullanıcının yazdığı/söylediği cümleyi doğruluk ve doğallık açısından puanlar, düzeltme ve açıklama verir.
 3. **Kişiselleştirme:** Seviye testi sonucuna ve hatalara göre sıradaki görevi seçer/üretir (Alt Tema 2).
-4. **İçerik üretimi:** Alanların senaryo, kelime ve kalıp havuzunu hızlıca üretmek (geliştirme sırasında).
 5. **Sohbet moderasyonu:** Oda sohbetinde uygunsuz içeriği engeller.
 6. Hackathon "yapay zekâ ile eğitim" temalı; yapay zekâ ürünün merkezinde olmalı.
 
@@ -138,7 +141,8 @@ interface ScenarioDef {
   tasks: TaskDef[];
 }
 type TaskDef =
-  | { type: 'dialogue'; prompt: string; successCriteria: string[]; reward: Reward }
+  | { type: 'dialogue'; prompt: string; successCriteria: string[]; reward: Reward;
+      script: { npc: string; choices: { text: string; correct: boolean; feedback: string }[] }[] }  // Faz 1: hazır dallı diyalog
   | { type: 'choice'; question: string; options: string[]; answer: number; explanation: string; reward: Reward }
   | { type: 'objectName'; itemId: string; answer: string[]; reward: Reward }
   | { type: 'listening'; audioText: string; question: string; options: string[]; answer: number; reward: Reward }
@@ -169,3 +173,4 @@ interface Reward { coin: number; areaToken: number }
 - 2026-12-19: Konsept netleşti: İngilizce, sanal gerçek hayat alanları, ekonomi, 5 kişilik online oda, dolap, liderlik tablosu. 2. video fikri iptal edildi.
 - 2026-12-19: Alanlar "bir günün rotası" olarak yeniden düzenlendi, hepsi açık. Pizzacı = müşteri rolü, yemek yapma = Mutfak. Sohbet + emoji + kıyasla eklendi. Teknoloji kesinleşti (React/Vite/R3F + Firebase + Gemini). Liderlik: toplam sıralama.
 - 2026-12-19: Kamera 3 mod (1P/3P/oda), klasör sahipliği ve ortak sözleşmeler eklendi.
+- 2026-12-19: API kredisi yok → içerik ana ajan tarafından sohbette üretilir; Gemini Faz 2'ye alındı. `dialogue` görevine hazır `script` eklendi.

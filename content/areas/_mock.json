@@ -6,28 +6,171 @@
   "tokenName": "Pizza Dilimi",
   "baseModel": "/models/areas/pizzeria/base.glb",
   "slots": [
-    { "id": "table-top", "position": [0, 0.75, 0], "accepts": ["tableware"] },
-    { "id": "wall-left", "position": [-1.5, 1.6, -1.9], "accepts": ["wall-decor"] },
-    { "id": "floor-right", "position": [1.4, 0, -1.2], "accepts": ["furniture", "plant"] },
-    { "id": "ceiling", "position": [0, 2.6, 0], "accepts": ["lighting"] }
+    {
+      "id": "table-top",
+      "position": [
+        0,
+        0.75,
+        0
+      ],
+      "accepts": [
+        "tableware"
+      ]
+    },
+    {
+      "id": "wall-left",
+      "position": [
+        -1.5,
+        1.6,
+        -1.9
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "floor-right",
+      "position": [
+        1.4,
+        0,
+        -1.2
+      ],
+      "accepts": [
+        "furniture",
+        "plant"
+      ]
+    },
+    {
+      "id": "ceiling",
+      "position": [
+        0,
+        2.6,
+        0
+      ],
+      "accepts": [
+        "lighting"
+      ]
+    }
   ],
   "items": [
-    { "id": "checkered-cloth", "areaId": "pizzeria", "nameEn": "checkered tablecloth", "nameTr": "kareli masa örtüsü", "category": "tableware", "model": "/models/items/pizzeria/checkered-cloth.glb", "rarity": "common", "price": { "coin": 30, "areaToken": 0 }, "power": 5 },
-    { "id": "italian-poster", "areaId": "pizzeria", "nameEn": "poster", "nameTr": "poster", "category": "wall-decor", "model": "/models/items/pizzeria/italian-poster.glb", "rarity": "rare", "price": { "coin": 60, "areaToken": 5 }, "power": 12 },
-    { "id": "olive-tree", "areaId": "pizzeria", "nameEn": "olive tree", "nameTr": "zeytin ağacı", "category": "plant", "model": "/models/items/pizzeria/olive-tree.glb", "rarity": "epic", "price": { "coin": 120, "areaToken": 15 }, "power": 25 },
-    { "id": "pendant-lamp", "areaId": "pizzeria", "nameEn": "pendant lamp", "nameTr": "sarkıt lamba", "category": "lighting", "model": "/models/items/pizzeria/pendant-lamp.glb", "rarity": "rare", "price": { "coin": 80, "areaToken": 10 }, "power": 15, "effect": { "type": "tokenBoost", "value": 0.1 } },
-    { "id": "golden-oven-sign", "areaId": "pizzeria", "nameEn": "golden sign", "nameTr": "altın tabela", "category": "wall-decor", "model": "/models/items/pizzeria/golden-oven-sign.glb", "rarity": "legendary", "price": { "coin": 300, "areaToken": 40 }, "power": 60, "unlock": { "type": "streak", "value": 7 } }
+    {
+      "id": "checkered-cloth",
+      "areaId": "pizzeria",
+      "nameEn": "checkered tablecloth",
+      "nameTr": "kareli masa örtüsü",
+      "category": "tableware",
+      "model": "/models/items/pizzeria/checkered-cloth.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "italian-poster",
+      "areaId": "pizzeria",
+      "nameEn": "poster",
+      "nameTr": "poster",
+      "category": "wall-decor",
+      "model": "/models/items/pizzeria/italian-poster.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 60,
+        "areaToken": 5
+      },
+      "power": 12
+    },
+    {
+      "id": "olive-tree",
+      "areaId": "pizzeria",
+      "nameEn": "olive tree",
+      "nameTr": "zeytin ağacı",
+      "category": "plant",
+      "model": "/models/items/pizzeria/olive-tree.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 120,
+        "areaToken": 15
+      },
+      "power": 25
+    },
+    {
+      "id": "pendant-lamp",
+      "areaId": "pizzeria",
+      "nameEn": "pendant lamp",
+      "nameTr": "sarkıt lamba",
+      "category": "lighting",
+      "model": "/models/items/pizzeria/pendant-lamp.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 10
+      },
+      "power": 15,
+      "effect": {
+        "type": "tokenBoost",
+        "value": 0.1
+      }
+    },
+    {
+      "id": "golden-oven-sign",
+      "areaId": "pizzeria",
+      "nameEn": "golden sign",
+      "nameTr": "altın tabela",
+      "category": "wall-decor",
+      "model": "/models/items/pizzeria/golden-oven-sign.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 300,
+        "areaToken": 40
+      },
+      "power": 60,
+      "unlock": {
+        "type": "streak",
+        "value": 7
+      }
+    }
   ],
   "vocabulary": [
-    { "en": "menu", "tr": "menü", "example": "Could I see the menu, please?" },
-    { "en": "topping", "tr": "malzeme (pizza üstü)", "example": "What toppings would you like?" },
-    { "en": "bill", "tr": "hesap", "example": "Can we have the bill, please?" },
-    { "en": "tablecloth", "tr": "masa örtüsü", "example": "The tablecloth is red and white.", "itemId": "checkered-cloth" }
+    {
+      "en": "menu",
+      "tr": "menü",
+      "example": "Could I see the menu, please?"
+    },
+    {
+      "en": "topping",
+      "tr": "malzeme (pizza üstü)",
+      "example": "What toppings would you like?"
+    },
+    {
+      "en": "bill",
+      "tr": "hesap",
+      "example": "Can we have the bill, please?"
+    },
+    {
+      "en": "tablecloth",
+      "tr": "masa örtüsü",
+      "example": "The tablecloth is red and white.",
+      "itemId": "checkered-cloth"
+    }
   ],
   "phrases": [
-    { "en": "I'd like a medium pepperoni pizza.", "tr": "Orta boy pepperonili pizza istiyorum.", "context": "sipariş" },
-    { "en": "Is it for here or to go?", "tr": "Burada mı yiyeceksiniz, paket mi?", "context": "garson sorusu" },
-    { "en": "Excuse me, this pizza is cold.", "tr": "Pardon, bu pizza soğuk.", "context": "şikâyet" }
+    {
+      "en": "I'd like a medium pepperoni pizza.",
+      "tr": "Orta boy pepperonili pizza istiyorum.",
+      "context": "sipariş"
+    },
+    {
+      "en": "Is it for here or to go?",
+      "tr": "Burada mı yiyeceksiniz, paket mi?",
+      "context": "garson sorusu"
+    },
+    {
+      "en": "Excuse me, this pizza is cold.",
+      "tr": "Pardon, bu pizza soğuk.",
+      "context": "şikâyet"
+    }
   ],
   "scenarios": [
     {
@@ -35,14 +178,142 @@
       "areaId": "pizzeria",
       "level": "A1",
       "title": "İlk siparişin",
-      "npc": { "role": "waiter", "name": "Marco", "persona": "Friendly Italian waiter, speaks slowly and simply, encourages the customer." },
+      "npc": {
+        "role": "waiter",
+        "name": "Marco",
+        "persona": "Friendly Italian waiter, speaks slowly and simply, encourages the customer."
+      },
       "goal": "Masaya otur, bir pizza ve bir içecek sipariş et.",
       "tasks": [
-        { "type": "choice", "question": "The waiter says: 'Is it for here or to go?' You want to eat at the restaurant. What do you say?", "options": ["For here, please.", "To go, please.", "I go here."], "answer": 0, "explanation": "'For here' = restoranda yemek.", "reward": { "coin": 10, "areaToken": 1 } },
-        { "type": "fillBlank", "sentence": "I'd ___ a large margherita pizza.", "answer": ["like"], "reward": { "coin": 10, "areaToken": 1 } },
-        { "type": "objectName", "itemId": "checkered-cloth", "answer": ["tablecloth", "table cloth", "checkered tablecloth"], "reward": { "coin": 8, "areaToken": 1 } },
-        { "type": "listening", "audioText": "That will be twelve dollars, please.", "question": "How much is the bill?", "options": ["$2", "$12", "$20"], "answer": 1, "reward": { "coin": 10, "areaToken": 1 } },
-        { "type": "dialogue", "prompt": "Marco is at your table. Order one pizza and one drink.", "successCriteria": ["orders a pizza", "orders a drink", "uses please or thank you"], "reward": { "coin": 25, "areaToken": 3 } }
+        {
+          "type": "choice",
+          "question": "The waiter says: 'Is it for here or to go?' You want to eat at the restaurant. What do you say?",
+          "options": [
+            "For here, please.",
+            "To go, please.",
+            "I go here."
+          ],
+          "answer": 0,
+          "explanation": "'For here' = restoranda yemek.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I'd ___ a large margherita pizza.",
+          "answer": [
+            "like"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "checkered-cloth",
+          "answer": [
+            "tablecloth",
+            "table cloth",
+            "checkered tablecloth"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "That will be twelve dollars, please.",
+          "question": "How much is the bill?",
+          "options": [
+            "$2",
+            "$12",
+            "$20"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Marco is at your table. Order one pizza and one drink.",
+          "successCriteria": [
+            "orders a pizza",
+            "orders a drink",
+            "uses please or thank you"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Good evening! Welcome to Marco's. What would you like to order?",
+              "choices": [
+                {
+                  "text": "I'd like a margherita pizza, please.",
+                  "correct": true,
+                  "feedback": "Harika! 'I'd like ..., please' kibar sipariş kalıbı."
+                },
+                {
+                  "text": "Give pizza.",
+                  "correct": false,
+                  "feedback": "Çok kaba ve eksik. 'I'd like a ... pizza, please' de."
+                },
+                {
+                  "text": "I am pizza.",
+                  "correct": false,
+                  "feedback": "Bu 'Ben pizzayım' demek :) 'I'd like' kullan."
+                }
+              ]
+            },
+            {
+              "npc": "Great choice! And anything to drink?",
+              "choices": [
+                {
+                  "text": "A lemonade, please.",
+                  "correct": true,
+                  "feedback": "Doğru ve kısa, mükemmel."
+                },
+                {
+                  "text": "Yes, drink.",
+                  "correct": false,
+                  "feedback": "Hangi içecek? 'A ..., please' de."
+                },
+                {
+                  "text": "I drinking water.",
+                  "correct": false,
+                  "feedback": "Fiil eksik. 'I'd like some water, please.'"
+                }
+              ]
+            },
+            {
+              "npc": "Perfect. Your order will be ready in 15 minutes.",
+              "choices": [
+                {
+                  "text": "Thank you very much!",
+                  "correct": true,
+                  "feedback": "Kibar bir kapanış. Görev tamam!"
+                },
+                {
+                  "text": "Fast!",
+                  "correct": false,
+                  "feedback": "Emir gibi duruyor. Teşekkür et."
+                },
+                {
+                  "text": "Okay bye pizza.",
+                  "correct": false,
+                  "feedback": "Doğal değil. 'Thank you!' yeterli."
+                }
+              ]
+            }
+          ]
+        }
       ]
     }
   ]

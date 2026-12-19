@@ -25,3 +25,4 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 | claude | PROJE.md konsept ve ana yapı yazıldı |
 - 2026-12-19 | claude | Görevler 5 ajana atandı; model seçimi ve git kuralları eklendi |
 - 2026-12-19 | claude | C-01 mock içerik hazır: content/areas/_mock.json |
+- 2026-12-19 | claude | Karar: API kredisi yok → Gemini Faz 2; içerik claude üretir. content/areas/room.json hazır (format örneği) |

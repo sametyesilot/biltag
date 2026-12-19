@@ -1,0 +1,908 @@
+{
+  "id": "room",
+  "name": "Oda / Setup",
+  "nameEn": "Bedroom & Desk Setup",
+  "timeOfDay": "07:30",
+  "tokenName": "Setup Çipi",
+  "baseModel": "/models/areas/room/base.glb",
+  "slots": [
+    {
+      "id": "desk-center",
+      "position": [
+        0,
+        0.75,
+        -0.3
+      ],
+      "accepts": [
+        "screen"
+      ]
+    },
+    {
+      "id": "desk-front",
+      "position": [
+        0,
+        0.75,
+        0.05
+      ],
+      "accepts": [
+        "input"
+      ]
+    },
+    {
+      "id": "desk-left",
+      "position": [
+        -0.6,
+        0.75,
+        -0.2
+      ],
+      "accepts": [
+        "lighting",
+        "plant"
+      ]
+    },
+    {
+      "id": "desk-right",
+      "position": [
+        0.6,
+        0.75,
+        -0.2
+      ],
+      "accepts": [
+        "gadget",
+        "plant"
+      ]
+    },
+    {
+      "id": "chair",
+      "position": [
+        0,
+        0,
+        0.6
+      ],
+      "accepts": [
+        "seat"
+      ]
+    },
+    {
+      "id": "wall-back",
+      "position": [
+        0,
+        1.7,
+        -0.95
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "floor-left",
+      "position": [
+        -1.3,
+        0,
+        -0.6
+      ],
+      "accepts": [
+        "furniture",
+        "plant"
+      ]
+    },
+    {
+      "id": "wall-side",
+      "position": [
+        1.4,
+        2.1,
+        -0.5
+      ],
+      "accepts": [
+        "wall-decor",
+        "lighting"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "basic-chair",
+      "areaId": "room",
+      "nameEn": "chair",
+      "nameTr": "sandalye",
+      "category": "seat",
+      "model": "/models/items/room/basic-chair.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "laptop",
+      "areaId": "room",
+      "nameEn": "laptop",
+      "nameTr": "dizüstü bilgisayar",
+      "category": "screen",
+      "model": "/models/items/room/laptop.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 50,
+        "areaToken": 0
+      },
+      "power": 8
+    },
+    {
+      "id": "mouse-keyboard",
+      "areaId": "room",
+      "nameEn": "keyboard and mouse",
+      "nameTr": "klavye ve fare",
+      "category": "input",
+      "model": "/models/items/room/mouse-keyboard.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "succulent",
+      "areaId": "room",
+      "nameEn": "plant",
+      "nameTr": "bitki (sukulent)",
+      "category": "plant",
+      "model": "/models/items/room/succulent.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "desk-lamp",
+      "areaId": "room",
+      "nameEn": "desk lamp",
+      "nameTr": "masa lambası",
+      "category": "lighting",
+      "model": "/models/items/room/desk-lamp.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 8
+      },
+      "power": 14,
+      "effect": {
+        "type": "tokenBoost",
+        "value": 0.1
+      }
+    },
+    {
+      "id": "headphones",
+      "areaId": "room",
+      "nameEn": "headphones",
+      "nameTr": "kulaklık",
+      "category": "gadget",
+      "model": "/models/items/room/headphones.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 90,
+        "areaToken": 10
+      },
+      "power": 15
+    },
+    {
+      "id": "wall-clock",
+      "areaId": "room",
+      "nameEn": "wall clock",
+      "nameTr": "duvar saati",
+      "category": "wall-decor",
+      "model": "/models/items/room/wall-clock.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 70,
+        "areaToken": 8
+      },
+      "power": 12,
+      "effect": {
+        "type": "extraTime",
+        "value": 5
+      }
+    },
+    {
+      "id": "monitor-27",
+      "areaId": "room",
+      "nameEn": "monitor",
+      "nameTr": "monitör",
+      "category": "screen",
+      "model": "/models/items/room/monitor-27.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 180,
+        "areaToken": 20
+      },
+      "power": 30
+    },
+    {
+      "id": "gaming-chair",
+      "areaId": "room",
+      "nameEn": "gaming chair",
+      "nameTr": "oyuncu koltuğu",
+      "category": "seat",
+      "model": "/models/items/room/gaming-chair.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 220,
+        "areaToken": 25
+      },
+      "power": 35
+    },
+    {
+      "id": "bookshelf",
+      "areaId": "room",
+      "nameEn": "bookshelf",
+      "nameTr": "kitaplık",
+      "category": "furniture",
+      "model": "/models/items/room/bookshelf.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 110,
+        "areaToken": 12
+      },
+      "power": 18,
+      "effect": {
+        "type": "dailyHint",
+        "value": 1
+      }
+    },
+    {
+      "id": "led-strip",
+      "areaId": "room",
+      "nameEn": "LED strip",
+      "nameTr": "LED şerit",
+      "category": "lighting",
+      "model": "/models/items/room/led-strip.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 150,
+        "areaToken": 18
+      },
+      "power": 26
+    },
+    {
+      "id": "neon-sign",
+      "areaId": "room",
+      "nameEn": "neon sign",
+      "nameTr": "neon tabela",
+      "category": "wall-decor",
+      "model": "/models/items/room/neon-sign.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 320,
+        "areaToken": 40
+      },
+      "power": 60,
+      "unlock": {
+        "type": "streak",
+        "value": 7
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "en": "alarm clock",
+      "tr": "çalar saat",
+      "example": "My alarm clock rings at seven."
+    },
+    {
+      "en": "wake up",
+      "tr": "uyanmak",
+      "example": "I wake up at 7:30 every day."
+    },
+    {
+      "en": "get up",
+      "tr": "kalkmak (yataktan)",
+      "example": "I get up and open the window."
+    },
+    {
+      "en": "make the bed",
+      "tr": "yatağı toplamak",
+      "example": "I make the bed after I wake up."
+    },
+    {
+      "en": "brush my teeth",
+      "tr": "dişlerimi fırçalamak",
+      "example": "I brush my teeth twice a day."
+    },
+    {
+      "en": "get dressed",
+      "tr": "giyinmek",
+      "example": "I get dressed for school."
+    },
+    {
+      "en": "desk",
+      "tr": "çalışma masası",
+      "example": "My laptop is on the desk."
+    },
+    {
+      "en": "chair",
+      "tr": "sandalye",
+      "example": "This chair is very comfortable.",
+      "itemId": "basic-chair"
+    },
+    {
+      "en": "laptop",
+      "tr": "dizüstü bilgisayar",
+      "example": "I turn on my laptop.",
+      "itemId": "laptop"
+    },
+    {
+      "en": "monitor",
+      "tr": "monitör",
+      "example": "I use a big monitor for work.",
+      "itemId": "monitor-27"
+    },
+    {
+      "en": "keyboard",
+      "tr": "klavye",
+      "example": "My keyboard is wireless.",
+      "itemId": "mouse-keyboard"
+    },
+    {
+      "en": "headphones",
+      "tr": "kulaklık",
+      "example": "I listen to music with headphones.",
+      "itemId": "headphones"
+    },
+    {
+      "en": "desk lamp",
+      "tr": "masa lambası",
+      "example": "Can you turn on the desk lamp?",
+      "itemId": "desk-lamp"
+    },
+    {
+      "en": "plant",
+      "tr": "bitki",
+      "example": "I water my plant every week.",
+      "itemId": "succulent"
+    },
+    {
+      "en": "bookshelf",
+      "tr": "kitaplık",
+      "example": "My books are on the bookshelf.",
+      "itemId": "bookshelf"
+    },
+    {
+      "en": "wall clock",
+      "tr": "duvar saati",
+      "example": "The wall clock says eight o'clock.",
+      "itemId": "wall-clock"
+    },
+    {
+      "en": "charger",
+      "tr": "şarj aleti",
+      "example": "Where is my phone charger?"
+    },
+    {
+      "en": "turn on / turn off",
+      "tr": "açmak / kapatmak",
+      "example": "Turn off the light, please."
+    },
+    {
+      "en": "plug in",
+      "tr": "prize takmak",
+      "example": "Plug in your laptop, the battery is low."
+    },
+    {
+      "en": "messy",
+      "tr": "dağınık",
+      "example": "My room is messy today."
+    },
+    {
+      "en": "tidy",
+      "tr": "düzenli / toplamak",
+      "example": "I tidy my desk every evening."
+    },
+    {
+      "en": "routine",
+      "tr": "rutin",
+      "example": "My morning routine is short."
+    },
+    {
+      "en": "usually",
+      "tr": "genellikle",
+      "example": "I usually drink water in the morning."
+    },
+    {
+      "en": "schedule",
+      "tr": "program",
+      "example": "I check my schedule on my phone."
+    },
+    {
+      "en": "focus",
+      "tr": "odaklanmak",
+      "example": "I need to focus on my homework."
+    }
+  ],
+  "phrases": [
+    {
+      "en": "Hi, I'm ... and I'm ... years old.",
+      "tr": "Merhaba, ben ... ve ... yaşındayım.",
+      "context": "kendini tanıtma"
+    },
+    {
+      "en": "I'm from ...",
+      "tr": "...'lıyım / ...'dan geliyorum.",
+      "context": "kendini tanıtma"
+    },
+    {
+      "en": "I usually wake up at ...",
+      "tr": "Genellikle ...'da uyanırım.",
+      "context": "rutin"
+    },
+    {
+      "en": "First I ..., then I ...",
+      "tr": "Önce ..., sonra ...",
+      "context": "sıralama"
+    },
+    {
+      "en": "I'm running late!",
+      "tr": "Geç kalıyorum!",
+      "context": "sabah telaşı"
+    },
+    {
+      "en": "Have you seen my ...?",
+      "tr": "...'ımı gördün mü?",
+      "context": "eşya arama"
+    },
+    {
+      "en": "It's on the desk / under the bed.",
+      "tr": "Masanın üstünde / yatağın altında.",
+      "context": "yer bildirme"
+    },
+    {
+      "en": "My battery is dead.",
+      "tr": "Şarjım bitti.",
+      "context": "teknoloji"
+    },
+    {
+      "en": "Can you help me set it up?",
+      "tr": "Kurmama yardım eder misin?",
+      "context": "teknoloji"
+    },
+    {
+      "en": "I'm working from home today.",
+      "tr": "Bugün evden çalışıyorum.",
+      "context": "günlük plan"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "room-intro-a1",
+      "areaId": "room",
+      "level": "A1",
+      "title": "Kendini tanıt",
+      "npc": {
+        "role": "new roommate",
+        "name": "Emma",
+        "persona": "Cheerful new roommate from London, speaks slowly, asks simple questions."
+      },
+      "goal": "Yeni ev arkadaşına kendini tanıt: adın, yaşın, nerelisin, ne yapıyorsun.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Emma says: 'Hi! What's your name?' What do you say?",
+          "options": [
+            "My name is Deniz.",
+            "I am fine.",
+            "Yes, name."
+          ],
+          "answer": 0,
+          "explanation": "İsim sorusuna 'My name is ...' ile cevap verilir.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I ___ 19 years old.",
+          "answer": [
+            "am",
+            "'m"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "basic-chair",
+          "answer": [
+            "chair",
+            "a chair"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "I'm from London, but I study here in Istanbul.",
+          "question": "Where is Emma from?",
+          "options": [
+            "Istanbul",
+            "London",
+            "Paris"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Emma wants to know you. Introduce yourself.",
+          "successCriteria": [
+            "says name",
+            "says where from",
+            "says what they do"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hi! I'm Emma, your new roommate. What's your name?",
+              "choices": [
+                {
+                  "text": "Hi Emma, I'm Deniz. Nice to meet you!",
+                  "correct": true,
+                  "feedback": "Mükemmel: isim + 'Nice to meet you'."
+                },
+                {
+                  "text": "Emma yes.",
+                  "correct": false,
+                  "feedback": "İsmini söyle: 'I'm ...'."
+                },
+                {
+                  "text": "Name is good.",
+                  "correct": false,
+                  "feedback": "Doğal değil. 'My name is ...' kullan."
+                }
+              ]
+            },
+            {
+              "npc": "Nice to meet you too! Where are you from?",
+              "choices": [
+                {
+                  "text": "I'm from Izmir.",
+                  "correct": true,
+                  "feedback": "Doğru kalıp: 'I'm from + şehir'."
+                },
+                {
+                  "text": "I from Izmir.",
+                  "correct": false,
+                  "feedback": "'am' eksik: 'I'm from Izmir.'"
+                },
+                {
+                  "text": "Izmir is from me.",
+                  "correct": false,
+                  "feedback": "Ters oldu :) 'I'm from Izmir.'"
+                }
+              ]
+            },
+            {
+              "npc": "Cool! Are you a student?",
+              "choices": [
+                {
+                  "text": "Yes, I study computer science.",
+                  "correct": true,
+                  "feedback": "Harika, ne okuduğunu da söyledin."
+                },
+                {
+                  "text": "Yes, I studying.",
+                  "correct": false,
+                  "feedback": "'I study' ya da 'I'm studying' olmalı."
+                },
+                {
+                  "text": "No student yes.",
+                  "correct": false,
+                  "feedback": "Karışık. 'Yes, I am.' ya da 'Yes, I study ...'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "room-morning-a2",
+      "areaId": "room",
+      "level": "A2",
+      "title": "Sabah rutini",
+      "npc": {
+        "role": "roommate",
+        "name": "Emma",
+        "persona": "Roommate chatting in the kitchen doorway in the morning, curious about your routine."
+      },
+      "goal": "Sabah rutinini sırasıyla anlat ve geç kaldığını söyle.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Which is the correct order of a morning routine?",
+          "options": [
+            "get dressed → wake up → brush teeth",
+            "wake up → brush teeth → get dressed",
+            "brush teeth → wake up → get dressed"
+          ],
+          "answer": 1,
+          "explanation": "Önce uyanılır (wake up), sonra diş fırçalanır, sonra giyinilir.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I usually ___ up at 7:30.",
+          "answer": [
+            "wake",
+            "get"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "wall-clock",
+          "answer": [
+            "clock",
+            "wall clock",
+            "a clock"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Hurry up! It's already eight fifteen and the bus leaves at eight thirty.",
+          "question": "What time does the bus leave?",
+          "options": [
+            "8:15",
+            "8:30",
+            "8:50"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Emma asks about your morning. Describe your routine.",
+          "successCriteria": [
+            "uses usually/always",
+            "uses first/then",
+            "mentions time"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Good morning! You look tired. What time did you wake up?",
+              "choices": [
+                {
+                  "text": "I woke up at six. I studied late.",
+                  "correct": true,
+                  "feedback": "Geçmiş zaman doğru: 'woke up'."
+                },
+                {
+                  "text": "I wake up six yesterday.",
+                  "correct": false,
+                  "feedback": "Geçmiş için 'woke up' ve 'at six' kullan."
+                },
+                {
+                  "text": "Six is tired.",
+                  "correct": false,
+                  "feedback": "Anlamsız. 'I woke up at six.'"
+                }
+              ]
+            },
+            {
+              "npc": "What do you usually do first in the morning?",
+              "choices": [
+                {
+                  "text": "First I brush my teeth, then I make coffee.",
+                  "correct": true,
+                  "feedback": "'First ..., then ...' sıralaması süper."
+                },
+                {
+                  "text": "First coffee then teeth brushing me.",
+                  "correct": false,
+                  "feedback": "Özne ve fiil eksik: 'First I ..., then I ...'"
+                },
+                {
+                  "text": "I usually am coffee.",
+                  "correct": false,
+                  "feedback": "'I usually make coffee.' olmalı."
+                }
+              ]
+            },
+            {
+              "npc": "Oh no, look at the time! It's 8:20!",
+              "choices": [
+                {
+                  "text": "I'm running late! See you later!",
+                  "correct": true,
+                  "feedback": "Tam bir İngiliz sabahı :)"
+                },
+                {
+                  "text": "I am late running.",
+                  "correct": false,
+                  "feedback": "Kalıp: 'I'm running late!'"
+                },
+                {
+                  "text": "Time is 8:20 yes.",
+                  "correct": false,
+                  "feedback": "Durumu söyle: 'I'm running late!'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "room-tech-b1",
+      "areaId": "room",
+      "level": "B1",
+      "title": "Setup kurulumu",
+      "npc": {
+        "role": "tech-savvy friend",
+        "name": "Leo",
+        "persona": "Friend who loves gadgets, helps you set up a new desk, uses natural phrasal verbs."
+      },
+      "goal": "Yeni çalışma masanı kur: sorunu anlat, yardım iste, eşyaların yerini tarif et.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Your laptop shows 2% battery. What do you say?",
+          "options": [
+            "My battery is almost dead, I need to plug it in.",
+            "My battery is died.",
+            "The laptop is hungry."
+          ],
+          "answer": 0,
+          "explanation": "'Almost dead' + 'plug in' doğal kalıplar.",
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Could you help me set ___ my new monitor?",
+          "answer": [
+            "up"
+          ],
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "monitor-27",
+          "answer": [
+            "monitor",
+            "a monitor",
+            "screen"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Put the lamp on the left so the light doesn't reflect on your screen.",
+          "question": "Why should the lamp be on the left?",
+          "options": [
+            "It looks better",
+            "To avoid reflection on the screen",
+            "Because the plug is there"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Leo is helping you set up your desk. Explain what you need.",
+          "successCriteria": [
+            "describes a problem",
+            "asks for help politely",
+            "uses a phrasal verb"
+          ],
+          "reward": {
+            "coin": 30,
+            "areaToken": 4
+          },
+          "script": [
+            {
+              "npc": "Hey! So, what's wrong with your setup?",
+              "choices": [
+                {
+                  "text": "My monitor won't turn on, even though it's plugged in.",
+                  "correct": true,
+                  "feedback": "'won't turn on' + 'even though' çok doğal."
+                },
+                {
+                  "text": "Monitor not open.",
+                  "correct": false,
+                  "feedback": "'open' yerine 'turn on' kullanılır."
+                },
+                {
+                  "text": "My monitor is broken itself.",
+                  "correct": false,
+                  "feedback": "Doğal değil. 'won't turn on' de."
+                }
+              ]
+            },
+            {
+              "npc": "Hmm, did you check the cable on the back?",
+              "choices": [
+                {
+                  "text": "Not yet. Could you take a look at it?",
+                  "correct": true,
+                  "feedback": "Kibar yardım isteği: 'Could you take a look?'"
+                },
+                {
+                  "text": "No. You look.",
+                  "correct": false,
+                  "feedback": "Kaba duruyor. 'Could you ...?' kullan."
+                },
+                {
+                  "text": "I didn't checked.",
+                  "correct": false,
+                  "feedback": "'didn't check' olmalı."
+                }
+              ]
+            },
+            {
+              "npc": "Found it! The cable was loose. Where do you want the lamp?",
+              "choices": [
+                {
+                  "text": "Put it on the left, next to the plant.",
+                  "correct": true,
+                  "feedback": "Yer tarifi net: 'on the left, next to'."
+                },
+                {
+                  "text": "Lamp left plant near.",
+                  "correct": false,
+                  "feedback": "Cümle kur: 'Put it on the left, next to the plant.'"
+                },
+                {
+                  "text": "In the left of plant.",
+                  "correct": false,
+                  "feedback": "'on the left' ve 'next to the plant' olmalı."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

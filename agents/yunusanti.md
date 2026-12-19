@@ -10,10 +10,10 @@
 
 ## Görevler
 - [ ] **T-01 (iskelet beklenirken başla):** Tasarım sistemi: `ui-ux-pro-max` ile oyunlaştırılmış, gerçekçi 3D'yi bastırmayan bir palet/tipografi seç; `src/styles/tokens.css` + Tailwind teması. Nadirlik renkleri (common/rare/epic/legendary) tanımla.
-- [ ] **T-02:** Giriş sayfası (`/`): ürünün tek cümlesi, "Google ile gir / Misafir", kısa seviye testi akışı (sorular yunuscodex `placementTest`, hazır değilse mock).
+- [ ] **T-02:** Giriş sayfası (`/`): ürünün tek cümlesi, "Google ile gir / Misafir", kısa seviye testi akışı (Faz 1: `content/placement.json` statik sorular).
 - [ ] **T-03:** Günün Rotası haritası (`/map`): 10 alan sabahtan akşama bir rota/zaman çizelgesi gibi; her kartta alan adı, saat, Güç Skorun, odada kaç kişi var. Hepsi açık (kilit yok).
 - [ ] **T-04:** Alan HUD'u (`/area/:areaId`, 3D sahnenin üstünde): üstte coin + alan jetonu + Güç Skoru + streak; kamera modu düğmesi (1P/3P/Oda); ←/→ koltuk geçişi; sağda görev paneli.
-- [ ] **T-05:** Görev paneli: her `TaskDef` türü için bileşen; `dialogue` için sohbet balonlu NPC ekranı (NPC adı/rolü, yazılı cevap, isteğe bağlı mikrofon) + Gemini düzeltmelerinin gösterimi. Ödül kazanınca coin uçma animasyonu.
+- [ ] **T-05:** Görev paneli: her `TaskDef` türü için bileşen; `dialogue` için sohbet balonlu NPC ekranı: Faz 1'de NPC repliği + seçenek butonları ve feedback; Faz 2'de serbest yazma kutusu + yapay zekâ düzeltmeleri. Ödül kazanınca coin uçma animasyonu.
 - [ ] **T-06:** Mağaza: alan eşyaları + nadirlik + fiyat (coin/jeton) + Güç katkısı + bonus etiketi; satın al → yerleştir (slot seçimi). Kilitli eşyada açılma şartı.
 - [ ] **T-07:** Dolap (`/wardrobe`): kıyafet/saç/aksesuar, nadirlik, önizleme (sametanti'nin avatarı).
 - [ ] **T-08:** Oda sosyal paneli: sohbet kutusu, emoji tepki çubuğu, beğeni, **"Kıyasla"** modalı (iki alanı yan yana: Güç, eşya nadirliği, kıyafet).
