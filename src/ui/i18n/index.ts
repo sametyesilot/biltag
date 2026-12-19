@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react'
-import tr from './tr.json'
-import en from './en.json'
-import ar from './ar.json'
-import uk from './uk.json'
+import tr from './tr.json' with { type: 'json' }
+import en from './en.json' with { type: 'json' }
+import ar from './ar.json' with { type: 'json' }
+import uk from './uk.json' with { type: 'json' }
 
 export type LangCode = 'tr' | 'en' | 'ar' | 'uk'
 export type TranslationKey = keyof typeof tr
