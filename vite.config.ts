@@ -5,7 +5,7 @@ import { globSync, readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
-import { aiApi } from './server/aiApi.ts'
+import { mentorApi } from './server/mentorApi.ts'
 
 export default defineConfig({
   build: {
@@ -59,7 +59,7 @@ export default defineConfig({
       },
     },
     react(),
-    aiApi(),
+    mentorApi(),
     tailwindcss(),
     {
       name: 'biltag-content',

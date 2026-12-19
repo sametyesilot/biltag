@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Mic, Send } from 'lucide-react'
+import { Mic, Send } from 'lucide-react'
 import { CHOICE, CHOICE_IDLE, FIELD, ICON, Listen, PRIMARY } from './room/kit'
 import type { Reward, ScenarioDef, TaskDef } from '@/types'
-import { MAX_LINE } from '@/ai/dialogue'
 import { useFreeDialogue } from '@/ai'
 import { accessibilityActions } from './accessibility'
 import { listenOnce } from './speechInput'
@@ -15,7 +14,7 @@ export interface FreeDialogueBoxProps {
   completed: boolean
   onComplete: (reward: Reward) => void
   onWrongChoice: (text: string) => void
-  onFeedback?: (msg: { ok: boolean; text: string } | null) => void
+  onFeedback?: (msg: { ok: boolean; text: string }) => void
 }
 
 export function FreeDialogueBox({
@@ -27,6 +26,7 @@ export function FreeDialogueBox({
   onFeedback,
 }: FreeDialogueBoxProps) {
   const ai = useFreeDialogue(task, scenario)
+  const [preferScripted, setPreferScripted] = useState(false)
   const [input, setInput] = useState('')
   const [isListeningMic, setIsListeningMic] = useState(false)
   const microphone = useRef<ReturnType<typeof listenOnce> | null>(null)
@@ -38,33 +38,25 @@ export function FreeDialogueBox({
   useEffect(() => {
     setInput('')
     setLastChoiceFeedback(null)
+    setPreferScripted(false)
     setIsListeningMic(false)
     return () => microphone.current?.abort()
   }, [task, scenario])
 
   useEffect(() => {
-    if (!completed && ai.done) {
+    if (!completed && ai.grade?.success) {
       onComplete(task.reward)
     }
-  }, [ai.done, completed, onComplete, task.reward])
+  }, [ai.grade, completed, onComplete, task.reward])
 
-  const showFreeInput = ai.mode === 'ai'
-  const list = useRef<HTMLDivElement>(null)
-  const form = useRef<HTMLFormElement>(null)
-  useEffect(() => {
-    list.current?.scrollTo({ top: list.current.scrollHeight })
-    // The panel itself scrolls on a phone: keep the field in view while talking.
-    if (ai.history.length > 1) form.current?.scrollIntoView({ block: 'nearest' })
-  }, [ai.history, ai.pending])
+  const showFreeInput = ai.mode === 'ai' && !preferScripted
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     const clean = input.trim()
     if (!clean || completed || ai.pending) return
-    onFeedback?.(null)
     setInput('')
-    // A line that was not sent goes back into the field.
-    if (!(await ai.submit(clean))) setInput(clean)
+    await ai.submit(clean)
   }
 
   function handleChoose(idx: number) {
@@ -98,76 +90,60 @@ export function FreeDialogueBox({
         <p className="text-sm text-white/65">
           <span className="font-semibold text-white">{scenario.npc.name}</span>, {scenario.npc.role}
         </p>
-        {!completed && !ai.pending && ai.canWrite && (
+        {ai.mode === 'ai' && ai.choices.length > 0 && (
           <button
             type="button"
-            onClick={() => {
-              setLastChoiceFeedback(null)
-              ai.setMode(showFreeInput ? 'scripted' : 'ai')
-            }}
+            onClick={() => setPreferScripted((prev) => !prev)}
             className="min-h-11 cursor-pointer text-sm text-white/75 underline underline-offset-4 hover:text-white"
           >
-            {showFreeInput ? 'Şıkları göster' : 'Kendin yaz'}
+            {preferScripted ? 'Kendin yaz' : 'Seçeneklerden seç'}
           </button>
         )}
       </div>
 
-      {showFreeInput && (
-        <ul lang="en" aria-label="Konuşmanın hedefleri" className="flex flex-col gap-1 text-sm">
-          {task.successCriteria.map((text, i) => (
-            <li key={text} className={`flex items-center gap-2 ${ai.met[i] ? 'text-good' : 'text-white/75'}`}>
-              <span aria-hidden="true" className={`grid size-4 shrink-0 place-items-center rounded-full border ${ai.met[i] ? 'border-good' : 'border-white/40'}`}>
-                {ai.met[i] && <Check className="size-3" strokeWidth={3} />}
-              </span>
-              <span className="first-letter:uppercase">{text}</span>
-              {ai.met[i] && <span lang="tr" className="sr-only">tamam</span>}
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <div ref={list} className="flex max-h-52 flex-col gap-2 overflow-y-auto sm:max-h-64" aria-live="polite">
+      <div className="flex max-h-52 flex-col gap-2 overflow-y-auto" aria-live="polite">
         {ai.history.map((entry, idx) => (
-          <div key={idx} className={entry.role === 'user' ? 'flex flex-col items-end' : 'flex items-start gap-1'}>
+          <div key={idx} className={`flex items-start gap-1 ${entry.role === 'user' ? 'justify-end' : ''}`}>
             <p
               lang="en"
-              className={`max-w-[85%] break-words rounded-lg px-3.5 py-2.5 text-base leading-snug ${
+              className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-base leading-snug ${
                 entry.role === 'user' ? 'bg-white text-ink' : 'bg-white/10'
               }`}
             >
               {entry.text}
             </p>
             {entry.role === 'npc' && <Listen text={entry.text} label="Cümleyi dinle" />}
-            {(entry.better || entry.whyTr) && (
-              <div className="mt-1.5 max-w-[92%] text-sm leading-snug">
-                {entry.better && (
-                  <p className={entry.accepted ? 'text-good' : 'text-gold'}>
-                    Daha iyisi: <span lang="en" className="font-semibold">{entry.better}</span>
-                  </p>
-                )}
-                {entry.whyTr && <p className="text-white/75">{entry.whyTr}</p>}
-              </div>
-            )}
           </div>
         ))}
-        {ai.pending && <p className="animate-pulse text-sm text-white/70 motion-reduce:animate-none">{scenario.npc.name} yazıyor</p>}
       </div>
 
-      {ai.error && <p role="status" className="text-sm text-gold">{ai.error}</p>}
+      {ai.error && <p className="text-sm text-gold">{ai.error}</p>}
 
-      {!showFreeInput && lastChoiceFeedback && (
+      {ai.grade && (
+        <div className="space-y-1 text-sm text-white/75">
+          <p className="font-semibold text-white">
+            {ai.grade.success ? 'Hedefe ulaştın' : 'Biraz daha devam et'}, {ai.grade.score0to100} / 100
+          </p>
+          {ai.grade.corrections.map((c, i) => (
+            <p key={i}>
+              “{c.wrong}” yerine <strong className="text-good">{c.right}</strong>: {c.why_tr}
+            </p>
+          ))}
+        </div>
+      )}
+
+      {lastChoiceFeedback && (
         <p role="status" className={`text-sm ${lastChoiceFeedback.ok ? 'text-good' : 'text-gold'}`}>
           {lastChoiceFeedback.text}
         </p>
       )}
 
       {showFreeInput && !completed && (
-        <form ref={form} onSubmit={(e) => void handleSubmit(e)} className="flex items-center gap-1">
+        <form onSubmit={(e) => void handleSubmit(e)} className="flex items-center gap-1">
           <input
             type="text"
             value={input}
-            maxLength={MAX_LINE}
-            autoComplete="off"
+            disabled={ai.pending}
             onChange={(e) => setInput(e.target.value)}
             aria-label="Yanıtın"
             placeholder="İngilizce yanıtını yaz"
@@ -187,13 +163,8 @@ export function FreeDialogueBox({
           </button>
         </form>
       )}
-      {showFreeInput && !completed && (
-        <p className="text-xs text-white/60">
-          Serbest cevap coin kesmez. {scenario.npc.name} adına yapay zekâ yazar, yanılabilir. Gerçek adını ya da adresini yazma.
-        </p>
-      )}
 
-      {/* Ready-made answers: chosen by the learner, no AI server, or no connection */}
+      {/* Scripted choices: AI off, offline, personal data in the text, or a timeout */}
       {!showFreeInput && !completed && ai.choices.length > 0 && (
         <div className="flex flex-col gap-2">
           {ai.choices.map((choice, idx) => (

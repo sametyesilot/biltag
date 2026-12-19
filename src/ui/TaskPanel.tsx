@@ -18,7 +18,6 @@ import { accessibilityActions } from './accessibility'
 import { TaskHints } from './TaskHints'
 import { SpeakingTask } from './SpeakingTask'
 import { canListen } from './speechInput'
-import { checkDialogue } from '@/ai/dialogue'
 import { taskHints } from './hintSteps.ts'
 import { blankSpeech, optionSpeech, questionSpeech } from './taskSpeech'
 import { FreeDialogueBox } from './FreeDialogueBox'
@@ -246,9 +245,6 @@ export function TaskPanel({
     setTaskIdx(0)
     setScenarioFinished(false)
   }
-
-  // Known before the story reaches its conversation, so that task does not change while it opens.
-  useEffect(() => void checkDialogue(), [])
 
   const onStatusChangeRef = useRef(onStatusChange)
   onStatusChangeRef.current = onStatusChange
@@ -806,10 +802,9 @@ export function TaskPanel({
                 />
               )}
 
-              {/* TASK TYPE 5: DIALOGUE (written answers with ready-made ones as fallback) */}
+              {/* TASK TYPE 5: DIALOGUE (T-30 @/ai useFreeDialogue + Safe Scripted Fallback) */}
               {activeTask.type === 'dialogue' && (
                 <FreeDialogueBox
-                  key={activeTaskKey}
                   task={activeTask}
                   scenario={activeScenario}
                   completed={taskCompleted}
