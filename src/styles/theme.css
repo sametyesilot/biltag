@@ -1,12 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+@import "./tokens.css";
+
 /* ==========================================================================
    BilTAG Tailwind CSS v4 Theme Entry Point
    Import this file once in src/main.tsx: `import './styles/theme.css';`
    (If Tailwind v3 is used instead, import './styles/tokens.css' and spread
     `biltagTailwindTheme` from './styles/tailwind-theme.ts' into tailwind.config.)
    ========================================================================== */
-
-@import "tailwindcss";
-@import "./tokens.css";
 
 @theme inline {
   /* Fonts */

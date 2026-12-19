@@ -7,8 +7,13 @@
 |---|---|---|---|
 | claude | Samet | Claude | Ana task ajanı |
 | yunusanti | Yunus | Antigravity | T-01..T-09 TAMAMLANDI (build + lint temiz; Firebase/game bağlanmaya hazır) |
+<<<<<<< HEAD
 | yunuscodex | Yunus | Codex | Oyun mantığı + Gemini — T-01 |
 | yunusclaude | Yunus | Claude | Blender 3D — T-01/02/03 bitti, T-08 vitrin alanları bitti, T-04/05 sürüyor |
+=======
+| yunuscodex | Yunus | Codex | T-01 tamamlandı; T-02 sırada |
+| yunusclaude | Yunus | Claude | Blender 3D — T-01/02/03 bitti, sırada T-04 |
+>>>>>>> 1372020 ([yunusanti] T-02: Google Fonts @import sırası ve @/firebase Auth entegrasyonu)
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
 | sametcodex | Samet | Codex | İSKELET HAZIR — T-01 ve T-02 tamamlandı |
 
@@ -61,3 +66,5 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:35 | yunusanti | T-07..T-09 | WardrobePage (3D AvatarPreview), RoomSocialPanel + CompareModal (sohbet, emoji, beğeni, yan yana kıyasla) ve LeaderboardPage (alan + Genel) hazır; tsc+vite+oxlint temiz |
 - 2026-12-19 14:27 | yunusclaude | T-08 (1/2) | room, pizzeria, library: içerikteki 66 eşyanın modeli + yeni slotlar hazır |
 - 2026-12-19 14:32 | yunusclaude | T-04/05 (1/2) | kitchen, cafe, school: base + slotlar + içerikteki 66 eşyanın modeli hazır |
+- 2026-12-19 14:34 | yunuscodex | T-01 | `src/game/areaLoader.ts` ile tipli JSON alan yükleyici, mock fallback ve game barrel export hazır |
+- 2026-12-19 14:38 | yunusanti | Entegrasyon | Google Fonts @import theme.css başına taşındı; LoginPage ve FloatingNav @/firebase (loginWithGoogle/loginAsGuest/useAuth/logout) ile bağlandı |

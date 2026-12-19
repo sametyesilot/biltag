@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { Coins, Compass, Flame, Shirt, Trophy } from 'lucide-react'
+import { Coins, Compass, Flame, LogOut, Shirt, Trophy } from 'lucide-react'
+import { logout, useAuth } from '@/firebase'
 import { useAppStore } from './appStore'
 
 const NAV_ITEMS = [
@@ -12,8 +13,18 @@ const NAV_ITEMS = [
 
 export function FloatingNav() {
   const location = useLocation()
+  const navigate = useNavigate()
   const { user } = useAppStore()
+  const { user: firebaseUser } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
+
+  async function handleLogout() {
+    try {
+      await logout()
+    } finally {
+      navigate('/')
+    }
+  }
 
   return (
     <>
@@ -76,6 +87,17 @@ export function FloatingNav() {
               <Flame className="h-3.5 w-3.5 text-orange-400" strokeWidth={1.5} aria-hidden="true" />
               {user.streak}
             </span>
+            {firebaseUser && (
+              <button
+                type="button"
+                onClick={() => void handleLogout()}
+                aria-label="Çıkış yap"
+                title="Çıkış yap"
+                className="ml-1 flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-slate-300 hover:bg-white/12 hover:text-white cursor-pointer"
+              >
+                <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+              </button>
+            )}
           </div>
 
           {/* Mobile Fluid Hamburger Morph */}

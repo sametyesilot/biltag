@@ -1,5 +1,3 @@
-import '../styles/tokens.css'
-
 export { LoginPage } from './LoginPage'
 export { MapPage } from './MapPage'
 export { AreaPage } from './AreaPage'

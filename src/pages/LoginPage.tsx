@@ -11,6 +11,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { AvatarPreview } from '@/three'
+import { firebaseConfigured, loginAsGuest, loginWithGoogle, useAuth } from '@/firebase'
 import { getPlacementQuestions, scorePlacement } from '@/ui/contentLoader'
 import { appActions, useAppStore } from '@/ui/appStore'
 
@@ -28,10 +29,13 @@ const LEVEL_DESCRIPTIONS: Record<'A1' | 'A2' | 'B1' | 'B2', string> = {
 export function LoginPage() {
   const navigate = useNavigate()
   const { user } = useAppStore()
+  const { user: firebaseUser } = useAuth()
   const allQuestions = useMemo(() => getPlacementQuestions(), [])
 
   const [step, setStep] = useState<FlowStep>('landing')
-  const [nameInput, setNameInput] = useState(user.displayName)
+  const [nameInput, setNameInput] = useState(firebaseUser?.displayName || user.displayName)
+  const [authBusy, setAuthBusy] = useState<'google' | 'guest' | null>(null)
+  const [authError, setAuthError] = useState<string | null>(null)
   const [expressMode, setExpressMode] = useState(true)
   const [questionIndex, setQuestionIndex] = useState(0)
   const [answers, setAnswers] = useState<Record<number, number>>({})
@@ -50,15 +54,31 @@ export function LoginPage() {
 
   const currentQuestion = activeQuestions[questionIndex]
 
-  function handleStartAuth(mode: 'google' | 'guest') {
-    appActions.signIn(mode, nameInput)
-    if (user.level) {
-      navigate('/map')
-      return
+  async function handleStartAuth(mode: 'google' | 'guest') {
+    setAuthError(null)
+    setAuthBusy(mode)
+    let resolvedName = nameInput
+    try {
+      if (firebaseConfigured) {
+        const fbUser = mode === 'google' ? await loginWithGoogle() : await loginAsGuest()
+        if (fbUser.displayName && !nameInput.trim()) {
+          resolvedName = fbUser.displayName
+        }
+      }
+      appActions.signIn(mode, resolvedName)
+      if (user.level) {
+        navigate('/map')
+        return
+      }
+      setQuestionIndex(0)
+      setAnswers({})
+      setStep('placement')
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Giriş sırasında bir hata oluştu.'
+      setAuthError(msg)
+    } finally {
+      setAuthBusy(null)
     }
-    setQuestionIndex(0)
-    setAnswers({})
-    setStep('placement')
   }
 
   function handleSelectOption(optionIdx: number) {
@@ -173,12 +193,13 @@ export function LoginPage() {
                 {/* Primary Button-in-Button CTA */}
                 <button
                   type="button"
-                  onClick={() => handleStartAuth('google')}
-                  className="group flex flex-1 items-center justify-between gap-3 rounded-full bg-indigo-600 pl-6 pr-2 py-2 text-sm font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-indigo-500 active:scale-[0.98] cursor-pointer"
+                  disabled={authBusy !== null}
+                  onClick={() => void handleStartAuth('google')}
+                  className="group flex flex-1 items-center justify-between gap-3 rounded-full bg-indigo-600 pl-6 pr-2 py-2 text-sm font-semibold text-white transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-indigo-500 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
                 >
                   <span className="flex items-center gap-2.5">
                     <Globe className="h-4 w-4 text-indigo-200" strokeWidth={1.5} aria-hidden="true" />
-                    <span>Google ile Gir</span>
+                    <span>{authBusy === 'google' ? 'Bağlanıyor...' : 'Google ile Gir'}</span>
                   </span>
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105">
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -188,12 +209,19 @@ export function LoginPage() {
                 {/* Secondary Guest CTA */}
                 <button
                   type="button"
-                  onClick={() => handleStartAuth('guest')}
-                  className="flex items-center justify-center gap-2 rounded-full border border-white/14 bg-white/[0.05] px-6 py-3 text-sm font-medium text-slate-100 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+                  disabled={authBusy !== null}
+                  onClick={() => void handleStartAuth('guest')}
+                  className="flex items-center justify-center gap-2 rounded-full border border-white/14 bg-white/[0.05] px-6 py-3 text-sm font-medium text-slate-100 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-white/10 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
                 >
-                  <span>Misafir Girişi</span>
+                  <span>{authBusy === 'guest' ? 'Giriliyor...' : 'Misafir Girişi'}</span>
                 </button>
               </div>
+
+              {authError && (
+                <p className="rounded-xl border border-rose-400/35 bg-rose-500/12 px-3.5 py-2 text-xs text-rose-200">
+                  {authError}
+                </p>
+              )}
 
               {user.level && (
                 <div className="flex items-center justify-between rounded-2xl border border-emerald-400/25 bg-emerald-500/10 px-4 py-2.5 text-xs">
