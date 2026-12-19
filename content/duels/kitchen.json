@@ -1,0 +1,169 @@
+{
+  "areaId": "kitchen",
+  "inviteLines": [
+    { "en": "Want to practise talking through a recipe?", "tr": "Bir tarif üzerinden konuşma pratiği yapmak ister misin?" },
+    { "en": "Shall we take a quick kitchen challenge?", "tr": "Hızlı bir mutfak meydan okumasına ne dersin?" }
+  ],
+  "acceptLines": [
+    { "en": "Yes, let's cook up some English!", "tr": "Evet, biraz İngilizce pişirelim!" },
+    { "en": "Sure! I'll follow your instructions.", "tr": "Olur! Talimatlarını takip edeceğim." }
+  ],
+  "declineLines": [
+    { "en": "Not now, thanks. Maybe later.", "tr": "Şimdi olmaz, teşekkürler. Belki sonra." },
+    { "en": "I'm busy cooking, but thanks!", "tr": "Yemek yapıyorum ama teşekkürler!" }
+  ],
+  "rounds": [
+    {
+      "id": "kitchen-a1-pass-spoon", "level": "A1",
+      "situation": { "en": "You need the wooden spoon beside your partner.", "tr": "Yanındaki arkadaşının tahta kaşığına ihtiyacın var." },
+      "npc": "What do you need?",
+      "options": [
+        { "text": "Can you pass me the wooden spoon, please?", "quality": 3, "feedback": "Nesneyi açıkça ve nazikçe istiyor." },
+        { "text": "The spoon, please.", "quality": 2, "feedback": "Anlaşılır; tam bir rica cümlesi daha doğal olur." },
+        { "text": "I am a wooden spoon.", "quality": 1, "feedback": "Nesneyi istemek için 'Can you pass me ...?' kullan." },
+        { "text": "Give it! Now!", "quality": 0, "feedback": "Ne istediği belirsiz ve kaba duyuluyor." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "kitchen-a1-ingredient", "level": "A1",
+      "situation": { "en": "You are checking what goes into the soup.", "tr": "Çorbaya nelerin konduğunu kontrol ediyorsun." },
+      "npc": "What do we need for the soup?",
+      "options": [
+        { "text": "We need tomatoes and a little salt.", "quality": 3, "feedback": "İki malzemeyi doğru ve açık biçimde söylüyor." },
+        { "text": "Tomatoes and salt.", "quality": 2, "feedback": "Liste anlaşılır; tam cümleyle söyleyebilirsin." },
+        { "text": "We need to tomato the salt.", "quality": 1, "feedback": "Malzemeleri isim olarak sırala: 'tomatoes and salt'." },
+        { "text": "I don't know, cook anything.", "quality": 0, "feedback": "Soruyu yanıtlamıyor ve iş birliği yapmıyor." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "kitchen-a1-hot-pot", "level": "A1",
+      "situation": { "en": "Your partner is reaching for a hot pot.", "tr": "Arkadaşın sıcak bir tencereye uzanıyor." },
+      "npc": "Can I move this pot?",
+      "options": [
+        { "text": "Careful, it's hot! Use an oven mitt.", "quality": 3, "feedback": "Tehlikeyi açıkça söylüyor ve güvenli bir çözüm öneriyor." },
+        { "text": "It's hot. Be careful.", "quality": 2, "feedback": "Uyarı doğru; koruyucu eldiven de önerebilirsin." },
+        { "text": "The pot is very beautiful.", "quality": 1, "feedback": "Güvenlik sorusuna cevap vermiyor." },
+        { "text": "Touch it quickly.", "quality": 0, "feedback": "Güvensiz bir öneri veriyor." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "kitchen-a2-amount", "level": "A2",
+      "situation": { "en": "The recipe calls for flour, but you are unsure of the amount.", "tr": "Tarifte un gerekiyor ama miktarından emin değilsin." },
+      "npc": "Should I add the flour now?",
+      "options": [
+        { "text": "Yes, but how much flour do we need?", "quality": 3, "feedback": "Eylemi onaylayıp gereken miktarı doğal biçimde soruyor." },
+        { "text": "Yes. How many flour?", "quality": 2, "feedback": "Anlaşılır; sayılamayan 'flour' ile 'how much' kullan." },
+        { "text": "Yes, flour is a recipe.", "quality": 1, "feedback": "Miktarı sormak için 'How much flour?' demelisin." },
+        { "text": "Add the whole bag without checking.", "quality": 0, "feedback": "Tarifteki miktarı kontrol etmeden eklemeyi öneriyor." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "kitchen-a2-chop-onions", "level": "A2",
+      "situation": { "en": "Your partner is preparing onions for the pan.", "tr": "Arkadaşın tavaya koymak için soğan hazırlıyor." },
+      "npc": "How should I prepare these onions?",
+      "options": [
+        { "text": "Chop them finely on the chopping board.", "quality": 3, "feedback": "Eylemi, biçimi ve uygun yüzeyi belirtiyor." },
+        { "text": "Cut the onions small, please.", "quality": 2, "feedback": "Anlaşılır; 'chop them finely' daha doğal bir mutfak kalıbı." },
+        { "text": "Chop the onions with your hand.", "quality": 1, "feedback": "Bıçağı güvenli biçimde kullanmayı ve tahtayı söyle." },
+        { "text": "Don't prepare them. Put them in whole.", "quality": 0, "feedback": "Tarifteki hazırlık adımını atlamayı söylüyor." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "kitchen-a2-timer", "level": "A2",
+      "situation": { "en": "The vegetables need to cook for ten minutes.", "tr": "Sebzelerin on dakika pişmesi gerekiyor." },
+      "npc": "The vegetables are in the pan. What next?",
+      "options": [
+        { "text": "Set the timer for ten minutes and stir them occasionally.", "quality": 3, "feedback": "Süreyi ve pişirme sırasında yapılacak işi belirtiyor." },
+        { "text": "Cook ten minutes and stir.", "quality": 2, "feedback": "Temel yönerge anlaşılır; zamanlayıcı ve 'for' eklenebilir." },
+        { "text": "Set the timer ten hours.", "quality": 1, "feedback": "Tarifteki süre on dakika; zamanlayıcıyı doğru ayarla." },
+        { "text": "Leave the kitchen and forget the pan.", "quality": 0, "feedback": "Yemeği gözetimsiz bırakmak güvenli değil." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "kitchen-b1-boil-pasta", "level": "B1",
+      "situation": { "en": "The water is boiling and the pasta is ready to add.", "tr": "Su kaynıyor ve makarnayı eklemeye hazırsınız." },
+      "npc": "The water is boiling. What should I do with the pasta?",
+      "options": [
+        { "text": "Add it carefully, then lower the heat slightly and set a timer according to the packet.", "quality": 3, "feedback": "Güvenli, uygulanabilir ve paketteki süreye bağlı bir yönerge veriyor." },
+        { "text": "Add the pasta carefully and check the packet for the cooking time.", "quality": 2, "feedback": "Doğru ve güvenli; ısıyı azaltmayı da hatırlatabilirsin." },
+        { "text": "Put the pasta in the water with your hands.", "quality": 1, "feedback": "Sıçrayan kaynar sudan kaçın; makarnayı dikkatle ekle." },
+        { "text": "Turn the heat to maximum and walk away.", "quality": 0, "feedback": "Kaynar tencereyi gözetimsiz bırakmak tehlikeli olabilir." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "kitchen-b1-recipe-substitute", "level": "B1",
+      "situation": { "en": "The recipe asks for fresh basil, but there is only dried basil.", "tr": "Tarifte taze fesleğen yazıyor ama yalnızca kuru fesleğen var." },
+      "npc": "We don't have fresh basil. What can we use?",
+      "options": [
+        { "text": "Dried basil should work. Let's add a smaller amount and taste it before adding more.", "quality": 3, "feedback": "Uygun alternatif sunuyor ve kontrollü tatmayı öneriyor." },
+        { "text": "We can use dried basil instead.", "quality": 2, "feedback": "İyi bir alternatif; miktarı kontrollü ayarlamayı da ekleyebilirsin." },
+        { "text": "Basil is not useful in food.", "quality": 1, "feedback": "Fesleğen yemeğe tat katar; mevcut kuru çeşidi değerlendirebilirsin." },
+        { "text": "Add the whole jar without tasting.", "quality": 0, "feedback": "Miktarı kontrol etmeden eklemek yemeğin tadını bozabilir." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "kitchen-b1-doneness", "level": "B1",
+      "situation": { "en": "The vegetables have been cooking for several minutes.", "tr": "Sebzeler birkaç dakikadır pişiyor." },
+      "npc": "Do you think the vegetables are ready?",
+      "options": [
+        { "text": "Let's check the recipe and test one with a fork before serving.", "quality": 3, "feedback": "Tarifi kontrol edip güvenli bir pişme testi öneriyor." },
+        { "text": "They look ready, but let's taste one to check.", "quality": 2, "feedback": "Mantıklı bir kontrol; tarifi de gözden geçirebilirsin." },
+        { "text": "I think the timer looks delicious.", "quality": 1, "feedback": "Pişme durumunu değerlendirmek için yemeği kontrol et." },
+        { "text": "Serve them even if they are still raw.", "quality": 0, "feedback": "Pişme durumunu kontrol etmeden servis etmeyi öneriyor." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "kitchen-b2-allergy-check", "level": "B2",
+      "situation": { "en": "A guest has a severe peanut allergy and asks about the sauce.", "tr": "Bir misafirin ciddi yer fıstığı alerjisi var ve sosu soruyor." },
+      "npc": "The sauce may contain peanuts. Is that all right?",
+      "options": [
+        { "text": "No. Please don't serve it; let's check the full ingredient label and avoid any cross-contact.", "quality": 3, "feedback": "Alerjiyi ciddiye alıyor, ürünü durdurup etiketi ve çapraz bulaşmayı kontrol ediyor." },
+        { "text": "No, please use a sauce confirmed to be peanut-free.", "quality": 2, "feedback": "Güvenli bir alternatif istiyor; çapraz bulaşmayı da kontrol etmek iyi olur." },
+        { "text": "A small amount should be fine.", "quality": 1, "feedback": "Ciddi alerjide küçük miktar da riskli olabilir; servis etme." },
+        { "text": "Let's serve it and see what happens.", "quality": 0, "feedback": "Alerji riskini göz ardı eden tehlikeli bir öneri." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "kitchen-b2-recipe-adjustment", "level": "B2",
+      "situation": { "en": "Dinner is running late because the soup is too thin.", "tr": "Çorba çok sulu kaldığı için akşam yemeği gecikiyor." },
+      "npc": "The soup is thinner than we expected. How can we fix it?",
+      "options": [
+        { "text": "We could let it simmer uncovered for a few minutes, stirring occasionally, then check the texture again.", "quality": 3, "feedback": "Kontrollü bir çözüm sunuyor ve sonucu yeniden değerlendirmeyi öneriyor." },
+        { "text": "Let's simmer it a little longer and check it again.", "quality": 2, "feedback": "Uygun çözüm; kapağı açık tutmayı ve karıştırmayı da belirtebilirsin." },
+        { "text": "Add a lot of flour immediately.", "quality": 1, "feedback": "Kıvamı azar azar ayarla; fazla un tadı ve dokuyu bozabilir." },
+        { "text": "Turn the heat up as high as possible and leave it.", "quality": 0, "feedback": "Yüksek ısı ve gözetimsiz bırakmak taşma veya yanma riski oluşturur." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "kitchen-b2-coordinate-meal", "level": "B2",
+      "situation": { "en": "Two dishes need the oven at different temperatures and should finish together.", "tr": "İki yemek farklı fırın sıcaklıkları istiyor ve aynı anda hazır olmalı." },
+      "npc": "How can we time both dishes so dinner is ready together?",
+      "options": [
+        { "text": "Let's compare their temperatures and cooking times, start the longer dish first, and use a timer for each.", "quality": 3, "feedback": "Sıcaklık ve süreleri karşılaştırıp uygulanabilir bir plan yapıyor." },
+        { "text": "We should start the dish that takes longer first.", "quality": 2, "feedback": "Temel plan iyi; sıcaklıkları ve ayrı zamanlayıcıları da kontrol et." },
+        { "text": "Put both in and use the highest temperature.", "quality": 1, "feedback": "Yüksek sıcaklık bir yemeği yakabilir; tariflerdeki ayarları karşılaştır." },
+        { "text": "Ignore the cooking times; they will finish eventually.", "quality": 0, "feedback": "Süreleri göz ardı etmek yemeğin yanmasına ya da çiğ kalmasına yol açabilir." }
+      ], "timeLimitSec": 15
+    }
+  ],
+  "roleCards": [
+    {
+      "id": "kitchen-a1-cook-helper", "level": "A1", "durationSec": 60,
+      "openingLine": "What are we cooking today?",
+      "roleA": { "role": "Cook", "goal": "Bir malzeme seç ve arkadaşından bir mutfak gereci iste.", "targetPhrases": ["We need ...", "Can you pass me ...?", "Please."] },
+      "roleB": { "role": "Helper", "goal": "Malzemeyi sor, istenen gereci uzat ve teşekkür et.", "targetPhrases": ["What do we need?", "Here you are.", "You're welcome."] }
+    },
+    {
+      "id": "kitchen-a2-follow-recipe", "level": "A2", "durationSec": 75,
+      "openingLine": "The recipe is ready. Which step should we do first?",
+      "roleA": { "role": "Recipe reader", "goal": "İki adımlı basit bir tarif yönergesi ver.", "targetPhrases": ["First, chop ...", "Then, add ...", "How much ...?"] },
+      "roleB": { "role": "Cook", "goal": "Miktarı netleştir, yönergeyi tekrarla ve zamanlayıcıyı ayarla.", "targetPhrases": ["How much do we need?", "So I should ...", "I'll set the timer."] }
+    },
+    {
+      "id": "kitchen-b1-plan-dinner", "level": "B1", "durationSec": 90,
+      "openingLine": "We have vegetables, rice, and about thirty minutes. What should we make?",
+      "roleA": { "role": "Meal planner", "goal": "Malzemeleri kullanarak bir yemek öner ve pişirme sırasını açıkla.", "targetPhrases": ["We could make ...", "While ... cooks, ...", "It should take ..."] },
+      "roleB": { "role": "Kitchen partner", "goal": "Bir tercih belirt, süreyi sor ve görev paylaşımı yap.", "targetPhrases": ["That sounds good.", "How long will ... take?", "I'll take care of ..."] }
+    }
+  ]
+}

@@ -10,16 +10,16 @@
 | yunusclaude | Yunus | Claude | Blender 3D — T-01..T-08 hepsi bitti: 10 alan, 233 eşya, avatar, thumbnail |
 | sametanti | Samet | Antigravity | 3D sahne + Hafif/Çocuk/Öğretmen/Veli — T-01..T-10 tamamlandı |
 | yunusclaude | Yunus | Claude | Blender 3D — T-01..T-08 tamamlandı: 10 alan, 233 eşya, avatar, thumbnail |
-| yunuscodex | Yunus | Codex | T-06..T-09 tamamlandı; T-04 AI API çekirdeği hazır, App Check yapılandırması bekleniyor |
+| yunuscodex | Yunus | Codex | T-06..T-09, T-14/T-15 tamamlandı; T-04 AI API çekirdeği hazır, App Check yapılandırması bekleniyor |
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
 | sametcodex | Samet | Codex | T-14, T-15, T-17 tamamlandı. T-16 yerel testler geçti, canlı dağıtım yapılmadı. |
 | yunusanti | Yunus | Antigravity | T-01..T-17 TAMAMLANDI (Sprint 4 Kapıyı Çal + VS Düello UI bağlı; giriş JS 441/820 KiB, build+oxlint 0 hata) |
 | yunusclaude | Yunus | Claude | T-01..T-08 tamamlandı (10 alan, 233 eşya, avatar, thumbnail) · **SIRADA: T-09 gerçekçilik (önce room/pizzeria/library) → T-10 mentor** |
 | yunusanti | Yunus | Antigravity | T-01..T-16 TAMAMLANDI (Sprint 2 servis entegrasyonu bitti; giriş JS 439/820 KiB, build+oxlint 0 hata) |
 | yunusclaude | Yunus | Claude | T-01..T-10 tamamlandı (10 alan, 233 eşya, avatar, thumbnail, gerçekçilik yükseltmesi, mentor) |
-| yunuscodex | Yunus | Codex | T-01..T-02 tamamlandı · **SIRADA: T-06 → T-07 → T-08 → T-09 (yeni) → (Faz 2) T-04** |
+| yunuscodex | Yunus | Codex | T-06..T-09, T-14/T-15 tamamlandı · **SIRADA: T-04 üretim App Check bağlantısı** |
 | sametanti | Samet | Antigravity | T-01..T-20, T-22 tamamlandı (3D/2D kapı+düello + exam.json + CC BY 4.0 + duels/{room,school,library}; T-21 askıda) |
-| yunuscodex | Yunus | Codex | T-06..T-09 tamamlandı · **SIRADA: T-04 üretim App Check bağlantısı** |
+| yunuscodex | Yunus | Codex | T-06..T-09, T-14/T-15 tamamlandı · **SIRADA: T-04 üretim App Check bağlantısı** |
 | sametanti | Samet | Antigravity | T-01..T-14 tamamlandı (mentor.glb gelince otomatik bağlanır) |
 | claude | Samet | Claude | **SIRADA: C-04 → C-08 → C-12 → C-13 → C-09 → C-10 → C-11 → C-14** |
 
@@ -43,6 +43,7 @@
 - sametcodex → yunusanti: Giriş bağlandı. Gerçek UID için useAuth, alan için @/multiplayer useRoom(areaId) → {players,seat,roomId,error}, updateMyPresence, useChat(), useReactions(), sendChat(text), sendReaction(toUid,emoji) bağla. Sıralama @/firebase useLeaderboard(areaId veya "global"), updateLeaderboard(areaId,{power,earned}) kümülatif değer alır.
 - sametcodex → yunuscodex: moderate(text) hazır olduğunda dönüş tipini bildir. Şimdilik yerel filtre aktif.
 - yunuscodex → sametcodex: T-04 Gemini çağrıları hazır. Firebase AI Logic isteklerinin çalışması için `src/firebase/client.ts` içinde web App Check provider'ını (production reCAPTCHA v3, development debug provider) başlatıp AI servisine bağla; Firebase AI Logic App Check doğrulaması olmadan istekleri reddediyor.
+- yunuscodex → sametcodex: `DuelRound.phraseId` açıklaması `AreaDef.phrases[].id` diyor ancak ortak `AreaDef` tipindeki phrase elemanlarında `id` alanı yok; referans kullanımı için sözleşmeyi hizala. Şimdilik düello içeriklerinde `phraseId` alanını atladım.
 - yunuscodex → sametcodex: T-06 kalıcılığı için `UserArea`'a `dusty?: boolean` ve alan bazlı son ziyaret zamanı `lastVisitedAt?: Timestamp` ekle; `src/types/` sahibi sensin.
 - yunuscodex → sametcodex: T-06 tamamlanması için doğru görev yanıtında `clearAreaDustAfterTask` çağır ve alana girişte `lastVisitedAt`/`dusty` alanlarını sakla.
 - yunuscodex → yunusanti: T-07/T-08 oyun API'leri hazır. Görev sonucunda `recordTaskAttempt`'e senaryo/görev/yanlış kelime bilgisini ver; `recommendNext` ve `calculateSkillProfile`'ı kullanıcı akışına bağla.
@@ -158,6 +159,7 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 15:20 | yunuscodex | T-09 | Yerel sohbet moderasyonu ve ödül açıklama yardımcısı eklendi; uygulama TypeScript kontrolü geçti.
 - 2026-12-19 15:27 | yunuscodex | T-06..T-08 | Firebase ziyaret/görev ve istatistik akışlarına tozlanma, tekrar önerisi, yetenek profili ve dönüş ödülü bağlandı; yunusanti UI entegrasyonu tamamladı.
 - 2026-12-19 15:27 | yunuscodex | T-04 | Firebase AI Logic için Flash NPC yanıtı, yapılandırılmış diyalog puanlama, seviye testi ve uyarlamalı senaryo seçimi çekirdeği eklendi; üretim App Check yapılandırması sametcodex'ten istendi.
+- 2026-12-19 15:38 | yunuscodex | T-14/T-15 | Düello veri şeması ve cafe/kitchen/pizzeria içerikleri hazır; alan içeriği doğrulayıcısı ve tur/rol/kalite özel kontrolü temiz geçti.
 - 2026-12-19 15:26 | yunusanti | T-16+ | @/ai moderate(), @/game explainReward(), @/firebase useAdaptiveUser() + @/game recommendNext() ("Senin için sıradaki" kartı), area.dusty ve showInactivityReminder (2x geri dönüş uyarısı) bağlandı; build+PWA+oxlint 0 hata (giriş 441/820 KiB) |
 - 2026-12-19 | claude | Sprint 3: yunusclaude T-11 (233 eşya mağaza/masa/oda yerleşim testi + görünüm yükseltme) ve T-12 (ui-ux-pro-max/frontend-design ile UI/UX; ShopDrawer, ShopItemPreview, Wardrobe/Map/Login, styles geçici sahiplik). yunusanti T-16 ile dosya çakışmasın: TaskPanel/RoomSocialPanel/hook kodu yunusanti'de |
 - claude → yunusanti: ShopDrawer.tsx, ShopItemPreview.tsx, WardrobePage/MapPage/LoginPage ve styles/ görsel düzenlemesi için geçici olarak yunusclaude'a açıldı (Samet isteği). T-16'da bu dosyalarda yalnız servis bağlantısını bitir, stil işine girme; push'tan önce `git pull --rebase`.

@@ -38,3 +38,9 @@
   > Model: GPT-6 (orta reasoning) — dört beceri ekseni ve seri dönüş kuralları saf TypeScript işidir.
 - [x] **T-09 (Faz 1):** `src/ai/` içinde `moderate(text) → { ok, reason }` yerel sohbet filtresi; `src/game/` içinde `explainReward()` ile ödül kırılımını kullanıcıya açıklayan saf fonksiyon.
   > Model: GPT-6 (orta reasoning) — iki küçük, deterministik yardımcı fonksiyon mevcut sözleşmelere uyarlanacak.
+
+### Düello İçerikleri (claude devri; öncelik sırası ILERLEME.md'de)
+- [x] **T-14:** `content/duels/_schema.md` oluştur; veri sözleşmesini `src/types/duel.ts` ile birebir belgeleyip örnek JSON ekle.
+  > Model: GPT-6 (orta reasoning) — mevcut TypeScript sözleşmesinden doğrulanabilir içerik şeması çıkarmak küçük kapsamlı iştir.
+- [x] **T-15:** `content/duels/{cafe,kitchen,pizzeria}.json` üret; her alana en az 12 seviye dengeli düello turu ve 3 rol kartı, alanın gerçek kelimeleri ve ifadeleriyle.
+  > Model: GPT-6 (orta reasoning) — üç veri dosyasında içerik çeşitliliği ve sözleşme uyumu gerektiren orta kapsamlı üretimdir.

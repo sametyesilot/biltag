@@ -1,0 +1,180 @@
+{
+  "areaId": "pizzeria",
+  "inviteLines": [
+    { "en": "Want to practise ordering at a pizzeria?", "tr": "Pizzacıda sipariş pratiği yapmak ister misin?" },
+    { "en": "Ready for a quick restaurant role-play?", "tr": "Hızlı bir restoran rol oyununa hazır mısın?" }
+  ],
+  "acceptLines": [
+    { "en": "Absolutely! Let's take a seat.", "tr": "Elbette! Hadi oturalım." },
+    { "en": "Sure. I'll be the customer first.", "tr": "Tabii. Önce müşteri ben olayım." }
+  ],
+  "declineLines": [
+    { "en": "Thanks, but I can't play right now.", "tr": "Teşekkürler ama şu an oynayamam." },
+    { "en": "Maybe after dinner!", "tr": "Belki akşam yemeğinden sonra!" }
+  ],
+  "rounds": [
+    {
+      "id": "pizzeria-a1-table-for-two", "level": "A1",
+      "situation": { "en": "You arrive at a pizzeria with a friend.", "tr": "Bir arkadaşınla pizzacıya geldin." },
+      "npc": "Good evening! How many people?",
+      "options": [
+        { "text": "A table for two, please.", "quality": 3, "feedback": "Masa isteğini kısa ve nazikçe iletiyor." },
+        { "text": "Two people, please.", "quality": 2, "feedback": "Anlaşılır; restoranda 'a table for two' daha doğal." },
+        { "text": "We are two table.", "quality": 1, "feedback": "'A table for two' kalıbını kullan." },
+        { "text": "Find us a table now.", "quality": 0, "feedback": "Kaba duyuluyor; nazik bir rica kullan." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "pizzeria-a1-see-menu", "level": "A1",
+      "situation": { "en": "You are ready to choose your food.", "tr": "Yemeğini seçmeye hazırsın." },
+      "npc": "Are you ready to order?",
+      "options": [
+        { "text": "Could I see the menu, please?", "quality": 3, "feedback": "Menüyü nazikçe istiyor." },
+        { "text": "The menu, please.", "quality": 2, "feedback": "Anlaşılır; tam bir rica cümlesi daha kibar olur." },
+        { "text": "I see a menu yesterday.", "quality": 1, "feedback": "Şimdi menüyü görmek istediğini 'Could I see ...?' ile söyle." },
+        { "text": "No menu. Bring pizza.", "quality": 0, "feedback": "Ne istediği belirsiz ve kaba duyuluyor." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "pizzeria-a1-order-pizza", "level": "A1",
+      "situation": { "en": "You choose a medium cheese pizza.", "tr": "Orta boy peynirli pizza seçiyorsun." },
+      "npc": "What would you like to order?",
+      "options": [
+        { "text": "I'd like a medium cheese pizza, please.", "quality": 3, "feedback": "Boyutu ve pizzayı açıkça, nazikçe belirtiyor." },
+        { "text": "A medium cheese pizza, please.", "quality": 2, "feedback": "Doğal ve net bir sipariş." },
+        { "text": "I like medium cheese yesterday.", "quality": 1, "feedback": "Sipariş verirken 'I'd like' kullan." },
+        { "text": "Bring me everything.", "quality": 0, "feedback": "Siparişini belirtmiyor." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "pizzeria-a2-ask-spicy", "level": "A2",
+      "situation": { "en": "You are considering the spicy pepperoni pizza.", "tr": "Acılı pepperoni pizzayı düşünüyorsun." },
+      "npc": "The pepperoni pizza is one of our favorites.",
+      "options": [
+        { "text": "That sounds good. Is it very spicy?", "quality": 3, "feedback": "Öneriye karşılık verip önemli ayrıntıyı soruyor." },
+        { "text": "Is the pepperoni pizza spicy?", "quality": 2, "feedback": "Net ve doğru bir soru." },
+        { "text": "Does it spice me?", "quality": 1, "feedback": "Yemeğin acı olup olmadığını 'Is it spicy?' ile sor." },
+        { "text": "I don't understand food.", "quality": 0, "feedback": "Kararına yardımcı olacak soruyu sormuyor." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "pizzeria-a2-add-topping", "level": "A2",
+      "situation": { "en": "You want mushrooms added to your pizza.", "tr": "Pizzana mantar eklenmesini istiyorsun." },
+      "npc": "Would you like any extra toppings?",
+      "options": [
+        { "text": "Could you add mushrooms, please?", "quality": 3, "feedback": "Ek malzemeyi nazikçe ve açıkça istiyor." },
+        { "text": "Mushrooms, please.", "quality": 2, "feedback": "Kısa ve anlaşılır; tam bir rica cümlesi de kullanabilirsin." },
+        { "text": "Put mushroom in my pizza yesterday.", "quality": 1, "feedback": "Şimdiki isteğin için 'Could you add ...?' kullan." },
+        { "text": "Add something. You choose.", "quality": 0, "feedback": "Hangi malzemeyi istediğini belirtmiyor." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "pizzeria-a2-pass-olive-oil", "level": "A2",
+      "situation": { "en": "The olive oil is on the other side of the table.", "tr": "Zeytinyağı masanın diğer tarafında." },
+      "npc": "Would you like some olive oil?",
+      "options": [
+        { "text": "Yes, please. Could you pass it to me?", "quality": 3, "feedback": "Teklifi kabul edip nazikçe rica ediyor." },
+        { "text": "Yes, pass the olive oil, please.", "quality": 2, "feedback": "İstek anlaşılır; 'Could you pass ...?' daha nazik olur." },
+        { "text": "Yes, I am olive oil.", "quality": 1, "feedback": "Nesneyi istemek için 'Could you pass it?' kullan." },
+        { "text": "No, throw it here.", "quality": 0, "feedback": "Tehlikeli ve kaba bir istek." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "pizzeria-b1-cold-pizza", "level": "B1",
+      "situation": { "en": "Your pizza has arrived cold.", "tr": "Pizzan soğuk geldi." },
+      "npc": "Is everything all right with your order?",
+      "options": [
+        { "text": "Thanks for asking. I'm afraid the pizza is cold. Could you warm it up or replace it?", "quality": 3, "feedback": "Sorunu sakin biçimde anlatıp iki çözüm seçeneği sunuyor." },
+        { "text": "Excuse me, my pizza is a bit cold. Could you check it?", "quality": 2, "feedback": "Nazik ve net; olası çözümü de isteyebilirsin." },
+        { "text": "This is awful. You are bad at your job.", "quality": 1, "feedback": "Sorunu kişiye yöneltiyor; durumu ve çözüm isteğini belirt." },
+        { "text": "This is your fault. I want to speak to someone else.", "quality": 0, "feedback": "Suçlayıcı bir tondan kaçın; sorunu sakin biçimde anlat." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "pizzeria-b1-split-bill", "level": "B1",
+      "situation": { "en": "You and your friend want to pay half each.", "tr": "Arkadaşınla hesabı yarı yarıya ödemek istiyorsunuz." },
+      "npc": "Would you like one bill or separate bills?",
+      "options": [
+        { "text": "Could we split the bill between us, please?", "quality": 3, "feedback": "Hesabı paylaşma isteğini nazik ve açıkça iletiyor." },
+        { "text": "Separate bills, please.", "quality": 2, "feedback": "Uygun bir seçim; yarı yarıya ödemeyi de belirtebilirsin." },
+        { "text": "We split the money tomorrow.", "quality": 1, "feedback": "Burada hesabı şimdi paylaşmak için 'split the bill' kullan." },
+        { "text": "Make my friend pay for all of it.", "quality": 0, "feedback": "Ortak ödeme isteğini ifade etmiyor ve adil değil." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "pizzeria-b1-wrong-order", "level": "B1",
+      "situation": { "en": "You ordered a vegetarian pizza, but this one has pepperoni.", "tr": "Vejetaryen pizza sipariş ettin ama bunda pepperoni var." },
+      "npc": "Here is your pizza. Enjoy!",
+      "options": [
+        { "text": "Excuse me, I ordered the vegetarian pizza. This one has pepperoni; could you check the order?", "quality": 3, "feedback": "Sipariş farkını saygılı biçimde açıklayıp kontrol istiyor." },
+        { "text": "Sorry, I think this is the wrong pizza. I ordered the vegetarian one.", "quality": 2, "feedback": "Kibar ve açık; çalışanın kontrol etmesini de isteyebilirsin." },
+        { "text": "I don't eat this color.", "quality": 1, "feedback": "Sipariş ettiğin seçenekle gelen pizza arasındaki farkı açıkla." },
+        { "text": "You did this on purpose!", "quality": 0, "feedback": "Kanıtsız suçlama yerine siparişin kontrol edilmesini iste." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "pizzeria-b2-dietary-needs", "level": "B2",
+      "situation": { "en": "You avoid dairy and want to know whether a pizza can be made without cheese.", "tr": "Süt ürünü tüketmiyorsun ve pizzanın peynirsiz yapılıp yapılamayacağını soruyorsun." },
+      "npc": "Our tomato pizza normally comes with mozzarella.",
+      "options": [
+        { "text": "Could it be made without mozzarella? I avoid dairy, so please also check whether the dough or sauce contains any dairy.", "quality": 3, "feedback": "Tercihini açıklıyor ve olası diğer süt ürünlerini de kontrol ettiriyor." },
+        { "text": "Could I have it without cheese, please?", "quality": 2, "feedback": "Net bir değişiklik istiyor; diğer malzemeleri de teyit edebilirsin." },
+        { "text": "I don't like white food.", "quality": 1, "feedback": "Diyet gereksinimini ve istediğin değişikliği açıkça söyle." },
+        { "text": "I'll eat it anyway and ignore my dietary needs.", "quality": 0, "feedback": "Kendi belirttiği gereksinimi göz ardı ediyor." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "pizzeria-b2-late-order", "level": "B2",
+      "situation": { "en": "Your order has taken much longer than the estimated delivery time.", "tr": "Siparişin tahmini süreden çok daha geç geldi." },
+      "npc": "Sorry for the wait. Is there anything I can do?",
+      "options": [
+        { "text": "Thanks for apologizing. We were told it would take about thirty minutes, and it's been an hour. Could you explain the delay and let us know what options are available?", "quality": 3, "feedback": "Beklentiyi ve geçen süreyi somut biçimde belirtip çözüm seçeneklerini soruyor." },
+        { "text": "Could you tell us why it was delayed and whether the bill can be adjusted?", "quality": 2, "feedback": "Nazikçe açıklama ve telafi seçeneği istiyor; süre bilgisini de paylaşabilirsin." },
+        { "text": "You are all useless.", "quality": 1, "feedback": "Hakaret sorunu çözmez; gecikmeyi ve beklentini sakin biçimde anlat." },
+        { "text": "You are all useless. I demand an answer now.", "quality": 0, "feedback": "Hakaret etmek yerine gecikmeyi ve çözüm beklentini sakin biçimde açıkla." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "pizzeria-b2-recommendation", "level": "B2",
+      "situation": { "en": "Your group has mixed preferences and wants to share a pizza.", "tr": "Grubunuzun tercihleri farklı ve paylaşmak için pizza seçmek istiyorsunuz." },
+      "npc": "What kind of pizza would work for everyone?",
+      "options": [
+        { "text": "Could you recommend a popular option with toppings on the side? That might make it easier for everyone to share.", "quality": 3, "feedback": "Öneri isteyip farklı tercihleri gözeten uygulanabilir bir çözüm sunuyor." },
+        { "text": "Maybe we could order a plain cheese pizza and add toppings separately.", "quality": 2, "feedback": "Paylaşımı kolaylaştıran iyi bir öneri; garsondan seçenek de isteyebilirsin." },
+        { "text": "Everyone must eat what I choose.", "quality": 1, "feedback": "Grubun farklı tercihlerini dikkate almıyor." },
+        { "text": "Let's order nothing because we can't agree.", "quality": 0, "feedback": "Ortak bir çözüm aramadan konuşmayı sonlandırıyor." }
+      ], "timeLimitSec": 15
+    },
+    {
+      "id": "pizzeria-b2-feedback-service", "level": "B2",
+      "situation": { "en": "A server asks for feedback after fixing a small order mistake.", "tr": "Küçük bir sipariş hatası düzeltildikten sonra garson fikrini soruyor." },
+      "npc": "Is everything better now?",
+      "options": [
+        { "text": "Yes, thank you for sorting it out so quickly. The replacement is perfect.", "quality": 3, "feedback": "Sorunun çözüldüğünü belirtip yardıma teşekkür ediyor." },
+        { "text": "Yes, it's fine now. Thanks.", "quality": 2, "feedback": "Nazik ve yeterli; çözüm için teşekkür ekleyebilirsin." },
+        { "text": "I don't know what better means.", "quality": 1, "feedback": "Sorunun çözülüp çözülmediğini doğrudan söyle." },
+        { "text": "No, because nothing can ever be good here.", "quality": 0, "feedback": "Sorun düzelmişken yapıcı olmayan bir yanıt veriyor." }
+      ], "timeLimitSec": 15
+    }
+  ],
+  "roleCards": [
+    {
+      "id": "pizzeria-a1-customer-waiter", "level": "A1", "durationSec": 60,
+      "openingLine": "Good evening! How many people are in your party?",
+      "roleA": { "role": "Customer", "goal": "İki kişilik masa iste, menüyü gör ve bir pizza sipariş et.", "targetPhrases": ["A table for two, please.", "Could I see the menu?", "I'd like ..."] },
+      "roleB": { "role": "Waiter", "goal": "Misafirleri karşıla, menüyü ver ve siparişlerini sor.", "targetPhrases": ["Welcome!", "Here is the menu.", "What would you like?"] }
+    },
+    {
+      "id": "pizzeria-a2-customize-order", "level": "A2", "durationSec": 75,
+      "openingLine": "Are you ready to order, or do you need another minute?",
+      "roleA": { "role": "Customer", "goal": "Bir pizza seç, malzeme ekle veya çıkar ve içecek sipariş et.", "targetPhrases": ["Could you add ...?", "Without ...", "Can I also have ...?"] },
+      "roleB": { "role": "Waiter", "goal": "Tercihleri netleştir ve siparişi tekrar ederek teyit et.", "targetPhrases": ["Would you like ...?", "So that's ...", "Anything else?"] }
+    },
+    {
+      "id": "pizzeria-b1-fix-order", "level": "B1", "durationSec": 90,
+      "openingLine": "I notice something may not be right with your order. How can I help?",
+      "roleA": { "role": "Customer", "goal": "Yanlış gelen siparişi açıklayıp nazikçe değişim iste.", "targetPhrases": ["I ordered ...", "This one has ...", "Could you replace it?"] },
+      "roleB": { "role": "Waiter", "goal": "Özür dile, ayrıntıyı teyit et ve uygulanabilir bir çözüm sun.", "targetPhrases": ["I'm sorry about that.", "Let me check.", "I can bring you ..."] }
+    }
+  ]
+}
