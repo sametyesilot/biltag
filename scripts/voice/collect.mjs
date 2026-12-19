@@ -1,5 +1,6 @@
 // Uygulamanın sesli okuduğu İngilizce metinleri öncelik sırasıyla toplar.
 import { readFileSync, readdirSync } from 'node:fs'
+import { blankOut } from '../../src/ui/randomScenario.ts'
 import { voiceKey } from '../../src/ui/voiceKey.ts'
 
 const content = new URL('../../content/', import.meta.url)
@@ -43,6 +44,9 @@ export function collectTexts() {
       'Hello! Welcome to EduLife.',
     ],
     'sorular': tasks.flatMap((t) => [t.question, t.sentence?.replace('___', 'blank')]),
+    'boşluk doldurma': [...words, ...areas.flatMap((a) => a.vocabulary)].map((w) =>
+      blankOut(w.en.trim(), w.example?.trim() ?? '')?.replace('___', 'blank'),
+    ),
     'cevap seçenekleri': [
       ...tasks.flatMap((t) => t.options ?? []),
       ...script.flatMap((s) => s.choices.map((c) => c.text)),

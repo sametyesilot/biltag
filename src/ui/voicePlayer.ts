@@ -5,6 +5,8 @@ const available = new Set<string>(clips)
 let current: HTMLAudioElement | null = null
 let run = 0
 
+export const hasVoice = (text: string): boolean => available.has(voiceKey(text))
+
 export function stopVoice(): void {
   run += 1
   current?.pause()

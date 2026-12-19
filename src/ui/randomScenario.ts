@@ -247,20 +247,22 @@ function makeVocabTrToEnTask(
   }
 }
 
+/** Örnek cümledeki kelimeyi boşlukla değiştirir; kelime boşluk sorusuna uygun değilse `null`. */
+export function blankOut(en: string, example: string): string | null {
+  if (!example || en.length < 3 || en.includes(' ')) return null
+  const regex = new RegExp(`\\b${escapeRegExp(en)}\\b`, 'i')
+  return regex.test(example) ? example.replace(regex, '___') : null
+}
+
 function makeFillBlankTask(
   vocabPool: readonly UnifiedVocab[],
   usedKeys: Set<string>,
   rng: () => number,
 ): TaskDef | null {
-  const usable = vocabPool.filter((v) => {
-    if (!v.example || v.en.length < 3 || v.en.includes(' ')) return false
-    const regex = new RegExp(`\\b${escapeRegExp(v.en)}\\b`, 'i')
-    return regex.test(v.example)
-  })
+  const usable = vocabPool.filter((v) => blankOut(v.en, v.example) !== null)
   const target = takeFresh(usable, (v) => `blank:${v.key}`, usedKeys, rng)
   if (!target) return null
-  const regex = new RegExp(`\\b${escapeRegExp(target.en)}\\b`, 'i')
-  const blanked = target.example.replace(regex, '___')
+  const blanked = blankOut(target.en, target.example)
   const sentence = target.exampleTr
     ? `${blanked} (${target.exampleTr})`
     : `${blanked} (İpucu: ${target.tr})`

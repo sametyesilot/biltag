@@ -137,8 +137,8 @@ export function InteractiveItem({
     if (!interactive) return
     if (kidsMode) {
       const spoken = resolveKidsSpeechText(item.id, item.nameEn, speechMap)
-      speakEnglishWord(spoken)
-      onKidsSpeak?.(spoken)
+      if (onKidsSpeak) onKidsSpeak(spoken)
+      else speakEnglishWord(spoken)
       const prefersReducedMotion =
         typeof window !== 'undefined' &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches

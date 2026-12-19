@@ -18,6 +18,7 @@ import { checkAnswer } from '@/game/tasks'
 import { useHint } from '@/multiplayer/safety'
 import { appActions, useAppStore } from './appStore'
 import { accessibilityActions } from './accessibility'
+import { blankSpeech, optionSpeech, questionSpeech } from './taskSpeech'
 import { FreeDialogueBox } from './FreeDialogueBox'
 import { useI18n } from './i18n'
 import {
@@ -332,6 +333,9 @@ export function TaskPanel({
     }
   }
 
+  const choiceSpeech =
+    activeTask?.type === 'choice' ? questionSpeech(activeTask.question, isGeneratedActive) : null
+
   function handlePlayAudio(text: string, rate: number) {
     setIsSpeaking(true)
     accessibilityActions.speak(text, { rate, force: true })
@@ -530,14 +534,16 @@ export function TaskPanel({
                   <p className="pt-1.5 text-xl font-semibold leading-snug tracking-tight text-white">
                     {activeTask.question}
                   </p>
-                    <button
-                      type="button"
-                      onClick={() => accessibilityActions.speak(activeTask.question, { force: true })}
-                      aria-label={t('task.listen')}
-                      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white"
-                    >
-                      <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    </button>
+                    {choiceSpeech && (
+                      <button
+                        type="button"
+                        onClick={() => accessibilityActions.speak(choiceSpeech, { force: true })}
+                        aria-label={t('task.listen')}
+                        className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white"
+                      >
+                        <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      </button>
+                    )}
                   </div>
                   <div className="flex flex-col gap-2">
                     {(shuffledChoice?.options ?? activeTask.options).map((opt, idx) => {
@@ -568,14 +574,16 @@ export function TaskPanel({
                           >
                             {opt}
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => accessibilityActions.speak(opt, { force: true })}
-                            aria-label={`${opt} seçeneğini dinle`}
-                            className="flex h-12 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white"
-                          >
-                            <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
-                          </button>
+                          {optionSpeech(opt, isGeneratedActive) && (
+                            <button
+                              type="button"
+                              onClick={() => accessibilityActions.speak(opt, { force: true })}
+                              aria-label={`${opt} seçeneğini dinle`}
+                              className="flex h-12 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white"
+                            >
+                              <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                            </button>
+                          )}
                         </div>
                       )
                     })}
@@ -594,7 +602,7 @@ export function TaskPanel({
                       type="button"
                       onClick={() =>
                         accessibilityActions.speak(
-                          activeTask.sentence.replace('___', 'blank'),
+                          blankSpeech(activeTask.sentence),
                           { force: true },
                         )
                       }

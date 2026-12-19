@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { HelpCircle, RefreshCw, Volume2, X } from 'lucide-react'
 import type { AreaDef, TaskDef } from '@/types'
-import { speakEnglishWord, triggerMentorAction } from '@/three'
+import { triggerMentorAction } from '@/three'
+import { accessibilityActions } from '../accessibility'
 import { buildMentorTip } from './mentorUtils.ts'
 
 export interface MentorPanelProps {
@@ -61,7 +62,7 @@ export function MentorPanel({
     }
     const shouldSpeak = autoReadAloud ?? readAccessibilitySpeechSetting()
     if (next && shouldSpeak && tip.phrase) {
-      speakEnglishWord(tip.phrase.en)
+      accessibilityActions.speak(tip.phrase.en)
     }
   }
 
@@ -72,7 +73,7 @@ export function MentorPanel({
     const shouldSpeak = autoReadAloud ?? readAccessibilitySpeechSetting()
     if (shouldSpeak && areaDef.phrases.length > 0) {
       const nextPhrase = areaDef.phrases[nextIdx % areaDef.phrases.length]
-      if (nextPhrase) speakEnglishWord(nextPhrase.en)
+      if (nextPhrase) accessibilityActions.speak(nextPhrase.en)
     }
   }
 
@@ -127,7 +128,7 @@ export function MentorPanel({
                   </div>
                   <button
                     type="button"
-                    onClick={() => speakEnglishWord(tip.phrase!.en)}
+                    onClick={() => accessibilityActions.speak(tip.phrase!.en, { force: true })}
                     aria-label="Kalıbı sesli dinle"
                     className="shrink-0 rounded-lg border border-white/15 bg-white/10 p-1.5 text-white hover:bg-white/20 cursor-pointer"
                   >
