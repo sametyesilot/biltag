@@ -67,7 +67,7 @@
     {
       "id": "wall-back",
       "position": [
-        0.62,
+        0.44,
         1.7,
         -2.0
       ],
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "id": "rug",
+      "id": "floor-center",
       "position": [
         0.0,
         0.0,
@@ -144,6 +144,29 @@
       ],
       "accepts": [
         "rug"
+      ]
+    },
+    {
+      "id": "ceiling",
+      "position": [
+        0.0,
+        2.66,
+        0.0
+      ],
+      "accepts": [
+        "ceiling-light"
+      ]
+    },
+    {
+      "id": "window-sill",
+      "position": [
+        1.4,
+        0.985,
+        -1.85
+      ],
+      "accepts": [
+        "window-decor",
+        "plant"
       ]
     }
   ],
@@ -210,9 +233,9 @@
       "anchor": "floor",
       "model": "/models/items/library/reading-lamp.glb",
       "size": [
-        0.28,
-        0.378,
-        0.176
+        0.15,
+        0.371,
+        0.25
       ]
     },
     {
@@ -293,6 +316,116 @@
       ]
     },
     {
+      "id": "bound-book-set",
+      "category": "books",
+      "anchor": "floor",
+      "model": "/models/items/library/bound-book-set.glb",
+      "size": [
+        0.346,
+        0.219,
+        0.152
+      ]
+    },
+    {
+      "id": "reading-rug",
+      "category": "rug",
+      "anchor": "floor",
+      "model": "/models/items/library/reading-rug.glb",
+      "size": [
+        2.0,
+        0.013,
+        1.35
+      ]
+    },
+    {
+      "id": "pencil-cup",
+      "category": "stationery",
+      "anchor": "floor",
+      "model": "/models/items/library/pencil-cup.glb",
+      "size": [
+        0.076,
+        0.19,
+        0.076
+      ]
+    },
+    {
+      "id": "windowsill-succulent",
+      "category": "plant",
+      "anchor": "floor",
+      "model": "/models/items/library/windowsill-succulent.glb",
+      "size": [
+        0.12,
+        0.115,
+        0.122
+      ]
+    },
+    {
+      "id": "cushioned-reading-chair",
+      "category": "seat",
+      "anchor": "floor",
+      "model": "/models/items/library/cushioned-reading-chair.glb",
+      "size": [
+        0.45,
+        0.9,
+        0.433
+      ]
+    },
+    {
+      "id": "lace-curtain",
+      "category": "window-decor",
+      "anchor": "floor",
+      "model": "/models/items/library/lace-curtain.glb",
+      "size": [
+        1.18,
+        1.26,
+        0.058
+      ]
+    },
+    {
+      "id": "first-edition-collection",
+      "category": "books",
+      "anchor": "floor",
+      "model": "/models/items/library/first-edition-collection.glb",
+      "size": [
+        0.3,
+        0.388,
+        0.3
+      ]
+    },
+    {
+      "id": "brass-banker-lamp",
+      "category": "lighting",
+      "anchor": "floor",
+      "model": "/models/items/library/brass-banker-lamp.glb",
+      "size": [
+        0.28,
+        0.378,
+        0.176
+      ]
+    },
+    {
+      "id": "persian-rug",
+      "category": "rug",
+      "anchor": "floor",
+      "model": "/models/items/library/persian-rug.glb",
+      "size": [
+        2.494,
+        0.013,
+        1.6
+      ]
+    },
+    {
+      "id": "crystal-chandelier",
+      "category": "ceiling-light",
+      "anchor": "ceiling",
+      "model": "/models/items/library/crystal-chandelier.glb",
+      "size": [
+        0.66,
+        0.846,
+        0.658
+      ]
+    },
+    {
       "id": "classic-books",
       "category": "shelf-books",
       "anchor": "floor",
@@ -315,17 +448,6 @@
       ]
     },
     {
-      "id": "persian-rug",
-      "category": "rug",
-      "anchor": "floor",
-      "model": "/models/items/library/persian-rug.glb",
-      "size": [
-        2.494,
-        0.013,
-        1.6
-      ]
-    },
-    {
       "id": "open-book",
       "category": "stationery",
       "anchor": "floor",
@@ -342,8 +464,8 @@
       "anchor": "wall",
       "model": "/models/items/library/world-map.glb",
       "size": [
-        1.345,
-        0.645,
+        0.775,
+        0.375,
         0.026
       ]
     },

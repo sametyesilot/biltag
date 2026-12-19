@@ -10,7 +10,10 @@ back = mat("shelf_back", rough=.6, tex=tex_wood("#2f170b", "#54301b", 44), scale
 brass = mat("brass", "#c79a4b", .28, 1)
 leather = mat("green_leather", "#27463a", .45)
 
-shell(floor, wall, wall, wood)
+W = (.98, 1.82, 1.0, 2.15)
+shell(floor, wall, wall, wood, hole=W)
+window(*W, wood, mat("window_view", tex=tex_sky("#7fb2d6", "#f4e3c4", "#7d8f86", 12), emit=1., rough=1))
+box((4, .12, .14), (0, 0, 2.73), wood)                  # avize kirişi
 # raf duvarı: solda 2 kolon, boş (sağ yarı duvar slotuna kalır)
 n = mark()
 X0, CW, H = -1.8, .9, 2.35
@@ -50,17 +53,19 @@ for x in (-.12, -.04, .04, .12):
     box((.025, .015, .32), (x, cy - .21, .76), wood)
 merge("chair_default", n)
 
-# kimlikler content/areas/library.json ile aynı; shelf ve rug ek
+# kimlikler content/areas/library.json ile aynı; shelf ek
 slot("table-center", (0, .26, .762), ["gadget"])
 slot("table-front", (0, -.08, .762), ["stationery"])
 slot("table-left", (-.62, .26, .76), ["lighting", "plant"])
 slot("table-right", (.6, .2, .76), ["books", "decor"])
 slot("chair", (0, cy, 0), ["seat"], yaw=PI, replaces="chair_default")
-slot("wall-back", (.62, 2.0, 1.7), ["wall-decor"])
+slot("wall-back", (.44, 2.0, 1.7), ["wall-decor"])
 slot("wall-side", (-2.0, -1.05, 1.7), ["wall-decor"], yaw=PI / 2)
 slot("floor-left", (-1.75, .35, 0), ["furniture"], yaw=PI / 2)
 slot("floor-right", (1.5, 1.55, 0), ["furniture", "seat"], yaw=-.35)
 slot("shelf", (-1.35, 1.8, 1.44), ["shelf-books"])
-slot("rug", (0, -.2, 0), ["rug"])
+slot("floor-center", (0, -.2, 0), ["rug"])
+slot("ceiling", (0, 0, 2.66), ["ceiling-light"])
+slot("window-sill", (1.4, 1.85, .985), ["window-decor", "plant"])
 marker("seat", (0, cy, .48)); marker("camera1p", (0, cy + .04, 1.2))
 export_area("library")

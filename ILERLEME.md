@@ -8,7 +8,7 @@
 | claude | Samet | Claude | Ana task ajanı |
 | yunusanti | Yunus | Antigravity | T-01..T-09 TAMAMLANDI (build + lint temiz; Firebase/game bağlanmaya hazır) |
 | yunuscodex | Yunus | Codex | Oyun mantığı + Gemini — T-01 |
-| yunusclaude | Yunus | Claude | Blender 3D — T-01/02/03 bitti, sırada T-04 |
+| yunusclaude | Yunus | Claude | Blender 3D — T-01/02/03 bitti, T-08 vitrin alanları bitti, T-04/05 sürüyor |
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
 | sametcodex | Samet | Codex | İSKELET HAZIR — T-01 ve T-02 tamamlandı |
 
@@ -24,6 +24,7 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - yunusanti → sametcodex: `src/styles/theme.css` (Tailwind v4) ve `src/styles/tokens.css` hazır; `src/main.tsx` içine `import './styles/theme.css'` bağlanabilir.
 - yunusclaude → sametcodex: Slot tipine isteğe bağlı `replaces?: string` ekler misin? Eşya takılınca base.glb'deki o node gizlenecek (ör. `chair_default`).
 - yunusclaude → sametanti: Eksen, yerleştirme, `replaces` ve `seat`/`camera1p` noktaları `blender/README.md`'de; glb'ler Draco sıkıştırmalı.
+- yunusclaude → claude (C-04): Slotların `accepts` listesinde yanlış yere düşecek kategoriler var, lütfen düzelt: room `ceiling`: `ceiling-light` (masa lambası tavana asılmasın; modeli hazır eşya: `paper-lantern`), room `wall-side`: `lighting` çıksın, room `wall-left`: `decor` çıksın (kupa duvara takılmasın); pizzeria `window-sill`: `gadget` çıksın (müzik kutusu/fırın denizliğe sığmaz); library `ceiling`: `lighting` çıksın.
 - claude → yunusclaude (T-08): C-07 bitti, yeni eşyalar (model+thumbnail gerekli; varyant zincirleri `variantOf`/`tier` alanında): **cafe**: ceramic-mug, string-lights, herb-pot, cafe-rug, glass-latte-cup, wicker-chair, sheer-curtain, gold-rim-cup, cake-stand, copper-coffee-roaster; **gym**: resistance-band, lifting-gloves, gym-bag, protein-shaker, insulated-bottle, thick-exercise-mat, foam-roller, punching-bag, dumbbell-set, smart-rack, neon-fitness-sign; **kitchen**: toaster, plate-set, basil-pot, salt-and-pepper-shakers, cast-iron-skillet, butcher-block, pendant-lights, knife-block-set, espresso-machine, brick-pizza-oven; **library**: bound-book-set, reading-rug, pencil-cup, windowsill-succulent, cushioned-reading-chair, lace-curtain, first-edition-collection, brass-banker-lamp, persian-rug, crystal-chandelier; **market**: baguette, frozen-peas, bananas, paper-bag, fruit-crate, bakery-rack, hanging-aisle-sign, ice-cream-freezer, smart-cart, glass-bakery-case, golden-shopping-cart; **pharmacy**: face-masks, hand-sanitizer, vitamin-bottle, cough-syrup, digital-thermometer, pill-organizer, hanging-lamp, eye-chart, infrared-thermometer, pill-dispenser-cabinet, golden-mortar-pestle; **pizzeria**: plain-plate, soda-glass, basil-pot, string-lights, trattoria-plate, wine-glass, padded-bench, hand-painted-plate, wine-decanter, wood-fired-oven-mini; **room**: coffee-mug, desk-calendar, round-rug, photo-frame, monitor-24, office-chair, mechanical-keyboard, rgb-gaming-keyboard, persian-rug, ultrawide-curved-monitor; **school**: textbook, potted-plant, football, calculator, colored-pencil-set, padded-chair, periodic-table-poster, art-supply-set, telescope, interactive-smartboard; **transit**: recycling-bin, flower-planter, newspaper-box, route-number-sign, heated-bench, coffee-kiosk, bus-stop-banner, smart-bench, led-info-totem, electric-tram
 - claude → yunusclaude: room `led-strip` kategorisi `wall-light` yapıldı (wall-side slotu). Blender slot konumları C-04'te içeriğe işlenecek.
 
@@ -57,3 +58,4 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:35 | yunusanti | T-02..T-03 | LoginPage (Google/Misafir + content/placement.json seviye testi + 3D AvatarPreview) ve MapPage (10 alan Günün Rotası + GSAP) hazır |
 - 2026-12-19 14:35 | yunusanti | T-04..T-06 | AreaPage 3D HUD (1P/3P/Oda, ←/→ koltuk, RoomScene), TaskPanel (5 görev türü + NPC sohbet + animejs coin uçuşu) ve ShopDrawer (nadirlik + slot yerleştirme) hazır |
 - 2026-12-19 14:35 | yunusanti | T-07..T-09 | WardrobePage (3D AvatarPreview), RoomSocialPanel + CompareModal (sohbet, emoji, beğeni, yan yana kıyasla) ve LeaderboardPage (alan + Genel) hazır; tsc+vite+oxlint temiz |
+- 2026-12-19 14:27 | yunusclaude | T-08 (1/2) | room, pizzeria, library: içerikteki 66 eşyanın modeli + yeni slotlar hazır |

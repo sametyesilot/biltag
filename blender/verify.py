@@ -43,7 +43,7 @@ def check(area):
     names = {n.get("name") for n in g["nodes"]}
     need("KHR_draco_mesh_compression" in g.get("extensionsUsed", []), "base Draco değil")
     need(tris <= 50000, f"base {tris} üçgen > 50000")
-    need(6 <= len(spec["slots"]) <= 12, f"{len(spec['slots'])} slot (6-12 olmalı)")
+    need(6 <= len(spec["slots"]) <= 14, f"{len(spec['slots'])} slot (6-14 olmalı)")
     need(len({s['id'] for s in spec['slots']}) == len(spec["slots"]), "tekrarlı slot id")
     need({"seat", "camera1p"} <= spec["markers"].keys(), "seat/camera1p eksik")
     for s in spec["slots"]:
@@ -65,7 +65,7 @@ def check(area):
         edge = {"floor": lo[1], "wall": lo[2], "ceiling": hi[1], "cloth": hi[1]}[it["anchor"]]
         need(abs(edge) < EPS, f"{tag}: {it['anchor']} orijini kaymış ({edge:.3f})")
         size = [hi[i] - lo[i] for i in range(3)]
-        need(.03 < max(size) < 2.6, f"{tag}: boyut şüpheli {size}")
+        need(.03 < max(size) < 3.8, f"{tag}: boyut şüpheli {size}")
         print(f"   {it['id']:20} {tris:5} üçgen  {path.stat().st_size // 1024:4} KB  " + " x ".join(f"{v:.2f}" for v in size))
     content = ROOT / f"content/areas/{area}.json"
     if content.exists():

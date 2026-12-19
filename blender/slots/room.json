@@ -81,7 +81,7 @@
       "position": [
         -2.0,
         1.65,
-        -0.1
+        -0.55
       ],
       "rotation": [
         0,
@@ -94,6 +94,22 @@
       ]
     },
     {
+      "id": "wall-left",
+      "position": [
+        -2.0,
+        1.65,
+        0.9
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
       "id": "floor-left",
       "position": [
         -1.6,
@@ -102,6 +118,7 @@
       ],
       "accepts": [
         "furniture",
+        "plant",
         "big-plant"
       ]
     },
@@ -110,7 +127,7 @@
       "position": [
         1.4,
         0.0,
-        -1.5
+        -1.35
       ],
       "accepts": [
         "furniture",
@@ -118,7 +135,19 @@
       ]
     },
     {
-      "id": "rug",
+      "id": "window-sill",
+      "position": [
+        1.25,
+        0.985,
+        -1.85
+      ],
+      "accepts": [
+        "decor",
+        "plant"
+      ]
+    },
+    {
+      "id": "floor-center",
       "position": [
         -0.35,
         0.0,
@@ -126,6 +155,17 @@
       ],
       "accepts": [
         "rug"
+      ]
+    },
+    {
+      "id": "ceiling",
+      "position": [
+        0.0,
+        2.66,
+        0.0
+      ],
+      "accepts": [
+        "ceiling-light"
       ]
     }
   ],
@@ -275,6 +315,116 @@
       ]
     },
     {
+      "id": "coffee-mug",
+      "category": "decor",
+      "anchor": "floor",
+      "model": "/models/items/room/coffee-mug.glb",
+      "size": [
+        0.11,
+        0.095,
+        0.079
+      ]
+    },
+    {
+      "id": "desk-calendar",
+      "category": "wall-decor",
+      "anchor": "wall",
+      "model": "/models/items/room/desk-calendar.glb",
+      "size": [
+        0.3,
+        0.428,
+        0.016
+      ]
+    },
+    {
+      "id": "photo-frame",
+      "category": "decor",
+      "anchor": "floor",
+      "model": "/models/items/room/photo-frame.glb",
+      "size": [
+        0.206,
+        0.162,
+        0.129
+      ]
+    },
+    {
+      "id": "round-rug",
+      "category": "rug",
+      "anchor": "floor",
+      "model": "/models/items/room/round-rug.glb",
+      "size": [
+        1.6,
+        0.013,
+        1.6
+      ]
+    },
+    {
+      "id": "monitor-24",
+      "category": "screen",
+      "anchor": "floor",
+      "model": "/models/items/room/monitor-24.glb",
+      "size": [
+        0.545,
+        0.472,
+        0.2
+      ]
+    },
+    {
+      "id": "office-chair",
+      "category": "seat",
+      "anchor": "floor",
+      "model": "/models/items/room/office-chair.glb",
+      "size": [
+        0.585,
+        1.048,
+        0.545
+      ]
+    },
+    {
+      "id": "mechanical-keyboard",
+      "category": "input",
+      "anchor": "floor",
+      "model": "/models/items/room/mechanical-keyboard.glb",
+      "size": [
+        0.667,
+        0.036,
+        0.18
+      ]
+    },
+    {
+      "id": "rgb-gaming-keyboard",
+      "category": "input",
+      "anchor": "floor",
+      "model": "/models/items/room/rgb-gaming-keyboard.glb",
+      "size": [
+        0.673,
+        0.036,
+        0.18
+      ]
+    },
+    {
+      "id": "persian-rug",
+      "category": "rug",
+      "anchor": "floor",
+      "model": "/models/items/room/persian-rug.glb",
+      "size": [
+        2.194,
+        0.013,
+        1.4
+      ]
+    },
+    {
+      "id": "ultrawide-curved-monitor",
+      "category": "screen",
+      "anchor": "floor",
+      "model": "/models/items/room/ultrawide-curved-monitor.glb",
+      "size": [
+        0.887,
+        0.55,
+        0.158
+      ]
+    },
+    {
       "id": "poster",
       "category": "wall-decor",
       "anchor": "wall",
@@ -297,14 +447,14 @@
       ]
     },
     {
-      "id": "round-rug",
-      "category": "rug",
-      "anchor": "floor",
-      "model": "/models/items/room/round-rug.glb",
+      "id": "paper-lantern",
+      "category": "ceiling-light",
+      "anchor": "ceiling",
+      "model": "/models/items/room/paper-lantern.glb",
       "size": [
-        1.6,
-        0.013,
-        1.6
+        0.404,
+        0.74,
+        0.404
       ]
     }
   ]

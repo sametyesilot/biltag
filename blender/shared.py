@@ -109,3 +109,30 @@ def earth(h, sea, land, coast, antarctica=True):
     edge = (m != np.roll(m, 1, 0)) | (m != np.roll(m, 1, 1)); img[edge] = rgb(coast)
     img[::h // 6] *= .88; img[:, ::w // 12] *= .88
     return np.clip(img, 0, 1)
+
+
+def dish(profile, m, R, loc=(0, 0, 0), seg=40, smooth=60):
+    """Üstten düz UV'li döner gövde (desenli tabak vb.); R: dokunun yarıçapı."""
+    ob = lathe(profile, loc, m, seg, smooth=smooth); L = ob.data.uv_layers.active.data
+    for l in ob.data.loops:
+        c = ob.data.vertices[l.vertex_index].co; L[l.index].uv = ((c.x - loc[0]) / R / 2 + .5, (c.y - loc[1]) / R / 2 + .5)
+    return ob
+
+
+def plate(tex=None, r=.12):
+    m = mat("plate_art", tex=tex, rough=.2, coat=.6) if tex is not None else mat("porcelain", "#f4f1ea", .25, coat=.5)
+    dish([(0, 0), (r * .6, 0), (r, .016), (r, .019), (r * .64, .005), (0, .005)], m, r)
+
+
+def persian(w, d, field="#7c2327", band="#27365a", gold="#d9b36a"):
+    H, W = 384, 576; y, x = np.mgrid[0:H, 0:W]; e = np.minimum(np.minimum(x, W - 1 - x), np.minimum(y, H - 1 - y)); im = canvas(H, W, field)
+    for a, b, c in ((0, 10, "#1f2a44"), (10, 14, gold), (14, 50, band), (50, 55, gold)):
+        im[(e >= a) & (e < b)] = rgb(c)
+    k = np.sin(x * .26) * np.sin(y * .26); im[(k > .62) & (e > 18) & (e < 46)] = rgb("#e0c58d"); im[(k > .86) & (e >= 60)] = rgb("#c98a4b")
+    q = np.abs(x - W / 2) / 170 + np.abs(y - H / 2) / 110
+    for k, c in ((1, gold), (.95, band), (.62, gold), (.57, field), (.25, "#e0c58d")):
+        im[q < k] = rgb(c)
+    rug(w, d, np.clip(im * (.85 + .25 * noise(576, .5, 4)[:H, :W, None]), 0, 1)); n = int(d / .04)
+    for s in (-1, 1):
+        for i in range(n):
+            box((.05, .006, .004), (s * (w / 2 + .022), -d / 2 + .02 + i * .04, .003), mat("fringe", "#e5d6b4", 1), bevel=0)

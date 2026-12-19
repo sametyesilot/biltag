@@ -1,5 +1,5 @@
 """Dışa aktarılan glb'leri geri yükleyip render alır (gidiş-dönüş testi).
-blender -b --python blender/preview.py -- <areaId> <cikti.png> [--empty | --items]"""
+blender -b --python blender/preview.py -- <areaId> <cikti.png> [--empty | --items | --rev]   (--rev: slotlara listedeki son eşyaları koyar)"""
 import sys, json, math
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -54,14 +54,14 @@ if "--items" in flags:      # her eşya boyuna göre ölçeklenip ızgaraya dizi
                 off = {"floor": 0, "wall": it["size"][1] * s / 2, "ceiling": it["size"][1] * s, "cloth": .5}[it["anchor"]]
                 o.matrix_world = Matrix.Translation((x, 0, z + off)) @ Matrix.Rotation(.45, 4, "Z") @ Matrix.Scale(s, 4) @ o.matrix_world
     rows = -(-len(spec["items"]) // cols); c = (1.35 * (cols - 1) / 2, 0, .5 - 1.35 * (rows - 1) / 2)
-    camera((c[0], -9, c[2] + 2.6), c, 60 * min(1, 3 / rows))
+    camera((c[0], -9, c[2] + 2.6), c, 60 * min(1, 2.6 / rows))
     light("AREA", (c[0] - 4, -6, 5), 900, 4, target=c); light("AREA", (c[0] + 5, -5, 1), 300, 4, target=c)
 else:
     base = load(MODELS / f"areas/{area}/base.glb")
     if "--empty" not in flags:
-        used = set()
+        used = set(); pool = spec.get("items", [])[::-1 if "--rev" in flags else 1]
         for s in spec["slots"]:
-            it = next((i for i in spec.get("items", []) if i["category"] in s["accepts"] and i["id"] not in used), None)
+            it = next((i for i in pool if i["category"] in s["accepts"] and i["id"] not in used), None)
             if it:
                 used.add(it["id"])
                 put(MODELS / f"items/{area}/{it['id']}.glb", s["position"], s.get("rotation", [0, 0, 0])[1])

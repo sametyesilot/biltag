@@ -361,7 +361,7 @@ def window(x0, x1, z0, z1, frame, view, bars=1):
     for i in range(1, bars + 1):
         box((.035, .05, h), (x0 + w * i / (bars + 1), 2.03, cz), frame)
     box((w, .05, .035), (cx, 2.03, cz), frame)
-    box((w + .2, .16, .03), (cx, 1.95, z0 - .03), frame)
+    box((w + .2, .3, .03), (cx, 1.89, z0 - .03), frame)     # denizlik: üst yüzey z0 - .015
 
 
 def tex_sky(top, bottom, ground=None, seed=6, n=512):

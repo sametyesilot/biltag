@@ -17,7 +17,7 @@
       "position": [
         0.0,
         0.755,
-        0.0
+        -0.17
       ],
       "accepts": [
         "food"
@@ -26,9 +26,9 @@
     {
       "id": "table-left",
       "position": [
-        -0.44,
+        -0.46,
         0.755,
-        -0.06
+        -0.14
       ],
       "accepts": [
         "condiment",
@@ -40,7 +40,7 @@
       "position": [
         0.43,
         0.755,
-        -0.04
+        -0.14
       ],
       "accepts": [
         "food",
@@ -108,6 +108,41 @@
       "accepts": [
         "gadget",
         "furniture"
+      ]
+    },
+    {
+      "id": "table-edge-left",
+      "position": [
+        -0.14,
+        0.755,
+        0.29
+      ],
+      "accepts": [
+        "tableware",
+        "condiment"
+      ]
+    },
+    {
+      "id": "table-edge-right",
+      "position": [
+        0.2,
+        0.755,
+        0.29
+      ],
+      "accepts": [
+        "drink",
+        "tableware"
+      ]
+    },
+    {
+      "id": "window-sill",
+      "position": [
+        0.9,
+        0.985,
+        -1.85
+      ],
+      "accepts": [
+        "window-decor"
       ]
     },
     {
@@ -282,6 +317,116 @@
         0.8,
         1.33,
         0.502
+      ]
+    },
+    {
+      "id": "plain-plate",
+      "category": "tableware",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/plain-plate.glb",
+      "size": [
+        0.24,
+        0.019,
+        0.24
+      ]
+    },
+    {
+      "id": "soda-glass",
+      "category": "drink",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/soda-glass.glb",
+      "size": [
+        0.089,
+        0.208,
+        0.074
+      ]
+    },
+    {
+      "id": "basil-pot",
+      "category": "window-decor",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/basil-pot.glb",
+      "size": [
+        0.204,
+        0.206,
+        0.197
+      ]
+    },
+    {
+      "id": "string-lights",
+      "category": "lighting",
+      "anchor": "ceiling",
+      "model": "/models/items/pizzeria/string-lights.glb",
+      "size": [
+        3.605,
+        0.34,
+        0.048
+      ]
+    },
+    {
+      "id": "trattoria-plate",
+      "category": "tableware",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/trattoria-plate.glb",
+      "size": [
+        0.27,
+        0.055,
+        0.27
+      ]
+    },
+    {
+      "id": "wine-glass",
+      "category": "drink",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/wine-glass.glb",
+      "size": [
+        0.078,
+        0.205,
+        0.078
+      ]
+    },
+    {
+      "id": "padded-bench",
+      "category": "seat",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/padded-bench.glb",
+      "size": [
+        1.06,
+        0.91,
+        0.445
+      ]
+    },
+    {
+      "id": "hand-painted-plate",
+      "category": "tableware",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/hand-painted-plate.glb",
+      "size": [
+        0.27,
+        0.019,
+        0.27
+      ]
+    },
+    {
+      "id": "wine-decanter",
+      "category": "drink",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/wine-decanter.glb",
+      "size": [
+        0.17,
+        0.272,
+        0.17
+      ]
+    },
+    {
+      "id": "wood-fired-oven-mini",
+      "category": "gadget",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/wood-fired-oven-mini.glb",
+      "size": [
+        0.98,
+        1.58,
+        0.835
       ]
     },
     {

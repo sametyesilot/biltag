@@ -251,11 +251,98 @@ def jukebox():
     box((.8, .5, .07), (0, 0, .035), c, bevel=.015)
 
 
+GLASS = lambda: mat("glass", "#cfe6ea", .04, alpha=.16)
+
+
+def soda():
+    lathe([(0, 0), (.028, 0), (.03, .004), (.037, .135)], (0, 0, 0), GLASS(), 28)
+    lathe([(0, .011), (.0275, .011), (.0333, .112), (0, .112)], (0, 0, 0), mat("cola", "#3a140a", .15), 28)
+    for p, r in (((.008, .006, .112), .3), ((-.012, -.008, .113), 1.)):
+        box((.02, .02, .02), p, mat("ice", "#dff0f6", .1), rot=(r, r, .4), bevel=.003)
+    tube([(-.008, 0, .1), (.018, .006, .15), (.026, .008, .19), (.05, .01, .205)], .0032, mat("straw", "#d8392b", .4)); cyl(.02, .004, (.037, 0, .128), mat("lemon", "#f2cf3d", .5), seg=20, rot=(0, PI / 2, .3))
+
+
+def wine_glass():
+    g = GLASS()
+    lathe([(0, 0), (.034, 0), (.034, .002), (.006, .006), (.004, .02), (.004, .085), (.012, .095), (.034, .12), (.039, .15), (.031, .205)], (0, 0, 0), g, 28)
+    lathe([(0, .098), (.012, .0985), (.032, .12), (.0365, .142), (0, .142)], (0, 0, 0), mat("red_wine", "#5c0f1e", .1, coat=1), 28)
+
+
+def decanter():
+    g = mat("crystal", "#dfeef2", .03, alpha=.1)
+    lathe([(0, 0), (.075, 0), (.085, .012), (.08, .04), (.03, .1), (.017, .14), (.017, .2), (.032, .235)], (0, 0, 0), g, 32)
+    lathe([(0, .004), (.074, .004), (.0815, .014), (.077, .038), (.05, .07), (0, .07)], (0, 0, 0), mat("red_wine", "#5c0f1e", .1, coat=1), 32)
+    tube(arc((0, 0, .145), .018, 0, 345, 18, "xy"), .003, GOLD(), seg=6, closed=True); sphere(.02, (0, 0, .252), g, seg=12, rings=8); cyl(.014, .02, (0, 0, .222), GOLD(), seg=14)
+
+
+def pasta_plate():
+    n = 384; y, x = np.mgrid[0:n, 0:n]; r = np.hypot(x - n / 2, y - n / 2) / (n / 2); im = canvas(n, n, "#f6f1e4"); im[(r > .8) & (r < .9)] = rgb("#b5301f"); im[(r > .93) & (r < .96)] = rgb("#2f6b52")
+    plate(im, .135); p, sc = mat("pasta", "#efc766", .5), mat("sauce", "#b5301f", .35)
+    for i in range(16):
+        R = random.uniform(.02, .058); a0 = random.uniform(0, 360); c = (random.uniform(-.012, .012), random.uniform(-.012, .012), .012 + i * .0016)
+        tube([(q[0], q[1], q[2] + .004 * math.sin(k * 1.1 + i)) for k, q in enumerate(arc(c, R, a0, a0 + 290, 14, "xy"))], .0032, p, seg=5)
+    sphere(.036, (0, 0, .034), sc, scale=(1, 1, .42), seg=18, rings=8)
+    for a in (0, 2.1, 4.2):
+        leaf(.032, .018, (0, 0, .049), mat("basil", "#3f8a35", .5), yaw=a, pitch=.3, droop=.6, seg=3)
+
+
+def painted_plate():
+    n = 512; y, x = np.mgrid[0:n, 0:n]; u, v = (x - n / 2) / (n / 2), (y - n / 2) / (n / 2); r, a = np.hypot(u, v), np.arctan2(v, u); im = canvas(n, n, "#fbf6e8")
+    def ring(lo, hi, c): im[(r > lo) & (r < hi)] = rgb(c)
+    ring(.95, 1.5, "#e0a92f"); ring(.62, .93, "#1f4f9c")
+    f = (r - .775) ** 2 / .0135 + (np.abs((a / (2 * PI) * 12) % 1 - .5) * 2) ** 2 / .42; im[f < 1] = rgb("#f2c23a"); im[f < .45] = rgb("#e2662c")
+    ring(.58, .62, "#e0a92f"); pet = .36 * np.abs(np.cos(a * 4)) ** .6 + .12; im[r < pet] = rgb("#1f4f9c"); im[r < pet * .72] = rgb("#3fa7a0"); im[r < .13] = rgb("#f2c23a")
+    plate(im, .135)
+
+
+def basil():
+    pot(.06, .1, mat("terracotta", "#b8674a", .8)); g = mat("basil", "#3f8a35", .5)
+    for i in range(9):
+        a = i * 2.4; R = .01 + .032 * (i / 9) ** .5; h = random.uniform(.15, .22); top = (R * 1.5 * math.cos(a), R * 1.5 * math.sin(a), h); tube([(R * math.cos(a) * .6, R * math.sin(a) * .6, .085), top], .0018, g, seg=4)
+        for z, L in ((h, .05), (h - .035, .055)):
+            for k in range(4):
+                leaf(L, .036, (top[0], top[1], z), g, yaw=a + k * PI / 2 + z * 30, pitch=.35, droop=1., seg=3)
+
+
+def string_lights():
+    wire, cap, bulb = mat("wire", "#1f1f22", .6), mat("cap", "#2b2b2e", .5), mat("bulb", "#ffcf7a", .4, emit=5)
+    for k in range(3):
+        x0 = -1.8 + k * 1.2; pts = [(x0 + 1.2 * i / 12, 0, -.004 - .26 * (1 - (i / 6 - 1) ** 2)) for i in range(13)]; tube(pts, .004, wire, seg=5)
+        for i in (1, 3, 5, 7, 9, 11):
+            p = pts[i]; cyl(.011, .03, (p[0], 0, p[2] - .032), cap, seg=10); sphere(.024, (p[0], 0, p[2] - .055), bulb, scale=(1, 1, 1.2), seg=12, rings=8)
+
+
+def padded_bench():
+    w, f = WOOD(), mat("bench_green", "#2f5a41", .45, coat=.2)
+    for x in (-.48, .48):
+        box((.05, .05, .42), (x, -.18, .21), w); box((.05, .05, .88), (x, .2, .44), w); box((.04, .34, .04), (x, .01, .12), w)
+    box((1.06, .44, .035), (0, 0, .4175), w); box((1.02, .4, .06), (0, -.01, .46), f, bevel=.027, seg=4); box((.92, .05, .26), (0, .175, .74), f, bevel=.023, seg=4); box((1.01, .03, .05), (0, .2, .885), w, bevel=.01)
+    for x in (-.3, 0, .3):
+        sphere(.009, (x, .148, .74), GOLD(), seg=8, rings=6)
+
+
+def oven():
+    """Odun ateşli mini fırın."""
+    br = mat("brick", rough=.9, tex=tex_brick("#8f412d", "#b9623f", "#cdbba2"), scale=.6, bump=3); st = mat("stone", rough=.85, tex=tex_plaster("#a59a8a", 9, .16, 256), scale=.6); pl = mat("dome", rough=.9, tex=tex_plaster("#efe2c8", 3, .12, 256), scale=.8); dk = mat("soot", "#120c0a", 1)
+    box((.9, .75, .72), (0, 0, .36), br, bevel=.006, seg=1); box((.98, .83, .06), (0, 0, .75), st, bevel=.012); box((.46, .02, .4), (0, -.372, .3), dk, bevel=0)
+    for i in range(7):
+        cyl(.048, .06, (-.15 + (i % 4) * .1 + (.05 if i > 3 else 0), -.345, .155 + (.085 if i > 3 else 0)), mat("log", rough=.9, tex=tex_wood("#5a4028", "#a88558", 66, n=256), scale=.2), seg=12, rot=(PI / 2, 0, 0))
+    sphere(.4, (0, .02, .78), pl, scale=(1, .9, 1.02), seg=32, rings=18); tube(arc((0, -.36, .8), .2, 0, 180, 14), .042, br, seg=6)
+    lathe([(0, 0), (.185, 0), (.185, .02), (0, .02)], (0, -.352, .8), dk, 28, (PI / 2, 0, 0)); box((.5, .1, .04), (0, -.37, .78), st)
+    for i in range(6):
+        x = -.1 + i * .04; sphere(.028, (x, -.385, .835 + .012 * (i % 3)), mat("fire", "#ff7a1f" if i % 2 else "#ffc23a", .6, emit=6) if i == 0 else mat(f"fire{i % 2}", "#ff7a1f" if i % 2 else "#ffc23a", .6, emit=6), scale=(.7, .5, 1.5 + .4 * (i % 3)), seg=10, rings=6)
+    cyl(.07, .42, (0, .1, 1.1), mat("pipe", "#2b2b2e", .5, .8), seg=20); lathe([(.11, 1.5), (.0, 1.58)], (0, .1, 0), mat("pipe"), 20); text("FORNO", .07, (0, -.335, 1.06), GOLD(), depth=.012, res=1)
+
+
 export_items("pizzeria", [
     ("pizzeria-chair", "seat", "floor", pizzeria_chair), ("pizza-menu", "menu", "floor", menu_card), ("checkered-tablecloth", "table-linen", "cloth", cloth),
     ("olive-oil", "condiment", "floor", olive_oil), ("margherita-pizza", "food", "floor", lambda: pizza("margherita")), ("garlic-bread", "food", "floor", bread),
     ("hanging-lamp", "lighting", "ceiling", pendant), ("italy-poster", "wall-decor", "wall", poster), ("red-booth", "seat", "floor", red_booth),
     ("neon-sign", "wall-decor", "wall", neon), ("pizza-board", "food", "floor", pizza_board), ("jukebox", "gadget", "floor", jukebox),
+    ("plain-plate", "tableware", "floor", lambda: plate()), ("soda-glass", "drink", "floor", soda), ("basil-pot", "window-decor", "floor", basil),
+    ("string-lights", "lighting", "ceiling", string_lights), ("trattoria-plate", "tableware", "floor", pasta_plate), ("wine-glass", "drink", "floor", wine_glass),
+    ("padded-bench", "seat", "floor", padded_bench), ("hand-painted-plate", "tableware", "floor", painted_plate), ("wine-decanter", "drink", "floor", decanter),
+    ("wood-fired-oven-mini", "gadget", "floor", oven),
     # içerikte henüz olmayan hazır ekler
     ("candle-bottle", "condiment", "floor", candle), ("menu-board", "wall-decor", "wall", menu_board), ("golden-oven-sign", "wall-decor", "wall", sign),
     ("olive-tree", "plant", "floor", olive), ("wine-rack", "furniture", "floor", wine_rack)])

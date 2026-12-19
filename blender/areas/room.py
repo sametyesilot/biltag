@@ -16,6 +16,7 @@ W = (.75, 1.75, 1.0, 2.2)
 shell(floor, accent, wall, white, hole=W)
 window(*W, white, view)
 
+box((4, .12, .14), (0, 0, 2.73), white)                  # lamba kirişi
 # boş çalışma masası: üst yüzey 0.74 m
 n = mark()
 box((1.6, .7, .035), (-.35, 1.6, .7225), oak, bevel=.006)
@@ -36,16 +37,19 @@ for sx in (-1, 1):
     tube([(cx + sx * .19, cy - .22, 0), (cx + sx * .18, cy - .18, .43), (cx + sx * .18, cy - .245, .9)], .013, steel)
 merge("chair_default", n)
 
-# kimlikler content/areas/room.json ile aynı; rug ve floor-right ek
+# kimlikler content/areas/room.json ile aynı; floor-right ek
 slot("desk-center", (-.35, 1.76, .74), ["screen"])
 slot("desk-front", (-.35, 1.42, .74), ["input"])
 slot("desk-left", (-.96, 1.7, .74), ["lighting", "plant"])
 slot("desk-right", (.28, 1.68, .74), ["gadget", "plant"])
 slot("chair", (-.35, .95, 0), ["seat"], yaw=PI, replaces="chair_default")
 slot("wall-back", (-.35, 2.0, 1.9), ["wall-decor", "wall-light"])
-slot("wall-side", (-2.0, .1, 1.65), ["wall-decor", "wall-light"], yaw=PI / 2)
-slot("floor-left", (-1.6, 1.78, 0), ["furniture", "big-plant"])
-slot("floor-right", (1.4, 1.5, 0), ["furniture", "big-plant"])
-slot("rug", (-.35, .2, 0), ["rug"])
+slot("wall-side", (-2.0, .55, 1.65), ["wall-decor", "wall-light"], yaw=PI / 2)
+slot("wall-left", (-2.0, -.9, 1.65), ["wall-decor"], yaw=PI / 2)
+slot("floor-left", (-1.6, 1.78, 0), ["furniture", "plant", "big-plant"])
+slot("floor-right", (1.4, 1.35, 0), ["furniture", "big-plant"])
+slot("window-sill", (1.25, 1.85, .985), ["decor", "plant"])
+slot("floor-center", (-.35, .2, 0), ["rug"])
+slot("ceiling", (0, 0, 2.66), ["ceiling-light"])
 marker("seat", (-.35, .95, .48)); marker("camera1p", (-.35, .98, 1.18))
 export_area("room")

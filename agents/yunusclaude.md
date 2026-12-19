@@ -22,10 +22,14 @@
 - [x] **T-03:** Bu 3 alanın mağaza eşyaları (alan başına 8–12): ör. room → monitör, klavye, lamba, bitki, poster, kulaklık...
   > Model: Claude Opus 5.5 — T-02 ile aynı bağlam, vitrin eşyaları.
 - [ ] **T-04:** Kalan 7 alanın base modeli + slotları (kitchen, transit, school, cafe, market, gym, pharmacy).
+  > Model: Claude Opus 5.5 — T-08 ile aynı gerekçe.
 - [ ] **T-05:** Kalan 7 alanın eşyaları (alan başına en az 6).
+  > Model: Claude Opus 5.5 — T-08 ile aynı gerekçe.
 - [ ] **T-06:** Avatar: rig'li, oturma + idle + yazma animasyonlu tek `.glb` (Mixamo/CC0 kaynak) ve 6+ kıyafet varyantı (ayrı mesh ya da materyal), `public/models/avatar/`.
 - [ ] **T-07:** Thumbnail: her eşya için 256px PNG render (`public/models/thumbs/`), mağaza kartları için.
 - [ ] **T-08: Yeni eşya modelleri (claude C-07'ye bağlı).** C-07 bitince İstekler'de listelenen yeni eşyaların `.glb`'lerini ve thumbnail'larını üret.
   - Varyant eşyalarda (aynı objenin seviyeleri) ortak taban modeli kullan, materyal/detay farkıyla seviyeyi göster (ucuz → plastik/sade, efsanevi → metal/ışıklı/emissive).
   - Yeni slotların konumlarını `blender/slots/<areaId>.json`'a ekle.
   - Önce demo vitrin alanları: room, pizzeria, library; sonra diğerleri.
+  > Model: Claude Opus 5.5 — oturum bu modelde sürüyor; aynı bağlam korunuyor, model değişimi 180 modellik işi baştan anlatmayı gerektirirdi.
+  - Durum: room, pizzeria, library tamam; diğer 7 alan T-04/T-05 ile birlikte yapılıyor (thumbnail'lar T-07'de).
