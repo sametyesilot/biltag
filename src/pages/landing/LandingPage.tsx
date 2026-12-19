@@ -53,7 +53,8 @@ export function LandingPage() {
   const location = useLocation()
   const { user } = useAuth()
   const reduced = Boolean(useReducedMotion())
-  const phases = useRef<ScrollPhases>({ story: 0, ring: 0, seats: 0 })
+  const phases = useRef<ScrollPhases>({ story: 0, ring: 0, seats: 0, ringIndex: 0 })
+  const lastInteract = useRef(0)
   const [ringIndex, setRingIndex] = useState(0)
   const root = useRef<HTMLDivElement>(null)
   const clock = useRef<HTMLSpanElement>(null)
@@ -84,11 +85,9 @@ export function LandingPage() {
       // Her bölüm 3D sahnenin kendi aşamasını sürer.
       ScrollTrigger.create({ trigger: '#hikaye', start: 'top top', end: 'bottom bottom', scrub: true,
         onUpdate: (s) => { phases.current.story = s.progress } })
-      ScrollTrigger.create({ trigger: '#rota', start: 'top top', end: 'bottom bottom', scrub: true,
-        onUpdate: (s) => {
-          phases.current.ring = s.progress
-          setRingIndex(Math.min(RING_AREAS.length - 1, Math.round(s.progress * (RING_AREAS.length - 1))))
-        } })
+      // Mekân bölümü normal scroll ile geçilir; gezinti sağ/sol ile yapılır.
+      ScrollTrigger.create({ trigger: '#rota', start: 'top bottom', end: 'bottom top', scrub: true,
+        onUpdate: (s) => { phases.current.ring = s.progress } })
       ScrollTrigger.create({ trigger: '#oda', start: 'top bottom', end: 'bottom bottom', scrub: true,
         onUpdate: (s) => { phases.current.seats = s.progress } })
 
@@ -99,6 +98,51 @@ export function LandingPage() {
     },
     { scope: root, dependencies: [reduced] },
   )
+
+  // Halka: sağ/sol oklar, yatay kaydırma, sürükleme ve klavye; dokunulmazsa kendiliğinden döner.
+  const go = (dir: number) => {
+    lastInteract.current = Date.now()
+    setRingIndex((i) => (i + dir + RING_AREAS.length) % RING_AREAS.length)
+  }
+  useEffect(() => {
+    // Halka sonsuz döner: hedef açı en kısa yoldan ilerlesin diye birikimli tutulur.
+    const cur = phases.current.ringIndex
+    const n = RING_AREAS.length
+    const delta = ((((ringIndex - cur) % n) + n + n / 2) % n) - n / 2
+    phases.current.ringIndex = cur + delta
+  }, [ringIndex])
+  useEffect(() => {
+    const el = document.getElementById('rota')
+    if (!el) return
+    let wheelLock = 0
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return
+      e.preventDefault()
+      if (Date.now() < wheelLock) return
+      wheelLock = Date.now() + 450
+      go(e.deltaX > 0 ? 1 : -1)
+    }
+    let startX: number | null = null
+    const down = (e: PointerEvent) => { startX = e.clientX }
+    const up = (e: PointerEvent) => {
+      if (startX !== null && Math.abs(e.clientX - startX) > 50) go(e.clientX < startX ? 1 : -1)
+      startX = null
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    el.addEventListener('pointerdown', down)
+    el.addEventListener('pointerup', up)
+    const timer = window.setInterval(() => {
+      const r = phases.current.ring
+      if (reduced || r < 0.3 || r > 0.7 || Date.now() - lastInteract.current < 6000) return
+      setRingIndex((i) => (i + 1) % RING_AREAS.length)
+    }, 3200)
+    return () => {
+      el.removeEventListener('wheel', onWheel)
+      el.removeEventListener('pointerdown', down)
+      el.removeEventListener('pointerup', up)
+      window.clearInterval(timer)
+    }
+  }, [reduced])
 
   // Yarış bölümündeki sayaçlar (anime.js).
   useEffect(() => {
@@ -197,16 +241,16 @@ export function LandingPage() {
         </section>
 
         {/* 08:00 — Eşyalar iner (3D scroll ile) */}
-        <section className="flex min-h-[150dvh] items-center px-6 md:px-14">
-          <div data-reveal className="max-w-[30ch]">
+        <section className="h-[170dvh] px-6 md:px-14">
+          <div data-reveal className="sticky top-[32vh] max-w-[30ch]">
             <h2 className="text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Her doğru cevap, masana bir eşya.</h2>
             <p className="mt-5 text-lg text-white/75">Monitör, lamba, bitki… Puanını mağazada harca, alanını kendin kur. Aldığın her eşyanın İngilizcesi artık senin.</p>
           </div>
         </section>
 
         {/* 09:00 — Gerçek diyalog */}
-        <section className="flex min-h-[140dvh] items-center px-6 md:px-14">
-          <div className="w-full max-w-md">
+        <section className="h-[170dvh] px-6 md:px-14">
+          <div className="sticky top-[22vh] w-full max-w-md">
             <h2 data-reveal className="text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Ezber yok. Konuşma var.</h2>
             <div className="mt-8 space-y-3" aria-label="Örnek diyalog">
               <Bubble who="Emma, yeni ev arkadaşın" side="left">Hi! I'm Emma. What's your name?</Bubble>
@@ -220,27 +264,36 @@ export function LandingPage() {
       </div>
 
         {/* Mekân turu: scroll 3D halkayı çevirir, öndeki mekân anlatılır */}
-        <section id="rota" className="relative" style={{ height: `${RING_AREAS.length * 70}dvh` }}>
+        <section id="rota" className="relative h-[220dvh] touch-pan-y select-none" onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}>
           <div className="sticky top-0 flex h-[100dvh] flex-col justify-between px-6 pb-14 pt-28 md:px-14">
-            <h2 className="max-w-[12ch] text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Bir günde on yer.</h2>
+            <h2 data-reveal className="max-w-[12ch] text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Bir günde on yer.</h2>
             <div className="flex items-end justify-between gap-8">
               <motion.div key={RING_AREAS[ringIndex]} initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="max-w-[34ch]" aria-live="polite">
                 <div className="text-sm tabular-nums text-white/65">{ROUTE[RING_AREAS[ringIndex]][0]}</div>
                 <div className="mt-1 text-[clamp(2rem,4vw,3.5rem)] font-semibold tracking-tight">{ROUTE[RING_AREAS[ringIndex]][1]}</div>
                 <p className="mt-2 text-lg text-white/75">{ROUTE[RING_AREAS[ringIndex]][2]}</p>
               </motion.div>
-              <ol className="hidden gap-2 md:flex" aria-label="Mekânlar">
-                {RING_AREAS.map((id, i) => (
-                  <li key={id} title={ROUTE[id][1]} className={`h-1.5 rounded-full transition-all duration-500 ${i === ringIndex ? 'w-8 bg-white' : 'w-1.5 bg-white/35'}`} />
-                ))}
-              </ol>
+              <div className="flex flex-col items-end gap-4">
+                <div className="flex gap-3">
+                  <button type="button" onClick={() => go(-1)} aria-label="Önceki mekân" className="grid h-12 w-12 place-items-center rounded-full border border-white/25 bg-white/10 text-xl backdrop-blur-md transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white">‹</button>
+                  <button type="button" onClick={() => go(1)} aria-label="Sonraki mekân" className="grid h-12 w-12 place-items-center rounded-full border border-white/25 bg-white/10 text-xl backdrop-blur-md transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white">›</button>
+                </div>
+                <ol className="hidden gap-2 md:flex" aria-label="Mekânlar">
+                  {RING_AREAS.map((id, i) => (
+                    <li key={id}>
+                      <button type="button" onClick={() => { lastInteract.current = Date.now(); setRingIndex(i) }} aria-label={ROUTE[id][1]} aria-current={i === ringIndex} className={`block h-1.5 rounded-full transition-all duration-500 ${i === ringIndex ? 'w-8 bg-white' : 'w-1.5 bg-white/35 hover:bg-white/70'}`} />
+                    </li>
+                  ))}
+                </ol>
+                <p className="text-xs text-white/55">Sağa-sola kaydırarak gez</p>
+              </div>
             </div>
           </div>
         </section>
 
         {/* 18:00 — 5 kişilik oda (kamera geri çekilir) */}
-        <section id="oda" className="flex min-h-[160dvh] items-start px-6 pt-[18vh] md:px-14">
-          <div data-reveal className="max-w-[30ch]">
+        <section id="oda" className="h-[190dvh] px-6 md:px-14">
+          <div data-reveal className="sticky top-[20vh] max-w-[30ch]">
             <div className="flex items-center gap-2 text-sm text-white/80">
               <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70 motion-reduce:hidden" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" /></span>
               Çevrimiçi · odada 5 kişi
