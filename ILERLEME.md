@@ -132,3 +132,4 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 15:11 | sametcodex | T-16 | Yerel servis testleri geçti. İki tarayıcı ve canlı dağıtım bekliyor.
 - 2026-12-19 15:11 | sametcodex | T-17 | Rota bazlı yükleme ve paket bütçesi. Gzip JS uygulama 315/350 KiB, giriş toplamı 790/820 KiB. 3D bağımlılıkları tema, profil, öğretmen ve harita rotalarında yok.
 - 2026-12-19 15:18 | sametcodex | T-16 yerel | İki bağımsız Firebase istemcisi karşılıklı sohbet ve ayrı koltuk doğruladı. Tarayıcı izni reddedildi. Alan ziyareti, toz, uyarlama ve tek dönüş ödülü emülatörde geçti.
+- 2026-12-19 15:20 | yunuscodex | T-09 | Yerel sohbet moderasyonu ve ödül açıklama yardımcısı eklendi; uygulama TypeScript kontrolü geçti.

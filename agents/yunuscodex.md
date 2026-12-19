@@ -35,3 +35,5 @@
   > Model: GPT-6 (orta reasoning) — geçmiş performansa göre deterministik öneri ve tekrar planı özellik geliştirme kapsamındadır.
 - [ ] **T-08 (2.03 Yetenek Profili + 2.05 Terk önleme):** `src/game/skills.ts`: görev türlerine göre beceri puanları (listening/vocabulary/dialogue/reading 0–100) + rozet kuralları. `streak.ts`'e **geri dönüş ödülü** (3+ gün sonra dönene 2× ilk ödül) ve 3. günde hatırlatma bayrağı ekle. Çekirdek hazır; UI ve ilk-ödül kalıcılık bağlantısı istendi.
   > Model: GPT-6 (orta reasoning) — dört beceri ekseni ve seri dönüş kuralları saf TypeScript işidir.
+- [x] **T-09 (Faz 1):** `src/ai/` içinde `moderate(text) → { ok, reason }` yerel sohbet filtresi; `src/game/` içinde `explainReward()` ile ödül kırılımını kullanıcıya açıklayan saf fonksiyon.
+  > Model: GPT-6 (orta reasoning) — iki küçük, deterministik yardımcı fonksiyon mevcut sözleşmelere uyarlanacak.

@@ -3,9 +3,11 @@ export {
   applyBonuses,
   buyItem,
   computePower,
+  explainReward,
   MAX_AREA_TOKEN_BOOST,
   placeItem,
 } from './economy.ts'
+export type { RewardExplanationInput } from './economy.ts'
 export type { ActivityTimestamp, DustyAreaState } from './streak.ts'
 export {
   clearAreaDustAfterTask,

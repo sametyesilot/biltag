@@ -2,6 +2,35 @@ import type { AreaDef, ItemDef, Reward, UserArea, UserProfile } from '../types/i
 
 export const MAX_AREA_TOKEN_BOOST = 0.25
 
+export interface RewardExplanationInput {
+  baseCoin: number
+  baseToken: number
+  finalCoin: number
+  finalToken: number
+  cappedBoost: number
+  capLimit: number
+  contributingItems: readonly { nameTr: string; boost: number }[]
+  tokenName: string
+}
+
+/** Produces concise, UI-ready Turkish lines explaining an awarded reward. */
+export function explainReward(reward: RewardExplanationInput): string[] {
+  const lines = [
+    `Taban ödül: +${reward.baseCoin} Coin ve +${reward.baseToken} ${reward.tokenName}.`,
+    `Eşya bonusu: +%${Math.round(reward.cappedBoost * 100)} (üst sınır %${Math.round(reward.capLimit * 100)}).`,
+    `Toplam: +${reward.finalCoin} Coin ve +${reward.finalToken} ${reward.tokenName}.`,
+  ]
+
+  if (reward.contributingItems.length > 0) {
+    const items = reward.contributingItems
+      .map((item) => `${item.nameTr} (+%${Math.round(item.boost * 100)})`)
+      .join(', ')
+    lines.splice(2, 0, `Katkı sağlayan eşyalar: ${items}.`)
+  }
+
+  return lines
+}
+
 export type EconomyError =
   | 'insufficient-coins'
   | 'insufficient-area-tokens'
