@@ -17,6 +17,7 @@ import {
   Shirt,
   ShoppingBag,
   Sparkles,
+  Swords,
   Trophy,
   Users,
   WifiOff,
@@ -26,6 +27,7 @@ import type { AreaId, ItemDef, Reward, RoomPlayer, TaskDef } from '@/types'
 import {
   LiteRoomScene,
   RoomScene,
+  triggerDoorEntry,
   triggerMentorAction,
   useCameraMode,
   useKidsMode,
@@ -56,6 +58,7 @@ import { CoinFlyAnimation } from '@/ui/CoinFlyAnimation'
 import type { CoinBurstEvent } from '@/ui/CoinFlyAnimation'
 import { MentorModal } from '@/ui/MentorModal'
 import { ExamCornerModal } from '@/ui/ExamCornerModal'
+import { DuelPanel } from '@/ui/DuelPanel'
 import { SettingsPanel } from '@/ui/SettingsPanel'
 import { SubtitleBar } from '@/ui/SubtitleBar'
 
@@ -110,6 +113,7 @@ export function AreaPage() {
     areaId === 'library' && searchParams.get('exam') === '1',
   )
   const [compareNeighbor, setCompareNeighbor] = useState<RoomPlayer | null>(null)
+  const [duelOpponent, setDuelOpponent] = useState<RoomPlayer | null>(null)
   const [highlightedItemId, setHighlightedItemId] = useState<string | null>(null)
   const [clicked3DItemId, setClicked3DItemId] = useState<string | null>(null)
   const [recentlyPlacedItemId, setRecentlyPlacedItemId] = useState<string | null>(null)
@@ -124,11 +128,13 @@ export function AreaPage() {
 
   const mySeat = isLiveConnected ? (liveRoom.seat ?? 0) : 0
 
-  // Clear local try-on preview when switching areas
+  // Clear local try-on & duel when switching areas, and animate door entry on arrival
   useEffect(() => {
     setTryOnPreview(null)
     setTryOnError(null)
-  }, [areaId])
+    setDuelOpponent(null)
+    triggerDoorEntry(mySeat)
+  }, [areaId, mySeat])
 
   // Focus our live seat once assigned
   useEffect(() => {
@@ -318,6 +324,11 @@ export function AreaPage() {
     )
   }, [activePlayers, mySeat, tryOnPreview])
 
+  const firstNeighbor = useMemo(
+    () => activePlayers.find((p) => p.seat !== mySeat) ?? null,
+    [activePlayers, mySeat],
+  )
+
   const selfPlayer =
     activePlayers.find((p) => p.seat === mySeat) ?? {
       seat: 0 as const,
@@ -476,6 +487,17 @@ export function AreaPage() {
             >
               <GraduationCap className="h-3.5 w-3.5" strokeWidth={1.5} />
               <span className="hidden sm:inline">{t('area.examCorner')}</span>
+            </button>
+          )}
+
+          {!kids.kidsMode && firstNeighbor && (
+            <button
+              type="button"
+              onClick={() => setDuelOpponent(firstNeighbor)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-500/20 px-3 py-2 text-xs font-semibold text-amber-100 hover:bg-amber-500/30 cursor-pointer"
+            >
+              <Swords className="h-3.5 w-3.5 text-amber-300" strokeWidth={1.5} />
+              <span className="hidden md:inline">VS Düello</span>
             </button>
           )}
 
@@ -645,8 +667,8 @@ export function AreaPage() {
         </div>
       )}
 
-      {/* RIGHT FLOATING TASK PANEL (T-05) */}
-      {taskPanelOpen && (
+      {/* RIGHT FLOATING TASK PANEL (T-05) — hidden while VS Duel is active */}
+      {taskPanelOpen && !duelOpponent && (
         <div
           className="fixed right-3 top-16 w-[min(23rem,calc(100vw-1.5rem))] sm:right-5 sm:top-20"
           style={{ zIndex: 'var(--z-panel)' }}
@@ -688,6 +710,9 @@ export function AreaPage() {
             focusSeat(seat)
           }}
           onCompareNeighbor={(neighbor) => setCompareNeighbor(neighbor)}
+          onChallengeNeighbor={
+            kids.kidsMode ? undefined : (neighbor) => setDuelOpponent(neighbor)
+          }
         />
       </div>
 
@@ -781,6 +806,26 @@ export function AreaPage() {
           onClose={() => setExamOpen(false)}
           onRewardEarned={(coin, areaToken) => handleRewardEarned({ coin, areaToken })}
         />
+      )}
+
+      {/* VS DUEL PANEL (Sprint 4 T-17 — hidden in Kids Mode) */}
+      {!kids.kidsMode && duelOpponent && (
+        <div
+          className="pointer-events-none fixed inset-x-0 bottom-20 flex justify-center px-3"
+          style={{ zIndex: 'var(--z-panel)' }}
+        >
+          <DuelPanel
+            areaDef={areaDef}
+            selfPlayer={selfPlayer}
+            opponent={duelOpponent}
+            mySeat={mySeat}
+            onFinishReward={(coin, areaToken) => {
+              const applied = appActions.awardTaskReward(areaId, { coin, areaToken })
+              handleRewardEarned(applied)
+            }}
+            onClose={() => setDuelOpponent(null)}
+          />
+        </div>
       )}
 
       {/* ACCESSIBILITY & SUBTITLES (T-11 / T-12) */}

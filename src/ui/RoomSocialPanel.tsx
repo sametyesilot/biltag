@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import {
   Ban,
+  DoorOpen,
   Flag,
   Heart,
   KeyRound,
@@ -37,6 +38,7 @@ interface RoomSocialPanelProps {
   onSendReaction?: (target: RoomMemberView, emoji: string) => Promise<void> | void
   onSelectSeat: (seat: number) => void
   onCompareNeighbor: (neighbor: RoomPlayer) => void
+  onChallengeNeighbor?: (neighbor: RoomPlayer) => void
 }
 
 const QUICK_EMOJIS = ['👏', '🔥', '⭐', '💪', '🎉'] as const
@@ -55,6 +57,7 @@ export function RoomSocialPanel({
   onSendReaction,
   onSelectSeat,
   onCompareNeighbor,
+  onChallengeNeighbor,
 }: RoomSocialPanelProps) {
   const state = useAppStore()
   const localRoom = state.rooms[areaId]
@@ -225,6 +228,17 @@ export function RoomSocialPanel({
             <Scale className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>Kıyasla</span>
           </button>
+
+          {onChallengeNeighbor && (
+            <button
+              type="button"
+              onClick={() => onChallengeNeighbor(focusedPlayer)}
+              className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-3 py-1 text-[11px] font-bold text-[#1c1100] hover:bg-amber-400 cursor-pointer"
+            >
+              <DoorOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>Kapıyı Çal · Düello</span>
+            </button>
+          )}
 
           {focusedPlayer.uid && liveRoomId && (
             <button

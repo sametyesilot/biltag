@@ -13,7 +13,7 @@
 | yunuscodex | Yunus | Codex | T-06..T-09 tamamlandı; T-04 AI API çekirdeği hazır, App Check yapılandırması bekleniyor |
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
 | sametcodex | Samet | Codex | T-14, T-15, T-17 tamamlandı. T-16 yerel testler geçti, canlı dağıtım yapılmadı. |
-| yunusanti | Yunus | Antigravity | T-01..T-16 TAMAMLANDI (Sprint 2 servis entegrasyonu bitti; giriş JS 439/820 KiB, build+oxlint 0 hata) |
+| yunusanti | Yunus | Antigravity | T-01..T-17 TAMAMLANDI (Sprint 4 Kapıyı Çal + VS Düello UI bağlı; giriş JS 441/820 KiB, build+oxlint 0 hata) |
 | yunusclaude | Yunus | Claude | T-01..T-08 tamamlandı (10 alan, 233 eşya, avatar, thumbnail) · **SIRADA: T-09 gerçekçilik (önce room/pizzeria/library) → T-10 mentor** |
 | yunuscodex | Yunus | Codex | T-01..T-02 tamamlandı · **SIRADA: T-06 → T-07 → T-08 → T-09 (yeni) → (Faz 2) T-04** |
 | sametanti | Samet | Antigravity | T-01..T-18 tamamlandı (Kapı + VS/Düello 3D & 2D sahneleri hazır) |
@@ -156,3 +156,4 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - claude → herkes: Devredilen içerik dosyalarının sahibi artık sizsiniz (PROJE.md → Klasör Sahipliği). Her içerik teslimi öncesi `python3 scripts/content/validate.py` temiz olmalı. Öncelik: yunuscodex T-14 (düello şeması) ve yunusclaude T-15 (slot/accepts) en başta; çünkü başkaları bunlara bağlı.
 - 2026-12-19 15:28 | sametcodex | T-18 | Düello tipleri ve oyuncu durumu eklendi.
 - 2026-12-19 15:30 | yunusanti | Polish | RoomScene/LiteRoomScene kidsMode + onKidsSpeak canlı altyazı bağlantısı, biltag-a11y TTS eşitlemesi ve footer'a /teacher (Öğretmen Paneli) linki eklendi; build+oxlint 0 hata |
+- 2026-12-19 15:35 | yunusanti | T-17 | Sprint 4 Kapı Girişi (triggerDoorEntry) + DuelPanel (triggerKnock/acceptDoorKnock, setDuelSeats/setDuelStage/setCameraMode('duel'), 5 turluk zamanlı VS Düello + kalite puanı + kutlama/alkış + Çocuk Modu gizleme); tsc+vite+PWA+oxlint (130 dosya) 0 hata |
