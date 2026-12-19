@@ -34,6 +34,7 @@ for it in json.loads((SLOTS / f"{area}.json").read_text())["items"]:
     P = [V @ (o.matrix_world @ v.co) for o in new if o.type == "MESH" for v in o.data.vertices]
     lo = [min(p[k] for p in P) for k in range(3)]; hi = [max(p[k] for p in P) for k in range(3)]; s = .9 / max(hi[0] - lo[0], hi[1] - lo[1]) * (4 if it["id"] == "string-lights" else 1)      # ışık zinciri: yalnız orta kesit
     piv.scale = (s,) * 3; piv.location = V.transposed() @ Vector([-(a + b) / 2 * s for a, b in zip(lo, hi)])
+    sc.view_settings.exposure = -1.0 if it["id"] == "plain-plate" else -.45      # düz beyaz tabak patlamasın
     r.filepath = str(out / f"{it['id']}.png"); bpy.ops.render.render(write_still=True)
     for o in new + [piv]:
         bpy.data.objects.remove(o)

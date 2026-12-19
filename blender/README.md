@@ -17,8 +17,12 @@ blender -b --python blender/preview.py -- <areaId> <cikti.png> [--empty]
 - Slotta `replaces` varsa, eşya takılınca base.glb içindeki o isimli node gizlenmeli (ör. `chair_default`).
 - Modeller Draco sıkıştırmalı: yükleyicide `DRACOLoader` gerekir (drei `useGLTF` varsayılan olarak destekler).
 
-## Plan
-1. `lib.py` (materyal, geometri, dışa aktarım) + `verify.py` (denetim) + `preview.py` (glb'yi geri yükleyip render)
-2. room / pizzeria / library: base + slotlar, sonra eşyalar
-3. Kalan 7 alan: base + slotlar, sonra eşyalar
-4. Avatar, en son eşya thumbnail'ları
+## Avatar (`public/models/avatar/avatar.glb`)
+- Yüzü **-Z**'ye bakar, oturma yüzeyi y = .48, taban y = 0. Klipler: `idle` (eller dizde), `typing` (eller klavyede), `sit` (sabit).
+- Node adları `content/wardrobe.json` id'leriyle aynıdır (`hair-bun`, `top-hoodie`...); seçili olmayanları gizlemek yeterli. `body` her zaman görünür.
+- Malzemeler tek yüzlüdür: 1P kamera kafanın içindeyken yüz ve saç görünmez.
+
+## Komutlar
+- Alan: `blender -b --python blender/areas/<id>.py` · Eşyalar: `blender/items/<id>.py` · Avatar: `blender/avatar/avatar.py`
+- Küçük resimler: `blender -b --python blender/thumbs.py -- <areaId>` → `public/models/thumbs/<areaId>/<itemId>.png`; dolap: `blender/avatar/preview.py -- --thumbs` → `thumbs/wardrobe/<id>.png`
+- Denetim: `python3 blender/verify.py`
