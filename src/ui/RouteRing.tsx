@@ -74,7 +74,7 @@ export function RouteRing({ startId, note }: { startId: AreaId; note: string }) 
       // Sayfa aşağıdayken önce yukarı dönülsün; yakınlaştırma da tarayıcıya kalsın.
       if (e.ctrlKey) return
       if (window.scrollY > 4 || e.timeStamp - away < 200) {
-        away = e.timeStamp // yukarı dönüşten kalan hız halkayı çevirmesin
+        away = e.timeStamp
         return
       }
       e.preventDefault()
@@ -83,6 +83,10 @@ export function RouteRing({ startId, note }: { startId: AreaId; note: string }) 
       turnTo(target.current + (raw * (e.deltaMode === 1 ? 34 : 1)) / PX_PER_STOP)
       window.clearTimeout(timer)
       timer = window.setTimeout(end, 140)
+    }
+    // Sayfa az önce hareket ettiyse kalan hız halkayı çevirmesin.
+    const onScroll = () => {
+      away = performance.now()
     }
     const onDown = (e: PointerEvent) => {
       drag = { id: e.pointerId, x: e.clientX }
@@ -99,6 +103,7 @@ export function RouteRing({ startId, note }: { startId: AreaId; note: string }) 
       end()
     }
     el.addEventListener('wheel', onWheel, { passive: false })
+    window.addEventListener('scroll', onScroll, { passive: true })
     el.addEventListener('pointerdown', onDown)
     window.addEventListener('pointermove', onMove)
     window.addEventListener('pointerup', onUp)
@@ -106,6 +111,7 @@ export function RouteRing({ startId, note }: { startId: AreaId; note: string }) 
     return () => {
       window.clearTimeout(timer)
       el.removeEventListener('wheel', onWheel)
+      window.removeEventListener('scroll', onScroll)
       el.removeEventListener('pointerdown', onDown)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
