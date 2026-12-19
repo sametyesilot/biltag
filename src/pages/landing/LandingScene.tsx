@@ -78,9 +78,10 @@ function DroppingItem({ url, pos, rot, start, end, phases }: {
   return <group ref={ref}><Model url={url} /></group>
 }
 
-function FilledRoom() {
+function FilledRoom({ avatar }: { avatar?: { outfitIds: string[]; hair: string } }) {
   return (
     <group>
+      {avatar && <AvatarModel avatar={avatar} status="solving" position={[-0.35, 0, -0.95]} rotation={[0, 0, 0]} lowDetail />}
       <Model url={ROOM_BASE} />
       {DROPS.map(([url, pos, rot]) => (
         <group key={url} position={pos} rotation={rot}><Model url={url} /></group>
@@ -101,6 +102,21 @@ export const BEATS = {
 
 const FRIEND_SEAT = new THREE.Vector3(0.75, 0, -0.75)
 const FRIEND_DOOR = new THREE.Vector3(2.6, 0, -0.3)
+// Sandalyenin içinden geçmemek için önden dolaşan yol: kapı → sandalyenin önü → oturma noktasının önü.
+const FRIEND_PATH = [FRIEND_DOOR, new THREE.Vector3(1.45, 0, 0.35), new THREE.Vector3(0.15, 0, -0.62)]
+const PATH_LEN = FRIEND_PATH.slice(1).reduce((sum, p, i) => sum + p.distanceTo(FRIEND_PATH[i]), 0)
+function pointOnPath(w: number, out: THREE.Vector3) {
+  let d = w * PATH_LEN
+  for (let i = 1; i < FRIEND_PATH.length; i++) {
+    const seg = FRIEND_PATH[i].distanceTo(FRIEND_PATH[i - 1])
+    if (d <= seg || i === FRIEND_PATH.length - 1) {
+      out.lerpVectors(FRIEND_PATH[i - 1], FRIEND_PATH[i], Math.min(1, d / seg))
+      return Math.atan2(-(FRIEND_PATH[i].x - FRIEND_PATH[i - 1].x), -(FRIEND_PATH[i].z - FRIEND_PATH[i - 1].z))
+    }
+    d -= seg
+  }
+  return 0
+}
 
 /**
  * Emma kapıdan yürüyerek gelir (bacak/kol salınımı kodla), sandalyesinin önünde döner
@@ -161,17 +177,17 @@ function WalkingFriend({ phases }: { phases: PhasesRef }) {
     if (!g) return
     const { story, ring, seats } = phases.current
     const [a, b] = BEATS.friendIn
-    const hide = (1 - ringPresence(ring)) * (1 - smooth(0, 0.3, seats))
+    const hide = (1 - ringPresence(ring)) * (1 - smooth(0, 0.08, seats))
     g.visible = story > a - 0.005 && hide > 0.02
-    const walkEnd = a + (b - a) * 0.72
+    // Yürü (yol boyunca) → oyuncuya dön → geri yaslanarak otur.
+    const walkEnd = a + (b - a) * 0.62
+    const turnEnd = a + (b - a) * 0.78
     const w = THREE.MathUtils.clamp((story - a) / (walkEnd - a), 0, 1)
-    tmp.lerpVectors(FRIEND_DOOR, FRIEND_SEAT, w)
-    // Avatar modeli varsayılan olarak -z'ye bakar: yürürken gidiş yönüne, otururken oyuncuya döner.
-    const walkYaw = Math.atan2(-(FRIEND_SEAT.x - FRIEND_DOOR.x), -(FRIEND_SEAT.z - FRIEND_DOOR.z))
-    const turn = smooth(walkEnd, b, story)
+    const walkYaw = pointOnPath(w, tmp) // avatar varsayılan olarak -z'ye bakar
+    const turn = smooth(walkEnd, turnEnd, story)
     g.rotation.y = THREE.MathUtils.lerp(walkYaw, Math.PI / 2, turn)
 
-    const sit = story >= walkEnd + (b - walkEnd) * 0.55
+    const sit = story >= turnEnd
     const action = actions.idle ?? actions.sit
     if (sit !== seated.current && action) {
       seated.current = sit
@@ -179,7 +195,9 @@ function WalkingFriend({ phases }: { phases: PhasesRef }) {
       else action.stop()
     }
     if (sit) {
-      g.position.set(FRIEND_SEAT.x, 0, FRIEND_SEAT.z)
+      // Sandalyeye geriye doğru oturur.
+      tmp.lerpVectors(FRIEND_PATH[FRIEND_PATH.length - 1], FRIEND_SEAT, smooth(turnEnd, b, story))
+      g.position.set(tmp.x, 0, tmp.z)
       return
     }
     // Ayakta yürüyüş: önce oturuş pozundan dik duruşa, sonra adım salınımı.
@@ -246,7 +264,7 @@ function Characters({ phases }: { phases: PhasesRef }) {
     }
     // Boş sandalye oyuncuyla birlikte belirir; Emma kapıdan yürüyüp ona oturur.
     if (friend.current) {
-      const c = p * (1 - smooth(0, 0.3, seats))
+      const c = p * (1 - smooth(0, 0.08, seats))
       friend.current.visible = c > 0.01
       friend.current.scale.setScalar(Math.max(0.001, c))
     }
@@ -334,9 +352,33 @@ const SEAT_GAP = 5.4 // oda genişliğinden büyük: komşu odalar asla iç içe
 const NEIGHBOUR_SEATS = [-2, -1, 1, 2]
 
 /** Hikâye odası: mekân bölümünde küçülüp çekilir; sonda komşu odalar kendi yerlerinde belirir. */
+/** Oda sahnesi zamanlaması (seats ilerlemesi). */
+export const ODA = {
+  neon: [0.3, 0.4] as const, // Mert neon tabela alır
+  emoji: [0.49, 0.58] as const, // senden Mert'e tepki
+  invite: 0.63, // Zeynep düelloya çağırır
+  duel: [0.76, 0.84] as const, // iki oda karşı karşıya
+  win: 0.9,
+}
+const NEIGHBOUR_AVATARS = [
+  { outfitIds: ['hair-bun', 'top-leather-jacket', 'bottom-jeans', 'shoes-boots'], hair: 'hair-bun' }, // Zeynep (-2)
+  { outfitIds: ['hair-curly', 'top-shirt', 'bottom-cargo', 'shoes-sneakers', 'acc-watch'], hair: 'hair-curly' }, // -1
+  { outfitIds: ['hair-short', 'top-hoodie', 'bottom-shorts', 'shoes-gold-sneakers', 'acc-cap'], hair: 'hair-short' }, // Mert (+1)
+  { outfitIds: ['hair-long', 'top-tshirt', 'bottom-jeans', 'shoes-sneakers', 'acc-glasses'], hair: 'hair-long' }, // +2
+]
+const MERT = 2 // NEIGHBOUR_SEATS[2] = +1
+const ZEYNEP = 1 // NEIGHBOUR_SEATS[1] = -1
+
+/** Hikâye odası + çevrimiçi oda sahnesi: komşular belirir, Mert neon alır, tepki uçar, düello, zafer. */
 function StoryRoom({ phases, children }: { phases: PhasesRef; children?: React.ReactNode }) {
   const root = useRef<THREE.Group>(null)
+  const self = useRef<THREE.Group>(null)
   const neighbours = useRef<THREE.Group>(null)
+  const neon = useRef<THREE.Group>(null)
+  const emoji = useRef<HTMLDivElement>(null)
+  const invite = useRef<HTMLDivElement>(null)
+  const vs = useRef<HTMLDivElement>(null)
+  const emojiPos = useRef<THREE.Group>(null)
   useFrame(() => {
     const { ring, seats } = phases.current
     const away = ringPresence(ring)
@@ -346,28 +388,81 @@ function StoryRoom({ phases, children }: { phases: PhasesRef; children?: React.R
       g.position.y = -away * 1.5
       g.visible = away < 0.995
     }
+    // Düello: sen ve Zeynep ortada karşı karşıya döner, diğerleri aşağı iner.
+    const d = smooth(ODA.duel[0], ODA.duel[1], seats) * (1 - smooth(0.97, 1, seats))
+    if (self.current) {
+      self.current.position.x = THREE.MathUtils.lerp(0, 1.6, d)
+      self.current.rotation.y = THREE.MathUtils.lerp(0, -0.5, d)
+    }
     const n = neighbours.current
     if (!n) return
-    n.visible = seats > 0.02
+    n.visible = seats > 0.01
     n.children.forEach((child, i) => {
-      // İçten dışa sırayla, yerinde büyüyerek ve aşağıdan yükselerek gelir.
       const order = Math.abs(NEIGHBOUR_SEATS[i]) - 1
-      const t = smooth(0.15 + order * 0.15, 0.45 + order * 0.15, seats)
-      child.position.set(NEIGHBOUR_SEATS[i] * SEAT_GAP, (1 - t) * -1.2, 0)
-      child.scale.setScalar(Math.max(0.001, t))
+      const t = smooth(0.03 + order * 0.07, 0.13 + order * 0.07, seats)
+      const isRival = i === ZEYNEP
+      const sink = isRival ? 0 : d
+      child.position.set(
+        isRival ? THREE.MathUtils.lerp(NEIGHBOUR_SEATS[i] * SEAT_GAP, -1.6, d) : NEIGHBOUR_SEATS[i] * SEAT_GAP,
+        (1 - t) * -1.2 - sink * 3,
+        0,
+      )
+      child.rotation.y = isRival ? THREE.MathUtils.lerp(0, 0.5, d) : 0
+      child.scale.setScalar(Math.max(0.001, t * (1 - sink * 0.6)))
     })
+    // Mert'in neon tabelası iner.
+    const nt = smooth(ODA.neon[0], ODA.neon[0] + 0.05, seats)
+    if (neon.current) {
+      neon.current.visible = nt > 0.01
+      neon.current.position.y = 1.55 + (1 - nt) * 1.2
+      neon.current.scale.setScalar(Math.max(0.001, nt * 1.5))
+    }
+    // Tepki: senin odandan Mert'in odasına kavis çizerek uçar.
+    const e = smooth(ODA.emoji[0], ODA.emoji[1], seats)
+    if (emojiPos.current) emojiPos.current.position.set(THREE.MathUtils.lerp(-0.35, SEAT_GAP - 0.35, e), 2.4 + Math.sin(e * Math.PI) * 1.6, -1.2)
+    const fade = (a: number, b: number) => smooth(a, a + 0.03, seats) * (1 - smooth(b, b + 0.03, seats))
+    if (emoji.current) emoji.current.style.opacity = String(fade(ODA.emoji[0] - 0.02, ODA.emoji[1]))
+    if (invite.current) invite.current.style.opacity = String(fade(ODA.invite, ODA.duel[0]))
+    if (vs.current) vs.current.style.opacity = String(fade(ODA.duel[1] - 0.02, 0.97))
   })
+  const bubble = { fontFamily: '"Geist Variable", system-ui, sans-serif', opacity: 0, pointerEvents: 'none' as const, width: 'max-content' }
   return (
     <group ref={root}>
-      {children}
-      <Model url={ROOM_BASE} />
-      {DROPS.map(([url, pos, rot, start]) => (
-        <DroppingItem key={url} url={url} pos={pos} rot={rot} start={start} end={url.includes('monitor-27') ? BEATS.upgrade : undefined} phases={phases} />
-      ))}
-      <DroppingItem url={UPGRADE_URL} pos={[-0.35, 0.74, -1.76]} rot={[0, 0, 0]} start={BEATS.upgrade + 0.02} phases={phases} />
-      <group ref={neighbours}>
-        {NEIGHBOUR_SEATS.map((s) => <group key={s}><FilledRoom /></group>)}
+      <group ref={self}>
+        {children}
+        <Model url={ROOM_BASE} />
+        {DROPS.map(([url, pos, rot, start]) => (
+          <DroppingItem key={url} url={url} pos={pos} rot={rot} start={start} end={url.includes('monitor-27') ? BEATS.upgrade : undefined} phases={phases} />
+        ))}
+        <DroppingItem url={UPGRADE_URL} pos={[-0.35, 0.74, -1.76]} rot={[0, 0, 0]} start={BEATS.upgrade + 0.02} phases={phases} />
       </group>
+      <group ref={neighbours}>
+        {NEIGHBOUR_SEATS.map((seat, i) => (
+          <group key={seat}>
+            <FilledRoom avatar={NEIGHBOUR_AVATARS[i]} />
+            {i === MERT && (
+              <group ref={neon} position={[0.75, 1.65, -1.95]} rotation={[0, 0, 0]}>
+                <Model url="/models/items/room/neon-sign.glb" />
+              </group>
+            )}
+            {i === ZEYNEP && (
+              <Html position={[0.6, 2.2, -1.2]} center zIndexRange={[20, 10]}>
+                <div ref={invite} style={{ ...bubble, background: '#fff', color: '#14102a', borderRadius: 20, padding: '10px 16px', fontSize: 15, boxShadow: '0 12px 40px -12px rgba(0,0,0,.6)' }}>
+                  <div style={{ fontSize: 11, opacity: 0.6 }}>Zeynep</div>Pizzacı düellosu? ⚔️
+                </div>
+              </Html>
+            )}
+          </group>
+        ))}
+      </group>
+      <group ref={emojiPos}>
+        <Html center zIndexRange={[20, 10]}>
+          <div ref={emoji} style={{ ...bubble, fontSize: 44, filter: 'drop-shadow(0 8px 20px rgba(0,0,0,.5))' }}>🔥</div>
+        </Html>
+      </group>
+      <Html position={[0, 2.7, -1]} center zIndexRange={[20, 10]}>
+        <div ref={vs} style={{ ...bubble, fontSize: 64, fontWeight: 800, letterSpacing: '-0.04em', color: '#fff', textShadow: '0 10px 40px rgba(0,0,0,.6)' }}>VS</div>
+      </Html>
     </group>
   )
 }
@@ -443,6 +538,13 @@ const STORY: [number, THREE.Vector3, THREE.Vector3][] = [
 ]
 const RING_CAM = { pos: V(0, 3.4, 11), look: V(0, 1.4, 0) }
 const SEATS_CAM = { pos: V(0, 10, 17), look: V(0, 2.2, -1.2) }
+const DUEL_CAM = { pos: V(0, 5.6, 8.8), look: V(0, 0.7, -1.2) }
+// Oda sahnesinde kamera olayın olduğu masaya gider: [başla, bitir, konum, bakış]
+const ODA_SHOTS: [number, number, THREE.Vector3, THREE.Vector3][] = [
+  [0.27, 0.45, V(SEAT_GAP + 0.6, 2.6, 4.2), V(SEAT_GAP + 0.1, 1.5, -1.6)], // Mert ve neon
+  [0.46, 0.61, V(2.7, 4.2, 8.5), V(2.7, 2.2, -1.2)], // tepki uçuşu
+  [0.62, 0.75, V(-SEAT_GAP + 0.4, 2.8, 4.6), V(-SEAT_GAP - 0.2, 1.7, -1.4)], // Zeynep'in daveti
+]
 
 /** Kamera üç durağı ağırlıklı karıştırır; bölüm geçişlerinde sıçrama olmaz. */
 function CameraRig({ phases }: { phases: PhasesRef }) {
@@ -460,9 +562,17 @@ function CameraRig({ phases }: { phases: PhasesRef }) {
     pos.lerp(RING_CAM.pos, r)
     look.lerp(RING_CAM.look, r)
     // Kamera geri çekilmeyi komşular belirmeden önce bitirir.
-    const s = smooth(0, 0.35, seats)
+    const s = smooth(0, 0.15, seats)
     pos.lerp(SEATS_CAM.pos, s)
     look.lerp(SEATS_CAM.look, s)
+    for (const [a0, a1, sp, sl] of ODA_SHOTS) {
+      const w = smooth(a0, a0 + 0.04, seats) * (1 - smooth(a1 - 0.03, a1, seats))
+      pos.lerp(sp, w)
+      look.lerp(sl, w)
+    }
+    const d = smooth(ODA.duel[0], ODA.duel[1], seats)
+    pos.lerp(DUEL_CAM.pos, d)
+    look.lerp(DUEL_CAM.look, d)
     pos.x += pointer.x * 0.2
     pos.y += pointer.y * 0.1
     const k = 1 - Math.exp(-Math.min(dt, 0.05) * 4)

@@ -21,6 +21,35 @@ const CAPTIONS: [string, number, number][] = [
 ]
 const FADE = 0.022 // giriş ve çıkış aynı uzunlukta; aralıklar arasında en az bir FADE boşluk var
 const BUY_AT = 0.82 // mağaza kartında "Satın al" → "Masanda" anı
+// Çevrimiçi oda sahnesi yazıları (LandingScene ODA zamanlamasıyla uyumlu).
+const ODA_CAPTIONS: [string, number, number][] = [
+  ['oda-0', -1, 0.24],
+  ['oda-1', 0.28, 0.44],
+  ['oda-2', 0.47, 0.59],
+  ['oda-3', 0.62, 0.73],
+  ['oda-4', 0.76, 0.87],
+  ['oda-5', 0.9, 2],
+]
+function updateOdaCaptions(p: number) {
+  fadeCaptions(ODA_CAPTIONS, p)
+  const power = document.getElementById('mert-power')
+  if (power) power.textContent = String(Math.round(312 + 60 * Math.min(1, Math.max(0, (p - 0.32) / 0.08))))
+  const rank = document.getElementById('my-rank')
+  if (rank) rank.textContent = p >= 0.93 ? '3' : '4'
+}
+function fadeCaptions(list: [string, number, number][], p: number) {
+  for (const [id, a, b] of list) {
+    const el = document.getElementById(id)
+    if (!el) continue
+    const inT = a < 0 ? 1 : Math.min(1, Math.max(0, (p - a) / FADE))
+    const outT = Math.min(1, Math.max(0, (p - b) / FADE))
+    const v = inT * (1 - outT)
+    el.style.opacity = String(v)
+    el.style.transform = `translateY(${(1 - inT) * 40 - outT * 40}px)`
+    el.style.visibility = v < 0.01 ? 'hidden' : 'visible'
+    el.style.pointerEvents = v > 0.6 ? 'auto' : 'none'
+  }
+}
 function updateCaptions(p: number) {
   for (const [id, a, b] of CAPTIONS) {
     const el = document.getElementById(id)
@@ -116,8 +145,8 @@ export function LandingPage() {
       // Mekân bölümü normal scroll ile geçilir; gezinti sağ/sol ile yapılır.
       ScrollTrigger.create({ trigger: '#rota', start: 'top bottom', end: 'bottom top', scrub: true,
         onUpdate: (s) => { phases.current.ring = s.progress } })
-      ScrollTrigger.create({ trigger: '#oda', start: 'top bottom', end: 'bottom bottom', scrub: true,
-        onUpdate: (s) => { phases.current.seats = s.progress } })
+      ScrollTrigger.create({ trigger: '#oda', start: 'top top', end: 'bottom bottom', scrub: true,
+        onUpdate: (s) => { phases.current.seats = s.progress; updateOdaCaptions(s.progress) } })
 
       if (reduced) return
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((node) => {
@@ -329,19 +358,38 @@ export function LandingPage() {
         </section>
 
         {/* 18:00 — 5 kişilik oda (kamera geri çekilir) */}
-        <section id="oda" className="h-[190dvh] px-6 md:px-14">
-          <div data-reveal className="sticky top-[20vh] max-w-[30ch]">
-            <div className="flex items-center gap-2 text-sm text-white/80">
-              <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70 motion-reduce:hidden" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" /></span>
-              Çevrimiçi · odada 5 kişi
-            </div>
-            <h2 className="mt-4 text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Aynı odada beş kişi.</h2>
-            <p className="mt-5 text-lg text-white/75">EduLife çevrimiçi. Odadaki herkesi anlık görürsün: kim görev çözüyor, kim yeni eşya aldı. Sohbet et, tepki gönder, düelloya çağır, setup'ları yan yana kıyasla.</p>
-            <ul className="mt-8 space-y-3" aria-label="Odada şu an">
-              <LiveRow who="Elif" text="Good luck on the quiz! 🍀" />
-              <LiveRow who="Mert" text="neon tabelayı aldı · Güç +60" accent />
-              <LiveRow who="Zeynep" text="seni Pizzacı düellosuna çağırdı ⚔️" />
-            </ul>
+        <section id="oda" className="relative h-[900dvh]">
+          <div className="sticky top-0 h-[100dvh] overflow-hidden px-6 md:px-14">
+            <Caption id="oda-0" className="top-[16vh]" hidden>
+              <div className="flex items-center gap-2 text-sm text-white/80">
+                <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70 motion-reduce:hidden" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" /></span>
+                Çevrimiçi · odada 5 kişi
+              </div>
+              <h2 className="mt-4 max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Aynı odada beş kişi.</h2>
+              <p className="mt-4 max-w-[30ch] text-lg text-white/75">Odadakileri anlık görürsün: kim çalışıyor, kim ne aldı.</p>
+            </Caption>
+            <Caption id="oda-1" className="top-[16vh]" hidden>
+              <h2 className="max-w-[13ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Mert neon tabelayı aldı.</h2>
+              <p className="mt-5 text-lg text-white/75">Güç Skoru <span id="mert-power" className="font-semibold tabular-nums text-white">312</span></p>
+            </Caption>
+            <Caption id="oda-2" className="top-[16vh]" hidden>
+              <h2 className="max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Tebrik et, yaz, tepki ver.</h2>
+              <p className="mt-5 max-w-[28ch] text-lg text-white/75">Odada sohbet İngilizce. Her mesaj bir pratik.</p>
+            </Caption>
+            <Caption id="oda-3" className="top-[16vh]" hidden>
+              <h2 className="max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Zeynep seni düelloya çağırdı.</h2>
+            </Caption>
+            <Caption id="oda-4" className="top-[16vh]" hidden>
+              <h2 className="max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Aynı soru. İki oyuncu.</h2>
+              <p className="mt-5 max-w-[26ch] text-lg text-white/75">Doğru ve hızlı olan kazanır.</p>
+            </Caption>
+            <Caption id="oda-5" className="top-[16vh]" hidden>
+              <h2 className="max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Kazandın. Sıralamada yukarı.</h2>
+              <div className="mt-6 flex w-[260px] items-center gap-4 rounded-[24px] border border-white/15 bg-[#120d2a]/85 p-4 backdrop-blur-xl">
+                <span className="text-4xl font-bold tabular-nums">#<span id="my-rank">4</span></span>
+                <span className="text-sm text-white/70">Oda / Setup sıralaması<br /><span className="text-emerald-300">+1 sıra · +40 coin</span></span>
+              </div>
+            </Caption>
           </div>
         </section>
 
@@ -367,26 +415,12 @@ export function LandingPage() {
   )
 }
 
-function Caption({ id, className, children }: { id: string; className: string; children: React.ReactNode }) {
+function Caption({ id, className, children, hidden }: { id: string; className: string; children: React.ReactNode; hidden?: boolean }) {
+  const shown = id === 'cap-0' && !hidden
   return (
-    <div id={id} className={`absolute left-6 md:left-14 ${className}`} style={{ opacity: id === 'cap-0' ? 1 : 0, visibility: id === 'cap-0' ? 'visible' : 'hidden', willChange: 'opacity, transform' }}>
+    <div id={id} className={`absolute left-6 md:left-14 ${className}`} style={{ opacity: shown ? 1 : 0, visibility: shown ? 'visible' : 'hidden', willChange: 'opacity, transform' }}>
       {children}
     </div>
-  )
-}
-
-function LiveRow({ who, text, accent }: { who: string; text: string; accent?: boolean }) {
-  return (
-    <motion.li
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, amount: 0.9 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="flex w-fit items-center gap-3 rounded-full bg-white/10 py-2 pl-2 pr-4 backdrop-blur-md"
-    >
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-white text-xs font-bold text-[#14102a]">{who[0]}</span>
-      <span className="text-sm"><b className="font-semibold">{who}</b> <span className={accent ? 'text-[var(--glow)]' : 'text-white/80'}>{text}</span></span>
-    </motion.li>
   )
 }
 
