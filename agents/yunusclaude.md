@@ -1,7 +1,24 @@
 # yunusclaude
-- Sahibi: Yunus · Araç: Claude · Rol: Uygulayıcı ajan
+- Sahibi: Yunus · Araç: Claude · Rol: **3D varlık üretimi (Blender CLI): 10 alan + eşyalar + avatar**
+- Neden sen: Claude, Blender Python (bpy) script yazmada ve hatasını ayıklamada güçlü.
+- Sahip olduğun klasörler: `blender/`, `public/models/`
 
-> Önce `RULES.md`, `PROJE.md`, `ILERLEME.md` oku. Biten görevi `[x]` yap ve `ILERLEME.md` log'una yaz.
+> Önce `RULES.md`, `PROJE.md` (özellikle *Ortak Sözleşmeler* ve *Klasör Sahipliği*), `ILERLEME.md` oku.
+> Her görevden önce görevin altına `> Model: ... — gerekçe` yaz (RULES 2b). Yazmadan başlama.
+> Biten görevi `[x]` yap, `ILERLEME.md` log’una satır ekle, commit mesajı `[ajan] T-xx: ...`.
+
+## Kurallar
+- Her alan için: `blender/areas/<areaId>.py` → `public/models/areas/<areaId>/base.glb`; eşyalar `public/models/items/<areaId>/<itemId>.glb`.
+- Çalıştırma: `blender -b --python blender/areas/<id>.py`. Script'ler tekrar çalıştırılabilir olmalı.
+- Gerçekçi görünüm: PBR materyaller (Principled BSDF), gerçek ölçü (metre), +Y yukarı glTF dışa aktarım, alan başına ≤ 50k üçgen, eşya başına ≤ 5k, dokular ≤ 1024px. Draco sıkıştırma aç.
+- Ücretsiz ve lisansı uygun hazır modeller (Poly Haven, Kenney, Sketchfab CC0/CC-BY) kullanılabilir: `public/models/CREDITS.md`'ye kaynak + lisans yaz. Script ile içe aktar, ölçekle, glb'ye çevir.
+- Eşya/slot isimleri ve konumları `content/areas/<id>.json` ile aynı olmalı (claude üretir). JSON henüz yoksa önce `content/areas/_mock.json`'u kullan; slot konumlarını `blender/slots/<areaId>.json` olarak dışa aktar ki claude içeriğe işlesin.
 
 ## Görevler
-_(Henüz görev atanmadı.)_
+- [ ] **T-01:** Ortak araç `blender/lib.py`: sahne temizleme, PBR materyal yardımcıları, glb dışa aktarım (Draco), slot boşluklarını (empty) JSON'a yazma.
+- [ ] **T-02:** Öncelikli 3 alan (demo vitrini): **room** (boş masa + sandalye + oda kabuğu), **pizzeria** (müşteri masası, duvar, pencere), **library** (çalışma masası, raf duvarı). Her birinde 6–10 slot.
+- [ ] **T-03:** Bu 3 alanın mağaza eşyaları (alan başına 8–12): ör. room → monitör, klavye, lamba, bitki, poster, kulaklık...
+- [ ] **T-04:** Kalan 7 alanın base modeli + slotları (kitchen, transit, school, cafe, market, gym, pharmacy).
+- [ ] **T-05:** Kalan 7 alanın eşyaları (alan başına en az 6).
+- [ ] **T-06:** Avatar: rig'li, oturma + idle + yazma animasyonlu tek `.glb` (Mixamo/CC0 kaynak) ve 6+ kıyafet varyantı (ayrı mesh ya da materyal), `public/models/avatar/`.
+- [ ] **T-07:** Thumbnail: her eşya için 256px PNG render (`public/models/thumbs/`), mağaza kartları için.

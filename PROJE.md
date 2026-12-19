@@ -68,6 +68,10 @@ Alan senaryosuna bağlı, karışık türler:
 ## Çok Oyunculu (Online) Yapı
 - **Sunucu (oda) = 5 oyuncu.** Bir alana girildiğinde 5 kişilik odaya düşülür.
 - Odada **5 alan yan yana** dizilir (ör. 5 setup yan yana). Kamera sabittir; oyuncu **sağa/sola geçerek** komşularının alanlarına bakar.
+- **Kamera — 3 mod (UI'da tek tuşla geçiş):**
+  1. **Birinci şahıs (1P):** Kendi alanında oturuyormuş gibi; masaya/tezgâha bakış. Fare ile sadece sınırlı baş çevirme (±60°), hareket yok. Görev çözme ve eşyaya tıklama bu moddadır.
+  2. **Üçüncü şahıs (3P):** Avatarın arkasından/çaprazından kendi alanına bakış; kıyafet ve alan birlikte görünür.
+  3. **Oda görünümü:** 5 alan yan yana; ←/→ ile komşu alanlara kayarak bakış (kıyaslama için).
 - **Serbest gezme yok:** Karakter ayağa kalkıp dolaşmaz; kendi alanında sabit poz/animasyondadır (oturur, çalışır, el sallar). Stabil, kontrollü bir 3D sahne.
 - Anlık görünenler: avatar + kıyafet, alandaki eşyalar, Güç Skoru, şu anda görev çözüyor mu, yeni eşya aldığında kısa efekt.
 - **Etkileşim:** Oda içi **sohbet** (yazılı) + **emoji/tepki** + **beğeni**.
@@ -93,6 +97,64 @@ Alan senaryosuna bağlı, karışık türler:
 5. **Sohbet moderasyonu:** Oda sohbetinde uygunsuz içeriği engeller.
 6. Hackathon "yapay zekâ ile eğitim" temalı; yapay zekâ ürünün merkezinde olmalı.
 
+## Klasör Sahipliği
+| Klasör / dosya | Sahibi |
+|---|---|
+| Kök yapılandırma (`vite.config.ts`, `tsconfig`, `index.html`), `src/main.tsx`, `src/App.tsx` (router) | sametcodex |
+| `src/types/` (ortak sözleşme), `src/firebase/`, `src/multiplayer/`, `firebase.json`, `*.rules` | sametcodex |
+| `src/game/` (ekonomi, görev motoru, ilerleme), `src/ai/` (Gemini) | yunuscodex |
+| `src/three/` (3D sahne, kamera, avatar, eşya yerleştirme) | sametanti |
+| `src/ui/`, `src/pages/`, `src/styles/` | yunusanti |
+| `blender/` (scriptler), `public/models/` (`.glb`) | yunusclaude |
+| `content/` (alan veri dosyaları), `scripts/content/` | claude |
+
+## Ortak Sözleşmeler (herkes buna uyar; sahibi: sametcodex → `src/types/`)
+```ts
+type AreaId = 'room'|'kitchen'|'transit'|'school'|'library'|'cafe'|'pizzeria'|'market'|'gym'|'pharmacy';
+type Rarity = 'common'|'rare'|'epic'|'legendary';
+
+interface AreaDef {            // content/areas/<id>.json
+  id: AreaId; name: string; nameEn: string; timeOfDay: string;
+  tokenName: string;            // alan puanının adı (ör. "Pizza Dilimi")
+  baseModel: string;            // public/models/areas/<id>/base.glb (boş alan, ör. sadece masa)
+  slots: { id: string; position: [number,number,number]; rotation?: [number,number,number]; accepts: string[] }[];
+  items: ItemDef[];
+  vocabulary: { en: string; tr: string; example: string; itemId?: string }[];
+  phrases: { en: string; tr: string; context: string }[];
+  scenarios: ScenarioDef[];
+}
+interface ItemDef {
+  id: string; areaId: AreaId; nameEn: string; nameTr: string; category: string;
+  model: string;                // public/models/items/<areaId>/<id>.glb
+  rarity: Rarity; price: { coin: number; areaToken: number };
+  power: number;                // Güç Skoru katkısı
+  effect?: { type: 'tokenBoost'|'extraTime'|'dailyHint'|'streakShield'; value: number };
+  unlock?: { type: 'streak'|'areaComplete'; value: number };
+}
+interface ScenarioDef {
+  id: string; areaId: AreaId; level: 'A1'|'A2'|'B1'|'B2'; title: string;
+  npc: { role: string; name: string; persona: string };   // Gemini diyalog karakteri
+  goal: string;                                           // kullanıcının başarması gereken
+  tasks: TaskDef[];
+}
+type TaskDef =
+  | { type: 'dialogue'; prompt: string; successCriteria: string[]; reward: Reward }
+  | { type: 'choice'; question: string; options: string[]; answer: number; explanation: string; reward: Reward }
+  | { type: 'objectName'; itemId: string; answer: string[]; reward: Reward }
+  | { type: 'listening'; audioText: string; question: string; options: string[]; answer: number; reward: Reward }
+  | { type: 'fillBlank'; sentence: string; answer: string[]; reward: Reward };
+interface Reward { coin: number; areaToken: number }
+
+// Firestore
+// users/{uid}: { displayName, level, coin, streak, lastActiveAt, avatar: { outfitIds: string[], hair: string } }
+// users/{uid}/areas/{areaId}: { tokens, power, placed: { slotId: itemId }, owned: string[], completedScenarios: string[] }
+// leaderboard/{areaId}/entries/{uid}: { displayName, power, earned, score }   // areaId='global' genel sıralama
+// Realtime DB
+// rooms/{areaId}/{roomId}/players/{uid}: { seat: 0-4, displayName, avatar, power, placed, status: 'idle'|'solving', online }
+// rooms/{areaId}/{roomId}/chat/{msgId}: { uid, text, ts }
+// rooms/{areaId}/{roomId}/reactions/{id}: { from, to, emoji, ts }
+```
+
 ## Akışlar (taslak)
 1. Kayıt/Giriş → seviye testi → avatar oluştur
 2. Alan seç (günün rotası haritası) → 5 kişilik odaya katıl
@@ -106,3 +168,4 @@ Alan senaryosuna bağlı, karışık türler:
 - 2026-12-19: Doküman oluşturuldu.
 - 2026-12-19: Konsept netleşti: İngilizce, sanal gerçek hayat alanları, ekonomi, 5 kişilik online oda, dolap, liderlik tablosu. 2. video fikri iptal edildi.
 - 2026-12-19: Alanlar "bir günün rotası" olarak yeniden düzenlendi, hepsi açık. Pizzacı = müşteri rolü, yemek yapma = Mutfak. Sohbet + emoji + kıyasla eklendi. Teknoloji kesinleşti (React/Vite/R3F + Firebase + Gemini). Liderlik: toplam sıralama.
+- 2026-12-19: Kamera 3 mod (1P/3P/oda), klasör sahipliği ve ortak sözleşmeler eklendi.

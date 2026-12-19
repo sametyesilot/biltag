@@ -22,8 +22,33 @@ Cevaba göre kendi dosyanı belirle: `agents/<ajan-adı>.md`.
 - Görev bitince `ILERLEME.md` içindeki log'a bir satır ekle.
 
 ## 3. Roller
-- **claude** = ana task ajanı / Scrum Master. Görev dağıtır, kod yazmaz.
+- **claude** = ana task ajanı / Scrum Master. Görev dağıtır, kuralları ve projeyi günceller. Uygulama kodu yazmaz; sadece içerik üretimi (`content/`, `scripts/content/`) yapar.
 - Diğer 5 ajan = uygulayıcı ajanlar.
+
+## 2b. Model Seçimi (ZORUNLU — seçmeden işe başlanmaz)
+Her görevden önce o görev için **fiyat/performans açısından en uygun modeli** seç ve kendi dosyandaki görevin altına yaz:
+`> Model: <model adı> — <tek cümle gerekçe>`
+Bu satır yazılmadan göreve başlamak **yasaktır**. Varsayılan orta kademedir; üst kademe sadece gerekçeyle kullanılır.
+
+| Araç | Ucuz (basit düzenleme, metin, küçük bileşen) | Orta (VARSAYILAN: özellik geliştirme) | Pahalı (sadece mimari, zor hata, karmaşık 3D/ağ mantığı) |
+|---|---|---|---|
+| Claude Code | Haiku | Sonnet | Opus |
+| Codex | mini model / düşük reasoning | codex modeli / orta reasoning | en güçlü model / yüksek reasoning |
+| Antigravity | Gemini Flash | Gemini Pro (düşük düşünme) | Gemini Pro (yüksek düşünme) |
+
+Aracındaki güncel model adlarını kullan. Bir görev orta kademede iki kez başarısız olursa üst kademeye geçebilirsin; bunu da gerekçesiyle yaz.
+
+## 2c. Git ve Klasör Sahipliği
+- Herkes doğrudan `main` dalında çalışır. Her push'tan önce `git pull --rebase`. Küçük ve sık commit at.
+- Commit mesajı: `[<ajan-adı>] T-xx: kısa açıklama`
+- **Sadece kendi sahibi olduğun klasörlere yaz** (sahiplik `PROJE.md` → *Klasör Sahipliği*). Başkasının klasöründe değişiklik gerekiyorsa `ILERLEME.md` → *İstekler* bölümüne yaz.
+- Ortak sözleşme dosyaları (`src/types/`) sadece sahibi tarafından değiştirilir; değişiklik isteği *İstekler*'e yazılır.
+- `package.json`'a paket ekleyebilirsin; önce pull, ekledikten sonra hemen commit+push.
+- Gizli anahtarlar (`.env*`) **asla** commit edilmez.
+
+## 2d. Takılınca / Bağımlılık
+- Bir görev başka ajanın işine bağlıysa ve o iş bitmediyse: `ILERLEME.md`'de durumunu `BEKLİYOR: <ajan> T-xx` yap ve bağımsız bir sonraki görevine geç. Boş bekleme.
+- Bağımlı olunan iş henüz yoksa **sahte veri/mock** ile ilerle, sözleşmeye uy, sonra gerçeğine bağla.
 
 ## 4. UI ve Animasyon Kullanım Kuralları
 **Skill'ler — ne zaman hangisi:**
@@ -42,4 +67,5 @@ Cevaba göre kendi dosyanı belirle: `agents/<ajan-adı>.md`.
 
 ## Kural Geçmişi
 - v1: Başlangıç kuralları (ajan sorusu, okuma sırası, tikleme).
+- v3: Model seçimi zorunluluğu, git/klasör sahipliği, bağımlılık kuralı.
 - v2: KURULUM.md tek seferlik kontrol; UI skill'leri, React Bits MCP, animasyon kütüphaneleri ve Blender kullanım kuralları.
