@@ -1,10 +1,10 @@
+import { recordTaskResult } from '../firebase/stats.ts'
 import {
   arrayUnion,
   collection,
   doc,
   getDoc,
   getDocs,
-  increment,
   query,
   serverTimestamp,
   setDoc,
@@ -13,7 +13,7 @@ import {
   writeBatch,
 } from 'firebase/firestore'
 import { services } from '../firebase/client.ts'
-import type { UserProfile } from '../types/index.ts'
+import type { AreaId, UserProfile } from '../types/index.ts'
 
 const day = 86_400_000
 export const atRisk = (lastActive: number, now = Date.now()) => now - lastActive >= 3 * day
@@ -62,14 +62,9 @@ export async function joinClass(raw: string) {
   return code
 }
 
-export async function recordMistake(word: string) {
-  const clean = word.trim().toLowerCase()
-  if (!clean || clean.length > 80) throw new Error('Geçersiz kelime.')
-  await setDoc(
-    doc(account().user, 'summary', 'current'),
-    { mistakes: { [clean]: increment(1) } },
-    { merge: true },
-  )
+export async function recordMistake(word: string, areaId: AreaId = 'room') {
+  if (!word.trim() || word.trim().length > 80) throw new Error('Geçersiz kelime.')
+  return recordTaskResult({ areaId, taskType: 'vocabulary', correct: false, word })
 }
 
 export async function getClassSummary(raw: string) {

@@ -1,0 +1,124 @@
+import { useEffect, useState } from 'react'
+import {
+  doc,
+  increment,
+  onSnapshot,
+  runTransaction,
+  serverTimestamp,
+  type Transaction,
+} from 'firebase/firestore'
+import { services, useAuth } from './client.ts'
+import { outbox } from '../offline/index.ts'
+import type { SkillType, TaskResult, UserStats } from '../types/index.ts'
+
+const skills: Record<TaskResult['taskType'], SkillType> = {
+  choice: 'reading',
+  reading: 'reading',
+  listening: 'listening',
+  dialogue: 'dialogue',
+  objectName: 'vocabulary',
+  fillBlank: 'vocabulary',
+  vocabulary: 'vocabulary',
+}
+const day = 86400000
+export function emptyStats(): UserStats {
+  return {
+    byType: {
+      reading: { ok: 0, total: 0 },
+      listening: { ok: 0, total: 0 },
+      vocabulary: { ok: 0, total: 0 },
+      dialogue: { ok: 0, total: 0 },
+    },
+    wrongWords: [],
+    lastActiveAt: 0,
+  }
+}
+function cleanWord(word?: string) {
+  const value = word?.normalize('NFKC').trim().toLowerCase()
+  return value && value.length <= 80 && !/^__.*__$/.test(value) ? value : undefined
+}
+export function addResult(stats: UserStats, result: TaskResult, at: number): UserStats {
+  const skill = skills[result.taskType]
+  const { ok, total } = stats.byType[skill]
+  const word = cleanWord(result.word)
+  let wrongWords = stats.wrongWords
+  if (word) {
+    const previous = wrongWords.find((item) => item.word === word)
+    if (previous || !result.correct) {
+      const priorDelay = previous ? previous.nextReviewAt - previous.lastAt : 0
+      const delay = !result.correct ? day : priorDelay <= day ? 3 * day : 7 * day
+      const lastAt = Math.max(previous?.lastAt ?? 0, at)
+      wrongWords = [
+        {
+          word,
+          count: (previous?.count ?? 0) + Number(!result.correct),
+          lastAt,
+          nextReviewAt: lastAt + delay,
+        },
+        ...wrongWords.filter((item) => item.word !== word),
+      ].slice(0, 1000)
+    }
+  }
+  return {
+    byType: { ...stats.byType, [skill]: { ok: ok + Number(result.correct), total: total + 1 } },
+    wrongWords,
+    lastActiveAt: Math.max(stats.lastActiveAt, at),
+  }
+}
+
+// Call before any transaction writes so Firestore retries include the current counters.
+export async function writeStats(tx: Transaction, uid: string, result: TaskResult, at: number) {
+  const user = doc(services().db, 'users', uid)
+  const ref = doc(user, 'stats', 'summary')
+  const prior = (await tx.get(ref)).data() as UserStats | undefined
+  tx.set(ref, addResult(prior ?? emptyStats(), result, at))
+  const word = cleanWord(result.word)
+  if (!result.correct && word) {
+    tx.set(
+      doc(user, 'summary', 'current'),
+      { mistakes: { [word]: increment(1) }, lastActiveAt: serverTimestamp() },
+      { merge: true },
+    )
+  }
+}
+
+export type PendingResult = { result: TaskResult; at: number }
+export async function commitResult(uid: string, id: string, { result, at }: PendingResult) {
+  const { db, auth } = services()
+  if (auth.currentUser?.uid !== uid) throw new Error('Oturum değişti.')
+  const receipt = doc(db, 'users', uid, 'statReceipts', id)
+  await runTransaction(db, async (tx) => {
+    if ((await tx.get(receipt)).exists()) return
+    await writeStats(tx, uid, result, at)
+    tx.set(receipt, { areaId: result.areaId, ts: serverTimestamp() })
+  })
+}
+
+export async function recordTaskResult(result: TaskResult) {
+  const uid = services().auth.currentUser?.uid
+  if (!uid) throw new Error('Giriş gerekli.')
+  const at = Date.now()
+  const id = at + '-' + crypto.randomUUID()
+  if (typeof window === 'undefined') return commitResult(uid, id, { result, at })
+  outbox<PendingResult>(uid).add(id, { result, at })
+  if (navigator.onLine) {
+    const { syncProgress } = await import('../game/progress.ts')
+    await syncProgress(uid)
+  }
+}
+
+export function useUserStats(): UserStats {
+  const uid = useAuth().user?.uid
+  const [snapshot, setSnapshot] = useState<{ uid: string; stats: UserStats }>()
+  useEffect(() => {
+    if (!uid) return
+    return onSnapshot(
+      doc(services().db, 'users', uid, 'stats', 'summary'),
+      (s) => {
+        setSnapshot({ uid, stats: (s.data() as UserStats | undefined) ?? emptyStats() })
+      },
+      () => setSnapshot(undefined),
+    )
+  }, [uid])
+  return snapshot && snapshot.uid === uid ? snapshot.stats : emptyStats()
+}

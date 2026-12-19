@@ -1,3 +1,4 @@
+import { commitResult } from '../stats.ts'
 import {
   claimReceivedHint,
   blockPlayer,
@@ -47,6 +48,7 @@ import {
 import { loginAsGuest, ensureProfile, updateLeaderboard } from '../index.ts'
 import { claimSeat, joinRoom, leaveRoom, sendChat, sendReaction } from '../../multiplayer/index.ts'
 
+const port = (name: string, fallback: number) => Number(process.env[name]?.split(':').pop() ?? fallback)
 const enabled = process.env.GCLOUD_PROJECT === 'demo-biltag'
 test(
   'Firebase ownership, concurrent seats, disconnect, chat and totals',
@@ -64,9 +66,11 @@ test(
       const auth = getAuth(app),
         db = getFirestore(app),
         rt = getDatabase(app)
-      connectAuthEmulator(auth, 'http://127.0.0.1:19099', { disableWarnings: true })
-      connectFirestoreEmulator(db, '127.0.0.1', 18080)
-      connectDatabaseEmulator(rt, '127.0.0.1', 19000)
+      connectAuthEmulator(auth, `http://127.0.0.1:${port('FIREBASE_AUTH_EMULATOR_HOST', 19099)}`, {
+        disableWarnings: true,
+      })
+      connectFirestoreEmulator(db, '127.0.0.1', port('FIRESTORE_EMULATOR_HOST', 18080))
+      connectDatabaseEmulator(rt, '127.0.0.1', port('FIREBASE_DATABASE_EMULATOR_HOST', 19000))
       return { app, auth, db, rt }
     })
     t.after(async () => {
@@ -203,7 +207,8 @@ test(
     await recordMistake('Lamp')
     const def = {
       id: 'room',
-      items: [],
+      items: [{ id: 'lamp', category: 'light', price: { coin: 3, areaToken: 1 }, power: 7 }],
+      slots: [{ id: 'desk', accepts: ['light'] }],
       scenarios: [
         {
           id: 'intro',
@@ -215,6 +220,20 @@ test(
     await commitProgress(student.uid, def, action, 'once')
     await commitProgress(student.uid, def, action, 'once')
     assert.equal((await getDoc(doc(a.db, 'users', student.uid))).get('coin'), 107)
+    const stats = doc(a.db, 'users', student.uid, 'stats', 'summary')
+    const failure = { at: Date.now(), result: { correct: false, areaId: 'room', taskType: 'listening' } }
+    await commitResult(student.uid, 'retry', failure)
+    await commitResult(student.uid, 'retry', failure)
+    const summaryStats = (await getDoc(stats)).data()
+    assert.deepEqual(summaryStats?.byType.vocabulary, { ok: 1, total: 2 })
+    assert.deepEqual(summaryStats?.byType.listening, { ok: 0, total: 1 })
+    assert.equal(summaryStats?.wrongWords[0].count, 1)
+    await assert.rejects(getDoc(doc(b.db, 'users', student.uid, 'stats', 'summary')))
+    await assert.rejects(updateDoc(stats, { 'byType.vocabulary.ok': 999 }))
+    await commitProgress(student.uid, def, { type: 'buy', item: 'lamp' }, 'purchase')
+    await commitProgress(student.uid, def, { type: 'place', item: 'lamp', slot: 'desk' }, 'placement')
+    assert.equal((await getDoc(doc(a.db, 'leaderboard/global/entries', student.uid))).get('score'), 9)
+    assert.equal((await getDoc(doc(a.db, 'users', student.uid))).get('coin'), 104)
     const token = await shareWeeklyReport()
     await assert.rejects(updateDoc(doc(a.db, 'reports', token), { tasks: 100 }))
     await signOut(a.auth)

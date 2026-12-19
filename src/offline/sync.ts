@@ -1,6 +1,5 @@
 import { onAuthStateChanged } from 'firebase/auth'
 import { services, firebaseConfigured } from '../firebase/client.ts'
-import { syncProgress } from '../game/progress.ts'
 
 export function startSync() {
   if (!firebaseConfigured) return () => {}
@@ -9,9 +8,12 @@ export function startSync() {
   function retry() {
     window.clearTimeout(timer)
     if (!navigator.onLine || !auth.currentUser) return
-    void syncProgress(auth.currentUser.uid).catch(() => {
-      timer = window.setTimeout(retry, 30000)
-    })
+    const uid = auth.currentUser.uid
+    void import('../game/progress.ts')
+      .then(({ syncProgress }) => syncProgress(uid))
+      .catch(() => {
+        timer = window.setTimeout(retry, 30000)
+      })
   }
   const stop = onAuthStateChanged(auth, retry)
   window.addEventListener('online', retry)

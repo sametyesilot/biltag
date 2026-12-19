@@ -87,3 +87,16 @@ export interface RoomPlayer {
 
 export interface ChatMessage { uid: string; text: string; ts: number }
 export interface Reaction { from: string; to: string; emoji: string; ts: number }
+
+export type SkillType = 'listening' | 'vocabulary' | 'dialogue' | 'reading'
+export interface UserStats {
+  byType: Record<SkillType, { ok: number; total: number }>
+  wrongWords: { word: string; count: number; lastAt: number; nextReviewAt: number }[]
+  lastActiveAt: number
+}
+export interface TaskResult {
+  areaId: AreaId
+  taskType: TaskDef['type'] | SkillType
+  correct: boolean
+  word?: string
+}

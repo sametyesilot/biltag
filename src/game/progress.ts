@@ -1,3 +1,4 @@
+import { writeStats, commitResult, recordTaskResult, type PendingResult } from '../firebase/stats.ts'
 import { buyItem, placeItem, computePower } from './economy.ts'
 import { useEffect, useState } from 'react'
 import { writeBatch, doc, onSnapshot, runTransaction, serverTimestamp } from 'firebase/firestore'
@@ -70,11 +71,24 @@ export async function commitProgress(uid: string, def: AreaDef, action: Action, 
     const profile = u.data() as UserProfile
     const previous = (b.data() as LeaderboardEntry) ?? { power: 0, earned: 0 }
     const aggregate = (g.data() as LeaderboardEntry) ?? { power: 0, earned: 0 }
+    const task =
+      action.type === 'solve'
+        ? def.scenarios.find((s) => s.id === action.scenario)?.tasks[action.index]
+        : null
+    const word = task?.type === 'objectName' || task?.type === 'fillBlank' ? task.answer[0] : null
     if (action.type === 'solve') {
+      if (!task) throw new Error('Görev bulunamadı.')
       const run = doc(user, 'runs', def.id + ':' + action.scenario)
       const cursor = (await tx.get(run)).data()?.next ?? 0
       if (cursor !== action.index) throw new Error('Görev sırası değişti.')
       const count = def.scenarios.find((s) => s.id === action.scenario)?.tasks.length
+      const at = Number(id.split('-')[0]) || Date.now()
+      await writeStats(
+        tx,
+        uid,
+        { areaId: def.id, taskType: task.type, correct: true, word: word ?? undefined },
+        at,
+      )
       tx.set(run, { next: action.index + 1 === count ? 0 : action.index + 1 })
     }
     const next = advance(def, { ...profile, area: (a.data() as UserArea) ?? emptyArea() }, action)
@@ -96,11 +110,6 @@ export async function commitProgress(uid: string, def: AreaDef, action: Action, 
       },
       { merge: true },
     )
-    const task =
-      action.type === 'solve'
-        ? def.scenarios.find((s) => s.id === action.scenario)?.tasks[action.index]
-        : null
-    const word = task?.type === 'objectName' || task?.type === 'fillBlank' ? task.answer[0] : null
     tx.set(event, {
       kind: action.type,
       word: word ?? null,
@@ -113,10 +122,11 @@ export async function commitProgress(uid: string, def: AreaDef, action: Action, 
 }
 
 export async function syncProgress(uid: string) {
-  const { loadArea } = await import('./areaLoader.ts')
-  return outbox<Pending>(uid).flush((id, { areaId, action }) =>
-    commitProgress(uid, loadArea(areaId), action, id),
-  )
+  return outbox<Pending | PendingResult>(uid).flush(async (id, pending) => {
+    if ('result' in pending) return commitResult(uid, id, pending)
+    const { loadArea } = await import('./areaLoader.ts')
+    return commitProgress(uid, loadArea(pending.areaId), pending.action, id)
+  })
 }
 
 export async function savePlacementLevel(level: NonNullable<UserProfile['level']>) {
@@ -177,6 +187,8 @@ export function useAreaProgress(areaId: AreaId) {
     coin: profile?.coin ?? 0,
     loading: !profile,
     error,
+    recordError: (taskType: PendingResult['result']['taskType'], word?: string) =>
+      recordTaskResult({ areaId, taskType, correct: false, word }),
     completeTask: (scenario: string, index: number) => submit({ type: 'solve', scenario, index }),
     buyItem: (item: string) => submit({ type: 'buy', item }),
     placeItem: (slot: string, item: string) => submit({ type: 'place', slot, item }),

@@ -28,6 +28,26 @@ service cloud.firestore {
         allow create: if own(uid) && request.resource.data.count == 1;
         allow update: if own(uid) && request.resource.data.count == resource.data.count + 1;
       }
+      match /statReceipts/{id} {
+        allow get: if own(uid);
+        allow create: if own(uid) && area(request.resource.data.areaId)
+          && request.resource.data.ts == request.time;
+      }
+      match /stats/summary {
+        function counter(c) {
+          return c.keys().hasOnly(['ok','total']) && amount(c.ok) && amount(c.total) && c.ok <= c.total;
+        }
+        function validStats(s) {
+          return s.keys().hasOnly(['byType','wrongWords','lastActiveAt'])
+            && s.byType.keys().hasOnly(['listening','vocabulary','dialogue','reading'])
+            && counter(s.byType.listening) && counter(s.byType.vocabulary)
+            && counter(s.byType.dialogue) && counter(s.byType.reading)
+            && s.lastActiveAt is int && s.lastActiveAt >= 0
+            && s.wrongWords is list && s.wrongWords.size() <= 1000;
+        }
+        allow get: if own(uid);
+        allow create, update: if own(uid) && validStats(request.resource.data);
+      }
       match /runs/{id} {
         allow get: if own(uid);
         allow create, update: if own(uid) && amount(request.resource.data.next);
