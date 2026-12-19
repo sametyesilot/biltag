@@ -192,9 +192,9 @@
       "anchor": "floor",
       "model": "/models/items/transit/trash-bin.glb",
       "size": [
-        0.357,
-        0.92,
-        0.357
+        0.773,
+        0.9,
+        0.553
       ]
     },
     {
@@ -247,9 +247,9 @@
       "anchor": "floor",
       "model": "/models/items/transit/street-lamp.glb",
       "size": [
-        0.579,
+        0.469,
         2.58,
-        0.3
+        0.257
       ]
     },
     {
@@ -313,9 +313,9 @@
       "anchor": "floor",
       "model": "/models/items/transit/flower-planter.glb",
       "size": [
-        0.913,
-        0.625,
-        0.36
+        0.91,
+        0.65,
+        0.413
       ]
     },
     {
@@ -357,7 +357,7 @@
       "anchor": "floor",
       "model": "/models/items/transit/coffee-kiosk.glb",
       "size": [
-        1.2,
+        1.298,
         2.16,
         1.127
       ]

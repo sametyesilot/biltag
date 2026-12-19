@@ -222,9 +222,9 @@
       "anchor": "floor",
       "model": "/models/items/library/potted-fern.glb",
       "size": [
-        0.381,
-        0.19,
-        0.419
+        0.52,
+        0.355,
+        0.47
       ]
     },
     {
@@ -299,9 +299,9 @@
       "anchor": "floor",
       "model": "/models/items/library/leather-armchair.glb",
       "size": [
-        0.75,
-        0.997,
-        0.752
+        0.845,
+        0.98,
+        0.998
       ]
     },
     {
@@ -321,9 +321,9 @@
       "anchor": "floor",
       "model": "/models/items/library/bound-book-set.glb",
       "size": [
-        0.346,
-        0.219,
-        0.152
+        0.188,
+        0.24,
+        0.165
       ]
     },
     {
@@ -354,9 +354,9 @@
       "anchor": "floor",
       "model": "/models/items/library/windowsill-succulent.glb",
       "size": [
-        0.12,
-        0.115,
-        0.122
+        0.13,
+        0.207,
+        0.143
       ]
     },
     {
@@ -365,9 +365,9 @@
       "anchor": "floor",
       "model": "/models/items/library/cushioned-reading-chair.glb",
       "size": [
-        0.45,
-        0.9,
-        0.433
+        0.41,
+        0.92,
+        0.545
       ]
     },
     {
@@ -420,9 +420,9 @@
       "anchor": "ceiling",
       "model": "/models/items/library/crystal-chandelier.glb",
       "size": [
-        0.66,
-        0.846,
-        0.658
+        0.637,
+        0.85,
+        0.641
       ]
     },
     {

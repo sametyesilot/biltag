@@ -184,9 +184,9 @@
       "anchor": "floor",
       "model": "/models/items/school/student-desk.glb",
       "size": [
-        1.057,
-        0.748,
-        0.55
+        0.605,
+        0.75,
+        0.464
       ]
     },
     {
@@ -195,9 +195,9 @@
       "anchor": "floor",
       "model": "/models/items/school/school-chair.glb",
       "size": [
-        0.424,
-        0.872,
-        0.444
+        0.495,
+        0.88,
+        0.591
       ]
     },
     {
@@ -294,9 +294,9 @@
       "anchor": "floor",
       "model": "/models/items/school/microscope.glb",
       "size": [
-        0.15,
-        0.394,
-        0.217
+        0.181,
+        0.39,
+        0.421
       ]
     },
     {
@@ -327,9 +327,9 @@
       "anchor": "floor",
       "model": "/models/items/school/potted-plant.glb",
       "size": [
-        0.387,
-        0.207,
-        0.356
+        0.38,
+        0.449,
+        0.482
       ]
     },
     {

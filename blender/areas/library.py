@@ -1,6 +1,7 @@
 import sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib import *
+from shared import books, move
 
 reset()
 floor = mat("herringbone", rough=.4, tex=tex_wood("#4b2d1a", "#8c5c37", 41, planks=6), scale=.8, bump=2)
@@ -28,6 +29,10 @@ box((1.8, .33, .1), (-.9, 1.82, .045), wood)
 for i in range(2):
     box((.16, .006, .04), (X0 + (i + .5) * CW, 1.618, H - .03), brass)
 merge("bookshelf_wall", n)
+n = mark(); pal = ("#5a1f1c", "#1f3a2c", "#27364f", "#6b4a22", "#3a2430", "#7a6a4a", "#22302f")       # yaşanmış raf: slot rafı (-1.35, 1.44) ve sol komşusu boş kalır
+for j, (x, z, w) in enumerate(((-1.35, .56, .80), (-1.35, 1.0, .62), (-1.35, 1.88, .74), (-.45, .12, .78), (-.45, .56, .58), (-.45, 1.0, .80), (-.45, 1.44, .70), (-.45, 1.88, .5), (-1.35, .12, .55))):
+    k = mark(); books(w, pal[j % 3:] + pal[:j % 3], .23, .34, .21, gold=j % 2 == 0); move(k, (x + (.82 - w) / 2 * (-1) ** j, 1.80, z))
+merge("shelf_books", n)
 
 # çalışma masası: üst yüzey 0.76 m
 n = mark()

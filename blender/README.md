@@ -25,4 +25,8 @@ blender -b --python blender/preview.py -- <areaId> <cikti.png> [--empty]
 ## Komutlar
 - Alan: `blender -b --python blender/areas/<id>.py` · Eşyalar: `blender/items/<id>.py` · Avatar: `blender/avatar/avatar.py`
 - Küçük resimler: `blender -b --python blender/thumbs.py -- <areaId>` → `public/models/thumbs/<areaId>/<itemId>.png`; dolap: `blender/avatar/preview.py -- --thumbs` → `thumbs/wardrobe/<id>.png`
+- Mentor: `blender/mentor/mentor.py` → `public/models/mentor.glb`, `mentor-cute.glb` (klipler `idle`, `talk`, `point`; ön yüz +Z); kontrol: `blender/mentor/preview.py`
+- CC0 kaynaklar (git'e girmez, üretimden önce bir kez): `python3 blender/fetch.py`. Taranmış modeller `blender/scans.py`, liste `public/models/CREDITS.md`
+- Kontrol render'ı: `blender -b --factory-startup --python blender/render_check.py -- <areaId> [--items [id]]` → `blender/renders/`, puanlar `REVIEW.md`
+- Bütçe: alan ≤ 80k, eşya ≤ 8k üçgen
 - Denetim: `python3 blender/verify.py`

@@ -218,6 +218,14 @@ def coffee_kiosk():
     box((1.2, .85, .05), (0, 0, .975), OAK(), bevel=.01); box((1.1, .04, .95), (0, .38, 1.45), g, bevel=0)
     for s in (-1, 1):
         box((.05, .05, .95), (s * .525, -.27, 1.45), g); box((.04, .65, .95), (s * .53, .07, 1.45), g, bevel=0)
+        for i in range(8):                                  # yan yüz: ahşap çıta, pirinç çerçeveli afiş, raf ve tabela
+            box((.02, .075, .86), (s * .557, -.255 + i * .087, .47), w, bevel=.005)
+        k = mark(); box((.46, .02, .62), (0, 0, 1.46), OAK(), bevel=.006); box((.41, .006, .57), (0, -.012, 1.46), c, bevel=0); text("HOT", .13, (0, -.017, 1.65), M("#c9503a", .7), depth=.003, res=1); text("COFFEE", .09, (0, -.017, 1.54), w, depth=.003, res=1)
+        lathe([(0, 0), (.045, 0), (.062, .12), (0, .12)], (-.01, -.03, 1.26), M("#c9503a", .5, coat=.3), 18); tube([(.048, -.03, 1.35), (.085, -.03, 1.335), (.08, -.03, 1.295), (.043, -.03, 1.285)], .007, M("#c9503a", .5, coat=.3))
+        for i in (-1, 0, 1):
+            tube([(i * .028 - .01, -.02, 1.40 + t * .02 ) if t % 2 else (i * .028 + .002, -.02, 1.40 + t * .02) for t in range(5)], .004, w, seg=5)
+        for ob in lib._parts[k:]:
+            ob.data.transform(Matrix.Translation((s * .558, .07, 0)) @ Matrix.Rotation(s * PI / 2, 4, "Z"))
     box((1.16, .78, .06), (0, .03, 1.95), g, bevel=.01)
     for i in range(8):
         box((.146, .4, .012), (-.511 + i * .146, -.5, 1.86), M("#c9503a", .7) if i % 2 else c, rot=(.35, 0, 0), bevel=0); cyl(.073, .012, (-.511 + i * .146, -.69, 1.775), M("#c9503a", .7) if i % 2 else c, seg=14, rot=(PI / 2, 0, 0), bevel=0)

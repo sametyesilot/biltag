@@ -3,7 +3,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib import *
 
 reset()
-floor = mat("rubber", rough=.85, tex=np.clip(tex_grid("#3a3f46", "#343940", "#24272c", 4) + (np.random.default_rng(3).random((512, 512, 1)) > .985) * .22, 0, 1), scale=2); wall = mat("wall", rough=.92, tex=tex_plaster("#e4e6e6"), scale=2); accent = mat("accent", rough=.92, tex=tex_plaster("#2c3f5c", 8), scale=2)
+floor = mat("rubber", rough=.85, tex=np.clip(tex_grid("#3a3f46", "#343940", "#24272c", 4) + (np.random.default_rng(3).random((1024, 1024, 1)) > .985) * .22, 0, 1), scale=2); wall = mat("wall", rough=.92, tex=tex_plaster("#e4e6e6"), scale=2); accent = mat("accent", rough=.92, tex=tex_plaster("#2c3f5c", 8), scale=2)
 lime = mat("lime", "#c6e03a", .5); steel = mat("steel", "#2a2e34", .45, .6); oak = mat("oak", rough=.5, tex=tex_wood("#a87848", "#dcb483", 21), scale=.9); pad = mat("pad", "#c8452f", .55)
 shell(floor, accent, wall)
 box((4, .014, .1), (0, 1.993, 2.45), lime, bevel=0); box((.014, 4, .1), (-1.993, 0, 2.45), lime, bevel=0)

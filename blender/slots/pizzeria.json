@@ -259,9 +259,9 @@
       "anchor": "ceiling",
       "model": "/models/items/pizzeria/hanging-lamp.glb",
       "size": [
-        0.386,
-        0.933,
-        0.386
+        0.385,
+        0.95,
+        0.385
       ]
     },
     {
@@ -468,9 +468,9 @@
       "anchor": "floor",
       "model": "/models/items/pizzeria/olive-tree.glb",
       "size": [
-        0.761,
-        1.53,
-        0.783
+        0.628,
+        1.45,
+        0.669
       ]
     },
     {

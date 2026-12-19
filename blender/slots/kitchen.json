@@ -159,9 +159,9 @@
       "anchor": "floor",
       "model": "/models/items/kitchen/chopping-board.glb",
       "size": [
-        0.34,
-        0.039,
-        0.22
+        0.36,
+        0.116,
+        0.197
       ]
     },
     {
@@ -182,7 +182,7 @@
       "model": "/models/items/kitchen/fruit-bowl.glb",
       "size": [
         0.3,
-        0.194,
+        0.213,
         0.3
       ]
     },
@@ -236,9 +236,9 @@
       "anchor": "floor",
       "model": "/models/items/kitchen/copper-pot-set.glb",
       "size": [
-        0.484,
-        0.176,
-        0.34
+        0.438,
+        0.231,
+        0.349
       ]
     },
     {

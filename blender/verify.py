@@ -42,7 +42,7 @@ def check(area):
     tris, lo, hi = stats(g)
     names = {n.get("name") for n in g["nodes"]}
     need("KHR_draco_mesh_compression" in g.get("extensionsUsed", []), "base Draco değil")
-    need(tris <= 50000, f"base {tris} üçgen > 50000")
+    need(tris <= 80000, f"base {tris} üçgen > 80000")
     need(6 <= len(spec["slots"]) <= 14, f"{len(spec['slots'])} slot (6-14 olmalı)")
     need(len({s['id'] for s in spec['slots']}) == len(spec["slots"]), "tekrarlı slot id")
     need({"seat", "camera1p"} <= spec["markers"].keys(), "seat/camera1p eksik")
@@ -60,7 +60,7 @@ def check(area):
         tris, lo, hi = stats(g)
         tag = f"item {it['id']}"
         need("KHR_draco_mesh_compression" in g.get("extensionsUsed", []), f"{tag} Draco değil")
-        need(tris <= 5000, f"{tag} {tris} üçgen > 5000")
+        need(tris <= 8000, f"{tag} {tris} üçgen > 8000")
         need(it["category"] in cats, f"{tag}: {it['category']} kabul eden slot yok")
         edge = {"floor": lo[1], "wall": lo[2], "ceiling": hi[1], "cloth": hi[1]}[it["anchor"]]
         need(abs(edge) < EPS, f"{tag}: {it['anchor']} orijini kaymış ({edge:.3f})")

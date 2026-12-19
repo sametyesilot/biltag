@@ -35,8 +35,8 @@
   - Önce demo vitrin alanları: room, pizzeria, library; sonra diğerleri.
   > Model: Claude Opus 5.5 — oturum bu modelde sürüyor; aynı bağlam korunuyor, model değişimi 180 modellik işi baştan anlatmayı gerektirirdi.
   - Durum: 10 alanın tüm eşya modelleri tamam; thumbnail'lar da hazır (T-07).
-- [ ] **T-09: Gerçekçilik yükseltmesi (YÜKSEK ÖNCELİK — Samet: modeller fazla basit ve gerçekçi değil).**
-  > Model: Opus önerilir (görsel değerlendirme + karmaşık bpy). Rutin toplu işlerde Sonnet'e geç.
+- [x] **T-09: Gerçekçilik yükseltmesi (YÜKSEK ÖNCELİK — Samet: modeller fazla basit ve gerçekçi değil).**
+  > Model: Claude Opus 5.5 — render'ları görsel olarak değerlendirmek ve karmaşık bpy gerekiyor; bağlam aynı oturumda hazır.
   **Kendi kendini kontrol döngüsü (zorunlu):** Her alan/eşya için
   1. `blender/render_check.py` yaz: alanı 1P ve 3P açısından, oyundakiyle aynı ışıkla (HDRI + yumuşak gölge) **Eevee ile 1024px PNG** render etsin → `blender/renders/<areaId>_{1p,3p}.png`, eşyalar için `blender/renders/items/<areaId>/<id>.png`.
   2. Render'ı **Read ile kendin aç ve bak**. Şu kontrol listesine göre 1–10 puan ver ve `blender/renders/REVIEW.md`'ye yaz: gerçek ölçü/oran · keskin kenar yok (bevel var) · PBR doku (düz renk değil) · yüzey kusurları (roughness varyasyonu, hafif aşınma) · ışık/gölge oturuyor mu · sahne dolu ve "yaşanmış" mı · eşyalar slotlara oturuyor mu.
@@ -51,4 +51,6 @@
   - Bitince ILERLEME'ye önce/sonra render yolları + REVIEW puanlarını yaz; sametanti'ye İstekler'den "ışık/tone mapping ayarı gerekiyorsa" notu bırak.
 
 ### Tema Görevleri
-- [ ] **T-10 (T-09'dan sonra):** Mentor NPC: alanlarda köşede duran, rig'li küçük bir mentor karakteri (bilge baykuş ya da robot — telif içermeyen özgün tasarım), "konuşma" ve "işaret etme" animasyonu, `public/models/mentor/mentor.glb`. Çocuk modu için aynı karakterin daha sevimli/renkli varyantı.
+- [x] **T-10 (T-09'dan sonra):** Mentor NPC: alanlarda köşede duran, rig'li küçük bir mentor karakteri (bilge baykuş ya da robot — telif içermeyen özgün tasarım), "konuşma" ve "işaret etme" animasyonu, `public/models/mentor/mentor.glb`. Çocuk modu için aynı karakterin daha sevimli/renkli varyantı.
+  > Model: Claude Opus 5.5 — prosedürel modelleme + rig, T-09 ile aynı araçları kullanıyor.
+  - Dosyalar: `public/models/mentor.glb`, `mentor-cute.glb` (yolu `src/three/MentorCharacter.tsx` belirliyor; görevdeki `mentor/mentor.glb` değil).

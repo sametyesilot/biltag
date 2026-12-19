@@ -175,9 +175,9 @@
       "anchor": "floor",
       "model": "/models/items/cafe/cafe-chair.glb",
       "size": [
-        0.42,
-        0.88,
-        0.412
+        0.455,
+        0.9,
+        0.472
       ]
     },
     {
@@ -208,9 +208,9 @@
       "anchor": "floor",
       "model": "/models/items/cafe/cafe-plant.glb",
       "size": [
-        0.436,
-        0.459,
-        0.404
+        0.416,
+        0.5,
+        0.391
       ]
     },
     {
@@ -220,7 +220,7 @@
       "model": "/models/items/cafe/pastry-plate.glb",
       "size": [
         0.26,
-        0.044,
+        0.057,
         0.26
       ]
     },
@@ -230,9 +230,9 @@
       "anchor": "ceiling",
       "model": "/models/items/cafe/pendant-lamp.glb",
       "size": [
-        0.38,
+        0.344,
         0.93,
-        0.38
+        0.344
       ]
     },
     {
@@ -263,9 +263,9 @@
       "anchor": "floor",
       "model": "/models/items/cafe/cafe-sofa.glb",
       "size": [
-        1.25,
-        0.83,
-        0.72
+        1.28,
+        0.503,
+        0.579
       ]
     },
     {
@@ -396,7 +396,7 @@
       "model": "/models/items/cafe/cake-stand.glb",
       "size": [
         0.31,
-        0.322,
+        0.31,
         0.31
       ]
     },

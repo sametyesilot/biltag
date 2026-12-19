@@ -15,6 +15,29 @@ for x in (-1.3, -.15, 1.0):
         box((.025, .46, 1.5), (x + s * .55, 1.73, .75), white)
     box((1.12, .06, .1), (x, 1.93, 1.5), green)
 merge("shelves", n)
+n = mark(); R = random.Random(5)                             # alt raflar dolu: konserve, kutu, kavanoz (slot yüzeyi 1.00 m boş)
+COL = ("#b8322a", "#2f6fa8", "#d9a12a", "#3f7f4a", "#7a3f7a", "#d9672a", "#e9e2d0", "#274a5a"); tin = mat("tin", "#c4c8cc", .3, .95); lid = mat("lid", "#d8d2c0", .35, .6); paper = mat("label", "#f2ecdc", .7)
+def good(kind, x, y, z, c, h):
+    m = mat("good" + c, c, .45, coat=.3)
+    if kind == 0:
+        cyl(.037, h, (x, y, z), tin, seg=16); cyl(.0375, h * .78, (x, y, z + h * .11), m, seg=16, bevel=0); box((.034, .002, h * .3), (x, y - .0375, z + h * .5), paper, bevel=0)
+    elif kind == 1:
+        box((.105, .055, h * 1.35), (x, y, z + h * .675), m, bevel=.002, seg=1); box((.085, .001, h * .5), (x, y - .028, z + h * .85), paper, bevel=0); box((.085, .001, h * .16), (x, y - .028, z + h * .3), lid, bevel=0)
+    else:
+        lathe([(0, 0), (.034, 0), (.037, .006), (.037, h * .8), (.028, h * .9), (0, h * .9)], (x, y, z), m, 16); cyl(.031, h * .14, (x, y, z + h * .88), lid, seg=16); box((.05, .002, h * .4), (x, y - .0368, z + h * .42), paper, bevel=0)
+for sx in (-1.3, -.15, 1.0):
+    for z, d in ((.10, .42), (.415, .44), (.715, .40)):
+        x = sx - .47
+        while x < sx + .44:
+            kind, c, h = R.randrange(3), R.choice(COL), R.uniform(.11, .15); w = .118 if kind == 1 else .084
+            for f in range(R.randint(2, 4)):
+                if x > sx + .48:
+                    break
+                for row in range(2):
+                    good(kind, x + R.uniform(-.004, .004), 1.96 - d + .05 + row * .09 + R.uniform(0, .008), z, c, h)
+                x += w
+            x += R.choice((0, .01, .05))
+merge("shelf_goods", n)
 n = mark()                                                  # kasa bankosu: 0.90 m
 box((1.5, .55, .84), (-.25, .15, .42), white, bevel=.01); box((1.6, .65, .05), (-.25, .13, .875), oak, bevel=.01); box((1.5, .012, .25), (-.25, -.13, .55), green, bevel=0); box((.55, .36, .006), (.2, .13, .901), dark, bevel=0)
 merge("checkout", n)
