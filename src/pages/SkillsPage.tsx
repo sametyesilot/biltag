@@ -7,7 +7,7 @@ import { calculateSkillProfile } from '@/game'
 import type { SkillStats } from '@/game'
 import { shareWeeklyReport } from '@/teacher'
 import { useAppStore } from '@/ui/appStore'
-import { MentorAdvice } from '@/ui/MentorAdvice'
+import { MentorChat } from '@/ui/MentorChat'
 import { DayBackdrop } from '@/ui/DayBackdrop'
 import { FloatingNav } from '@/ui/FloatingNav'
 import { chip, PageHeader, cta } from '@/ui/PageHeader'
@@ -247,8 +247,6 @@ export function SkillsPage() {
           </motion.div>
         )}
 
-        {user && <MentorAdvice key={user.uid} uid={user.uid} stats={userStats} level={state.user.level} />}
-
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           {/* 4-Axis Radar Chart */}
           <section className="lg:col-span-6">
@@ -325,6 +323,7 @@ export function SkillsPage() {
           </section>
         </div>
       </main>
+      {user && <MentorChat key={user.uid} uid={user.uid} stats={userStats} level={state.user.level} />}
     </div>
   )
 }

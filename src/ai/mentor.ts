@@ -29,13 +29,22 @@ export interface MentorInput {
   wrongWords: string[]
 }
 
-export interface MentorAdvice {
-  summary: string
-  focus: SkillType
-  tips: string[]
-  areaId: AreaId
-  areaReason: string
+export interface MentorMessage {
+  role: 'user' | 'assistant'
+  text: string
+  /** A room the answer sends the learner to. */
+  areaId?: AreaId | null
 }
+
+export interface MentorAnswer {
+  text: string
+  areaId: AreaId | null
+}
+
+export const MAX_QUESTION = 400
+const MAX_ANSWER = 3000
+/** Older messages are not sent, which keeps the price of a long chat flat. */
+export const MAX_HISTORY = 11
 
 const isCount = (value: unknown): value is number =>
   typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 1_000_000
@@ -82,18 +91,29 @@ export function weakestSkill(input: MentorInput): SkillType {
   )[0]
 }
 
-const text = (value: unknown, max: number) =>
-  typeof value === 'string' && value.trim() && value.length <= max ? value.trim() : null
+/** The last part of a chat, starting and ending with a question from the learner. */
+export function recentMessages(messages: readonly MentorMessage[]): MentorMessage[] {
+  const recent = messages.slice(-MAX_HISTORY).map(({ role, text }) => ({ role, text }))
+  return recent[0]?.role === 'assistant' ? recent.slice(1) : recent
+}
 
-export function parseAdvice(value: unknown): MentorAdvice | null {
-  const data = value as Partial<MentorAdvice> | null
-  if (!data || typeof data !== 'object') return null
-  const summary = text(data.summary, 500)
-  const areaReason = text(data.areaReason, 300)
-  const tips = Array.isArray(data.tips) ? data.tips.map((tip) => text(tip, 300)).filter((tip) => tip !== null) : []
-  if (!summary || !areaReason || tips.length < 2) return null
-  if (!SKILLS.includes(data.focus as SkillType) || !Object.hasOwn(AREA_TR, String(data.areaId))) return null
-  return { summary, focus: data.focus as SkillType, tips: tips.slice(0, 3), areaId: data.areaId as AreaId, areaReason }
+export function parseMessages(value: unknown): MentorMessage[] | null {
+  if (!Array.isArray(value) || value.length === 0 || value.length > MAX_HISTORY || value.length % 2 === 0) return null
+  const messages: MentorMessage[] = []
+  for (const [i, item] of (value as Partial<MentorMessage>[]).entries()) {
+    const role = i % 2 === 0 ? 'user' : 'assistant'
+    const text = typeof item?.text === 'string' ? item.text.trim() : ''
+    if (item?.role !== role || !text || text.length > (role === 'user' ? MAX_QUESTION : MAX_ANSWER)) return null
+    messages.push({ role, text })
+  }
+  return messages
+}
+
+export function parseAnswer(value: unknown): MentorAnswer | null {
+  const data = value as { text?: unknown; areaId?: unknown } | null
+  const text = typeof data?.text === 'string' ? data.text.trim() : ''
+  if (!text || text.length > MAX_ANSWER) return null
+  return { text, areaId: Object.hasOwn(AREA_TR, String(data?.areaId)) ? (data?.areaId as AreaId) : null }
 }
 
 const PLAIN: Record<SkillType, { tips: [string, string]; areaId: AreaId }> = {
@@ -116,15 +136,16 @@ const PLAIN: Record<SkillType, { tips: [string, string]; areaId: AreaId }> = {
 }
 
 /** Shown when the model cannot be reached. */
-export function plainAdvice(input: MentorInput): MentorAdvice {
+export function plainAdvice(input: MentorInput): MentorAnswer {
+  if (attemptsOf(input) < MIN_ATTEMPTS) {
+    return { text: `Sonuçlarına göre tavsiye için önce en az ${MIN_ATTEMPTS} soru çöz.`, areaId: 'room' }
+  }
   const focus = weakestSkill(input)
   const { ok, total } = input.skills[focus]
-  return {
-    summary: total
-      ? `En çok ${SKILL_TR[focus].toLocaleLowerCase('tr')} görevlerinde zorlanıyorsun: ${total} denemenin ${ok} tanesi doğru.`
-      : `Henüz hiç ${SKILL_TR[focus].toLocaleLowerCase('tr')} görevi çözmedin.`,
-    focus,
-    ...PLAIN[focus],
-    areaReason: `${AREA_TR[PLAIN[focus].areaId]} bu beceriyi çalışmak için iyi bir yer.`,
-  }
+  const skill = SKILL_TR[focus].toLocaleLowerCase('tr')
+  const { tips, areaId } = PLAIN[focus]
+  const summary = total
+    ? `En çok ${skill} görevlerinde zorlanıyorsun: ${total} denemenin ${ok} tanesi doğru.`
+    : `Henüz hiç ${skill} görevi çözmedin.`
+  return { text: `${summary} ${tips.join(' ')}`, areaId }
 }
