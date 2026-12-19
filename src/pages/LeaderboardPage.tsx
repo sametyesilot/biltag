@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { ArrowUpRight, Crown, ShieldCheck, Sparkles, Trophy } from 'lucide-react'
 import type { AreaId } from '@/types'
+import { firebaseConfigured, useAuth, useLeaderboard } from '@/firebase'
 import { getAllAreas } from '@/ui/contentLoader'
 import { buildLeaderboard, useAppStore } from '@/ui/appStore'
+import type { RankedLeaderboardRow } from '@/ui/appStore'
 import { FloatingNav } from '@/ui/FloatingNav'
 
 type Scope = 'global' | AreaId
@@ -18,10 +20,24 @@ const PODIUM_STYLES = [
 export function LeaderboardPage() {
   const navigate = useNavigate()
   const state = useAppStore()
+  const { user: authUser } = useAuth()
   const areas = useMemo(() => getAllAreas(), [])
   const [scope, setScope] = useState<Scope>('global')
 
-  const rows = useMemo(() => buildLeaderboard(scope, state), [scope, state])
+  const liveEntries = useLeaderboard(scope)
+  const usingLive = Boolean(firebaseConfigured && authUser && liveEntries.length > 0)
+
+  const rows: RankedLeaderboardRow[] = useMemo(() => {
+    if (usingLive) {
+      return liveEntries.map((entry, idx) => ({
+        ...entry,
+        rank: idx + 1,
+        isSelf: entry.uid === authUser?.uid,
+      }))
+    }
+    return buildLeaderboard(scope, state)
+  }, [usingLive, liveEntries, authUser?.uid, scope, state])
+
   const selfRow = rows.find((r) => r.isSelf)
   const aboveRow = selfRow && selfRow.rank > 1 ? rows[selfRow.rank - 2] : null
   const activeArea = scope === 'global' ? null : areas.find((a) => a.id === scope)
@@ -39,9 +55,25 @@ export function LeaderboardPage() {
         {/* Header */}
         <header className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/12 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-amber-200">
-              <Trophy className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Anlık Toplam Sıralama</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/12 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-amber-200">
+                <Trophy className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <span>Anlık Toplam Sıralama</span>
+              </div>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium ${
+                  usingLive
+                    ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
+                    : 'border-white/12 bg-white/[0.05] text-slate-300'
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    usingLive ? 'bg-emerald-400' : 'bg-indigo-400'
+                  }`}
+                />
+                {usingLive ? 'Canlı Firestore' : 'Demo Sıralama'}
+              </span>
             </div>
             <h1 className="text-4xl font-bold tracking-tight text-white font-[var(--font-heading)]">
               Liderlik Tablosu
@@ -96,16 +128,20 @@ export function LeaderboardPage() {
 
         {/* Own Rank Highlight Strip */}
         {selfRow && (
-          <div className="mb-8 rounded-[1.5rem] border border-indigo-400/40 bg-indigo-500/12 p-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-[1.5rem] border border-indigo-400/40 bg-indigo-500/12 p-4">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 text-base font-bold text-white font-[var(--font-mono)]">
                 #{selfRow.rank}
               </span>
               <div>
-                <p className="text-xs text-indigo-200">Senin Sıran ({activeArea ? activeArea.name : 'Genel'})</p>
+                <p className="text-xs text-indigo-200">
+                  Senin Sıran ({activeArea ? activeArea.name : 'Genel'})
+                </p>
                 <p className="text-base font-bold text-white font-[var(--font-heading)]">
                   {selfRow.displayName} ·{' '}
-                  <span className="font-[var(--font-mono)] text-emerald-300">{selfRow.score} Puan</span>
+                  <span className="font-[var(--font-mono)] text-emerald-300">
+                    {selfRow.score} Puan
+                  </span>
                 </p>
               </div>
             </div>
@@ -125,7 +161,7 @@ export function LeaderboardPage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.06, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className={`rounded-[1.5rem] border p-5 flex flex-col gap-3 ${PODIUM_STYLES[idx]} ${
+              className={`flex flex-col gap-3 rounded-[1.5rem] border p-5 ${PODIUM_STYLES[idx]} ${
                 row.isSelf ? 'ring-2 ring-indigo-400' : ''
               }`}
             >
@@ -179,7 +215,7 @@ export function LeaderboardPage() {
                     key={row.uid}
                     className={
                       row.isSelf
-                        ? 'bg-indigo-500/18 text-white font-semibold'
+                        ? 'bg-indigo-500/18 font-semibold text-white'
                         : 'text-slate-200 hover:bg-white/[0.03]'
                     }
                   >

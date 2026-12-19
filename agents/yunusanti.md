@@ -27,7 +27,8 @@
   > Model: Gemini Pro (düşük düşünme) — Oda içi sohbet, emoji tepkileri ve yan yana Kıyasla modalı standart özellik geliştirme kademesinde.
 - [x] **T-09:** Liderlik tablosu (`/leaderboard`): alan sekmeleri + Genel; anlık; kendi sıran vurgulu.
   > Model: Gemini Pro (düşük düşünme) — Alan bazlı ve genel liderlik tablosu standart özellik geliştirme kademesinde.
-- [ ] **T-10: Mağazaya 3D önizleme entegrasyonu** (sametanti T-07'ye bağlı; o bitmeden thumbnail/yer tutucu ile hazırla).
+- [x] **T-10: Mağazaya 3D önizleme entegrasyonu** (sametanti T-07'ye bağlı; o bitmeden thumbnail/yer tutucu ile hazırla).
+  > Model: Gemini Pro (düşük düşünme) — Mağaza thumbnail/3D önizleme adaptörü, detay paneli, yerel "Alanımda dene" modu ve canlı multiplayer/leaderboard bağlantısı standart özellik geliştirme kademesinde.
   - `ShopDrawer` kartlarında statik görsel yerine `<ItemPreview size="card" />`.
   - Karta tıklayınca detay paneli: `<ItemPreview size="detail" />` + ad (EN/TR), kelimenin örnek cümlesi, nadirlik, fiyat, Güç katkısı, bonus etiketi, "Satın al" ve "Alanımda dene".
   - **Alanımda dene:** satın almadan eşyayı geçici olarak kendi alanındaki uygun slota koyup 3D sahnede gösterir; "Vazgeç" ile geri alır (presence'a yazılmaz, sadece yerel).

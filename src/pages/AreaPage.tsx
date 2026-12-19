@@ -16,15 +16,26 @@ import {
   Sparkles,
   Trophy,
   Users,
+  X,
 } from 'lucide-react'
-import type { AreaId, Reward, RoomPlayer } from '@/types'
+import type { AreaId, ItemDef, Reward, RoomPlayer } from '@/types'
 import { RoomScene, useCameraMode } from '@/three'
 import type { CameraMode } from '@/three'
+import { firebaseConfigured, updateLeaderboard, useAuth } from '@/firebase'
+import {
+  sendChat,
+  sendReaction,
+  updateMyPresence,
+  useChat,
+  useReactions,
+  useRoom,
+} from '@/multiplayer'
 import { getAreaById, isValidAreaId } from '@/ui/contentLoader'
-import { useAppStore } from '@/ui/appStore'
+import { appActions, useAppStore } from '@/ui/appStore'
 import { TaskPanel } from '@/ui/TaskPanel'
 import { ShopDrawer } from '@/ui/ShopDrawer'
 import { RoomSocialPanel } from '@/ui/RoomSocialPanel'
+import type { RoomMemberView } from '@/ui/RoomSocialPanel'
 import { CompareModal } from '@/ui/CompareModal'
 import { CoinFlyAnimation } from '@/ui/CoinFlyAnimation'
 import type { CoinBurstEvent } from '@/ui/CoinFlyAnimation'
@@ -43,7 +54,15 @@ export function AreaPage() {
 
   const state = useAppStore()
   const userArea = state.areas[areaId]
-  const room = state.rooms[areaId]
+  const localRoom = state.rooms[areaId]
+  const areaEarned = state.areaEarned[areaId] ?? 0
+
+  // Live Firebase / RTDB hooks (gracefully inactive when unauthenticated or unconfigured)
+  const { user: authUser } = useAuth()
+  const liveRoom = useRoom(areaId)
+  const liveChat = useChat()
+  const liveReactions = useReactions()
+  const isLiveConnected = Boolean(firebaseConfigured && authUser && liveRoom.roomId)
 
   const { mode, focusedSeat, setCameraMode, focusSeat, stepSeat } = useCameraMode()
 
@@ -54,6 +73,57 @@ export function AreaPage() {
   const [clicked3DItemId, setClicked3DItemId] = useState<string | null>(null)
   const [recentlyPlacedItemId, setRecentlyPlacedItemId] = useState<string | null>(null)
   const [coinBurst, setCoinBurst] = useState<CoinBurstEvent | null>(null)
+
+  // T-10: Local-only "Alanımda Dene" preview state (NEVER written to updateMyPresence!)
+  const [tryOnPreview, setTryOnPreview] = useState<{
+    slotId: string
+    item: ItemDef
+  } | null>(null)
+  const [tryOnError, setTryOnError] = useState<string | null>(null)
+
+  const mySeat = isLiveConnected ? (liveRoom.seat ?? 0) : 0
+
+  // Clear local try-on preview when switching areas
+  useEffect(() => {
+    setTryOnPreview(null)
+    setTryOnError(null)
+  }, [areaId])
+
+  // Focus our live seat once assigned
+  useEffect(() => {
+    if (isLiveConnected && liveRoom.seat !== undefined) {
+      focusSeat(liveRoom.seat)
+    }
+  }, [isLiveConnected, liveRoom.seat, focusSeat])
+
+  // Sync confirmed user placed/power/avatar/status to RTDB presence (never tryOnPreview)
+  useEffect(() => {
+    if (!isLiveConnected) return
+    const localSelf = localRoom.players.find((p) => p.seat === 0)
+    void updateMyPresence({
+      displayName: state.user.displayName,
+      avatar: state.user.avatar,
+      placed: userArea.placed,
+      power: userArea.power,
+      status: localSelf?.status ?? 'idle',
+    }).catch(() => {})
+  }, [
+    isLiveConnected,
+    state.user.displayName,
+    state.user.avatar,
+    userArea.placed,
+    userArea.power,
+    localRoom.players,
+  ])
+
+  // Sync cumulative area power & earned to Firestore leaderboard
+  useEffect(() => {
+    if (!firebaseConfigured || !authUser) return
+    void updateLeaderboard(areaId, {
+      power: userArea.power,
+      earned: areaEarned,
+    }).catch(() => {})
+  }, [areaId, authUser, userArea.power, areaEarned])
 
   // Keyboard ← / → seat stepping in Room mode (when not typing in inputs)
   useEffect(() => {
@@ -96,8 +166,57 @@ export function AreaPage() {
     window.setTimeout(() => setRecentlyPlacedItemId(null), 1600)
   }, [])
 
+  const handleTryInRoom = useCallback(
+    (item: ItemDef, slotId: string) => {
+      setTryOnError(null)
+      setTryOnPreview({ slotId, item })
+      setCameraMode('3P')
+      focusSeat(mySeat)
+      setRecentlyPlacedItemId(item.id)
+      window.setTimeout(() => setRecentlyPlacedItemId(null), 1400)
+    },
+    [focusSeat, mySeat, setCameraMode],
+  )
+
+  const handleBuyFromTryOn = useCallback(() => {
+    if (!tryOnPreview) return
+    const { item, slotId } = tryOnPreview
+    const res = appActions.buyAreaItem(areaId, item)
+    if (!res.ok) {
+      setTryOnError(res.error ?? 'Satın alınamadı.')
+      return
+    }
+    appActions.placeAreaItem(areaId, slotId, item.id)
+    setTryOnPreview(null)
+    setTryOnError(null)
+    handleItemPlaced(item.id)
+  }, [areaId, handleItemPlaced, tryOnPreview])
+
+  const activePlayers: RoomMemberView[] = useMemo(() => {
+    if (isLiveConnected && liveRoom.players.length > 0) {
+      return liveRoom.players
+    }
+    return localRoom.players
+  }, [isLiveConnected, liveRoom.players, localRoom.players])
+
+  // Merge local try-on preview ONLY for our own rendered seat (never mutating presence/store)
+  const scenePlayers: RoomPlayer[] = useMemo(() => {
+    if (!tryOnPreview) return activePlayers
+    return activePlayers.map((p) =>
+      p.seat === mySeat
+        ? {
+            ...p,
+            placed: {
+              ...p.placed,
+              [tryOnPreview.slotId]: tryOnPreview.item.id,
+            },
+          }
+        : p,
+    )
+  }, [activePlayers, mySeat, tryOnPreview])
+
   const selfPlayer =
-    room.players.find((p) => p.seat === 0) ?? {
+    activePlayers.find((p) => p.seat === mySeat) ?? {
       seat: 0 as const,
       displayName: state.user.displayName,
       avatar: state.user.avatar,
@@ -107,6 +226,47 @@ export function AreaPage() {
       online: true,
     }
 
+  const handleLiveChatSend = useCallback(
+    async (text: string): Promise<{ ok: boolean; error?: string }> => {
+      if (!isLiveConnected) {
+        return appActions.sendChatMessage(areaId, text)
+      }
+      try {
+        await sendChat(text)
+        return { ok: true }
+      } catch (err) {
+        return {
+          ok: false,
+          error: err instanceof Error ? err.message : 'Mesaj gönderilemedi.',
+        }
+      }
+    },
+    [areaId, isLiveConnected],
+  )
+
+  const handleLiveReactionSend = useCallback(
+    async (target: RoomMemberView, emoji: string) => {
+      if (isLiveConnected && target.uid) {
+        try {
+          await sendReaction(target.uid, emoji)
+          return
+        } catch {
+          // Fall through to local toast if RTDB fails
+        }
+      }
+      appActions.sendReaction(areaId, target.seat, emoji)
+    },
+    [areaId, isLiveConnected],
+  )
+
+  const tryOnCompatibleSlots = useMemo(() => {
+    if (!tryOnPreview) return []
+    const matching = areaDef.slots.filter((s) =>
+      s.accepts.includes(tryOnPreview.item.category),
+    )
+    return matching.length > 0 ? matching : areaDef.slots.slice(0, 4)
+  }, [areaDef.slots, tryOnPreview])
+
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-[#0b101b] text-slate-50">
       {/* Live 3D Multi-Seat Room Canvas */}
@@ -115,8 +275,8 @@ export function AreaPage() {
           areaId={areaId}
           areaDef={areaDef}
           seats={5}
-          players={room.players}
-          activeSeat={0}
+          players={scenePlayers}
+          activeSeat={mySeat}
           highlightedItemId={highlightedItemId}
           recentlyPlacedItemId={recentlyPlacedItemId}
           onItemClick={(itemId) => setClicked3DItemId(itemId)}
@@ -140,11 +300,12 @@ export function AreaPage() {
             <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
           </button>
           <div>
-            <h1 className="text-xs font-bold text-white sm:text-sm font-[var(--font-heading)] leading-tight">
+            <h1 className="text-xs font-bold leading-tight text-white sm:text-sm font-[var(--font-heading)]">
               {areaDef.name}
             </h1>
             <p className="text-[10px] text-slate-400 font-[var(--font-mono)]">
               {areaDef.timeOfDay} · Koltuk {focusedSeat + 1}/5
+              {liveRoom.roomId ? ` · ${liveRoom.roomId}` : ''}
             </p>
           </div>
         </div>
@@ -189,7 +350,7 @@ export function AreaPage() {
           <Link
             to="/wardrobe"
             aria-label="Dolap"
-            className="hud-glass hidden sm:flex h-9 w-9 items-center justify-center rounded-full text-slate-200 hover:bg-white/15"
+            className="hud-glass hidden h-9 w-9 items-center justify-center rounded-full text-slate-200 hover:bg-white/15 sm:flex"
           >
             <Shirt className="h-4 w-4" strokeWidth={1.5} />
           </Link>
@@ -197,7 +358,7 @@ export function AreaPage() {
           <Link
             to="/leaderboard"
             aria-label="Liderlik Tablosu"
-            className="hud-glass hidden sm:flex h-9 w-9 items-center justify-center rounded-full text-slate-200 hover:bg-white/15"
+            className="hud-glass hidden h-9 w-9 items-center justify-center rounded-full text-slate-200 hover:bg-white/15 sm:flex"
           >
             <Trophy className="h-4 w-4" strokeWidth={1.5} />
           </Link>
@@ -217,10 +378,76 @@ export function AreaPage() {
         </div>
       </header>
 
+      {/* T-10: LOCAL TRY-ON PREVIEW BANNER (never written to presence) */}
+      {tryOnPreview && (
+        <div
+          className="pointer-events-none fixed inset-x-0 top-16 flex justify-center px-4 sm:top-20"
+          style={{ zIndex: 'var(--z-panel)' }}
+        >
+          <div className="pointer-events-auto hud-glass-strong flex flex-wrap items-center gap-3 rounded-2xl border border-indigo-400/50 px-4 py-2.5 text-xs">
+            <img
+              src={`/models/thumbs/${tryOnPreview.item.areaId}/${tryOnPreview.item.id}.png`}
+              alt={tryOnPreview.item.nameTr}
+              className="h-9 w-9 rounded-lg border border-white/10 bg-[#0b101b] object-contain p-1"
+            />
+            <div>
+              <p className="font-semibold text-white">
+                Deneme Önizlemesi: <span className="capitalize">{tryOnPreview.item.nameTr}</span>
+              </p>
+              <p className="text-[11px] text-indigo-200">
+                Sadece sende görünür · Slot:{' '}
+                <span className="font-[var(--font-mono)]">{tryOnPreview.slotId}</span>
+              </p>
+              {tryOnError && <p className="text-[11px] text-rose-300">{tryOnError}</p>}
+            </div>
+
+            {tryOnCompatibleSlots.length > 1 && (
+              <div className="flex items-center gap-1 border-l border-white/10 pl-2">
+                {tryOnCompatibleSlots.map((slot) => (
+                  <button
+                    key={slot.id}
+                    type="button"
+                    onClick={() => setTryOnPreview({ ...tryOnPreview, slotId: slot.id })}
+                    className={`rounded-lg px-2 py-1 text-[10px] font-[var(--font-mono)] cursor-pointer ${
+                      tryOnPreview.slotId === slot.id
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-white/8 text-slate-300 hover:bg-white/15'
+                    }`}
+                  >
+                    {slot.id}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleBuyFromTryOn}
+                className="rounded-full bg-emerald-500 px-3.5 py-1.5 text-[11px] font-bold text-[#06281e] hover:bg-emerald-400 cursor-pointer"
+              >
+                Satın Al &amp; Yerleştir
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setTryOnPreview(null)
+                  setTryOnError(null)
+                }}
+                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 text-[11px] font-medium text-slate-200 hover:bg-white/15 cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <span>Vazgeç</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* RIGHT FLOATING TASK PANEL (T-05) */}
       {taskPanelOpen && (
         <div
-          className="fixed right-3 top-16 sm:right-5 sm:top-20 w-[min(23rem,calc(100vw-1.5rem))]"
+          className="fixed right-3 top-16 w-[min(23rem,calc(100vw-1.5rem))] sm:right-5 sm:top-20"
           style={{ zIndex: 'var(--z-panel)' }}
         >
           <TaskPanel
@@ -233,7 +460,7 @@ export function AreaPage() {
         </div>
       )}
 
-      {/* BOTTOM-LEFT SOCIAL PANEL (T-08) */}
+      {/* BOTTOM-LEFT SOCIAL PANEL (T-08 + Live RTDB) */}
       <div
         className="fixed bottom-4 left-3 sm:left-5"
         style={{ zIndex: 'var(--z-panel)' }}
@@ -241,8 +468,15 @@ export function AreaPage() {
         <RoomSocialPanel
           areaId={areaId}
           focusedSeat={focusedSeat}
+          mySeat={mySeat}
+          players={activePlayers}
+          liveRoomId={isLiveConnected ? liveRoom.roomId : undefined}
+          liveChat={liveChat}
+          liveReactions={liveReactions}
+          onSendChat={handleLiveChatSend}
+          onSendReaction={handleLiveReactionSend}
           onSelectSeat={(seat) => {
-            setCameraMode(seat === 0 ? '3P' : 'room')
+            setCameraMode(seat === mySeat ? '3P' : 'room')
             focusSeat(seat)
           }}
           onCompareNeighbor={(neighbor) => setCompareNeighbor(neighbor)}
@@ -255,7 +489,6 @@ export function AreaPage() {
         style={{ zIndex: 'var(--z-hud)' }}
       >
         <div className="pointer-events-auto hud-glass flex items-center gap-1.5 rounded-full p-1.5">
-          {/* ← Seat */}
           <button
             type="button"
             onClick={() => {
@@ -268,7 +501,6 @@ export function AreaPage() {
             <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
           </button>
 
-          {/* 1P / 3P / Oda */}
           {CAMERA_MODES.map(({ id, label, icon: Icon }) => {
             const active = mode === id
             return (
@@ -277,7 +509,7 @@ export function AreaPage() {
                 type="button"
                 onClick={() => {
                   setCameraMode(id)
-                  if (id !== 'room') focusSeat(0)
+                  if (id !== 'room') focusSeat(mySeat)
                 }}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   active
@@ -291,7 +523,6 @@ export function AreaPage() {
             )
           })}
 
-          {/* → Seat */}
           <button
             type="button"
             onClick={() => {
@@ -306,12 +537,13 @@ export function AreaPage() {
         </div>
       </div>
 
-      {/* SHOP MODAL (T-06) */}
+      {/* SHOP MODAL (T-06 + T-10) */}
       <ShopDrawer
         open={shopOpen}
         areaDef={areaDef}
         onClose={() => setShopOpen(false)}
         onItemPlaced={handleItemPlaced}
+        onTryInRoom={handleTryInRoom}
       />
 
       {/* COMPARE MODAL (T-08) */}

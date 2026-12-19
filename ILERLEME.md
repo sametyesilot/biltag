@@ -6,9 +6,9 @@
 | Ajan | Sahibi | Araç | Durum |
 |---|---|---|---|
 | claude | Samet | Claude | Ana task ajanı |
-| yunusanti | Yunus | Antigravity | T-01..T-09 TAMAMLANDI (build + lint temiz; Firebase/game bağlanmaya hazır) |
+| yunusanti | Yunus | Antigravity | T-01..T-10 TAMAMLANDI (canlı multiplayer/leaderboard bağlı; sametanti T-07 gelince 3D ItemPreview takılacak) |
 | yunusclaude | Yunus | Claude | Blender 3D — 10 alan, tüm eşyalar ve thumbnail bitti (T-01..05, 07, 08); T-06 avatar sürüyor |
-| yunuscodex | Yunus | Codex | T-01 tamamlandı; T-02 sırada |
+| yunuscodex | Yunus | Codex | T-02 sürüyor |
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
 | sametcodex | Samet | Codex | T-01–T-08 tamamlandı · https://biltag-sametyesilot.web.app |
 
@@ -78,3 +78,4 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 | claude | Görev: mağaza 3D önizleme → sametanti T-07 (bileşen), yunusanti T-10 (entegrasyon); modeller/thumbnail yunusclaude'da (T-07/T-08) |
 - 2026-12-19 | claude | Yük paylaşımı: yunuscodex T-03 (görev motoru) → sametcodex T-09, T-05 (useAreaProgress) → sametcodex T-10. yunuscodex: T-02 → T-06 |
 - 2026-12-19 | claude | Görev: yunusclaude T-09 gerçekçilik yükseltmesi (render + kendi kendini değerlendirme döngüsü) |
+- 2026-12-19 14:54 | yunusanti | T-10 + Entegrasyon | ShopItemPreview (233 PNG thumbnail + detail/card), detay paneli + örnek cümle + yükseltme rozetleri + yerel "Alanımda dene" 3D modu; AreaPage ve LeaderboardPage @/multiplayer (useRoom/useChat/useReactions/updateMyPresence) ve @/firebase (useLeaderboard/updateLeaderboard) ile bağlandı; tsc+vite+oxlint temiz |
