@@ -1,169 +1,508 @@
 {
   "areaId": "cafe",
   "inviteLines": [
-    { "en": "Would you like to practise a café conversation?", "tr": "Kafede konuşma pratiği yapmak ister misin?" },
-    { "en": "Want to try a quick coffee-shop challenge?", "tr": "Hızlı bir kafe meydan okuması ister misin?" }
+    {
+      "en": "Would you like to practise a café conversation?",
+      "tr": "Kafede İngilizce pratik yapmak ister misin?"
+    },
+    {
+      "en": "Want to try a quick coffee-shop challenge?",
+      "tr": "Kısa bir kafe meydan okuması ister misin?"
+    },
+    {
+      "en": "Shall we practise ordering a drink?",
+      "tr": "İçecek siparişi pratiği yapalım mı?"
+    },
+    {
+      "en": "Ready for a friendly café role-play?",
+      "tr": "Samimi bir kafe rol oyununa hazır mısın?"
+    }
   ],
   "acceptLines": [
-    { "en": "Sure, let's do it!", "tr": "Tabii, başlayalım!" },
-    { "en": "Sounds good. You go first!", "tr": "Güzel fikir. Önce sen başla!" }
+    {
+      "en": "Sure, let us practise together.",
+      "tr": "Tabii, birlikte pratik yapalım."
+    },
+    {
+      "en": "Sounds good. You can start.",
+      "tr": "Güzel fikir. Sen başlayabilirsin."
+    },
+    {
+      "en": "Yes, I am ready.",
+      "tr": "Evet, hazırım."
+    },
+    {
+      "en": "Absolutely. Which role should I take?",
+      "tr": "Elbette. Hangi rolü alayım?"
+    }
   ],
   "declineLines": [
-    { "en": "Maybe another time, thanks.", "tr": "Belki başka zaman, teşekkürler." },
-    { "en": "Not right now, but thank you for asking.", "tr": "Şu an olmaz ama sorduğun için teşekkürler." }
+    {
+      "en": "Maybe another time, thanks.",
+      "tr": "Belki başka zaman, teşekkürler."
+    },
+    {
+      "en": "I cannot practise right now.",
+      "tr": "Şu an pratik yapamam."
+    },
+    {
+      "en": "Thanks for asking, but I will pass today.",
+      "tr": "Sorduğun için teşekkürler, bugün pas geçeceğim."
+    },
+    {
+      "en": "Not today, perhaps later.",
+      "tr": "Bugün olmaz, belki sonra."
+    }
   ],
   "rounds": [
     {
-      "id": "cafe-a1-order-drink", "level": "A1",
-      "situation": { "en": "You are ordering a drink.", "tr": "İçecek sipariş ediyorsun." },
+      "id": "cafe-a1-order-drink",
+      "level": "A1",
+      "situation": {
+        "en": "You are ordering a drink.",
+        "tr": "İçecek sipariş ediyorsun."
+      },
       "npc": "What would you like?",
       "options": [
-        { "text": "A latte, please.", "quality": 3, "feedback": "Kısa, nazik ve isteğini açıkça belirtiyor." },
-        { "text": "Can I have a latte?", "quality": 2, "feedback": "Doğru ve anlaşılır; 'please' ile daha nazik olur." },
-        { "text": "I am a latte.", "quality": 1, "feedback": "Kendini içecekle özdeşleştiriyor; 'I'd like' kullan." },
-        { "text": "No, go away.", "quality": 0, "feedback": "Sipariş vermiyor ve kaba duyuluyor." }
-      ], "timeLimitSec": 15
+        {
+          "text": "A latte, please.",
+          "quality": 3,
+          "feedback": "Kısa, nazik ve isteğini açıkça belirtiyor."
+        },
+        {
+          "text": "Can I have a latte?",
+          "quality": 2,
+          "feedback": "Doğru ve anlaşılır; 'please' ile daha nazik olur."
+        },
+        {
+          "text": "I am a latte.",
+          "quality": 1,
+          "feedback": "Kendini içecekle özdeşleştiriyor; 'I'd like' kullan."
+        },
+        {
+          "text": "No, go away.",
+          "quality": 0,
+          "feedback": "Sipariş vermiyor ve kaba duyuluyor."
+        }
+      ],
+      "timeLimitSec": 15
     },
     {
-      "id": "cafe-a1-size", "level": "A1",
-      "situation": { "en": "The barista asks for the cup size.", "tr": "Barista bardak boyutunu soruyor." },
+      "id": "cafe-a1-size",
+      "level": "A1",
+      "situation": {
+        "en": "The barista asks for the cup size.",
+        "tr": "Barista bardak boyutunu soruyor."
+      },
       "npc": "What size would you like?",
       "options": [
-        { "text": "A medium, please.", "quality": 3, "feedback": "Boyutu açık ve nazik biçimde seçiyor." },
-        { "text": "Medium.", "quality": 2, "feedback": "Anlaşılır; 'a' ve 'please' ile daha doğal olur." },
-        { "text": "I like the medium one yesterday.", "quality": 1, "feedback": "Zaman ifadesi uygun değil; yalnız boyutu söyleyebilirsin." },
-        { "text": "Why are you asking me?", "quality": 0, "feedback": "Soruyu yanıtlamıyor ve konuşmayı gereksizce sertleştiriyor." }
-      ], "timeLimitSec": 15
+        {
+          "text": "A medium, please.",
+          "quality": 3,
+          "feedback": "Boyutu açık ve nazik biçimde seçiyor."
+        },
+        {
+          "text": "Medium.",
+          "quality": 2,
+          "feedback": "Anlaşılır; 'a' ve 'please' ile daha doğal olur."
+        },
+        {
+          "text": "I like the medium one yesterday.",
+          "quality": 1,
+          "feedback": "Zaman ifadesi uygun değil; yalnız boyutu söyleyebilirsin."
+        },
+        {
+          "text": "Why are you asking me?",
+          "quality": 0,
+          "feedback": "Soruyu yanıtlamıyor ve konuşmayı gereksizce sertleştiriyor."
+        }
+      ],
+      "timeLimitSec": 15
     },
     {
-      "id": "cafe-a1-to-go", "level": "A1",
-      "situation": { "en": "You need to take your coffee away.", "tr": "Kahveni yanında götürmen gerekiyor." },
+      "id": "cafe-a1-to-go",
+      "level": "A1",
+      "situation": {
+        "en": "You need to take your coffee away.",
+        "tr": "Kahveni yanında götürmen gerekiyor."
+      },
       "npc": "Is that for here or to go?",
       "options": [
-        { "text": "To go, please.", "quality": 3, "feedback": "Kısa ve doğal bir yanıt." },
-        { "text": "For take away, please.", "quality": 2, "feedback": "Anlaşılır; bu soruda 'to go' daha doğal." },
-        { "text": "I go coffee.", "quality": 1, "feedback": "'To go' kalıbını tek başına kullan." },
-        { "text": "Coffee is a drink.", "quality": 0, "feedback": "Doğru bilgi olsa da soruyu yanıtlamıyor." }
-      ], "timeLimitSec": 15
+        {
+          "text": "To go, please.",
+          "quality": 3,
+          "feedback": "Kısa ve doğal bir yanıt."
+        },
+        {
+          "text": "For take away, please.",
+          "quality": 2,
+          "feedback": "Anlaşılır; bu soruda 'to go' daha doğal."
+        },
+        {
+          "text": "I go coffee.",
+          "quality": 1,
+          "feedback": "'To go' kalıbını tek başına kullan."
+        },
+        {
+          "text": "Coffee is a drink.",
+          "quality": 0,
+          "feedback": "Doğru bilgi olsa da soruyu yanıtlamıyor."
+        }
+      ],
+      "timeLimitSec": 15
     },
     {
-      "id": "cafe-a2-oat-milk", "level": "A2",
-      "situation": { "en": "You want your cappuccino with oat milk.", "tr": "Cappuccino'nu yulaf sütüyle istiyorsun." },
+      "id": "cafe-a2-oat-milk",
+      "level": "A2",
+      "situation": {
+        "en": "You want your cappuccino with oat milk.",
+        "tr": "Cappuccino'nu yulaf sütüyle istiyorsun."
+      },
       "npc": "Would you like regular milk?",
       "options": [
-        { "text": "Could I have oat milk instead, please?", "quality": 3, "feedback": "Nazikçe alternatif istiyor." },
-        { "text": "Oat milk, please.", "quality": 2, "feedback": "Net ve uygun; 'instead' tercihini daha belirgin kılar." },
-        { "text": "I am oat milk.", "quality": 1, "feedback": "Tercihini anlatmak için 'I'd like' veya 'Could I have' kullan." },
-        { "text": "You must know what I want.", "quality": 0, "feedback": "İsteği açıklamıyor ve karşı tarafı suçluyor." }
-      ], "timeLimitSec": 15
+        {
+          "text": "Could I have oat milk instead, please?",
+          "quality": 3,
+          "feedback": "Nazikçe alternatif istiyor."
+        },
+        {
+          "text": "Oat milk, please.",
+          "quality": 2,
+          "feedback": "Net ve uygun; 'instead' tercihini daha belirgin kılar."
+        },
+        {
+          "text": "I am oat milk.",
+          "quality": 1,
+          "feedback": "Tercihini anlatmak için 'I'd like' veya 'Could I have' kullan."
+        },
+        {
+          "text": "You must know what I want.",
+          "quality": 0,
+          "feedback": "İsteği açıklamıyor ve karşı tarafı suçluyor."
+        }
+      ],
+      "timeLimitSec": 15
     },
     {
-      "id": "cafe-a2-decaf", "level": "A2",
-      "situation": { "en": "You would prefer coffee without caffeine.", "tr": "Kafeinsiz kahve tercih ediyorsun." },
+      "id": "cafe-a2-decaf",
+      "level": "A2",
+      "situation": {
+        "en": "You would prefer coffee without caffeine.",
+        "tr": "Kafeinsiz kahve tercih ediyorsun."
+      },
       "npc": "Would you like an extra shot?",
       "options": [
-        { "text": "No, thanks. Could I have it decaf?", "quality": 3, "feedback": "Teklifi nazikçe reddedip tercihini açıklıyor." },
-        { "text": "No extra shot, please. Decaf.", "quality": 2, "feedback": "İstek anlaşılır; iki cümleyi bağlamak daha akıcı olur." },
-        { "text": "I don't want to shoot.", "quality": 1, "feedback": "'Shot' burada espresso miktarıdır; 'decaf' kafeinsiz demektir." },
-        { "text": "Give me something else.", "quality": 0, "feedback": "Ne istediğini belirtmiyor." }
-      ], "timeLimitSec": 15
+        {
+          "text": "No, thanks. Could I have it decaf?",
+          "quality": 3,
+          "feedback": "Teklifi nazikçe reddedip tercihini açıklıyor."
+        },
+        {
+          "text": "No extra shot, please. Decaf.",
+          "quality": 2,
+          "feedback": "İstek anlaşılır; iki cümleyi bağlamak daha akıcı olur."
+        },
+        {
+          "text": "I don't want to shoot.",
+          "quality": 1,
+          "feedback": "'Shot' burada espresso miktarıdır; 'decaf' kafeinsiz demektir."
+        },
+        {
+          "text": "Give me something else.",
+          "quality": 0,
+          "feedback": "Ne istediğini belirtmiyor."
+        }
+      ],
+      "timeLimitSec": 15
     },
     {
-      "id": "cafe-a2-recommend", "level": "A2",
-      "situation": { "en": "You are choosing a pastry.", "tr": "Bir hamur işi seçiyorsun." },
+      "id": "cafe-a2-recommend",
+      "level": "A2",
+      "situation": {
+        "en": "You are choosing a pastry.",
+        "tr": "Bir hamur işi seçiyorsun."
+      },
       "npc": "Our croissants are fresh today.",
       "options": [
-        { "text": "That sounds good. I'll have a croissant, please.", "quality": 3, "feedback": "Öneriye doğal biçimde karşılık verip sipariş veriyor." },
-        { "text": "Okay, one croissant.", "quality": 2, "feedback": "Uygun ve anlaşılır; 'please' ekleyebilirsin." },
-        { "text": "I hear a croissant.", "quality": 1, "feedback": "Sipariş için 'I'll have' kalıbını kullan." },
-        { "text": "That is not a drink.", "quality": 0, "feedback": "Konuşmayı ilerletmiyor ve öneriyi reddetmiyor." }
-      ], "timeLimitSec": 15
+        {
+          "text": "That sounds good. I'll have a croissant, please.",
+          "quality": 3,
+          "feedback": "Öneriye doğal biçimde karşılık verip sipariş veriyor."
+        },
+        {
+          "text": "Okay, one croissant.",
+          "quality": 2,
+          "feedback": "Uygun ve anlaşılır; 'please' ekleyebilirsin."
+        },
+        {
+          "text": "I hear a croissant.",
+          "quality": 1,
+          "feedback": "Sipariş için 'I'll have' kalıbını kullan."
+        },
+        {
+          "text": "That is not a drink.",
+          "quality": 0,
+          "feedback": "Konuşmayı ilerletmiyor ve öneriyi reddetmiyor."
+        }
+      ],
+      "timeLimitSec": 15
     },
     {
-      "id": "cafe-b1-order-mistake", "level": "B1",
-      "situation": { "en": "You ordered a latte but received an espresso.", "tr": "Latte sipariş ettin ama espresso geldi." },
+      "id": "cafe-b1-order-mistake",
+      "level": "B1",
+      "situation": {
+        "en": "You ordered a latte but received an espresso.",
+        "tr": "Latte sipariş ettin ama espresso geldi."
+      },
       "npc": "Here is your espresso.",
       "options": [
-        { "text": "Excuse me, I ordered a latte. Could you check that for me?", "quality": 3, "feedback": "Sorunu nazikçe açıklayıp çözüm istiyor." },
-        { "text": "Sorry, I asked for a latte, not an espresso.", "quality": 2, "feedback": "Anlaşılır ve sakin; yardım isteği de eklenebilir." },
-        { "text": "This is wrong. Fix it.", "quality": 1, "feedback": "Sorunu söylüyor ama sert duyuluyor; nazik bir rica kullan." },
-        { "text": "You never listen to anyone.", "quality": 0, "feedback": "Kişiyi suçluyor ve çözüm önermiyor." }
-      ], "timeLimitSec": 15
+        {
+          "text": "Excuse me, I ordered a latte. Could you check that for me?",
+          "quality": 3,
+          "feedback": "Sorunu nazikçe açıklayıp çözüm istiyor."
+        },
+        {
+          "text": "Sorry, I asked for a latte, not an espresso.",
+          "quality": 2,
+          "feedback": "Anlaşılır ve sakin; yardım isteği de eklenebilir."
+        },
+        {
+          "text": "This is wrong. Fix it.",
+          "quality": 1,
+          "feedback": "Sorunu söylüyor ama sert duyuluyor; nazik bir rica kullan."
+        },
+        {
+          "text": "You never listen to anyone.",
+          "quality": 0,
+          "feedback": "Kişiyi suçluyor ve çözüm önermiyor."
+        }
+      ],
+      "timeLimitSec": 15
     },
     {
-      "id": "cafe-b1-meet-friend", "level": "B1",
-      "situation": { "en": "A friend asks how you have been.", "tr": "Bir arkadaşın nasıl olduğunu soruyor." },
+      "id": "cafe-b1-meet-friend",
+      "level": "B1",
+      "situation": {
+        "en": "A friend asks how you have been.",
+        "tr": "Bir arkadaşın nasıl olduğunu soruyor."
+      },
       "npc": "Long time no see! How have you been?",
       "options": [
-        { "text": "I've been well, thanks! Work has kept me busy. How about you?", "quality": 3, "feedback": "Doğal bir cevap verip sohbeti karşı soruyla sürdürüyor." },
-        { "text": "Good, thanks. And you?", "quality": 2, "feedback": "Doğal ve kısa; biraz ayrıntı sohbeti zenginleştirebilir." },
-        { "text": "I have been to the café yesterday.", "quality": 1, "feedback": "'How have you been?' hâlini soruyor; 'I've been well' diyebilirsin." },
-        { "text": "That is none of your business.", "quality": 0, "feedback": "Arkadaşça soruya gereksizce sert karşılık veriyor." }
-      ], "timeLimitSec": 15
+        {
+          "text": "I've been well, thanks! Work has kept me busy. How about you?",
+          "quality": 3,
+          "feedback": "Doğal bir cevap verip sohbeti karşı soruyla sürdürüyor."
+        },
+        {
+          "text": "Good, thanks. And you?",
+          "quality": 2,
+          "feedback": "Doğal ve kısa; biraz ayrıntı sohbeti zenginleştirebilir."
+        },
+        {
+          "text": "I have been to the café yesterday.",
+          "quality": 1,
+          "feedback": "'How have you been?' hâlini soruyor; 'I've been well' diyebilirsin."
+        },
+        {
+          "text": "That is none of your business.",
+          "quality": 0,
+          "feedback": "Arkadaşça soruya gereksizce sert karşılık veriyor."
+        }
+      ],
+      "timeLimitSec": 15
     },
     {
-      "id": "cafe-b1-bill", "level": "B1",
-      "situation": { "en": "You and a friend are ready to pay.", "tr": "Arkadaşınla hesabı ödemeye hazırsınız." },
+      "id": "cafe-b1-bill",
+      "level": "B1",
+      "situation": {
+        "en": "You and a friend are ready to pay.",
+        "tr": "Arkadaşınla hesabı ödemeye hazırsınız."
+      },
       "npc": "Would you like to pay together or separately?",
       "options": [
-        { "text": "Could we pay separately, please?", "quality": 3, "feedback": "Tercihi nazikçe ve açıkça belirtiyor." },
-        { "text": "Separately, please.", "quality": 2, "feedback": "Kısa ve doğru; tam bir rica cümlesi daha yumuşak olur." },
-        { "text": "We are separate people.", "quality": 1, "feedback": "Hesap ödeme tercihi için 'pay separately' kalıbını kullan." },
-        { "text": "You decide. I don't care about anything.", "quality": 0, "feedback": "Tercihini belirtmiyor." }
-      ], "timeLimitSec": 15
+        {
+          "text": "Could we pay separately, please?",
+          "quality": 3,
+          "feedback": "Tercihi nazikçe ve açıkça belirtiyor."
+        },
+        {
+          "text": "Separately, please.",
+          "quality": 2,
+          "feedback": "Kısa ve doğru; tam bir rica cümlesi daha yumuşak olur."
+        },
+        {
+          "text": "We are separate people.",
+          "quality": 1,
+          "feedback": "Hesap ödeme tercihi için 'pay separately' kalıbını kullan."
+        },
+        {
+          "text": "You decide. I don't care about anything.",
+          "quality": 0,
+          "feedback": "Tercihini belirtmiyor."
+        }
+      ],
+      "timeLimitSec": 15
     },
     {
-      "id": "cafe-b2-allergy", "level": "B2",
-      "situation": { "en": "You have a serious nut allergy and are considering a pastry.", "tr": "Ciddi bir kuruyemiş alerjin var ve bir hamur işi düşünüyorsun." },
+      "id": "cafe-b2-allergy",
+      "level": "B2",
+      "situation": {
+        "en": "You have a serious nut allergy and are considering a pastry.",
+        "tr": "Ciddi bir kuruyemiş alerjin var ve bir hamur işi düşünüyorsun."
+      },
       "npc": "The almond croissant is very popular.",
       "options": [
-        { "text": "It looks tempting, but I have a serious nut allergy. Could you confirm whether it contains nuts or may have cross-contact?", "quality": 3, "feedback": "Alerjiyi ve çapraz bulaşma riskini açıkça soruyor." },
-        { "text": "I have a nut allergy. Is this safe for me?", "quality": 2, "feedback": "Önemli bilgiyi verip kontrol istiyor; çapraz bulaşmayı da sorabilir." },
-        { "text": "I don't like almonds very much.", "quality": 1, "feedback": "Alerjinin güvenlik açısından önemli olduğunu net söyle." },
-        { "text": "I'll eat it and hope for the best.", "quality": 0, "feedback": "Belirtilen alerji riskini dikkate almıyor." }
-      ], "timeLimitSec": 15
+        {
+          "text": "It looks tempting, but I have a serious nut allergy. Could you confirm whether it contains nuts or may have cross-contact?",
+          "quality": 3,
+          "feedback": "Alerjiyi ve çapraz bulaşma riskini açıkça soruyor."
+        },
+        {
+          "text": "I have a nut allergy. Is this safe for me?",
+          "quality": 2,
+          "feedback": "Önemli bilgiyi verip kontrol istiyor; çapraz bulaşmayı da sorabilir."
+        },
+        {
+          "text": "I don't like almonds very much.",
+          "quality": 1,
+          "feedback": "Alerjinin güvenlik açısından önemli olduğunu net söyle."
+        },
+        {
+          "text": "I'll eat it and hope for the best.",
+          "quality": 0,
+          "feedback": "Belirtilen alerji riskini dikkate almıyor."
+        }
+      ],
+      "timeLimitSec": 15
     },
     {
-      "id": "cafe-b2-noise", "level": "B2",
-      "situation": { "en": "The music is too loud for your conversation.", "tr": "Sohbet edebilmeniz için müzik çok yüksek." },
+      "id": "cafe-b2-noise",
+      "level": "B2",
+      "situation": {
+        "en": "The music is too loud for your conversation.",
+        "tr": "Sohbet edebilmeniz için müzik çok yüksek."
+      },
       "npc": "Is everything all right at your table?",
       "options": [
-        { "text": "Thanks for checking. We can barely hear each other; would it be possible to lower the music a little?", "quality": 3, "feedback": "Sorunu somut anlatıp nazik ve uygulanabilir bir rica sunuyor." },
-        { "text": "Could you turn the music down a bit, please?", "quality": 2, "feedback": "Nazik ve anlaşılır; bağlamı kısaca açıklayabilirsin." },
-        { "text": "This place is impossible.", "quality": 1, "feedback": "Memnuniyetsizliği belirtiyor fakat ne istediğini söylemiyor." },
-        { "text": "Your café is terrible and everyone should leave.", "quality": 0, "feedback": "Yapıcı bir istek yerine hakaret ediyor." }
-      ], "timeLimitSec": 15
+        {
+          "text": "Thanks for checking. We can barely hear each other; would it be possible to lower the music a little?",
+          "quality": 3,
+          "feedback": "Sorunu somut anlatıp nazik ve uygulanabilir bir rica sunuyor."
+        },
+        {
+          "text": "Could you turn the music down a bit, please?",
+          "quality": 2,
+          "feedback": "Nazik ve anlaşılır; bağlamı kısaca açıklayabilirsin."
+        },
+        {
+          "text": "This place is impossible.",
+          "quality": 1,
+          "feedback": "Memnuniyetsizliği belirtiyor fakat ne istediğini söylemiyor."
+        },
+        {
+          "text": "Your café is terrible and everyone should leave.",
+          "quality": 0,
+          "feedback": "Yapıcı bir istek yerine hakaret ediyor."
+        }
+      ],
+      "timeLimitSec": 15
     },
     {
-      "id": "cafe-b2-small-talk", "level": "B2",
-      "situation": { "en": "A new classmate joins your table and mentions they are new in town.", "tr": "Yeni bir sınıf arkadaşın masanıza katılıp şehre yeni taşındığını söylüyor." },
+      "id": "cafe-b2-small-talk",
+      "level": "B2",
+      "situation": {
+        "en": "A new classmate joins your table and mentions they are new in town.",
+        "tr": "Yeni bir sınıf arkadaşın masanıza katılıp şehre yeni taşındığını söylüyor."
+      },
       "npc": "I moved here last week, so I don't know many places yet.",
       "options": [
-        { "text": "Welcome! What kinds of places do you enjoy? I might be able to recommend a few spots nearby.", "quality": 3, "feedback": "Sıcak karşılıyor, ilgi sorusu soruyor ve yardım teklif ediyor." },
-        { "text": "Welcome to town! There are some nice cafés around here.", "quality": 2, "feedback": "Dostça ve ilgili; tercihlerini sorarak sohbeti açabilirsin." },
-        { "text": "You should already know where to go.", "quality": 1, "feedback": "Yardımcı olmuyor; öneri veya soru ekle." },
-        { "text": "That's your problem.", "quality": 0, "feedback": "Kaba ve dışlayıcı bir yanıt." }
-      ], "timeLimitSec": 15
+        {
+          "text": "Welcome! What kinds of places do you enjoy? I might be able to recommend a few spots nearby.",
+          "quality": 3,
+          "feedback": "Sıcak karşılıyor, ilgi sorusu soruyor ve yardım teklif ediyor."
+        },
+        {
+          "text": "Welcome to town! There are some nice cafés around here.",
+          "quality": 2,
+          "feedback": "Dostça ve ilgili; tercihlerini sorarak sohbeti açabilirsin."
+        },
+        {
+          "text": "You should already know where to go.",
+          "quality": 1,
+          "feedback": "Yardımcı olmuyor; öneri veya soru ekle."
+        },
+        {
+          "text": "That's your problem.",
+          "quality": 0,
+          "feedback": "Kaba ve dışlayıcı bir yanıt."
+        }
+      ],
+      "timeLimitSec": 15
     }
   ],
   "roleCards": [
     {
-      "id": "cafe-a1-customer-barista", "level": "A1", "durationSec": 60,
+      "id": "cafe-a1-customer-barista",
+      "level": "A1",
+      "durationSec": 60,
       "openingLine": "Hello! What can I get for you?",
-      "roleA": { "role": "Customer", "goal": "Bir içecek sipariş et ve boyutunu söyle.", "targetPhrases": ["I'd like a ...", "A small, please."] },
-      "roleB": { "role": "Barista", "goal": "Müşterinin siparişini al ve boyutunu sor.", "targetPhrases": ["What would you like?", "What size?"] }
+      "roleA": {
+        "role": "Customer",
+        "goal": "Bir içecek sipariş et ve boyutunu söyle.",
+        "targetPhrases": [
+          "Can I have a latte, please?"
+        ]
+      },
+      "roleB": {
+        "role": "Barista",
+        "goal": "Müşterinin siparişini al ve boyutunu sor.",
+        "targetPhrases": [
+          "What size would you like?"
+        ]
+      }
     },
     {
-      "id": "cafe-a2-customer-pastry", "level": "A2", "durationSec": 75,
+      "id": "cafe-a2-customer-pastry",
+      "level": "A2",
+      "durationSec": 75,
       "openingLine": "Hi there! Would you like to try one of our pastries?",
-      "roleA": { "role": "Customer", "goal": "Bir hamur işi seç, fiyatını sor ve siparişini tamamla.", "targetPhrases": ["How much is ...?", "I'll have ...", "To go, please."] },
-      "roleB": { "role": "Barista", "goal": "İki seçenek öner, fiyatı söyle ve siparişi teyit et.", "targetPhrases": ["Would you like ... or ...?", "That's ... lira.", "Anything else?"] }
+      "roleA": {
+        "role": "Customer",
+        "goal": "Bir hamur işi seç, fiyatını sor ve siparişini tamamla.",
+        "targetPhrases": [
+          "Could I get that with oat milk?",
+          "No sugar, please."
+        ]
+      },
+      "roleB": {
+        "role": "Barista",
+        "goal": "İki seçenek öner, fiyatı söyle ve siparişi teyit et.",
+        "targetPhrases": [
+          "What do you recommend?"
+        ]
+      }
     },
     {
-      "id": "cafe-b1-friends-meet", "level": "B1", "durationSec": 90,
+      "id": "cafe-b1-friends-meet",
+      "level": "B1",
+      "durationSec": 90,
       "openingLine": "Hey! It's been ages. How have you been?",
-      "roleA": { "role": "Friend arriving late", "goal": "Gecikme için özür dile, nasıl olduğunu anlat ve buluşma planı öner.", "targetPhrases": ["Sorry I'm late.", "I've been ...", "Shall we ...?"] },
-      "roleB": { "role": "Friend waiting", "goal": "Arkadaşını karşıla, sohbeti sürdür ve birlikte içecek seç.", "targetPhrases": ["No worries.", "What have you been up to?", "I'll get ..."] }
+      "roleA": {
+        "role": "Friend arriving late",
+        "goal": "Gecikme için özür dile, nasıl olduğunu anlat ve buluşma planı öner.",
+        "targetPhrases": [
+          "Long time no see! How have you been?",
+          "Shall we sit by the window?"
+        ]
+      },
+      "roleB": {
+        "role": "Friend waiting",
+        "goal": "Arkadaşını karşıla, sohbeti sürdür ve birlikte içecek seç.",
+        "targetPhrases": [
+          "This one's on me.",
+          "Sorry, I think there's been a mistake."
+        ]
+      }
     }
   ]
 }
