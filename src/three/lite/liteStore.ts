@@ -33,16 +33,19 @@ function readInitialPreference(): LiteModePreference {
   return 'auto'
 }
 
-function readNavigatorSignals(averageFps: number | null): DeviceSignals {
+function readNavigatorSignals(_averageFps: number | null): DeviceSignals {
   if (typeof navigator === 'undefined') {
-    return { averageFps: averageFps ?? undefined }
+    return {}
   }
   const nav = navigator as NavigatorWithHints
   return {
     saveData: nav.connection?.saveData,
     effectiveType: nav.connection?.effectiveType,
     deviceMemory: nav.deviceMemory,
-    averageFps: averageFps ?? undefined,
+    // FPS otomatik geçiş için kullanılmaz: arka plandaki sekme/anlık takılma
+    // sahneyi kalıcı olarak 2D'ye düşürüyordu. Hafif Mod sadece ağ/bellek
+    // sinyalleri ya da kullanıcı seçimiyle açılır.
+    averageFps: undefined,
   }
 }
 

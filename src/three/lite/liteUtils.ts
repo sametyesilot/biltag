@@ -42,14 +42,22 @@ export function detectLiteModeRecommended(signals: DeviceSignals): {
   return { recommended: false, reason: null }
 }
 
+// Tek sefer kontrol edilir: her render'da yeni context açmak tarayıcının
+// WebGL context sınırını doldurup sahte "WebGL yok" sonucuna yol açıyordu.
+let webglAvailableCache: boolean | null = null
+
 export function isWebGLAvailable(): boolean {
   if (typeof document === 'undefined') return true
+  if (webglAvailableCache !== null) return webglAvailableCache
   try {
     const canvas = document.createElement('canvas')
-    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl')
+    webglAvailableCache = Boolean(gl)
+    gl?.getExtension('WEBGL_lose_context')?.loseContext()
   } catch {
-    return false
+    webglAvailableCache = false
   }
+  return webglAvailableCache
 }
 
 export function getItemThumbUrl(areaId: AreaId, itemId: string): string {
