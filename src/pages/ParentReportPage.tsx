@@ -49,7 +49,7 @@ export function ParentReportPage() {
           : []
         setLiveReport({
           token,
-          studentName: 'BilTAG Öğrencisi',
+          studentName: 'EduLife Öğrencisi',
           className: '7 Günlük Paylaşılan Özet',
           level: 'A2',
           weekRange: 'Son 7 Gün',
@@ -65,7 +65,7 @@ export function ParentReportPage() {
           learnedWords: words.map((w) => ({
             en: w,
             tr: 'Haftalık pratik kelimesi',
-            area: 'BilTAG',
+            area: 'EduLife',
           })),
         })
       })
@@ -106,7 +106,7 @@ export function ParentReportPage() {
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-indigo-500/30 text-[10px] font-bold text-indigo-200">
               BT
             </span>
-            BilTAG Veli Raporu
+            EduLife Veli Raporu
           </Link>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/12 px-3 py-1 text-[11px] text-emerald-200">
             <CheckCircle2 className="h-3.5 w-3.5" />

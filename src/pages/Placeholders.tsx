@@ -15,7 +15,7 @@ function Page({ title }: { title: string }) {
   )
 }
 
-export const LoginPage = () => <Page title="BilTAG" />
+export const LoginPage = () => <Page title="EduLife" />
 export const MapPage = () => <Page title="Günün rotası" />
 export const LeaderboardPage = () => <Page title="Liderlik tablosu" />
 export const WardrobePage = () => <Page title="Dolap" />

@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { animate } from 'animejs'
 import { firebaseConfigured, loginWithGoogle, useAuth } from '@/firebase'
-import { LandingScene } from './LandingScene'
+import { LandingScene, RING_AREAS, type ScrollPhases } from './LandingScene'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -21,11 +21,19 @@ const SKY: [number, string, string][] = [
 const START_MIN = 7 * 60 + 30
 const END_MIN = 20 * 60 + 30
 
-const ROUTE = [
-  ['07:30', 'Oda'], ['08:00', 'Mutfak'], ['08:30', 'Durak'], ['09:00', 'Okul'],
-  ['14:00', 'Kütüphane'], ['16:00', 'Kafe'], ['17:30', 'Market'], ['18:30', 'Spor salonu'],
-  ['19:30', 'Pizzacı'], ['20:30', 'Eczane'],
-] as const
+// RING_AREAS sırasıyla aynı: mekân turu bu metinleri gösterir.
+const ROUTE: Record<string, [string, string, string]> = {
+  room: ['07:30', 'Oda', 'Kendini tanıt, sabah rutinini anlat, masanı kur.'],
+  kitchen: ['08:00', 'Mutfak', 'Tarif oku, malzemeleri say: chop, boil, stir.'],
+  transit: ['08:30', 'Durak', 'Yol sor, bilet al, gecikmeyi anlat.'],
+  school: ['09:00', 'Okul', 'Derste soru sor, ödevini konuş, sunum yap.'],
+  library: ['14:00', 'Kütüphane', 'Kart çıkar, kitap ödünç al, sınava hazırlan.'],
+  cafe: ['16:00', 'Kafe', 'Kahveni sipariş et, arkadaşınla sohbet et.'],
+  market: ['17:30', 'Market', 'Listeni tamamla, fiyat sor, kasada öde.'],
+  gym: ['18:30', 'Spor salonu', 'Antrenörünle konuş, hedefini anlat.'],
+  pizzeria: ['19:30', 'Pizzacı', 'Menüyü oku, sipariş ver, hesabı böl.'],
+  pharmacy: ['20:30', 'Eczane', 'Şikâyetini anlat, ilaç etiketini oku.'],
+}
 
 function mix(a: string, b: string, t: number) {
   const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16)
@@ -45,10 +53,10 @@ export function LandingPage() {
   const location = useLocation()
   const { user } = useAuth()
   const reduced = Boolean(useReducedMotion())
-  const progress = useRef(0)
+  const phases = useRef<ScrollPhases>({ story: 0, ring: 0, seats: 0 })
+  const [ringIndex, setRingIndex] = useState(0)
   const root = useRef<HTMLDivElement>(null)
   const clock = useRef<HTMLSpanElement>(null)
-  const track = useRef<HTMLDivElement>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const needLogin = Boolean((location.state as { needLogin?: boolean } | null)?.needLogin)
@@ -63,7 +71,6 @@ export function LandingPage() {
         scrub: true,
         onUpdate: (self) => {
           const p = self.progress
-          progress.current = p
           const [top, glow] = skyAt(p)
           root.current?.style.setProperty('--sky', top)
           root.current?.style.setProperty('--glow', glow)
@@ -74,16 +81,18 @@ export function LandingPage() {
         },
       })
 
+      // Her bölüm 3D sahnenin kendi aşamasını sürer.
+      ScrollTrigger.create({ trigger: '#hikaye', start: 'top top', end: 'bottom bottom', scrub: true,
+        onUpdate: (s) => { phases.current.story = s.progress } })
+      ScrollTrigger.create({ trigger: '#rota', start: 'top top', end: 'bottom bottom', scrub: true,
+        onUpdate: (s) => {
+          phases.current.ring = s.progress
+          setRingIndex(Math.min(RING_AREAS.length - 1, Math.round(s.progress * (RING_AREAS.length - 1))))
+        } })
+      ScrollTrigger.create({ trigger: '#oda', start: 'top bottom', end: 'bottom bottom', scrub: true,
+        onUpdate: (s) => { phases.current.seats = s.progress } })
+
       if (reduced) return
-      // Günün rotası: dikey scroll yatay yolculuğa dönüşür.
-      const el = track.current
-      if (el) {
-        gsap.to(el, {
-          x: () => -(el.scrollWidth - window.innerWidth + 64),
-          ease: 'none',
-          scrollTrigger: { trigger: '#rota', start: 'top top', end: () => `+=${el.scrollWidth}`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
-        })
-      }
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((node) => {
         gsap.from(node, { y: 48, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: node, start: 'top 82%' } })
       })
@@ -132,7 +141,7 @@ export function LandingPage() {
       className="inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-[15px] font-semibold text-[#14102a] shadow-[0_10px_40px_-10px_var(--glow)] transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:opacity-60"
     >
       <GoogleMark />
-      {signedIn ? 'Haritaya git' : busy ? 'Giriş yapılıyor…' : 'Google ile giriş yap'}
+      {signedIn ? 'Başla' : busy ? 'Giriş yapılıyor…' : 'Google ile kaydol ya da giriş yap'}
     </button>
   )
 
@@ -148,11 +157,13 @@ export function LandingPage() {
         fontFamily: '"Geist Variable", system-ui, sans-serif',
       }}
     >
-      <LandingScene progress={progress} reduced={reduced} />
+      <LandingScene phases={phases} reduced={reduced} />
+      {/* Metnin okunması için sol tarafta yumuşak karartma */}
+      <div aria-hidden className="pointer-events-none fixed inset-y-0 left-0 z-[5] w-[min(62vw,820px)] bg-gradient-to-r from-[#07071a]/85 via-[#07071a]/45 to-transparent" />
 
       {/* Sabit üst çubuk: marka + günün saati */}
-      <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-5 md:px-10">
-        <span className="text-lg font-semibold tracking-tight">BilTAG</span>
+      <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-5 md:px-14">
+        <span className="text-lg font-semibold tracking-tight">EduLife</span>
         <span className="flex items-baseline gap-2 tabular-nums" aria-live="off">
           <span ref={clock} className="text-2xl font-semibold tracking-tight">07:30</span>
           <span className="text-sm text-white/60">bugün</span>
@@ -161,13 +172,14 @@ export function LandingPage() {
 
       <main className="relative z-10">
         {/* 07:30 — Hero */}
-        <section className="flex min-h-[100dvh] items-end px-6 pb-24 md:px-10 md:pb-32">
-          <div className="max-w-[15ch]">
+        <div id="hikaye">
+        <section className="flex min-h-[100dvh] items-center px-6 pt-20 md:px-14">
+          <div className="max-w-[560px]">
             <motion.h1
               initial={reduced ? false : { opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[clamp(3rem,9vw,8.5rem)] font-bold leading-[0.92] tracking-[-0.045em]"
+              className="text-[clamp(2.8rem,6.2vw,6rem)] font-bold leading-[0.95] tracking-[-0.045em]"
             >
               Odan boş. Gün yeni başladı.
             </motion.h1>
@@ -185,15 +197,15 @@ export function LandingPage() {
         </section>
 
         {/* 08:00 — Eşyalar iner (3D scroll ile) */}
-        <section className="flex min-h-[160dvh] items-center px-6 md:px-10">
-          <div data-reveal className="ml-auto max-w-[30ch] md:mr-[6vw]">
+        <section className="flex min-h-[150dvh] items-center px-6 md:px-14">
+          <div data-reveal className="max-w-[30ch]">
             <h2 className="text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Her doğru cevap, masana bir eşya.</h2>
             <p className="mt-5 text-lg text-white/75">Monitör, lamba, bitki… Puanını mağazada harca, alanını kendin kur. Aldığın her eşyanın İngilizcesi artık senin.</p>
           </div>
         </section>
 
         {/* 09:00 — Gerçek diyalog */}
-        <section className="flex min-h-[140dvh] items-center px-6 md:px-10">
+        <section className="flex min-h-[140dvh] items-center px-6 md:px-14">
           <div className="w-full max-w-md">
             <h2 data-reveal className="text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Ezber yok. Konuşma var.</h2>
             <div className="mt-8 space-y-3" aria-label="Örnek diyalog">
@@ -205,44 +217,78 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 12:00 — Günün rotası (yatay) */}
-        <section id="rota" className="flex min-h-[100dvh] flex-col justify-center overflow-hidden">
-          <h2 className="px-6 text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em] md:px-10">Bir günde on yer.</h2>
-          <p className="mt-4 max-w-[46ch] px-6 text-lg text-white/75 md:px-10">Kahvaltıda tarif oku, otobüste yol sor, pizzacıda sipariş ver. Her yerin kendi kelimeleri, kendi eşyaları.</p>
-          <div ref={track} className="mt-12 flex w-max gap-5 px-6 md:px-10">
-            {ROUTE.map(([time, name]) => (
-              <div key={name} className="w-[min(72vw,300px)] shrink-0 rounded-[28px] border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md">
-                <div className="text-sm tabular-nums text-white/60">{time}</div>
-                <div className="mt-16 text-3xl font-semibold tracking-tight">{name}</div>
-              </div>
-            ))}
+      </div>
+
+        {/* Mekân turu: scroll 3D halkayı çevirir, öndeki mekân anlatılır */}
+        <section id="rota" className="relative" style={{ height: `${RING_AREAS.length * 70}dvh` }}>
+          <div className="sticky top-0 flex h-[100dvh] flex-col justify-between px-6 pb-14 pt-28 md:px-14">
+            <h2 className="max-w-[12ch] text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Bir günde on yer.</h2>
+            <div className="flex items-end justify-between gap-8">
+              <motion.div key={RING_AREAS[ringIndex]} initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="max-w-[34ch]" aria-live="polite">
+                <div className="text-sm tabular-nums text-white/65">{ROUTE[RING_AREAS[ringIndex]][0]}</div>
+                <div className="mt-1 text-[clamp(2rem,4vw,3.5rem)] font-semibold tracking-tight">{ROUTE[RING_AREAS[ringIndex]][1]}</div>
+                <p className="mt-2 text-lg text-white/75">{ROUTE[RING_AREAS[ringIndex]][2]}</p>
+              </motion.div>
+              <ol className="hidden gap-2 md:flex" aria-label="Mekânlar">
+                {RING_AREAS.map((id, i) => (
+                  <li key={id} title={ROUTE[id][1]} className={`h-1.5 rounded-full transition-all duration-500 ${i === ringIndex ? 'w-8 bg-white' : 'w-1.5 bg-white/35'}`} />
+                ))}
+              </ol>
+            </div>
           </div>
         </section>
 
         {/* 18:00 — 5 kişilik oda (kamera geri çekilir) */}
-        <section className="flex min-h-[180dvh] items-start px-6 pt-[30vh] md:px-10">
-          <div data-reveal className="max-w-[28ch]">
-            <h2 className="text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Aynı odada beş kişi.</h2>
-            <p className="mt-5 text-lg text-white/75">Komşu masalara bak, kıyasla, sohbet et. Kimin setup'ı daha güçlü, herkes anlık görür.</p>
+        <section id="oda" className="flex min-h-[160dvh] items-start px-6 pt-[18vh] md:px-14">
+          <div data-reveal className="max-w-[30ch]">
+            <div className="flex items-center gap-2 text-sm text-white/80">
+              <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70 motion-reduce:hidden" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" /></span>
+              Çevrimiçi · odada 5 kişi
+            </div>
+            <h2 className="mt-4 text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Aynı odada beş kişi.</h2>
+            <p className="mt-5 text-lg text-white/75">EduLife çevrimiçi. Odadaki herkesi anlık görürsün: kim görev çözüyor, kim yeni eşya aldı. Sohbet et, tepki gönder, düelloya çağır, setup'ları yan yana kıyasla.</p>
+            <ul className="mt-8 space-y-3" aria-label="Odada şu an">
+              <LiveRow who="Elif" text="Good luck on the quiz! 🍀" />
+              <LiveRow who="Mert" text="neon tabelayı aldı · Güç +60" accent />
+              <LiveRow who="Zeynep" text="seni Pizzacı düellosuna çağırdı ⚔️" />
+            </ul>
           </div>
         </section>
 
-        {/* 20:30 — Yarış + giriş */}
-        <section className="flex min-h-[100dvh] flex-col justify-end px-6 pb-20 md:px-10">
-          <dl className="grid max-w-3xl grid-cols-3 gap-6">
-            <Stat n={10} label="gerçek mekân" />
-            <Stat n={223} label="toplanabilir eşya" />
-            <Stat n={150} label="gerçek hayat görevi" />
-          </dl>
-          <h2 className="mt-16 max-w-[16ch] text-[clamp(2.6rem,7vw,6.5rem)] font-bold leading-[0.92] tracking-[-0.045em]">Yarın sabah odan dolu olsun.</h2>
-          <div className="mt-8 flex flex-wrap items-center gap-5">
-            {cta}
-            {error && <p className="text-sm text-white" role="alert">{error}</p>}
+        {/* 20:30 — Yarış + kayıt */}
+        <section className="relative flex min-h-[100dvh] flex-col justify-end px-6 pb-16 md:px-14">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-[#07071a] via-[#07071a]/80 to-transparent" />
+          <div className="relative">
+            <h2 className="max-w-[16ch] text-[clamp(2.6rem,6vw,5.5rem)] font-bold leading-[0.94] tracking-[-0.045em]">Yarın sabah odan dolu olsun.</h2>
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              {cta}
+              {error && <p className="text-sm text-white" role="alert">{error}</p>}
+            </div>
+            <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-white/15 pt-8">
+              <Stat n={10} label="gerçek mekân" />
+              <Stat n={223} label="toplanabilir eşya" />
+              <Stat n={150} label="gerçek hayat görevi" />
+            </dl>
+            <p className="mt-8 text-sm text-white/50">Ücretsiz. Kayıt ve giriş sadece Google hesabıyla.</p>
           </div>
-          <p className="mt-10 text-sm text-white/50">Ücretsiz. Sadece Google hesabınla giriş yapılır.</p>
         </section>
       </main>
     </div>
+  )
+}
+
+function LiveRow({ who, text, accent }: { who: string; text: string; accent?: boolean }) {
+  return (
+    <motion.li
+      initial={{ opacity: 0, x: -20 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.9 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className="flex w-fit items-center gap-3 rounded-full bg-white/10 py-2 pl-2 pr-4 backdrop-blur-md"
+    >
+      <span className="grid h-7 w-7 place-items-center rounded-full bg-white text-xs font-bold text-[#14102a]">{who[0]}</span>
+      <span className="text-sm"><b className="font-semibold">{who}</b> <span className={accent ? 'text-[var(--glow)]' : 'text-white/80'}>{text}</span></span>
+    </motion.li>
   )
 }
 

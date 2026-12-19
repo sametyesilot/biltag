@@ -178,7 +178,7 @@ export function SettingsPanel() {
                         type="button"
                         onClick={() => {
                           accessibilityActions.update({ speechRate: rate })
-                          accessibilityActions.speak('Hello! Welcome to BilTAG.', { rate, force: true })
+                          accessibilityActions.speak('Hello! Welcome to EduLife.', { rate, force: true })
                         }}
                         className={`rounded-full px-3 py-1 font-[var(--font-mono)] text-[11px] cursor-pointer ${
                           a11y.speechRate === rate

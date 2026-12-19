@@ -63,7 +63,7 @@ export function FloatingNav() {
               BT
             </span>
             <span className="text-sm font-semibold tracking-tight text-slate-50 font-[var(--font-heading)]">
-              BilTAG
+              EduLife
             </span>
           </Link>
 

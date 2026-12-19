@@ -6,7 +6,7 @@ import { useI18n } from './i18n'
 export function downloadOpenContentBundle() {
   const payload = {
     license: 'CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)',
-    project: 'BilTAG — 3D Multiplayer English Learning Platform',
+    project: 'EduLife — 3D Multiplayer English Learning Platform',
     exportedAt: new Date().toISOString(),
     areas: getAllAreas(),
     placement: getPlacementQuestions(),
