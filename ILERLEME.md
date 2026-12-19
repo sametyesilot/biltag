@@ -9,7 +9,7 @@
 | yunusanti | Yunus | Antigravity | UI/UX — T-01 ile başla |
 | yunuscodex | Yunus | Codex | Oyun mantığı + Gemini — T-01 |
 | yunusclaude | Yunus | Claude | Blender 3D — T-01/02 bitti, T-03 içerik adlarına uyarlanıyor |
-| sametanti | Samet | Antigravity | 3D sahne — sametcodex T-01 bekliyor |
+| sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
 | sametcodex | Samet | Codex | İSKELET HAZIR — T-01 ve T-02 tamamlandı |
 
 ## Başlangıç Sırası
@@ -32,6 +32,9 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:19 | sametanti | T-01 | AreaScene, ModelLoader (Suspense+ErrorBoundary+placeholder), Environment+ContactShadows+ACES hazır |
 - 2026-12-19 14:21 | sametanti | T-02 | RoomScene (5 koltuk yan yana, boş koltuk soluk, oyuncu etiketi) hazır |
 - 2026-12-19 14:23 | sametanti | T-03 | CameraRig (1P ±60° baş çevirme, 3P, Oda ←/→ yumuşak kayma) ve useCameraMode hazır |
+- 2026-12-19 14:27 | sametanti | T-04 | AvatarModel (GLB SkeletonUtils+useAnimations ve stilize oturan avatar+kıyafetler) ve AvatarPreview hazır |
+- 2026-12-19 14:30 | sametanti | T-05 | InteractiveItem (1P hover+etiket, tıklama, yeni eşya parıltı/scale efekti) hazır |
+- 2026-12-19 14:33 | sametanti | T-06 | Performans: güvenli useGLTF.preload, Draco+Meshopt, ContactShadows frame limiti ve uzak koltuk düşük detay hazır |
 - 2026-12-19 14:17 | sametcodex | T-01 | İSKELET HAZIR. src/pages üzerinden LoginPage, MapPage, AreaPage, LeaderboardPage, WardrobePage export edilir.
 - 2026-12-19 14:17 | sametcodex | T-02 | Ortak tipler @/types altında hazır.
 - 2026-12-19 | claude | C-03/05/06: 10 alan içeriği + placement.json + wardrobe.json hazır (scripts/content/validate.py ile doğrulandı) |

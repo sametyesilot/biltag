@@ -1,0 +1,174 @@
+import { useEffect, useRef, useState } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { Html } from '@react-three/drei'
+import * as THREE from 'three'
+import type { ItemDef } from '@/types'
+import { getRarityAccentColor } from './areaSceneUtils.ts'
+import {
+  computeItemEffectState,
+  shouldEnableItemInteraction,
+} from './itemInteractionUtils.ts'
+import { ItemPlaceholder, SafeModel } from './ModelLoader.tsx'
+import { useCameraMode } from './useCameraMode.ts'
+
+export interface InteractiveItemProps {
+  item: ItemDef
+  position: [number, number, number]
+  rotation: [number, number, number]
+  isOwnSeat?: boolean
+  dimmed?: boolean
+  lowDetail?: boolean
+  highlighted?: boolean
+  justPlaced?: boolean
+  onItemClick?: (itemId: string) => void
+  onItemHover?: (itemId: string | null) => void
+}
+
+const POP_DURATION_SEC = 0.72
+
+export function InteractiveItem({
+  item,
+  position,
+  rotation,
+  isOwnSeat = true,
+  dimmed = false,
+  lowDetail = false,
+  highlighted = false,
+  justPlaced = false,
+  onItemClick,
+  onItemHover,
+}: InteractiveItemProps) {
+  const { mode } = useCameraMode()
+  const interactive = shouldEnableItemInteraction(mode, isOwnSeat)
+
+  const [hovered, setHovered] = useState(false)
+  const [popping, setPopping] = useState(false)
+  const groupRef = useRef<THREE.Group>(null)
+  const ringMatRef = useRef<THREE.MeshBasicMaterial>(null)
+  const popElapsedRef = useRef(0)
+  const isPoppingRef = useRef(false)
+
+  useEffect(() => {
+    if (!interactive && hovered) {
+      setHovered(false)
+      onItemHover?.(null)
+    }
+  }, [interactive, hovered, onItemHover])
+
+  useEffect(() => {
+    if (!hovered) return
+    document.body.style.cursor = 'pointer'
+    return () => {
+      document.body.style.cursor = 'auto'
+    }
+  }, [hovered])
+
+  useEffect(() => {
+    if (!justPlaced) return
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+    popElapsedRef.current = 0
+    isPoppingRef.current = true
+    setPopping(true)
+  }, [justPlaced, item.id])
+
+  useFrame((_, delta) => {
+    if (!isPoppingRef.current) return
+    popElapsedRef.current += delta
+    const p = popElapsedRef.current / POP_DURATION_SEC
+    if (p >= 1) {
+      isPoppingRef.current = false
+      setPopping(false)
+      if (groupRef.current) {
+        groupRef.current.scale.setScalar(1)
+      }
+      if (ringMatRef.current) {
+        ringMatRef.current.opacity = 0
+      }
+      return
+    }
+    const effect = computeItemEffectState(hovered, highlighted, p)
+    if (groupRef.current) {
+      groupRef.current.scale.setScalar(effect.scale)
+    }
+    if (ringMatRef.current) {
+      ringMatRef.current.opacity = effect.glowOpacity
+    }
+  })
+
+  const effect = computeItemEffectState(hovered, highlighted, null)
+  const accent = getRarityAccentColor(item.rarity)
+  const showRing = popping || effect.glowOpacity > 0
+
+  return (
+    <group
+      ref={groupRef}
+      position={position}
+      rotation={rotation}
+      scale={popping ? undefined : effect.scale}
+      onClick={(e) => {
+        if (!interactive || !onItemClick) return
+        e.stopPropagation()
+        onItemClick(item.id)
+      }}
+      onPointerOver={(e) => {
+        if (!interactive) return
+        e.stopPropagation()
+        setHovered(true)
+        onItemHover?.(item.id)
+      }}
+      onPointerOut={(e) => {
+        if (!interactive) return
+        e.stopPropagation()
+        setHovered(false)
+        onItemHover?.(null)
+      }}
+    >
+      <SafeModel
+        url={item.model}
+        castShadow={!lowDetail}
+        receiveShadow={!lowDetail}
+        dimmed={dimmed}
+        fallback={
+          <ItemPlaceholder
+            rarity={item.rarity}
+            category={item.category}
+            highlighted={hovered || highlighted || popping}
+            dimmed={dimmed}
+          />
+        }
+      />
+
+      {showRing && (
+        <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[0.2, 0.34, 24]} />
+          <meshBasicMaterial
+            ref={ringMatRef}
+            color={popping ? '#fde047' : accent}
+            transparent
+            opacity={popping ? 0.85 : effect.glowOpacity}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+      )}
+
+      {effect.showLabel && (
+        <Html
+          position={[0, 0.56, 0]}
+          center
+          style={{ pointerEvents: 'none' }}
+        >
+          <div className="flex items-center gap-1.5 rounded-lg bg-slate-950/90 px-2.5 py-1 text-xs font-semibold text-white shadow-lg ring-1 ring-white/20 whitespace-nowrap">
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: accent }}
+            />
+            <span>{item.nameEn}</span>
+          </div>
+        </Html>
+      )}
+    </group>
+  )
+}

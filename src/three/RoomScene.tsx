@@ -1,4 +1,4 @@
-import { Suspense, useMemo } from 'react'
+import { Suspense, useEffect, useMemo } from 'react'
 import type { ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { ContactShadows, Environment, Html } from '@react-three/drei'
@@ -7,8 +7,12 @@ import type { AreaDef, AreaId, RoomPlayer } from '@/types'
 import { resolveAreaDef } from './areaContent.ts'
 import { getEnvironmentPresetForTime } from './areaSceneUtils.ts'
 import { AreaContent } from './AreaScene.tsx'
+import { AvatarModel } from './Avatar.tsx'
 import { CameraRig } from './CameraRig.tsx'
+import { preloadAreaModels } from './ModelLoader.tsx'
+import { computeSeatDetailLevel } from './performanceUtils.ts'
 import { buildRoomSeats } from './roomSceneUtils.ts'
+import { useCameraMode } from './useCameraMode.ts'
 
 export interface RoomSceneProps {
   areaId?: AreaId
@@ -48,12 +52,17 @@ export function RoomScene({
     [seats, players],
   )
   const envPreset = getEnvironmentPresetForTime(areaDef.timeOfDay)
+  const { focusedSeat } = useCameraMode()
+
+  useEffect(() => {
+    preloadAreaModels(areaDef)
+  }, [areaDef])
 
   return (
     <div className={className}>
       <Canvas
         shadows
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         camera={{
           position: [activeSeat * 6, 1.8, 3.4],
           fov: 50,
@@ -81,7 +90,7 @@ export function RoomScene({
 
           {seatViews.map(({ seatIndex, position, player, isEmpty }) => {
             const isOwnOrActiveSeat = seatIndex === activeSeat
-            const distance = Math.abs(seatIndex - activeSeat)
+            const detail = computeSeatDetailLevel(seatIndex, focusedSeat)
 
             return (
               <AreaContent
@@ -90,25 +99,35 @@ export function RoomScene({
                 areaDef={areaDef}
                 placed={player?.placed ?? {}}
                 position={position}
+                isOwnSeat={isOwnOrActiveSeat}
                 dimmed={isEmpty}
-                lowDetail={distance > 1}
+                lowDetail={detail.lowDetail}
                 highlightedItemId={isOwnOrActiveSeat ? highlightedItemId : null}
                 recentlyPlacedItemId={recentlyPlacedItemId}
                 onItemClick={isOwnOrActiveSeat ? onItemClick : undefined}
                 onItemHover={isOwnOrActiveSeat ? onItemHover : undefined}
               >
                 {player && (
-                  <Html
-                    position={[0, 2.2, -0.4]}
-                    center
-                    distanceFactor={8}
-                    style={{ pointerEvents: 'none' }}
-                  >
-                    <div className="rounded-full bg-slate-900/80 px-2.5 py-0.5 text-xs font-medium text-white shadow ring-1 ring-white/15 whitespace-nowrap">
-                      {player.displayName} · ⚡{player.power}
-                      {player.status === 'solving' ? ' ✏️' : ''}
-                    </div>
-                  </Html>
+                  <>
+                    <AvatarModel
+                      avatar={player.avatar}
+                      status={player.status}
+                      lowDetail={detail.lowDetail}
+                    />
+                    {detail.showLabel && (
+                      <Html
+                        position={[0, 2.2, -0.4]}
+                        center
+                        distanceFactor={8}
+                        style={{ pointerEvents: 'none' }}
+                      >
+                        <div className="rounded-full bg-slate-900/80 px-2.5 py-0.5 text-xs font-medium text-white shadow ring-1 ring-white/15 whitespace-nowrap">
+                          {player.displayName} · ⚡{player.power}
+                          {player.status === 'solving' ? ' ✏️' : ''}
+                        </div>
+                      </Html>
+                    )}
+                  </>
                 )}
                 {renderSeatOverlay?.(seatIndex, player)}
               </AreaContent>
@@ -119,6 +138,8 @@ export function RoomScene({
             position={[((seats - 1) * 6) / 2, 0.002, 0]}
             opacity={0.38}
             scale={seats * 7}
+            frames={2}
+            resolution={512}
             blur={2.2}
             far={4}
           />

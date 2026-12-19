@@ -2,13 +2,15 @@ import { Component, Suspense, useEffect, useMemo, useState } from 'react'
 import type { ErrorInfo, ReactNode } from 'react'
 import { useGLTF } from '@react-three/drei'
 import type { Object3D } from 'three'
-import type { Rarity } from '@/types'
+import type { AreaDef, Rarity } from '@/types'
 import { getRarityAccentColor, isValidGlbResponse } from './areaSceneUtils.ts'
+import { collectAreaModelUrls } from './performanceUtils.ts'
 
 const DRACO_DECODER_PATH = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/'
 useGLTF.setDecoderPath(DRACO_DECODER_PATH)
 
 const availabilityCache = new Map<string, Promise<boolean>>()
+const preloadedUrls = new Set<string>()
 
 export function checkModelAvailable(url: string): Promise<boolean> {
   const existing = availabilityCache.get(url)
@@ -23,6 +25,22 @@ export function checkModelAvailable(url: string): Promise<boolean> {
 
   availabilityCache.set(url, probe)
   return probe
+}
+
+export async function preloadVerifiedModel(url?: string): Promise<void> {
+  if (!url || preloadedUrls.has(url)) return
+  const available = await checkModelAvailable(url)
+  if (!available) return
+  preloadedUrls.add(url)
+  useGLTF.preload(url, true, true)
+}
+
+export function preloadAreaModels(areaDef: AreaDef): void {
+  const urls = collectAreaModelUrls(areaDef)
+  for (const url of urls) {
+    void preloadVerifiedModel(url)
+  }
+  void preloadVerifiedModel('/models/avatar/avatar.glb')
 }
 
 export function useModelAvailable(url?: string): boolean {
@@ -87,7 +105,7 @@ function LoadedGltfMesh({
   receiveShadow?: boolean
   dimmed?: boolean
 }) {
-  const gltf = useGLTF(url)
+  const gltf = useGLTF(url, true, true)
   const cloned = useMemo(() => {
     const copy: Object3D = gltf.scene.clone(true)
     copy.traverse((node) => {

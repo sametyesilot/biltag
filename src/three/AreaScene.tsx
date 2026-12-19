@@ -1,19 +1,22 @@
-import { Suspense, useMemo } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { ContactShadows, Environment } from '@react-three/drei'
 import * as THREE from 'three'
-import type { AreaDef, AreaId } from '@/types'
+import type { AreaDef, AreaId, Avatar } from '@/types'
 import { resolveAreaDef } from './areaContent.ts'
 import {
   getEnvironmentPresetForTime,
   resolvePlacedItems,
 } from './areaSceneUtils.ts'
+import { detectNewlyPlacedSlots } from './itemInteractionUtils.ts'
 import {
   BaseAreaPlaceholder,
-  ItemPlaceholder,
+  preloadAreaModels,
   SafeModel,
 } from './ModelLoader.tsx'
+import { InteractiveItem } from './ItemInteractive.tsx'
+import { AvatarModel } from './Avatar.tsx'
 import { CameraRig } from './CameraRig.tsx'
 
 export interface AreaContentProps {
@@ -21,10 +24,13 @@ export interface AreaContentProps {
   areaDef?: AreaDef
   placed?: Record<string, string>
   position?: [number, number, number]
+  isOwnSeat?: boolean
   dimmed?: boolean
   lowDetail?: boolean
   highlightedItemId?: string | null
   recentlyPlacedItemId?: string | null
+  avatar?: Avatar
+  avatarStatus?: 'idle' | 'solving'
   onItemClick?: (itemId: string) => void
   onItemHover?: (itemId: string | null) => void
   children?: ReactNode
@@ -35,10 +41,13 @@ export function AreaContent({
   areaDef: explicitAreaDef,
   placed = {},
   position = [0, 0, 0],
+  isOwnSeat = true,
   dimmed = false,
   lowDetail = false,
   highlightedItemId = null,
   recentlyPlacedItemId = null,
+  avatar,
+  avatarStatus = 'idle',
   onItemClick,
   onItemHover,
   children,
@@ -53,6 +62,29 @@ export function AreaContent({
     [areaDef, placed],
   )
 
+  const prevPlacedRef = useRef<Record<string, string>>(placed)
+  const [recentSlots, setRecentSlots] = useState<Record<string, boolean>>({})
+
+  useEffect(() => {
+    const added = detectNewlyPlacedSlots(prevPlacedRef.current, placed)
+    prevPlacedRef.current = placed
+    if (added.length === 0) return
+
+    const nextFlags: Record<string, boolean> = {}
+    for (const slotId of added) {
+      nextFlags[slotId] = true
+    }
+    setRecentSlots((prev) => ({ ...prev, ...nextFlags }))
+    const timer = window.setTimeout(() => {
+      setRecentSlots((prev) => {
+        const copy = { ...prev }
+        for (const slotId of added) delete copy[slotId]
+        return copy
+      })
+    }, 800)
+    return () => window.clearTimeout(timer)
+  }, [placed])
+
   return (
     <group position={position}>
       <SafeModel
@@ -66,45 +98,27 @@ export function AreaContent({
       {resolvedItems.map(({ slot, item, position: slotPos, rotation }) => {
         const isHighlighted =
           highlightedItemId === item.id || recentlyPlacedItemId === item.id
+        const justPlaced =
+          Boolean(recentSlots[slot.id]) || recentlyPlacedItemId === item.id
 
         return (
-          <group
+          <InteractiveItem
             key={slot.id}
+            item={item}
             position={slotPos}
             rotation={rotation}
-            onClick={(e) => {
-              if (!onItemClick) return
-              e.stopPropagation()
-              onItemClick(item.id)
-            }}
-            onPointerOver={(e) => {
-              if (!onItemHover) return
-              e.stopPropagation()
-              onItemHover(item.id)
-            }}
-            onPointerOut={(e) => {
-              if (!onItemHover) return
-              e.stopPropagation()
-              onItemHover(null)
-            }}
-          >
-            <SafeModel
-              url={item.model}
-              castShadow={!lowDetail}
-              receiveShadow={!lowDetail}
-              dimmed={dimmed}
-              fallback={
-                <ItemPlaceholder
-                  rarity={item.rarity}
-                  category={item.category}
-                  highlighted={isHighlighted}
-                  dimmed={dimmed}
-                />
-              }
-            />
-          </group>
+            isOwnSeat={isOwnSeat}
+            dimmed={dimmed}
+            lowDetail={lowDetail}
+            highlighted={isHighlighted}
+            justPlaced={justPlaced}
+            onItemClick={onItemClick}
+            onItemHover={onItemHover}
+          />
         )
       })}
+
+      {avatar && <AvatarModel avatar={avatar} status={avatarStatus} dimmed={dimmed} />}
 
       {children}
     </group>
@@ -132,6 +146,10 @@ export function AreaScene({
     [areaId, explicitAreaDef],
   )
   const envPreset = getEnvironmentPresetForTime(areaDef.timeOfDay)
+
+  useEffect(() => {
+    preloadAreaModels(areaDef)
+  }, [areaDef])
 
   return (
     <div className={className}>
