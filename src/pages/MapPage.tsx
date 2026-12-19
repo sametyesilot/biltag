@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { AREA_ROUTE_META, getAllAreas } from '@/ui/contentLoader'
@@ -9,7 +9,9 @@ import { recommendNext } from '@/game/adaptive'
 import { isReducedMotionPreferred } from '@/ui/accessibility'
 import { useI18n } from '@/ui/i18n'
 import { FloatingNav } from '@/ui/FloatingNav'
-import { chip, cta, Stat } from '@/ui/PageHeader'
+import { chip, Stat } from '@/ui/PageHeader'
+import { RouteRing } from '@/ui/RouteRing'
+import { shortName } from '@/ui/routeRingMath'
 import { OpenLicenseFooter } from '@/ui/OpenLicenseFooter'
 
 gsap.registerPlugin(useGSAP)
@@ -24,11 +26,7 @@ const PERIOD_FILTER_KEYS = [
   { id: 'evening', key: 'map.period.evening' },
 ] as const
 
-/** "Ulaşım / Otobüs Durağı" → "Ulaşım": büyük başlıkta tek kelime yeter. */
-const shortName = (name: string) => name.split('/')[0]!.trim()
-
 export function MapPage() {
-  const navigate = useNavigate()
   const state = useAppStore()
   const adaptiveUser = useAdaptiveUser()
   const { t } = useI18n()
@@ -98,54 +96,28 @@ export function MapPage() {
       <FloatingNav />
 
       <main>
-        {/* Sıradaki durak: odanın kendi görüntüsü, giriş sayfasındaki gibi solda büyük yazı */}
-        <section className="relative flex min-h-[min(88dvh,820px)] items-end overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 [mask-image:linear-gradient(to_top,transparent,#000_40%)]"
-          >
-            <img
-              src={`/models/thumbs/areas/${heroArea.id}.webp`}
-              alt=""
-              width={1280}
-              height={800}
-              fetchPriority="high"
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#06060d]/90 via-[#06060d]/50 to-transparent md:via-[#06060d]/15" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#06060d]/80 via-[#06060d]/30 to-transparent rtl:bg-gradient-to-l" />
-          </div>
-
-          <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-12 pt-28 md:px-10 md:pb-16">
-            <p className="text-lg tabular-nums text-white/75">
-              {heroArea.timeOfDay} <span className="ms-2">{t('map.nextForYou')}</span>
-            </p>
-            <h1 className="display mt-3 text-[clamp(3rem,8vw,6.5rem)]">{shortName(heroArea.name)}</h1>
-            <p className="mt-5 max-w-[36ch] text-lg text-white/80">
-              {!rec
-                ? t('map.subtitle')
-                : rec.kind === 'review'
-                  ? `Tekrar zamanı: “${rec.term}”. Bu kelimeyi burada pekiştir.`
-                  : `${rec.scenario.title} (${rec.scenario.level}). ${
-                      rec.reason === 'weak-area' ? 'En çok zorlandığın görev türünden.' : 'Seviyene en uygun görev.'
-                    }`}
-            </p>
-            <div className="mt-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-8">
-              <button type="button" onClick={() => navigate(`/area/${heroArea.id}`)} className={cta}>
-                {t('map.startNow')}
-              </button>
-              <div className="flex gap-8 sm:gap-12">
-                <Stat value={totalPower} label={t('map.totalPower')} />
-                <Stat value={totalCompleted} label={t('map.scenarios')} />
-                <Stat value={state.user.coin} label="Coin" />
-              </div>
-            </div>
-          </div>
-        </section>
+        <RouteRing
+          startId={heroArea.id}
+          note={
+            !rec
+              ? AREA_ROUTE_META[heroArea.id].tagline
+              : rec.kind === 'review'
+                ? `Tekrar zamanı: “${rec.term}”. Bu kelimeyi burada pekiştir.`
+                : `${rec.scenario.title} (${rec.scenario.level}). ${
+                    rec.reason === 'weak-area' ? 'En çok zorlandığın görev türünden.' : 'Seviyene en uygun görev.'
+                  }`
+          }
+        />
 
         <section className="mx-auto max-w-[1400px] px-5 pb-28 pt-20 md:px-10 md:pt-28">
-          <h2 className="display text-[clamp(2.2rem,5vw,4.2rem)]">{t('map.title')}</h2>
-          <p className="mt-4 max-w-[46ch] text-lg text-white/70">{t('map.subtitle')}</p>
+          <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
+            <h2 className="max-w-[26ch] text-2xl font-semibold leading-tight md:text-3xl tracking-tight">{t('map.subtitle')}</h2>
+            <div className="flex gap-8 sm:gap-12">
+              <Stat value={totalPower} label={t('map.totalPower')} />
+              <Stat value={totalCompleted} label={t('map.scenarios')} />
+              <Stat value={state.user.coin} label="Coin" />
+            </div>
+          </div>
 
           <div
             role="group"

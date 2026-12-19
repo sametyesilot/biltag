@@ -246,3 +246,9 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 4. ⏳ YAPILMADI: İki tarayıcıyla uçtan uca canlı test (iki Google hesabı gerekiyor): davet → kabul → host ilk cümle → sırayla 10 mesaj → sonuç.
 5. Test verisi silme: ✅ RTDB tamamı ve Firestore (`users`, `leaderboard`) silindi. ⏳ 4 Auth kullanıcısı duruyor (CLI'da toplu silme yok): Firebase Console → Authentication → Users'dan elle silinebilir; silinmese de yeniden girişte profil sıfırdan oluşur.
 6. Not: Önceki bir stash çakışması `DuelPanel.tsx`'e çakışma işareti sokmuştu (91cea5f); a42875e ile temizlendi. `git stash list`'te eski autostash'ler duruyor, gerekmiyorsa temizlenebilir.
+2. Yan duvar kapılarına (`src/three/door/SideDoor.tsx`) tıklayınca kapı çalma → komşuya davet: `RoomScene`'de `onDoorKnock(komşuKoltuk)`; `AreaPage`/`DuelPanel` davet akışına bağla (eski turuncu `SeatDoor` kaldırıldı, kapı çalma butonu onunla gitti). Davette hızlı/sohbet modu seçimi.
+3. Kuralları canlıya yayınla (`firebase deploy --only database`) — **Samet'in onayı gerekli.**
+4. İki tarayıcıyla uçtan uca canlı test: davet → kabul → host ilk cümle → sırayla 10 mesaj → sonuç.
+5. Test verilerini silme (4 Auth kullanıcısı, RTDB tamamı, Firestore koleksiyonları) — **geri alınamaz, Samet'in açık onayı gerekli.**
+- 2026-12-19 | yunusclaude | Yunus'un isteği | Ana sayfadaki dönen mekân halkası "Günün Rotası"na eklendi (`src/ui/RouteRing.tsx`): aşağı kaydırdıkça döner, odaya tıklayınca o odaya girilir. Hafif modda ve WebGL yoksa oda fotoğrafı görünür. Testi: `src/ui/__tests__/routeRing.test.ts`.
+- yunusclaude → claude: halka kodu `LandingScene.tsx` içinden `src/three/AreaRing.tsx` dosyasına taşındı, ana sayfa da onu kullanıyor; görünümü aynı.

@@ -5,8 +5,9 @@ import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.j
 import { applyGltfOutfitVisibility } from '@/three/avatarUtils'
 import { AvatarModel } from '@/three/Avatar'
 import * as THREE from 'three'
-import type { AreaId } from '@/types'
-import { resolveAreaDef } from '@/three/areaContent'
+import { AreaDiorama, AreaRing, Model, RING_AREAS } from '@/three/AreaRing'
+
+export { RING_AREAS }
 
 /** Sayfanın sahneye verdiği hedef değerler; sahne bunlara her karede yumuşakça yaklaşır. */
 export interface ScrollPhases {
@@ -17,10 +18,6 @@ export interface ScrollPhases {
   drive: number // 0..1 trafik sahnesi
 }
 export type PhasesRef = MutableRefObject<ScrollPhases>
-
-export const RING_AREAS: AreaId[] = [
-  'room', 'kitchen', 'transit', 'school', 'library', 'cafe', 'market', 'gym', 'pizzeria', 'pharmacy',
-]
 
 const ROOM_BASE = '/models/areas/room/base.glb'
 const UPGRADE_URL = '/models/items/room/ultrawide-curved-monitor.glb'
@@ -41,16 +38,6 @@ const smooth = (a: number, b: number, t: number) => {
 /** Mekân bölümünün görünürlüğü: girerken artar, çıkarken azalır. */
 export const ringPresence = (r: number) => smooth(0.12, 0.38, r) * (1 - smooth(0.62, 0.88, r))
 
-function Model({ url, hide }: { url: string; hide?: string[] }) {
-  const { scene } = useGLTF(url)
-  const clone = useMemo(() => {
-    const c = scene.clone(true)
-    // Alan kabuğundaki varsayılan eşyaları gizle (ör. 'chair_default': yerine kendi sandalyemiz gelir).
-    hide?.forEach((n) => { const o = c.getObjectByName(n); if (o) o.visible = false })
-    return c
-  }, [scene, hide])
-  return <primitive object={clone} />
-}
 const NO_DEFAULT_CHAIR = ['chair_default']
 
 /** Scroll değerlerini her karede yumuşatır; tüm geçişler buradan beslenir. */
@@ -554,64 +541,6 @@ function StoryRoom({ phases, children }: { phases: PhasesRef; children?: React.R
   )
 }
 
-/** Diorama: boş kabuk + her slota içerikten bir eşya. */
-function AreaDiorama({ areaId }: { areaId: AreaId }) {
-  const placements = useMemo(() => {
-    const def = resolveAreaDef(areaId)
-    const used = new Set<string>()
-    return def.slots.flatMap((slot) => {
-      const item = def.items.find((it) => !used.has(it.id) && slot.accepts.includes(it.category) && (it.tier ?? 1) <= 2)
-      if (!item) return []
-      used.add(item.id)
-      return [{ key: slot.id, url: item.model, pos: slot.position, rot: (slot.rotation ?? [0, 0, 0]) as [number, number, number] }]
-    }).slice(0, 8)
-  }, [areaId])
-  return (
-    <group>
-      <Model url={`/models/areas/${areaId}/base.glb`} />
-      {placements.map((p) => (
-        <Suspense key={p.key} fallback={null}>
-          <group position={p.pos} rotation={p.rot}><Model url={p.url} /></group>
-        </Suspense>
-      ))}
-    </group>
-  )
-}
-
-const RING_R = 11
-const STEP = (Math.PI * 2) / RING_AREAS.length
-
-/** Mekân halkası: sağ/sol ile döner; öndeki mekân büyür, yandakiler küçülür ve aşağı iner. */
-function AreaRing({ phases }: { phases: PhasesRef }) {
-  const ref = useRef<THREE.Group>(null)
-  useFrame(() => {
-    const g = ref.current
-    if (!g) return
-    const { ring, ringIndex } = phases.current
-    const p = ringPresence(ring)
-    g.visible = p > 0.005
-    g.scale.setScalar(Math.max(0.001, 0.5 * p))
-    g.position.y = (1 - p) * -2
-    g.rotation.y = -ringIndex * STEP
-    g.children.forEach((child, i) => {
-      const front = (Math.cos(i * STEP + g.rotation.y) + 1) / 2
-      const f = front ** 4
-      child.scale.setScalar(0.35 + 0.65 * f)
-      child.position.y = (1 - f) * -0.8
-    })
-  })
-  return (
-    <group ref={ref} position={[0, 0, -RING_R * 0.5]}>
-      {RING_AREAS.map((id, i) => (
-        <group key={id} position={[Math.sin(i * STEP) * RING_R, 0, Math.cos(i * STEP) * RING_R]} rotation={[0, i * STEP - Math.PI / 4, 0]}>
-          <Suspense fallback={null}><AreaDiorama areaId={id} /></Suspense>
-        </group>
-      ))}
-    </group>
-  )
-}
-
-
 /* ───────────────────────── Trafik sahnesi ───────────────────────── */
 
 const TRAFFIC_X = 400 // diğer sahnelerden uzakta kurulur
@@ -894,7 +823,7 @@ export function LandingScene({ phases, reduced }: { phases: PhasesRef; reduced: 
         <ContactShadows position={[0, -0.11, -1]} opacity={0.55} scale={40} blur={2.4} far={4} />
       </Suspense>
       <Suspense fallback={null}>
-        <AreaRing phases={smoothed} />
+        <AreaRing read={() => ({ index: smoothed.current.ringIndex, presence: ringPresence(smoothed.current.ring) })} />
       </Suspense>
       <Suspense fallback={null}>
         <Traffic phases={smoothed} />
