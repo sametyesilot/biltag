@@ -2,11 +2,12 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Check, Copy } from 'lucide-react'
-import { useUserStats } from '@/firebase'
+import { useAuth, useUserStats } from '@/firebase'
 import { calculateSkillProfile } from '@/game'
 import type { SkillStats } from '@/game'
 import { shareWeeklyReport } from '@/teacher'
 import { useAppStore } from '@/ui/appStore'
+import { MentorAdvice } from '@/ui/MentorAdvice'
 import { DayBackdrop } from '@/ui/DayBackdrop'
 import { FloatingNav } from '@/ui/FloatingNav'
 import { chip, PageHeader, cta } from '@/ui/PageHeader'
@@ -39,6 +40,7 @@ function buildRadarPoints(axes: SkillAxis[], radius: number, cx: number, cy: num
 export function SkillsPage() {
   const state = useAppStore()
   const userStats = useUserStats()
+  const { user } = useAuth()
   const [shareToken, setShareToken] = useState<string | null>(null)
   const [sharing, setSharing] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -244,6 +246,8 @@ export function SkillsPage() {
             </div>
           </motion.div>
         )}
+
+        {user && <MentorAdvice key={user.uid} uid={user.uid} stats={userStats} level={state.user.level} />}
 
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           {/* 4-Axis Radar Chart */}

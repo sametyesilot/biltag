@@ -114,4 +114,4 @@ export interface TaskResult {
   penalty?: number
 }
 
-export type * from './duel'
+export type * from './duel.ts'

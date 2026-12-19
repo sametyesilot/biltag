@@ -1,4 +1,4 @@
-import type { AreaId, Avatar } from './index'
+import type { AreaId, Avatar } from './index.ts'
 export type DuelMode = 'quick' | 'chat';
 export type DuelStatus = 'invited'|'countdown'|'active'|'finished'|'declined'|'expired'|'forfeit';
 
