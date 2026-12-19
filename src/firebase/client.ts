@@ -73,7 +73,9 @@ export async function loginWithGoogle() {
   } catch (error) {
     // Pop-up engellendiyse (Safari, uygulama içi tarayıcılar) yönlendirmeyle giriş yap.
     const code = (error as { code?: string }).code
-    if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+    // Yönlendirme yedeği sadece yayındaki sitede: localhost'ta Chrome'un depolama kısıtı dönüşte oturumu kaybettirir.
+    const deployed = typeof window !== 'undefined' && window.location.protocol === 'https:'
+    if (deployed && (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment')) {
       await signInWithRedirect(services().auth, provider)
       return new Promise<never>(() => {}) // sayfa Google'a gidiyor
     }

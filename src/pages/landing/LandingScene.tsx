@@ -288,8 +288,8 @@ const PLAYER_AVATAR = { outfitIds: ['hair-short', 'top-hoodie', 'bottom-jeans', 
 type BubbleKind = 'npc' | 'wrong' | 'me' | 'note'
 const BUBBLES: { at: number; kind: BubbleKind; who?: string; text: string; pos: [number, number, number] }[] = [
   { at: BEATS.bubbles[0], kind: 'npc', who: 'Emma', text: "Hi! I'm Emma, your new roommate. What's your name?", pos: [0.75, 1.75, -0.75] },
-  { at: BEATS.bubbles[1], kind: 'wrong', text: 'Name is good.', pos: [-0.35, 1.62, -0.95] },
-  { at: BEATS.bubbles[2], kind: 'me', who: 'Sen', text: "Hi Emma, I'm Deniz. Nice to meet you!", pos: [-0.35, 1.62, -0.95] },
+  { at: BEATS.bubbles[1], kind: 'wrong', text: 'Name is good.', pos: [0.15, 1.5, -1.0] },
+  { at: BEATS.bubbles[2], kind: 'me', who: 'Sen', text: "Hi Emma, I'm Deniz. Nice to meet you!", pos: [0.15, 1.5, -1.0] },
   { at: BEATS.bubbles[3], kind: 'npc', who: 'Emma', text: 'Nice to meet you too! Where are you from?', pos: [0.75, 1.75, -0.75] },
 ]
 const BUBBLE_STYLE: Record<BubbleKind, string> = {
@@ -670,7 +670,7 @@ function Traffic({ phases }: { phases: PhasesRef }) {
     const d = phases.current.drive
     const g = root.current
     if (!g) return
-    g.visible = drivePresence(d) > 0.01 && d < 0.999
+    g.visible = drivePresence(d) > 0.01 // sonda da görünür: kapanış şehrin üstünde
     if (sky.current) sky.current.intensity = 0.9 * drivePresence(d)
     if (sun.current) sun.current.intensity = 1.6 * drivePresence(d)
     // Bizim hızımız: durakta durur, binince tekrar hızlanır.
@@ -753,9 +753,9 @@ function Traffic({ phases }: { phases: PhasesRef }) {
   )
 }
 const BUBBLES_CAR = [
-  { at: DRIVE.bubbles[0], who: 'Deniz', me: false, text: 'Quick! How do you say "sağa dön"?', pos: [0.6, 2.3, 0] as [number, number, number] },
-  { at: DRIVE.bubbles[1], who: 'Sen', me: true, text: 'Turn right at the next light!', pos: [-0.6, 2.3, 0] as [number, number, number] },
-  { at: DRIVE.bubbles[2], who: 'Deniz', me: false, text: 'Correct! 1 – 0 for you 🏁', pos: [0.6, 2.3, 0] as [number, number, number] },
+  { at: DRIVE.bubbles[0], who: 'Deniz', me: false, text: 'Quick! How do you say "sağa dön"?', pos: [1.6, 2.0, -0.4] as [number, number, number] },
+  { at: DRIVE.bubbles[1], who: 'Sen', me: true, text: 'Turn right at the next light!', pos: [1.6, 1.35, 0.6] as [number, number, number] },
+  { at: DRIVE.bubbles[2], who: 'Deniz', me: false, text: 'Correct! 1 – 0 for you 🏁', pos: [1.6, 2.0, -0.4] as [number, number, number] },
 ]
 
 /** Trafik sahnesinde kamera bizim arabayı izler. */
@@ -765,7 +765,8 @@ const DRIVE_SHOTS: [number, THREE.Vector3, THREE.Vector3][] = [
   [0.52, new THREE.Vector3(5.5, 2.2, 2.5), new THREE.Vector3(0.6, 0.9, -0.5)],
   [0.6, new THREE.Vector3(2.2, 5.2, 4.6), new THREE.Vector3(0, 0.9, -0.6)], // cam tavandan içerisi
   [0.82, new THREE.Vector3(2.2, 5.2, 4.6), new THREE.Vector3(0, 0.9, -0.6)],
-  [1, new THREE.Vector3(2.6, 3.6, 9), new THREE.Vector3(0, 0.9, -6)], // uzaklaşırken
+  [0.92, new THREE.Vector3(2.6, 3.6, 9), new THREE.Vector3(0, 0.9, -6)], // uzaklaşırken
+  [1, new THREE.Vector3(5, 7.5, 11), new THREE.Vector3(-2, 0.5, -10)], // şehrin üstüne yükselir (kapanış)
 ]
 const drivePos = new THREE.Vector3(), driveLook = new THREE.Vector3()
 function driveCamera(d: number) {

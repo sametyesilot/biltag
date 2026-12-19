@@ -244,7 +244,15 @@ export function LandingPage() {
       navigate((location.state as { from?: string } | null)?.from ?? '/map')
     } catch (e) {
       const code = (e as { code?: string }).code
-      setError(code === 'auth/popup-closed-by-user' ? 'Giriş penceresi kapatıldı. Tekrar dene.' : 'Google ile giriş yapılamadı. Bağlantını kontrol edip tekrar dene.')
+      setError(
+        code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request'
+          ? 'Giriş penceresi kapatıldı. Tekrar dene.'
+          : code === 'auth/popup-blocked'
+            ? 'Tarayıcın giriş penceresini engelledi. Bu site için açılır pencerelere izin verip tekrar dene.'
+            : code === 'auth/unauthorized-domain'
+              ? 'Bu adres Google girişine kayıtlı değil. Siteyi ana adresinden aç.'
+              : `Google ile giriş yapılamadı (${code ?? 'bilinmeyen hata'}). Tekrar dene.`,
+      )
     } finally {
       setBusy(false)
     }
@@ -427,7 +435,7 @@ export function LandingPage() {
 
         {/* 20:30 — Yarış + kayıt */}
         <section className="relative flex min-h-[100dvh] flex-col justify-end px-6 pb-16 md:px-14">
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-[#07071a] via-[#07071a]/80 to-transparent" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#06060d]/90 via-[#06060d]/55 to-transparent" />
           <div className="relative">
             <h2 className="max-w-[16ch] text-[clamp(2.6rem,6vw,5.5rem)] font-bold leading-[0.94] tracking-[-0.045em]">Yarın sabah odan dolu olsun.</h2>
             <div className="mt-8 flex flex-wrap items-center gap-5">

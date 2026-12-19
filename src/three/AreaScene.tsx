@@ -61,7 +61,7 @@ export function AreaContent({
   lowDetail = false,
   kidsMode: explicitKidsMode,
   seatIndex = 0,
-  showDoor = true,
+  showDoor = false, // ön köşedeki turuncu kapı kaldırıldı; komşu geçişi yan duvar kapılarıyla (SideDoor)
   doorOccupied = true,
   onDoorKnock,
   highlightedItemId = null,
@@ -264,7 +264,7 @@ export function AreaScene({
             {item.nameEn}
           </button>
         ))}
-        {rest.showDoor !== false && (
+        {rest.showDoor === true && (
           <button
             type="button"
             onClick={() => rest.onDoorKnock?.(rest.seatIndex ?? 0)}
