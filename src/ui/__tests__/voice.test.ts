@@ -43,7 +43,7 @@ test('içerikteki her metnin kaydı vardır', () => {
 test('rastgele görevlerde okunan her şey kayıtlı sesten gelir', () => {
   const read = (path: string) => JSON.parse(readFileSync(new URL(`../../../content/${path}`, import.meta.url), 'utf8'))
   const silent = new Set<string>()
-  for (const id of ['room', 'kitchen', 'transit', 'school', 'library', 'cafe', 'pizzeria', 'market', 'gym', 'pharmacy']) {
+  for (const id of ['room', 'kitchen', 'transit', 'school', 'library', 'cafe', 'pizzeria', 'market', 'gym', 'pharmacy', 'car']) {
     const input = { areaDef: read(`areas/${id}.json`), levelWords: read(`vocabulary/${id}.json`).words, duelRounds: read(`duels/${id}.json`).rounds }
     for (let set = 0; set < 60; set += 1) {
       for (const task of generateRandomScenario({ ...input, speaking: true }).tasks) {
