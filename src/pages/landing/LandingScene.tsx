@@ -28,7 +28,6 @@ const DROPS: [string, [number, number, number], [number, number, number], number
   ['/models/items/room/mechanical-keyboard.glb', [-0.35, 0.74, -1.42], [0, 0, 0], 0.1],
   ['/models/items/room/desk-lamp.glb', [-0.96, 0.74, -1.7], [0, 0, 0], 0.12],
   ['/models/items/room/succulent.glb', [0.28, 0.74, -1.68], [0, 0, 0], 0.14],
-  ['/models/items/room/gaming-chair.glb', [-0.35, 0, -0.95], [0, Math.PI, 0], 0.16],
   ['/models/items/room/poster.glb', [-0.35, 1.9, -2.0], [0, 0, 0], 0.18],
   ['/models/items/room/monstera.glb', [-1.6, 0, -1.78], [0, 0, 0], 0.2],
   ['/models/items/room/round-rug.glb', [-0.35, 0, -0.2], [0, 0, 0], 0.22],
@@ -41,11 +40,17 @@ const smooth = (a: number, b: number, t: number) => {
 /** Mekân bölümünün görünürlüğü: girerken artar, çıkarken azalır. */
 export const ringPresence = (r: number) => smooth(0.12, 0.38, r) * (1 - smooth(0.62, 0.88, r))
 
-function Model({ url }: { url: string }) {
+function Model({ url, hide }: { url: string; hide?: string[] }) {
   const { scene } = useGLTF(url)
-  const clone = useMemo(() => scene.clone(true), [scene])
+  const clone = useMemo(() => {
+    const c = scene.clone(true)
+    // Alan kabuğundaki varsayılan eşyaları gizle (ör. 'chair_default': yerine kendi sandalyemiz gelir).
+    hide?.forEach((n) => { const o = c.getObjectByName(n); if (o) o.visible = false })
+    return c
+  }, [scene, hide])
   return <primitive object={clone} />
 }
+const NO_DEFAULT_CHAIR = ['chair_default']
 
 /** Scroll değerlerini her karede yumuşatır; tüm geçişler buradan beslenir. */
 function PhaseSmoother({ target, out, reduced }: { target: PhasesRef; out: PhasesRef; reduced: boolean }) {
@@ -96,33 +101,40 @@ export const BEATS = {
   friendIn: [0.34, 0.42] as const,
   bubbles: [0.43, 0.48, 0.52, 0.57] as const,
   chatEnd: 0.61,
+  friendOut: [0.615, 0.66] as const, // Emma kalkıp kapıdan çıkar
   coins: [0.63, 0.72] as const,
   upgrade: 0.83,
 }
 
-const FRIEND_SEAT = new THREE.Vector3(0.75, 0, -0.75)
-const FRIEND_DOOR = new THREE.Vector3(2.6, 0, -0.3)
-// Sandalyenin içinden geçmemek için önden dolaşan yol: kapı → sandalyenin önü → oturma noktasının önü.
-const FRIEND_PATH = [FRIEND_DOOR, new THREE.Vector3(1.45, 0, 0.35), new THREE.Vector3(0.15, 0, -0.62)]
-const PATH_LEN = FRIEND_PATH.slice(1).reduce((sum, p, i) => sum + p.distanceTo(FRIEND_PATH[i]), 0)
-function pointOnPath(w: number, out: THREE.Vector3) {
-  let d = w * PATH_LEN
-  for (let i = 1; i < FRIEND_PATH.length; i++) {
-    const seg = FRIEND_PATH[i].distanceTo(FRIEND_PATH[i - 1])
-    if (d <= seg || i === FRIEND_PATH.length - 1) {
-      out.lerpVectors(FRIEND_PATH[i - 1], FRIEND_PATH[i], Math.min(1, d / seg))
-      return Math.atan2(-(FRIEND_PATH[i].x - FRIEND_PATH[i - 1].x), -(FRIEND_PATH[i].z - FRIEND_PATH[i - 1].z))
+const V3 = (x: number, z: number) => new THREE.Vector3(x, 0, z)
+const DOOR = V3(2.6, -0.3)
+
+/** Bir karakterin girişi: kapıdan yol boyunca yürür, döner, sandalyesine geriye doğru oturur; isterse kalkıp çıkar. */
+interface WalkPlan {
+  path: THREE.Vector3[] // son nokta: oturmadan önce durduğu yer (sandalyenin önü)
+  seat: () => THREE.Vector3 // oturduğu nokta (sandalye kayabilir)
+  seatYaw: number // otururken baktığı yön (avatar varsayılan -z'ye bakar)
+  enter: readonly [number, number] // story aralığı: [yürümeye başla, oturmuş ol]
+  exit?: readonly [number, number] // story aralığı: [kalk, kapıdan çık]
+  seatedClip: 'typing' | 'idle'
+}
+
+const tmpA = new THREE.Vector3()
+function pathPoint(path: THREE.Vector3[], w: number, out: THREE.Vector3) {
+  const lens = path.slice(1).map((p, i) => p.distanceTo(path[i]))
+  let d = w * lens.reduce((x, y) => x + y, 0)
+  for (let i = 1; i < path.length; i++) {
+    if (d <= lens[i - 1] || i === path.length - 1) {
+      out.lerpVectors(path[i - 1], path[i], Math.min(1, d / lens[i - 1]))
+      return Math.atan2(-(path[i].x - path[i - 1].x), -(path[i].z - path[i - 1].z))
     }
-    d -= seg
+    d -= lens[i - 1]
   }
   return 0
 }
+const lerpAngle = (a: number, b: number, t: number) => a + (Math.atan2(Math.sin(b - a), Math.cos(b - a))) * t
 
-/**
- * Emma kapıdan yürüyerek gelir (bacak/kol salınımı kodla), sandalyesinin önünde döner
- * ve oturma animasyonuna yumuşakça geçer.
- */
-function WalkingFriend({ phases }: { phases: PhasesRef }) {
+function WalkingAvatar({ phases, avatar, plan }: { phases: PhasesRef; avatar: { outfitIds: string[]; hair: string }; plan: WalkPlan }) {
   const gltf = useGLTF('/models/avatar/avatar.glb')
   const root = useRef<THREE.Group>(null)
   const scene = useMemo(() => cloneSkeleton(gltf.scene), [gltf.scene])
@@ -139,10 +151,8 @@ function WalkingFriend({ phases }: { phases: PhasesRef }) {
     scene.traverse((o) => { if ((o as THREE.Bone).isBone) m.set(o as THREE.Bone, o.quaternion.clone()) })
     return m
   }, [scene])
+  useMemo(() => applyGltfOutfitVisibility(scene, avatar), [scene, avatar])
   const seated = useRef(false)
-  const tmp = useMemo(() => new THREE.Vector3(), [])
-  useMemo(() => applyGltfOutfitVisibility(scene, FRIEND_AVATAR), [scene])
-
   // Kemik yardımcıları (dünya uzayında): model oturur pozda modellendiği için ayakta duruşu kodla kurarız.
   const h = useMemo(() => {
     const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), q3 = new THREE.Quaternion()
@@ -168,50 +178,71 @@ function WalkingFriend({ phases }: { phases: PhasesRef }) {
     }
   }, [])
   const DOWN = useMemo(() => new THREE.Vector3(0, -1, 0), [])
-  const armDir = useMemo(() => new THREE.Vector3(), [])
   const right = useMemo(() => new THREE.Vector3(), [])
   const foot = useMemo(() => new THREE.Vector3(), [])
+  const pos = useMemo(() => new THREE.Vector3(), [])
 
   useFrame(() => {
     const g = root.current
     if (!g) return
-    const { story, ring, seats } = phases.current
-    const [a, b] = BEATS.friendIn
-    const hide = (1 - ringPresence(ring)) * (1 - smooth(0, 0.08, seats))
-    g.visible = story > a - 0.005 && hide > 0.02
-    // Yürü (yol boyunca) → oyuncuya dön → geri yaslanarak otur.
+    const { story, ring } = phases.current
+    const [a, b] = plan.enter
     const walkEnd = a + (b - a) * 0.62
     const turnEnd = a + (b - a) * 0.78
-    const w = THREE.MathUtils.clamp((story - a) / (walkEnd - a), 0, 1)
-    const walkYaw = pointOnPath(w, tmp) // avatar varsayılan olarak -z'ye bakar
-    const turn = smooth(walkEnd, turnEnd, story)
-    g.rotation.y = THREE.MathUtils.lerp(walkYaw, Math.PI / 2, turn)
+    const exitA = plan.exit?.[0] ?? 9
+    const exitB = plan.exit?.[1] ?? 10
+    const stand = plan.path[plan.path.length - 1]
+    g.visible = story > a - 0.003 && story < exitB && ringPresence(ring) < 0.98
 
-    const sit = story >= turnEnd
-    const action = actions.idle ?? actions.sit
+    let walking = false
+    let w = 0 // yol üzerindeki ilerleme (yürürken)
+    let yaw = plan.seatYaw
+    if (story < walkEnd) {
+      walking = true
+      w = THREE.MathUtils.clamp((story - a) / (walkEnd - a), 0, 1)
+      yaw = pathPoint(plan.path, w, pos)
+    } else if (story < turnEnd) {
+      // Sandalyenin önünde dur, oturacağı yöne dön.
+      const walkYaw = pathPoint(plan.path, 1, pos)
+      yaw = lerpAngle(walkYaw, plan.seatYaw, smooth(walkEnd, turnEnd, story))
+    } else if (story < exitA) {
+      // Geriye yaslanarak otur (oturma noktası sandalyeyle birlikte kayabilir).
+      pos.lerpVectors(stand, plan.seat(), smooth(turnEnd, b, story))
+    } else {
+      // Kalk, dön, geldiği yoldan çık.
+      const rise = exitA + (exitB - exitA) * 0.2
+      if (story < rise) {
+        pos.lerpVectors(plan.seat(), stand, smooth(exitA, rise, story))
+      } else {
+        walking = true
+        w = 1 - THREE.MathUtils.clamp((story - rise) / (exitB - rise), 0, 1)
+        yaw = pathPoint(plan.path, w, pos) + Math.PI
+        const turnBack = smooth(rise, rise + (exitB - rise) * 0.15, story)
+        yaw = lerpAngle(plan.seatYaw, yaw, turnBack)
+      }
+    }
+    g.position.set(pos.x, 0, pos.z)
+    g.rotation.y = yaw
+
+    const sit = !walking && story >= turnEnd && story < (plan.exit ? exitA + (exitB - exitA) * 0.2 : 99)
+    const action = actions[plan.seatedClip] ?? actions.idle ?? actions.sit
     if (sit !== seated.current && action) {
       seated.current = sit
       if (sit) action.reset().fadeIn(0.35).play()
       else action.stop()
     }
-    if (sit) {
-      // Sandalyeye geriye doğru oturur.
-      tmp.lerpVectors(FRIEND_PATH[FRIEND_PATH.length - 1], FRIEND_SEAT, smooth(turnEnd, b, story))
-      g.position.set(tmp.x, 0, tmp.z)
-      return
-    }
-    // Ayakta yürüyüş: önce oturuş pozundan dik duruşa, sonra adım salınımı.
-    g.position.copy(tmp)
+    if (sit) return
+
+    // Ayakta: oturuş pozundan dik duruşa geç, yürürken adım salınımı ekle.
     rest.forEach((q, bone) => bone.quaternion.copy(q))
     g.updateMatrixWorld(true)
     h.aim(bones.tl, bones.sl, DOWN); h.aim(bones.sl, bones.fl, DOWN)
     h.aim(bones.tr, bones.sr, DOWN); h.aim(bones.sr, bones.fr, DOWN)
-    right.set(1, 0, 0).applyQuaternion(g.quaternion)
-    armDir.set(0, -1, 0)
-    h.aim(bones.al, bones.fal, armDir); h.aim(bones.fal, bones.hl, armDir)
-    h.aim(bones.ar, bones.far, armDir); h.aim(bones.far, bones.hr, armDir)
+    h.aim(bones.al, bones.fal, DOWN); h.aim(bones.fal, bones.hl, DOWN)
+    h.aim(bones.ar, bones.far, DOWN); h.aim(bones.far, bones.hr, DOWN)
+    right.set(1, 0, 0).applyQuaternion(g.getWorldQuaternion(new THREE.Quaternion()))
     const phase = w * 10 * Math.PI
-    const amp = 0.42 * (1 - smooth(0.88, 1, w))
+    const amp = walking ? 0.42 * (1 - smooth(0.9, 1, w)) * smooth(0, 0.08, w) : 0
     const sL = Math.sin(phase)
     h.turn(bones.tl, right, sL * amp)
     h.turn(bones.tr, right, -sL * amp)
@@ -222,13 +253,26 @@ function WalkingFriend({ phases }: { phases: PhasesRef }) {
     // Ayakları zemine oturt + hafif yaylanma.
     let minY = Infinity
     for (const f of [bones.fl, bones.fr]) { if (f) { f.getWorldPosition(foot); minY = Math.min(minY, foot.y) } }
-    if (Number.isFinite(minY)) g.position.y += -minY + 0.04 + Math.abs(Math.cos(phase)) * 0.02 * amp
+    const rootY = g.parent ? g.parent.getWorldPosition(tmpA).y : 0
+    if (Number.isFinite(minY)) g.position.y = rootY - minY + 0.04 + Math.abs(Math.cos(phase)) * 0.02 * amp
   })
   return (
     <group ref={root}>
       <primitive object={scene} />
     </group>
   )
+}
+
+/** Sandalyeler: oyuncunun sandalyesi o gelirken geri çekilir, oturunca masaya yanaşır. */
+const PLAYER_CHAIR = V3(-0.35, -0.95)
+const CHAIR_PULL = 0.5
+const FRIEND_CHAIR = V3(0.75, -0.75)
+const playerChairPos = new THREE.Vector3()
+function playerChairAt(story: number) {
+  const [a, b] = BEATS.playerIn
+  const out = smooth(a, a + (b - a) * 0.4, story)
+  const back = smooth(b, b + 0.02, story)
+  return playerChairPos.set(PLAYER_CHAIR.x, 0, PLAYER_CHAIR.z + CHAIR_PULL * out * (1 - back))
 }
 
 const FRIEND_AVATAR = { outfitIds: ['hair-long', 'top-shirt', 'bottom-cargo', 'shoes-boots', 'acc-glasses'], hair: 'hair-long' }
@@ -250,23 +294,41 @@ const BUBBLE_STYLE: Record<BubbleKind, string> = {
 
 /** Oyuncu masasına oturur; ev arkadaşı sandalyesiyle yanına kayar; 3D baloncuklarla konuşurlar. */
 function Characters({ phases }: { phases: PhasesRef }) {
-  const player = useRef<THREE.Group>(null)
-  const friend = useRef<THREE.Group>(null)
+  const playerChair = useRef<THREE.Group>(null)
+  const friendChair = useRef<THREE.Group>(null)
   const bubbleEls = useRef<(HTMLDivElement | null)[]>([])
-  useFrame(() => {
-    const { story, ring, seats } = phases.current
-    const hide = 1 - ringPresence(ring)
-    const p = smooth(BEATS.playerIn[0], BEATS.playerIn[1], story) * hide
-    if (player.current) {
-      player.current.visible = p > 0.01
-      player.current.scale.setScalar(Math.max(0.001, p))
-      player.current.position.y = (1 - p) * 0.4
+  const storyRef = useRef(0)
+  const plans = useMemo(() => {
+    const player: WalkPlan = {
+      // Kapıdan, boş sandalyelerin önünden dolaşarak kendi masasının önüne.
+      path: [DOOR, V3(0.95, -0.2), V3(-0.35, -0.98)],
+      seat: () => playerChairAt(storyRef.current),
+      seatYaw: 0,
+      enter: BEATS.playerIn,
+      seatedClip: 'typing',
     }
-    // Boş sandalye oyuncuyla birlikte belirir; Emma kapıdan yürüyüp ona oturur.
-    if (friend.current) {
-      const c = p * (1 - smooth(0, 0.08, seats))
-      friend.current.visible = c > 0.01
-      friend.current.scale.setScalar(Math.max(0.001, c))
+    const friend: WalkPlan = {
+      path: [DOOR, V3(1.6, 0.45), V3(0.3, -0.75)],
+      seat: () => FRIEND_CHAIR,
+      seatYaw: Math.PI / 2,
+      enter: BEATS.friendIn,
+      exit: BEATS.friendOut,
+      seatedClip: 'idle',
+    }
+    return { player, friend }
+  }, [])
+  useFrame(() => {
+    const { story, ring } = phases.current
+    storyRef.current = story
+    const hide = 1 - ringPresence(ring)
+    // Sandalyeler eşyalarla birlikte belirir.
+    const c = smooth(0.16, 0.21, story) * hide
+    for (const [ref, p] of [[playerChair, playerChairAt(story)], [friendChair, FRIEND_CHAIR]] as const) {
+      const g = ref.current
+      if (!g) continue
+      g.visible = c > 0.01
+      g.scale.setScalar(Math.max(0.001, c))
+      g.position.set(p.x, (1 - c) * 1.2, p.z)
     }
     BUBBLES.forEach((b, i) => {
       const el = bubbleEls.current[i]
@@ -280,13 +342,11 @@ function Characters({ phases }: { phases: PhasesRef }) {
   })
   return (
     <group>
-      <group ref={player}>
-        <AvatarModel avatar={PLAYER_AVATAR} status="solving" position={[-0.35, 0, -0.95]} rotation={[0, 0, 0]} />
-      </group>
-      <group ref={friend} position={[0.42, 0, -0.75]} rotation={[0, -Math.PI / 2, 0]}>
-        <Model url="/models/items/room/office-chair.glb" />
-      </group>
-      <WalkingFriend phases={phases} />
+      <group ref={playerChair} rotation={[0, Math.PI, 0]}><Model url="/models/items/room/gaming-chair.glb" /></group>
+      {/* Aynı model ve aynı hizalama: avatar sandalyenin tam üstüne oturur. */}
+      <group ref={friendChair} rotation={[0, -Math.PI / 2, 0]}><Model url="/models/items/room/gaming-chair.glb" /></group>
+      <WalkingAvatar phases={phases} avatar={PLAYER_AVATAR} plan={plans.player} />
+      <WalkingAvatar phases={phases} avatar={FRIEND_AVATAR} plan={plans.friend} />
       {BUBBLES.map((b, i) => (
         <Html key={i} position={b.pos} zIndexRange={[20, 10]} style={{ pointerEvents: 'none' }}>
           <div
@@ -375,7 +435,7 @@ function DuelArena({ phases, vsRef }: { phases: PhasesRef; vsRef: React.RefObjec
     const g = ref.current
     if (!g) return
     const { seats, ring } = phases.current
-    const t = smooth(ODA.duel[0] + 0.03, ODA.duel[1] + 0.02, seats) * (1 - ringPresence(ring))
+    const t = smooth(ODA.duel[0] + 0.025, ODA.duel[1], seats) * (1 - ringPresence(ring))
     g.visible = t > 0.01
     g.position.y = (1 - t) * -2.5
     g.scale.setScalar(Math.max(0.001, 1.25 * t))
@@ -413,12 +473,13 @@ function StoryRoom({ phases, children }: { phases: PhasesRef; children?: React.R
       g.visible = away < 0.995
     }
     // Düello: sen ve Zeynep ortada karşı karşıya döner, diğerleri aşağı iner.
-    const d = smooth(ODA.duel[0], ODA.duel[1], seats) * (1 - smooth(0.97, 1, seats))
+    // Önce tüm masalar tamamen iner, sonra Pizzacı yükselir: iki sahne hiç üst üste binmez.
+    const d = smooth(ODA.duel[0], ODA.duel[0] + 0.03, seats)
     // Düello: tüm masalar aşağı iner, yerine düello mekânı (Pizzacı) yükselir.
     if (self.current) {
       self.current.position.y = -d * 3
       self.current.scale.setScalar(Math.max(0.001, 1 - d * 0.6))
-      self.current.visible = d < 0.98
+      self.current.visible = d < 0.995
     }
     const n = neighbours.current
     if (!n) return
@@ -428,7 +489,7 @@ function StoryRoom({ phases, children }: { phases: PhasesRef; children?: React.R
       const t = smooth(0.03 + order * 0.07, 0.13 + order * 0.07, seats)
       child.position.set(NEIGHBOUR_SEATS[i] * SEAT_GAP, (1 - t) * -1.2 - d * 3, 0)
       child.scale.setScalar(Math.max(0.001, t * (1 - d * 0.6)))
-      child.visible = d < 0.98
+      child.visible = d < 0.995
     })
     // Mert'in neon tabelası iner.
     const nt = smooth(ODA.neon[0], ODA.neon[0] + 0.05, seats)
@@ -450,7 +511,7 @@ function StoryRoom({ phases, children }: { phases: PhasesRef; children?: React.R
     <group ref={root}>
       <group ref={self}>
         {children}
-        <Model url={ROOM_BASE} />
+        <Model url={ROOM_BASE} hide={NO_DEFAULT_CHAIR} />
         {DROPS.map(([url, pos, rot, start]) => (
           <DroppingItem key={url} url={url} pos={pos} rot={rot} start={start} end={url.includes('monitor-27') ? BEATS.upgrade : undefined} phases={phases} />
         ))}
@@ -545,7 +606,7 @@ function AreaRing({ phases }: { phases: PhasesRef }) {
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
 // Hikâye kamerası: oda ekranın sağında kalır, metin sola nefes alır.
 const STORY: [number, THREE.Vector3, THREE.Vector3][] = [
-  [0, V(4.4, 3.0, 4.4), V(-1.4, 0.8, -1.0)],
+  [0, V(3.0, 2.15, 2.9), V(-1.15, 1.0, -1.15)],
   [0.22, V(2.6, 2.1, 2.6), V(-1.1, 0.9, -1.5)],
   [0.31, V(1.4, 1.6, 1.2), V(-0.6, 0.95, -1.3)],
   [0.42, V(2.1, 1.7, 1.9), V(0.0, 1.1, -1.0)],
@@ -568,7 +629,7 @@ const ODA_SHOTS: [number, number, THREE.Vector3, THREE.Vector3][] = [
 function CameraRig({ phases }: { phases: PhasesRef }) {
   const pos = useMemo(() => new THREE.Vector3(), [])
   const look = useMemo(() => new THREE.Vector3(), [])
-  const cur = useMemo(() => V(-1.4, 0.8, -1.0), [])
+  const cur = useMemo(() => V(-1.15, 1.0, -1.15), [])
   useFrame(({ camera, pointer }, dt) => {
     const { story, ring, seats } = phases.current
     let i = 0
@@ -607,7 +668,7 @@ export function LandingScene({ phases, reduced }: { phases: PhasesRef; reduced: 
     <Canvas
       shadows
       dpr={[1, 1.75]}
-      camera={{ position: [4.4, 3, 4.4], fov: 36 }}
+      camera={{ position: [3.0, 2.15, 2.9], fov: 40 }}
       gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, alpha: true }}
       style={{ position: 'fixed', inset: 0, pointerEvents: 'none' }}
       aria-hidden

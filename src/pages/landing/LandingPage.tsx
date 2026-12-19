@@ -285,30 +285,30 @@ export function LandingPage() {
         <div id="hikaye" className="relative h-[1100dvh]">
           <div className="sticky top-0 h-[100dvh] overflow-hidden px-6 md:px-14">
             <Caption id="cap-0" className="top-[24vh]">
-              <h1 className="max-w-[11ch] text-[clamp(2.8rem,6.2vw,6rem)] font-bold leading-[0.95] tracking-[-0.045em]">Odan boş. Gün yeni başladı.</h1>
-              <p className="mt-6 max-w-[34ch] text-lg text-white/75">Bir günü baştan sona İngilizce yaşa.</p>
+              <h1 className="max-w-[11ch] text-[clamp(2.8rem,6.2vw,6rem)] font-bold leading-[0.95] tracking-[-0.045em]">İngilizceyi yaşayarak öğren.</h1>
+              <p className="mt-6 max-w-[34ch] text-lg text-white/75">Sabahtan akşama bir günü sanal olarak yaşarsın: odanda, okulda, kafede, pizzacıda. Her yerde gerçek hayattaki gibi İngilizce konuşursun.</p>
               {needLogin && <p className="mt-6 text-sm text-white/80" role="status">Haritayı açmak için Google hesabınla giriş yap.</p>}
               <div className="mt-8">{cta}</div>
             </Caption>
             <Caption id="cap-1" className="top-[36vh]">
-              <h2 className="max-w-[13ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Her doğru cevap, masana bir eşya.</h2>
-              <p className="mt-5 max-w-[30ch] text-lg text-white/75">Boş bir odayla başlarsın. Gerisi senin elinde.</p>
+              <h2 className="max-w-[13ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Her doğru cevapla odan dolar.</h2>
+              <p className="mt-5 max-w-[30ch] text-lg text-white/75">Boş bir odayla başlarsın. Görevleri çözdükçe puan kazanır; masanı, monitörünü, lambanı kendin seçersin.</p>
             </Caption>
             <Caption id="cap-2" className="top-[40vh]">
-              <h2 className="text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Bu sensin.</h2>
-              <p className="mt-5 max-w-[28ch] text-lg text-white/75">Avatarın, kıyafetin, masan. Hepsi senin seçimin.</p>
+              <h2 className="text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Bu senin karakterin.</h2>
+              <p className="mt-5 max-w-[28ch] text-lg text-white/75">Avatarını oluştur, kıyafetini seç, masana otur. Artık başlamaya hazırsın.</p>
             </Caption>
             <Caption id="cap-3" className="top-[14vh]">
-              <h2 className="max-w-[13ch] text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[0.98] tracking-[-0.035em]">Ezber yok. Konuşma var.</h2>
-              <p className="mt-4 max-w-[28ch] text-base text-white/75">Gerçek bir sohbet. Doğru cevap, sohbeti sürdürür.</p>
+              <h2 className="max-w-[13ch] text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[0.98] tracking-[-0.035em]">Ezberleme, konuş.</h2>
+              <p className="mt-4 max-w-[28ch] text-base text-white/75">Ev arkadaşın Emma geldi. Ona İngilizce cevap ver: doğru seçersen sohbet sürer, yanlışsa nedenini hemen öğrenirsin.</p>
             </Caption>
             <Caption id="cap-4" className="top-[14vh]">
               <h2 className="max-w-[13ch] text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[0.98] tracking-[-0.035em]">Doğru cevap, gerçek ödül.</h2>
-              <p className="mt-4 max-w-[28ch] text-base text-white/75">Her görev coin ve mekân jetonu kazandırır.</p>
+              <p className="mt-4 max-w-[28ch] text-base text-white/75">Her görev sana coin ve o mekâna özel jeton kazandırır.</p>
             </Caption>
             <Caption id="cap-5" className="top-[14vh]">
-              <h2 className="max-w-[13ch] text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[0.98] tracking-[-0.035em]">Harca. Yükselt. Göster.</h2>
-              <p className="mt-4 max-w-[30ch] text-base text-white/75">Mağazadaki her eşya, öğrendiğin bir kelime.</p>
+              <h2 className="max-w-[13ch] text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[0.98] tracking-[-0.035em]">Puanını harca, odanı büyüt.</h2>
+              <p className="mt-4 max-w-[30ch] text-base text-white/75">Mağazadan yeni eşyalar al. Her eşya aynı zamanda öğrendiğin yeni bir İngilizce kelime.</p>
               <div id="shop-card" data-bought="no" className="group absolute left-[calc(100vw-300px-7rem)] top-[10vh] w-[300px] rounded-[28px] border border-white/15 bg-[#120d2a]/85 p-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,.7)] backdrop-blur-xl max-md:static max-md:mt-8">
                 <div className="grid aspect-[4/3] place-items-center rounded-[20px] bg-gradient-to-br from-fuchsia-500/30 to-indigo-500/20">
                   <img src="/models/thumbs/room/ultrawide-curved-monitor.png" alt="" className="h-[75%] object-contain drop-shadow-2xl" />
@@ -332,7 +332,7 @@ export function LandingPage() {
         {/* Mekân turu: scroll 3D halkayı çevirir, öndeki mekân anlatılır */}
         <section id="rota" className="relative h-[220dvh] touch-pan-y select-none" onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}>
           <div className="sticky top-0 flex h-[100dvh] flex-col justify-between px-6 pb-14 pt-28 md:px-14">
-            <h2 data-reveal className="max-w-[12ch] text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Bir günde on yer.</h2>
+            <h2 data-reveal className="max-w-[12ch] text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">Bir günde on farklı yer.</h2>
             <div className="flex items-end justify-between gap-8">
               <motion.div key={RING_AREAS[ringIndex]} initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="max-w-[34ch]" aria-live="polite">
                 <div className="text-sm tabular-nums text-white/65">{ROUTE[RING_AREAS[ringIndex]][0]}</div>
@@ -365,26 +365,27 @@ export function LandingPage() {
                 <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70 motion-reduce:hidden" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" /></span>
                 Çevrimiçi · odada 5 kişi
               </div>
-              <h2 className="mt-4 max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Aynı odada beş kişi.</h2>
-              <p className="mt-4 max-w-[30ch] text-lg text-white/75">Odadakileri anlık görürsün: kim çalışıyor, kim ne aldı.</p>
+              <h2 className="mt-4 max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Yalnız değilsin.</h2>
+              <p className="mt-4 max-w-[30ch] text-lg text-white/75">Aynı odada 4 oyuncu daha var. Kim çalışıyor, kim ne aldı, anında görürsün.</p>
             </Caption>
             <Caption id="oda-1" className="top-[16vh]" hidden>
-              <h2 className="max-w-[13ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Mert neon tabelayı aldı.</h2>
-              <p className="mt-5 text-lg text-white/75">Güç Skoru <span id="mert-power" className="font-semibold tabular-nums text-white">312</span></p>
+              <h2 className="max-w-[13ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Mert yeni bir eşya aldı.</h2>
+              <p className="mt-5 max-w-[28ch] text-lg text-white/75">Neon tabela! Odasının Güç Skoru yükseldi: <span id="mert-power" className="font-semibold tabular-nums text-white">312</span></p>
             </Caption>
             <Caption id="oda-2" className="top-[16vh]" hidden>
-              <h2 className="max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Tebrik et, yaz, tepki ver.</h2>
-              <p className="mt-5 max-w-[28ch] text-lg text-white/75">Odada sohbet İngilizce. Her mesaj bir pratik.</p>
+              <h2 className="max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Arkadaşlarına tepki ver.</h2>
+              <p className="mt-5 max-w-[28ch] text-lg text-white/75">Emoji gönder, İngilizce mesaj yaz. Sohbet etmek de pratik yapmaktır.</p>
             </Caption>
             <Caption id="oda-3" className="top-[16vh]" hidden>
               <h2 className="max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Zeynep seni düelloya çağırdı.</h2>
+              <p className="mt-5 max-w-[28ch] text-lg text-white/75">Bir mekân seçilir, ikiniz aynı soruları aynı anda cevaplarsınız.</p>
             </Caption>
             <Caption id="oda-4" className="top-[16vh]" hidden>
-              <h2 className="max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Aynı soru. İki oyuncu.</h2>
-              <p className="mt-5 max-w-[26ch] text-lg text-white/75">Pizzacıda, aynı masada. Doğru ve hızlı olan kazanır.</p>
+              <h2 className="max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Aynı masa, aynı sorular.</h2>
+              <p className="mt-5 max-w-[26ch] text-lg text-white/75">Pizzacıda karşılıklı oturuyorsunuz. Doğru ve hızlı cevap veren kazanır.</p>
             </Caption>
             <Caption id="oda-5" className="top-[16vh]" hidden>
-              <h2 className="max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Kazandın. Sıralamada yukarı.</h2>
+              <h2 className="max-w-[12ch] text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[0.98] tracking-[-0.035em]">Kazandın, sıralamada yükseldin.</h2>
               <div className="mt-6 flex w-[260px] items-center gap-4 rounded-[24px] border border-white/15 bg-[#120d2a]/85 p-4 backdrop-blur-xl">
                 <span className="text-4xl font-bold tabular-nums">#<span id="my-rank">4</span></span>
                 <span className="text-sm text-white/70">Oda / Setup sıralaması<br /><span className="text-emerald-300">+1 sıra · +40 coin</span></span>
