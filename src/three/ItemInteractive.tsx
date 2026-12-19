@@ -52,7 +52,9 @@ export function InteractiveItem({
   onKidsSpeak,
 }: InteractiveItemProps) {
   const { mode } = useCameraMode()
-  const interactive = shouldEnableItemInteraction(mode, isOwnSeat)
+  // Laptop her görünümde tıklanır: üstünde çalışmak için kamerayı ona yaklaştırır.
+  const interactive =
+    shouldEnableItemInteraction(mode, isOwnSeat) || (isOwnSeat && item.id.includes('laptop') && mode !== 'laptop')
 
   const [hovered, setHovered] = useState(false)
   const [popping, setPopping] = useState(false)

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
   Accessibility,
@@ -44,6 +44,7 @@ import {
 import { blockPlayer, reportMessage, sendHint, useBlocked } from '@/multiplayer/safety'
 import { getAreaById, isValidAreaId } from '@/ui/contentLoader'
 import { appActions, useAppStore } from '@/ui/appStore'
+import { LaptopScreen } from '@/ui/laptop/LaptopScreen'
 import { accessibilityActions } from '@/ui/accessibility'
 import { useI18n } from '@/ui/i18n'
 import { AreaErrorBoundary } from '@/ui/AreaErrorBoundary'
@@ -72,7 +73,7 @@ const isNarrow = () => window.matchMedia('(max-width: 1023px)').matches
 
 /** Right of the room; on a phone a sheet above the dock, so the room stays visible over it. */
 const SIDE =
-  'fixed inset-x-2 bottom-[5.25rem] max-h-[58dvh] flex-col sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-20 sm:max-h-[calc(100dvh-11.5rem)] sm:w-96'
+  'fixed inset-x-2 bottom-[5.25rem] max-h-[58dvh] flex-col sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-16 sm:max-h-[calc(100dvh-9.5rem)] sm:w-80'
 
 type SidePanel = 'shop' | 'mentor' | 'exam' | 'players' | 'compare' | 'settings'
 
@@ -132,6 +133,12 @@ export function AreaPage() {
   const [activeLiveDuelId, setActiveLiveDuelId] = useState<string | null>(searchParams.get('duel'))
   const [highlightedItemId, setHighlightedItemId] = useState<string | null>(null)
   const [clicked3DItemId, setClicked3DItemId] = useState<string | null>(null)
+  const [laptopOpen, setLaptopOpen] = useState(false)
+  const prevCameraMode = useRef<CameraMode>('1P')
+  const closeLaptop = useCallback(() => {
+    setLaptopOpen(false)
+    setCameraMode(prevCameraMode.current === 'laptop' ? '1P' : prevCameraMode.current)
+  }, [setCameraMode])
   const [recentlyPlacedItemId, setRecentlyPlacedItemId] = useState<string | null>(null)
   const [coinBurst, setCoinBurst] = useState<CoinBurstEvent | null>(null)
 
@@ -629,7 +636,10 @@ export function AreaPage() {
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-black/25 text-slate-50">
       {/* Multi-seat room, always 3D (T-31 ErrorBoundary offers a retry) */}
-      <div className="absolute inset-0" style={{ zIndex: 'var(--z-canvas)' }}>
+      <div
+        className="absolute inset-0"
+        style={{ zIndex: 'var(--z-canvas)' }}
+      >
           <AreaErrorBoundary label="3D Sahne" centered>
             <RoomScene
               areaId={areaId}
@@ -640,7 +650,14 @@ export function AreaPage() {
               kidsMode={kids.kidsMode}
               highlightedItemId={highlightedItemId}
               recentlyPlacedItemId={recentlyPlacedItemId}
-              onItemClick={(itemId) => setClicked3DItemId(itemId)}
+              onItemClick={(itemId) => {
+                setClicked3DItemId(itemId)
+                if (itemId.includes('laptop') && !laptopOpen) {
+                  prevCameraMode.current = mode
+                  setCameraMode('laptop')
+                  setLaptopOpen(true)
+                }
+              }}
               onDoorKnock={(seat) => {
                 // Yan duvardaki kapıyı çal: o odadaki komşuya düello paneli açılır (hızlı ya da sohbet).
                 const target = activePlayers.find((p) => p.seat === seat && p.seat !== mySeat)
@@ -649,6 +666,20 @@ export function AreaPage() {
                 setDuelOpponent(target)
               }}
               onKidsSpeak={(word) => accessibilityActions.speak(word, { force: true })}
+              laptopScreen={
+                laptopOpen ? (
+                  <LaptopScreen
+                    areaId={areaId}
+                    level={state.user.level ?? 'A1'}
+                    onClose={closeLaptop}
+                    onSegmentDone={async () =>
+                      useLiveProgress
+                        ? progress.finishDrill('listening')
+                        : appActions.awardTaskReward(areaId, { coin: 14, areaToken: 6 })
+                    }
+                  />
+                ) : undefined
+              }
               className="h-full w-full"
             />
           </AreaErrorBoundary>
@@ -725,7 +756,7 @@ export function AreaPage() {
 
       {/* RIGHT: TASKS, OR THE WINDOW OPENED OVER THEM. Tasks stay mounted so an answer in progress is kept. */}
       {taskPanelOpen && !duelActive && (
-        <div className={`${SIDE} ${panel || (tryOnPreview && isNarrow()) ? 'hidden' : 'flex'}`} style={{ zIndex: 'var(--z-panel)' }}>
+        <div className={`${SIDE} ${laptopOpen || panel || (tryOnPreview && isNarrow()) ? 'hidden' : 'flex'}`} style={{ zIndex: 'var(--z-panel)' }}>
           <AreaErrorBoundary label="Görev paneli">
             <TaskPanel
               key={`${areaId}-${useLiveProgress}`}
@@ -826,9 +857,9 @@ export function AreaPage() {
       )}
 
       {/* LEFT: CHAT */}
-      {chatOpen && (
+      {chatOpen && !laptopOpen && (
         <div
-          className="fixed inset-x-2 bottom-[5.25rem] flex max-h-[min(24rem,55dvh)] flex-col sm:inset-x-auto sm:left-4 sm:bottom-24 sm:w-80"
+          className="fixed inset-x-2 bottom-[5.25rem] flex max-h-[min(20rem,50dvh)] flex-col sm:inset-x-auto sm:left-4 sm:bottom-20 sm:w-72"
           style={{ zIndex: 'var(--z-panel)' }}
         >
           <RoomChat
@@ -894,35 +925,37 @@ export function AreaPage() {
         )}
       </div>
 
-      <RoomDock
-        players={activePlayers}
-        mySeat={mySeat}
-        selectedSeat={selectedSeat}
-        mode={mode}
-        unread={unread}
-        chatOpen={chatOpen}
-        tasksOpen={taskPanelOpen && !panel}
-        onSeat={chooseSeat}
-        onView={chooseView}
-        onToggleChat={() => {
-          setChatOpen(!chatOpen)
-          if (!chatOpen && isNarrow()) {
-            setPanel(null)
-            setTaskPanelOpen(false)
-            setSelectedSeat(null)
-          }
-        }}
-        onToggleTasks={() => {
-          // With another window in the way, the button brings the tasks back instead of closing them.
-          const show = !taskPanelOpen || panel !== null
-          closePanel()
-          setTaskPanelOpen(show)
-          if (show && isNarrow()) {
-            setChatOpen(false)
-            setSelectedSeat(null)
-          }
-        }}
-      />
+      {!laptopOpen && (
+        <RoomDock
+          players={activePlayers}
+          mySeat={mySeat}
+          selectedSeat={selectedSeat}
+          mode={mode}
+          unread={unread}
+          chatOpen={chatOpen}
+          tasksOpen={taskPanelOpen && !panel}
+          onSeat={chooseSeat}
+          onView={chooseView}
+          onToggleChat={() => {
+            setChatOpen(!chatOpen)
+            if (!chatOpen && isNarrow()) {
+              setPanel(null)
+              setTaskPanelOpen(false)
+              setSelectedSeat(null)
+            }
+          }}
+          onToggleTasks={() => {
+            // With another window in the way, the button brings the tasks back instead of closing them.
+            const show = !taskPanelOpen || panel !== null
+            closePanel()
+            setTaskPanelOpen(show)
+            if (show && isNarrow()) {
+              setChatOpen(false)
+              setSelectedSeat(null)
+            }
+          }}
+        />
+      )}
 
       {/* COIN FLY REWARD ANIMATION (T-05) */}
       <CoinFlyAnimation burst={coinBurst} />
@@ -967,6 +1000,16 @@ export function AreaPage() {
       )}
 
       <SubtitleBar top />
+      {laptopOpen && (
+        <button
+          type="button"
+          onClick={closeLaptop}
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-4 py-1.5 text-xs text-white backdrop-blur hover:bg-black/75"
+          style={{ zIndex: 'var(--z-modal, 60)' }}
+        >
+          Laptoptan kalk (Esc)
+        </button>
+      )}
     </div>
   )
 }

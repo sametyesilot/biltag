@@ -2,7 +2,15 @@ import type { AreaMarkers } from './areaSceneUtils.ts'
 import { SEAT_SPACING } from './areaSceneUtils.ts'
 import { computeDuelCameraPose } from './duel/duelUtils.ts'
 
-export type CameraMode = '1P' | '3P' | 'room' | 'duel'
+export type CameraMode = '1P' | '3P' | 'room' | 'duel' | 'laptop'
+
+/** Masadaki laptopun ekran merkezi (oda içi yerel), eğimi ve boyutu. blender/items/room.py laptop() ile aynı. */
+export const LAPTOP_SCREEN = {
+  center: [-0.35, 0.74 + 0.1244, -1.76 - 0.1402 + 0.004] as [number, number, number],
+  tilt: -0.32,
+  width: 0.312,
+  height: 0.2,
+}
 
 export const MAX_1P_YAW_RAD = (60 * Math.PI) / 180
 export const MAX_1P_PITCH_RAD = (30 * Math.PI) / 180
@@ -130,6 +138,15 @@ export function computeCameraPose(
     return {
       position: eye,
       target: [targetX, targetY, targetZ],
+    }
+  }
+
+  if (mode === 'laptop') {
+    const [cx, cy, cz] = LAPTOP_SCREEN.center
+    const d = 0.44
+    return {
+      position: [seatX + cx, cy + Math.sin(-LAPTOP_SCREEN.tilt) * d, cz + Math.cos(LAPTOP_SCREEN.tilt) * d],
+      target: [seatX + cx, cy, cz],
     }
   }
 

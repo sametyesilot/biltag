@@ -24,7 +24,7 @@ interface Props {
 }
 
 const side = (active: boolean) =>
-  `relative flex h-12 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-medium ${
+  `relative flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium ${
     active ? 'bg-white/15 text-white' : 'text-white/80 hover:bg-white/10 hover:text-white'
   }`
 
@@ -45,10 +45,10 @@ export function RoomDock({
   return (
     <nav
       aria-label="Oda"
-      className="pointer-events-none fixed inset-x-0 bottom-0 flex justify-center p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:p-4"
+      className="pointer-events-none fixed inset-x-0 bottom-0 flex justify-center p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:p-3"
       style={{ zIndex: 'var(--z-hud)' }}
     >
-      <div className="room-surface pointer-events-auto flex max-w-full items-center gap-1 rounded-2xl p-1.5 sm:gap-2">
+      <div className="room-surface pointer-events-auto flex max-w-full items-center gap-1 rounded-xl p-1 sm:gap-1.5">
         <button
           type="button"
           onClick={onToggleChat}
@@ -56,7 +56,7 @@ export function RoomDock({
           aria-label={unread > 0 ? `Sohbet, ${unread} yeni mesaj` : 'Sohbet'}
           className={side(chatOpen)}
         >
-          <MessageCircle className="h-5 w-5" strokeWidth={1.75} />
+          <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
           <span className="hidden md:inline">Sohbet</span>
           {unread > 0 && (
             <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-gold px-1 text-center text-xs font-bold leading-5 text-ink">
@@ -71,7 +71,7 @@ export function RoomDock({
             if (!player) {
               return (
                 <li key={seat} className="flex w-8 justify-center sm:w-10">
-                  <span className="size-7 rounded-full border border-dashed border-white/30" />
+                  <span className="size-6 rounded-full border border-dashed border-white/30" />
                   <span className="sr-only">Boş yer</span>
                 </li>
               )
@@ -85,12 +85,12 @@ export function RoomDock({
                   onClick={() => onSeat(seat)}
                   aria-pressed={selected}
                   aria-label={me ? 'Sen' : `${player.displayName}, ${STATUS_TR[player.status]}`}
-                  className={`flex w-12 cursor-pointer flex-col items-center gap-0.5 rounded-lg py-1 text-xs transition-colors sm:w-16 ${
+                  className={`flex w-10 cursor-pointer flex-col items-center gap-0 rounded-lg py-0.5 text-[10px] transition-colors sm:w-12 ${
                     selected ? 'bg-white/15' : 'hover:bg-white/10'
                   }`}
                 >
                   <span
-                    className="flex size-8 items-center justify-center rounded-full text-sm font-semibold text-ink"
+                    className="flex size-6 items-center justify-center rounded-full text-sm font-semibold text-ink"
                     style={{ backgroundColor: seatColor(seat) }}
                   >
                     {initials(player.displayName)}
@@ -109,7 +109,7 @@ export function RoomDock({
               type="button"
               aria-pressed={mode === id}
               onClick={() => onView(id)}
-              className={`h-9 cursor-pointer rounded-md px-3 text-sm transition-colors ${
+              className={`h-7 cursor-pointer rounded-md px-2.5 text-[13px] transition-colors ${
                 mode === id ? 'bg-white font-semibold text-ink' : 'text-white/80 hover:text-white'
               }`}
             >
@@ -125,7 +125,7 @@ export function RoomDock({
           aria-label="Görevler"
           className={side(tasksOpen)}
         >
-          <ListChecks className="h-5 w-5" strokeWidth={1.75} />
+          <ListChecks className="h-4 w-4" strokeWidth={1.75} />
           <span className="hidden md:inline">Görevler</span>
         </button>
       </div>

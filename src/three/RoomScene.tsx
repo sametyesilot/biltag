@@ -7,7 +7,7 @@ import type { AreaDef, AreaId, RoomPlayer } from '@/types'
 import { resolveAreaWithMarkers } from './areaContent.ts'
 import { resolvePlacedItems } from './areaSceneUtils.ts'
 import { getEnvironmentPresetForTime, SEAT_SPACING } from './areaSceneUtils.ts'
-import { focusSeat } from './cameraStore.ts'
+import { focusSeat, LAPTOP_SCREEN } from './cameraStore.ts'
 import { AreaContent } from './AreaScene.tsx'
 import { AvatarModel } from './Avatar.tsx'
 import { CameraRig } from './CameraRig.tsx'
@@ -45,6 +45,8 @@ export interface RoomSceneProps {
   highlightedItemId?: string | null
   recentlyPlacedItemId?: string | null
   onItemClick?: (itemId: string) => void
+  /** Masadaki laptopun ekranına çizilen etkileşimli arayüz. */
+  laptopScreen?: ReactNode
   onItemHover?: (itemId: string | null) => void
   onKidsSpeak?: (word: string) => void
   onDoorKnock?: (seatIndex: number) => void
@@ -64,6 +66,7 @@ export function RoomScene({
   highlightedItemId = null,
   recentlyPlacedItemId = null,
   onItemClick,
+  laptopScreen,
   onItemHover,
   onKidsSpeak,
   onDoorKnock,
@@ -235,7 +238,7 @@ export function RoomScene({
                 {player && (
                   <>
                     {/* 1. şahısta kendi avatarını çizme: kameranın içinde kalan yüz (burun) ekranın altında görünüyordu. */}
-                    {!(isOwnOrActiveSeat && mode === '1P') && !away.has(seatIndex) && <AvatarModel
+                    {!(isOwnOrActiveSeat && (mode === '1P' || mode === 'laptop')) && !away.has(seatIndex) && <AvatarModel
                       avatar={player.avatar}
                       status={avatarStatus}
                       position={[
@@ -314,6 +317,18 @@ export function RoomScene({
               guestAvatar={duel.guestAvatar}
               winner={duel.winner}
             />
+          )}
+
+          {laptopScreen && (
+            <group
+              position={[activeSeat * SEAT_SPACING + LAPTOP_SCREEN.center[0], LAPTOP_SCREEN.center[1], LAPTOP_SCREEN.center[2]]}
+              rotation={[LAPTOP_SCREEN.tilt, 0, 0]}
+            >
+              {/* 1 css px = distanceFactor/400 m; 640 px = ekran genişliği */}
+              <Html transform distanceFactor={(LAPTOP_SCREEN.width / 640) * 400} zIndexRange={[40, 0]}>
+                <div style={{ width: 640, height: 410 }}>{laptopScreen}</div>
+              </Html>
+            </group>
           )}
 
           <ContactShadows

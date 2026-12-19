@@ -200,10 +200,12 @@
    ========================================================================== */
 
 .room-surface {
-  background-color: var(--color-ink);
+  background-color: color-mix(in srgb, var(--color-ink) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
   color: #fff;
-  border: 1px solid rgb(255 255 255 / 0.09);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.22);
 }
 
 .hud-glass {
