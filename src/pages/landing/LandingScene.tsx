@@ -132,9 +132,10 @@ function WalkingFriend({ phases }: { phases: PhasesRef }) {
     tmp.lerpVectors(FRIEND_DOOR, FRIEND_SEAT, w)
     g.position.copy(tmp)
     // Yürürken gidiş yönüne, otururken oyuncuya döner.
-    const walkYaw = Math.atan2(FRIEND_SEAT.x - FRIEND_DOOR.x, FRIEND_SEAT.z - FRIEND_DOOR.z)
+    // Avatar modeli varsayılan olarak -z'ye bakar.
+    const walkYaw = Math.atan2(-(FRIEND_SEAT.x - FRIEND_DOOR.x), -(FRIEND_SEAT.z - FRIEND_DOOR.z))
     const turn = smooth(walkEnd, b, story)
-    g.rotation.y = THREE.MathUtils.lerp(walkYaw, -Math.PI / 2, turn)
+    g.rotation.y = THREE.MathUtils.lerp(walkYaw, Math.PI / 2, turn)
 
     const sit = story >= walkEnd + (b - walkEnd) * 0.5
     const action = actions.idle ?? actions.sit
@@ -215,7 +216,7 @@ function Characters({ phases }: { phases: PhasesRef }) {
   return (
     <group>
       <group ref={player}>
-        <AvatarModel avatar={PLAYER_AVATAR} status="solving" position={[-0.35, 0, -0.95]} rotation={[0, Math.PI, 0]} />
+        <AvatarModel avatar={PLAYER_AVATAR} status="solving" position={[-0.35, 0, -0.95]} rotation={[0, 0, 0]} />
       </group>
       <group ref={friend} position={[0.75, 0, -0.75]} rotation={[0, -Math.PI / 2, 0]}>
         <Model url="/models/items/room/office-chair.glb" />
