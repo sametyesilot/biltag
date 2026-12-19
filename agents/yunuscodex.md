@@ -62,7 +62,7 @@
   > Model: GPT-6 (orta reasoning) — deterministik düello puanlaması ve kontrollü Gemini fallback'ı mevcut oyun sözleşmelerine uyan orta kapsamlı bir özellik.
 - [x] **T-32 (içerik devri, sametcodex T-25):** `content/duels/{transit,market}.json` (şema `_schema.md`; transit: yol sorma/bilet/saat, market: liste/fiyat/kasa). validate temiz.
   > Model: GPT-6 (orta reasoning) — iki alanın seviye dengeli ve içerik şemasına uygun düello verisi orta kapsamlı içerik üretimidir.
-- [ ] **T-33:** `package.json`'a **`npm test`** (tüm `*.test.ts/mjs` için `node --test`; emülatör testi `GCLOUD_PROJECT=demo-biltag` yoksa atlanır) ve `npm run check` (`tsc -b && oxlint && python3 scripts/content/validate.py && npm test`). RULES'a bir satır: teslimden önce `npm run check`. Önce pull, ekledikten sonra hemen commit+push (RULES 2c).
+- [x] **T-33:** `package.json`'a **`npm test`** (tüm `*.test.ts/mjs` için `node --test`; emülatör testi `GCLOUD_PROJECT=demo-biltag` yoksa atlanır) ve `npm run check` (`tsc -b && oxlint && python3 scripts/content/validate.py && npm test`). RULES'a bir satır: teslimden önce `npm run check`. Önce pull, ekledikten sonra hemen commit+push (RULES 2c).
   > Model: GPT-6 mini (düşük reasoning) — paket scriptleri ve kısa süreç kuralı küçük yapılandırma değişikliğidir.
 
 ### DÖNGÜ 2/4 (claude, denetim)
