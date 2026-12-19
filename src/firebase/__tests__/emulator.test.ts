@@ -1,3 +1,5 @@
+import { createClass,joinClass,getClassSummary,recordMistake,shareWeeklyReport,getParentReport } from '../../teacher/index.ts'
+import { commitProgress } from '../../game/progress.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { initializeApp, deleteApp } from 'firebase/app'
@@ -74,4 +76,29 @@ test('Firebase ownership, concurrent seats, disconnect, chat and totals', {skip:
   await ensureProfile(again.user)
   assert.equal(again.user.uid, google.user.uid)
   assert.equal((await getDoc(account)).get('coin'), 80)
+
+  const code=await createClass()
+  await signOut(a.auth)
+  const student=await loginAsGuest()
+  await joinClass(code)
+  await joinClass(code)
+  await assert.rejects(getClassSummary(code))
+  await recordMistake('Lamp')
+  const def={id:'room',scenarios:[{id:'intro',tasks:[{type:'objectName',answer:['lamp'],reward:{coin:5,areaToken:2}}]}]}
+  const action={type:'solve',scenario:'intro',index:0}
+  await commitProgress(student.uid,def,action,'once')
+  await commitProgress(student.uid,def,action,'once')
+  assert.equal((await getDoc(doc(a.db,'users',student.uid))).get('coin'),105)
+  const token=await shareWeeklyReport()
+  await assert.rejects(updateDoc(doc(a.db,'reports',token),{tasks:100}))
+  await signOut(a.auth)
+  const report=await getParentReport(token)
+  assert.equal(report?.tasks,1)
+  assert.deepEqual(report?.words,['lamp'])
+  await signInWithCredential(a.auth,credential)
+  const summary=await getClassSummary(code)
+  assert.equal(summary.students.length,1)
+  assert.equal(summary.topMistakes[0].word,'lamp')
+  await assert.rejects(getDoc(doc(a.db,'users',student.uid)))
+  await assert.rejects(getDoc(doc(b.db,'users',student.uid,'summary','current')))
 })
