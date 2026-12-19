@@ -5,7 +5,7 @@ import {
   type ActivityTimestamp,
 } from './streak.ts'
 import { visitArea } from '../firebase/visit.ts'
-import { writeStats, commitResult, recordTaskResult, type PendingResult } from '../firebase/stats.ts'
+import { writeStats, commitCost, commitResult, recordTaskResult, type PendingCost, type PendingResult } from '../firebase/stats.ts'
 import { ECONOMY_ERROR_TR, applyBonuses, buyItem, placeItem, computePower } from './economy.ts'
 import { useEffect, useState } from 'react'
 import { doc, getDoc, onSnapshot, runTransaction, serverTimestamp } from 'firebase/firestore'
@@ -15,7 +15,7 @@ import { updateMyPresence, useSession } from '../multiplayer/room.ts'
 import { awaitVerdict, opponentOf, serverNow } from '../multiplayer/duel.ts'
 import { calculateDuelReward, type DuelOutcome } from './duelRewards.ts'
 import { applyDuelResult, duelDay, duelStatsToday, emptyDuelStats } from './duelStats.ts'
-import { DRILL_REWARDS, WRONG_ANSWER_COST, earn, nextStreak, shownStreak } from './earnings.ts'
+import { DRILL_REWARDS, HINT_COST, WRONG_ANSWER_COST, earn, nextStreak, shownStreak } from './earnings.ts'
 import { outbox } from '../offline/index.ts'
 import { taskReward } from './tasks.ts'
 import type {
@@ -339,8 +339,9 @@ export async function settleDuel(
 /** Sends the waiting work. Returns the ids that can never be saved; they must not hold up the rest. */
 export async function syncProgress(uid: string, storage?: Storage) {
   const stale: string[] = []
-  await outbox<Pending | PendingResult>(uid, storage).flush(async (id, pending) => {
+  await outbox<Pending | PendingResult | PendingCost>(uid, storage).flush(async (id, pending) => {
     if ('result' in pending) return commitResult(uid, id, pending)
+    if ('cost' in pending) return commitCost(uid, id, pending)
     const { loadArea } = await import('./areaLoader.ts')
     try {
       await commitProgress(uid, loadArea(pending.areaId), pending.action, id)
@@ -353,12 +354,12 @@ export async function syncProgress(uid: string, storage?: Storage) {
 }
 
 /** The next task of every scenario in the area: the saved position plus work still waiting to be sent. */
-function nextTasks(def: AreaDef, saved: Record<string, number>, waiting: (Pending | PendingResult)[]) {
+function nextTasks(def: AreaDef, saved: Record<string, number>, waiting: (Pending | PendingResult | PendingCost)[]) {
   return Object.fromEntries(
     def.scenarios.map(({ id, tasks }) => {
       let next = saved[id] ?? 0
       for (const entry of waiting) {
-        if ('result' in entry || entry.areaId !== def.id || entry.action.type !== 'solve') continue
+        if (!('action' in entry) || entry.areaId !== def.id || entry.action.type !== 'solve') continue
         if (entry.action.scenario === id && entry.action.index === next) next = (next + 1) % tasks.length
       }
       return [id, Math.min(next, tasks.length - 1)]
@@ -428,7 +429,7 @@ export function useAreaProgress(areaId: AreaId) {
           saved[id] = run?.data()?.next ?? 0
         }),
       )
-      const tasks = nextTasks(def, saved, outbox<Pending | PendingResult>(uid).list())
+      const tasks = nextTasks(def, saved, outbox<Pending | PendingResult | PendingCost>(uid).list())
       if (!gone) setNext({ key, tasks })
     })().catch(setError)
     return () => {
@@ -468,6 +469,12 @@ export function useAreaProgress(areaId: AreaId) {
     error,
     recordError: (taskType: PendingResult['result']['taskType'], word?: string) =>
       recordTaskResult({ areaId, taskType, correct: false, word, penalty: WRONG_ANSWER_COST }),
+    payForHint: async () => {
+      if (!uid) throw new Error('Giriş gerekli.')
+      const at = Date.now()
+      outbox<PendingCost>(uid).add(`${at}-${crypto.randomUUID()}`, { cost: HINT_COST, areaId, at })
+      if (navigator.onLine) await syncProgress(uid)
+    },
     completeTask: (scenario: string, index: number) => submit({ type: 'solve', scenario, index }),
     buyItem: (item: string) => submit({ type: 'buy', item }),
     placeItem: (slot: string, item: string) => submit({ type: 'place', slot, item }),

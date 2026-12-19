@@ -123,6 +123,22 @@ export async function commitResult(uid: string, id: string, { result, at }: Pend
   })
 }
 
+/** Coins paid for something that is not an answer, such as a hint. */
+export type PendingCost = { cost: number; areaId: TaskResult['areaId']; at: number }
+export async function commitCost(uid: string, id: string, { cost, areaId }: PendingCost) {
+  const { db, auth } = services()
+  if (auth.currentUser?.uid !== uid) throw new Error('Oturum değişti.')
+  const user = doc(db, 'users', uid)
+  const receipt = doc(user, 'statReceipts', id)
+  await runTransaction(db, async (tx) => {
+    if ((await tx.get(receipt)).exists()) return
+    const profile = (await tx.get(user)).data() as UserProfile | undefined
+    const lost = profile ? coinsLost(profile.coin, cost) : 0
+    if (profile && lost) tx.update(user, { coin: profile.coin - lost })
+    tx.set(receipt, { areaId, ts: serverTimestamp() })
+  })
+}
+
 export async function recordTaskResult(result: TaskResult) {
   const uid = services().auth.currentUser?.uid
   if (!uid) throw new Error('Giriş gerekli.')

@@ -10,7 +10,7 @@ import {
 import { CHOICE, CHOICE_IDLE, CHOICE_RIGHT, CHOICE_WRONG, FIELD, Listen, PRIMARY, Progress, SECONDARY } from './room/kit'
 import type { AreaDef, DuelRound, Reward, ScenarioDef, TaskDef, UserArea } from '@/types'
 import { applyBonuses, explainReward, MAX_AREA_TOKEN_BOOST } from '@/game/economy'
-import { WRONG_ANSWER_COST, coinsLost } from '@/game/earnings'
+import { HINT_COST, WRONG_ANSWER_COST, coinsLost } from '@/game/earnings'
 import { checkAnswer, normalizeAnswer } from '@/game/tasks'
 import { useHint } from '@/multiplayer/safety'
 import { appActions, useAppStore } from './appStore'
@@ -42,6 +42,8 @@ interface TaskPanelProps {
   /** Saves a generated task, which has no place in the story scenarios. Resolves to the paid reward. */
   onDrill?: (task: TaskDef) => Promise<Reward>
   onRecordError?: (taskType: TaskDef['type'], word?: string) => Promise<void> | void
+  /** Takes the price of one opened hint. */
+  onHint?: () => Promise<void> | void
   onStatusChange?: (status: 'idle' | 'solving', taskId?: string) => void
   onOpenShop: () => void
 }
@@ -59,6 +61,7 @@ export function TaskPanel({
   onCompleteTask,
   onDrill,
   onRecordError,
+  onHint,
   onStatusChange,
   onOpenShop,
 }: TaskPanelProps) {
@@ -293,6 +296,11 @@ export function TaskPanel({
     paidFor.current.add(answer)
     setLost(coinsLost(state.user.coin))
     void Promise.resolve(onRecordError?.(taskType, word)).catch(() => {})
+  }
+
+  function payForHint() {
+    setLost(coinsLost(state.user.coin, HINT_COST))
+    void Promise.resolve(onHint?.()).catch(() => {})
   }
 
   function grantReward(reward: Reward) {
@@ -626,7 +634,14 @@ export function TaskPanel({
                       Kontrol et
                     </button>
                   </form>
-                  <TaskHints key={activeTaskKey + activeTask.answer[0]} hints={hints} answer={activeTask.answer[0]} />
+                  <TaskHints
+                    key={activeTaskKey + activeTask.answer[0]}
+                    id={activeTaskKey + activeTask.answer[0]}
+                    hints={hints}
+                    answer={activeTask.answer[0]}
+                    solved={taskCompleted}
+                    onOpen={payForHint}
+                  />
                 </div>
               )}
 
@@ -674,7 +689,14 @@ export function TaskPanel({
                       Gönder
                     </button>
                   </form>
-                  <TaskHints key={activeTaskKey + activeTask.answer[0]} hints={hints} answer={activeTask.answer[0]} />
+                  <TaskHints
+                    key={activeTaskKey + activeTask.answer[0]}
+                    id={activeTaskKey + activeTask.answer[0]}
+                    hints={hints}
+                    answer={activeTask.answer[0]}
+                    solved={taskCompleted}
+                    onOpen={payForHint}
+                  />
                 </div>
               )}
 

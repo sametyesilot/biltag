@@ -8,7 +8,7 @@ import { connectFirestoreEmulator, doc, getDoc, getFirestore, setDoc, updateDoc 
 import { commitProgress, savePlacementLevel } from '../../game/progress.ts'
 import type { AreaDef, UserProfile } from '../../types/index.ts'
 import { ensureProfile, watchProfile } from '../client.ts'
-import { commitResult } from '../stats.ts'
+import { commitCost, commitResult } from '../stats.ts'
 import { visitArea } from '../visit.ts'
 
 // Run: npx firebase-tools emulators:exec --project demo-biltag --only auth,firestore,database "node --test --test-force-exit <this file>"
@@ -153,6 +153,19 @@ test('Shop purchase passes the Firestore rules', { skip: !enabled, timeout: 60_0
     await updateDoc(doc(db, 'users', uid), { coin: 1 })
     await commitResult(uid, 'wrong-2', wrong)
     await commitResult(uid, 'wrong-3', wrong)
+    assert.equal(await coin(), 0)
+  })
+
+  await t.test('a hint costs one coin once, is not counted as an answer, and is free at zero', async () => {
+    const { uid } = await login()
+    const coin = async () => (await getDoc(doc(db, 'users', uid))).get('coin')
+    const hint = { cost: 1, areaId: def.id, at: Date.now() }
+    await commitCost(uid, 'hint-1', hint)
+    await commitCost(uid, 'hint-1', hint)
+    assert.equal(await coin(), 99)
+    assert.equal((await getDoc(doc(db, 'users', uid, 'stats', 'summary'))).exists(), false)
+    await updateDoc(doc(db, 'users', uid), { coin: 0 })
+    await commitCost(uid, 'hint-2', hint)
     assert.equal(await coin(), 0)
   })
 

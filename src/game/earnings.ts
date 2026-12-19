@@ -31,6 +31,9 @@ export function earn(profile: Earner, amount: number, today: string) {
 /** Coins lost for every wrong answer, until the task is solved. The balance never goes below zero. */
 export const WRONG_ANSWER_COST = 2
 
+/** Coins for every hint the learner opens. At zero coins hints are free, so nobody gets stuck. */
+export const HINT_COST = 1
+
 export const coinsLost = (balance: number, cost = WRONG_ANSWER_COST) => Math.max(0, Math.min(cost, balance))
 
 /** Pay for randomly generated tasks (src/ui/randomScenario.ts). */

@@ -25,7 +25,7 @@ import { firebaseConfigured, useAuth } from '@/firebase'
 import { DEFAULT_AVATAR } from '@/game/avatar'
 import { calculateDuelReward } from '@/game/duelRewards'
 import type { DuelOutcome } from '@/game/duelRewards'
-import { WRONG_ANSWER_COST } from '@/game/earnings'
+import { HINT_COST, WRONG_ANSWER_COST } from '@/game/earnings'
 import { examReward, useAreaProgress } from '@/game/progress'
 import { useOnlineStatus } from '@/offline'
 import {
@@ -348,6 +348,12 @@ export function AreaPage() {
     },
     [progressRecordError, useLiveProgress],
   )
+
+  const { payForHint } = progress
+  const handleHintPaid = useCallback(async () => {
+    if (useLiveProgress) await payForHint()
+    else appActions.loseCoins(HINT_COST)
+  }, [payForHint, useLiveProgress])
 
   const handleTaskStatusChange = useCallback(
     (status: 'idle' | 'solving', taskId?: string) => {
@@ -770,6 +776,7 @@ export function AreaPage() {
               onCompleteTask={useLiveProgress ? handleCompleteTask : undefined}
               onDrill={handleDrill}
               onRecordError={handleRecordError}
+              onHint={handleHintPaid}
               onStatusChange={handleTaskStatusChange}
               onOpenShop={() => openPanel('shop')}
             />

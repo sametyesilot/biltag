@@ -1,16 +1,41 @@
 import { useEffect, useRef, useState } from 'react'
 import { Lightbulb } from 'lucide-react'
+import { HINT_COST } from '@/game/earnings'
 import { letterSteps, openLetters } from './hintSteps.ts'
 import type { Hint } from './hintSteps.ts'
 
-/** Hints that open one at a time, ending with the letters of the answer. Give it a new `key` per task. */
-export function TaskHints({ hints, answer }: { hints: Hint[]; answer: string }) {
-  const [step, setStep] = useState(0)
+/** Hints already paid for, so that closing and reopening the task does not charge for them again. */
+const opened = new Map<string, number>()
+
+interface Props {
+  /** Identifies the task; give it as `key` too. */
+  id: string
+  hints: Hint[]
+  answer: string
+  solved: boolean
+  /** Called once for every newly opened hint. */
+  onOpen: () => void
+}
+
+/** Hints that open one at a time, ending with the letters of the answer. Each costs HINT_COST coins. */
+export function TaskHints({ id, hints, answer, solved, onOpen }: Props) {
+  const [step, setStep] = useState(() => opened.get(id) ?? 0)
   const root = useRef<HTMLDivElement>(null)
   // The panel scrolls on small screens: keep the newest hint and the button in view.
   useEffect(() => {
     if (step > 0) root.current?.scrollIntoView({ block: 'end' })
   }, [step])
+  // The next time this task is played its hints start closed.
+  useEffect(() => {
+    if (solved) opened.delete(id)
+  }, [solved, id])
+
+  function openNext() {
+    opened.set(id, step + 1)
+    setStep(step + 1)
+    onOpen()
+  }
+
   const letters = Math.max(0, step - hints.length)
   const last = hints.length + letterSteps(answer)
 
@@ -50,14 +75,15 @@ export function TaskHints({ hints, answer }: { hints: Hint[]; answer: string }) 
           )}
         </div>
       )}
-      {step < last && (
+      {!solved && step < last && (
         <button
           type="button"
-          onClick={() => setStep(step + 1)}
+          onClick={openNext}
           className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-semibold text-amber-300 hover:text-amber-200"
         >
           <Lightbulb className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           {step === 0 ? 'İpucu göster' : step < hints.length ? 'Bir ipucu daha' : letters === 0 ? 'Harfleri göster' : 'Birkaç harf daha aç'}
+          <span className="font-normal tabular-nums text-white/70">−{HINT_COST} coin</span>
         </button>
       )}
     </div>
