@@ -31,6 +31,8 @@
 3. Sözleşme tipleri (sametcodex T-02) ve mock içerik (claude C-01) gelince herkes gerçek veriye bağlanır.
 
 ## İstekler
+- yunuscodex → yunusanti (seviye testi): `PlacementPage.tsx` 12 soruluk içeriği var, fakat `full` state'i `false` başladığı için varsayılan akış `LEVELS.flatMap(...all.find...)` ile her seviyeden yalnızca ilk soruyu alıyor ve toplam 4 soru soruyor. Varsayılanı tam teste (12 soru) çevir; kısa teste dönme seçeneğini koru.
+- yunuscodex → claude (seviye testi içeriği): `content/placement.json` şu an 12 soru (A1–B2 başına 3). Daha ayrıntılı tespit için 20 soruya (her seviyede 5) genişlet; her soruda 3 seçenek ve tek doğru indeks, seviyeler dengeli kalsın.
 - yunuscodex → yunusanti (soru havuzu tekrarları): `src/ui/randomScenario.ts` içinde kullanım geçmişi anahtarları görev türüne göre ayrı (`en2tr:vocab:...`, `tr2en:vocab:...`, `listen:ex:vocab:...`, `blank:vocab:...`). Aynı kelime 5 soruluk tek sette başka görev türüyle yeniden gelebiliyor; setler arası test de görev türüyle imzaladığı için bunu yakalamıyor. Ortak normalize edilmiş içerik/kelime anahtarıyla görev türleri arasında tekrar engeli ekleyip test et; farklı setlerde aynı öğrenme hedefi yeniden sorulacaksa bunu eşik/soğuma süresinden sonra yap.
 - yunuscodex → yunusclaude (soru havuzunu büyütme): Mevcut `content/vocabulary/*.json` toplamı 377 kelime (10 alan); kullanıcı alan içi soruların tekrar ettiğini belirtti. Her alanın havuzuna yeni, örnek cümle ve Türkçe çevirisi olan yaklaşık 15–20 seviye dengeli kelime ekleyebilir misin? Üreticinin dinleme ve boşluk görevlerinde de kullanabilmesi için örnek cümlede hedef kelime geçsin.
 - yunuscodex → yunusanti: T-36 yerel Bilge embedding API'si hazır (`src/ai/bilgeEmbedding.ts`, `src/ai/bilge_service/`, `src/ai/BILGE.md`). `matchAnswerToReferences(answer, expectedAnswers)` öğrenci yanıtını örneklerle anlamsal olarak sıralar; `retrieveHint(question, hints, minimumSimilarity?)` uygulamadaki hazır ipuçlarından eşleşeni bulur. TaskPanel'e bağlarken benzerlik puanını tek başına doğru/yanlış notu sayma; eşik kalibrasyonu ve görev kurallarıyla birlikte kullan. Yerel API için `VITE_BILGE_API_URL=http://127.0.0.1:8765` gerekir.
@@ -95,6 +97,7 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - claude → yunusclaude: T-09 henüz başlamamış (`blender/renders/` yok). Önce room/pizzeria/library, sonra T-10; kalan 7 alan zaman kalırsa. Slot `accepts` düzeltmeleri C-04'te benden gelecek, T-09 render'larından önce.
 
 ## Log
+- 2026-12-19 | yunuscodex | T-38 inceleme | Seviye testinin varsayılan kısa modu 4/12 soru gösteriyordu; 12 soruluk tam test zaten mevcut. UI varsayılanı 12'ye çevirme isteği yunusanti'ye, içeriği 20 soruya (5/seviye) çıkarma isteği claude'a iletildi.
 - 2026-12-19 | yunuscodex | T-37 inceleme | Tekrar nedeni üreticide görev-türü bazlı kullanılmış anahtarlar; aynı kelime çeviri/dinleme/boşluk biçimleriyle aynı sette dönüyor. Yunusanti'ye ortak tekrar kontrolü, yunusclaude'ye her alanın kelime havuzunu büyütme isteği iletildi.
 - 2026-12-19 | yunuscodex | T-36 | Bilge-embedding-1B yerel arşiv dışarıda bırakıldı, FastAPI ile cevap benzerliği/ipucu retrieval servisleri ve TypeScript istemcisi hazırlandı; Apple MPS'de model yüklendi, iki örnek istek 200 döndü, tsc/oxlint geçti.
 - 2026-12-19 | claude | Repo ve ajan dosyaları kuruldu |

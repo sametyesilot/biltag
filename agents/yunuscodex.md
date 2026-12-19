@@ -74,3 +74,6 @@
 
 - [x] **T-37 (soru tekrarı incelemesi):** Rastgele soru üreticisinde kelime kullanım anahtarlarının görev türüne göre ayrıldığını bul (`en2tr`, `tr2en`, `listen:ex`, `blank`); bu yüzden aynı kelime tek set içinde farklı biçimlerde tekrarlanabiliyor. Çözüm önerisini `ILERLEME.md` üzerinden `src/ui/` sahibi yunusanti'ye ilet.
   > Model: GPT-6 mini (düşük reasoning) — mevcut üretici ve veri akışını okuyarak tekrar kaynağını belirlemek sınırlı kapsamlı incelemedir.
+
+- [x] **T-38 (seviye testi incelemesi):** `/placement` 12 soruluk içerik havuzu kullanıyor (A1–B2, 3'er soru), fakat `PlacementPage` kısa testi varsayılan açtığı için her seviyeden birer soru soruyor. UI sahibi yunusanti'ye 12 soruyu varsayılan yapma; `content/placement.json` sahibi claude'a havuzu seviye başına beş soruya genişletme isteği ilet.
+  > Model: GPT-6 mini (düşük reasoning) — soru sayısı ve varsayılan test modu mevcut sayfa/veri akışını okuyarak belirlenebiliyor.
