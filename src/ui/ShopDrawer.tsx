@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import type { AreaDef, ItemDef, Rarity, UserArea } from '@/types'
 import { RARITY_META } from '@/styles/tailwind-theme'
+import { isItemUnlocked } from '@/game/economy'
 import { appActions, useAppStore } from './appStore'
 import { useI18n } from './i18n'
 import { ShopItemPreview } from './ShopItemPreview'
@@ -104,6 +105,8 @@ export function ShopDrawer({
   // lg altında liste ve ayrıntı aynı yeri paylaşır; lg ve üstünde ikisi yan yana görünür.
   const [detailOpen, setDetailOpen] = useState(false)
   const dialogRef = useRef<HTMLDivElement>(null)
+  const busyRef = useRef(false)
+  const [busy, setBusy] = useState(false)
   const escapeRef = useRef<() => void>(() => {})
 
   useEffect(() => {
@@ -219,7 +222,32 @@ export function ShopDrawer({
 
   function getCompatibleSlots(item: ItemDef) {
     const matching = areaDef.slots.filter((slot) => slot.accepts.includes(item.category))
-    return matching.length > 0 ? matching : areaDef.slots.slice(0, 4)
+    return matching
+  }
+
+  // The same check the purchase itself makes, so an open item never turns out to be locked.
+  function lockOf(item: ItemDef): { unlocked: boolean; reason?: string } {
+    if (isItemUnlocked(state.user, userArea, item)) return { unlocked: true }
+    const need = item.unlock!
+    return {
+      unlocked: false,
+      reason:
+        need.type === 'streak'
+          ? `${need.value} gün seri gerekir (şu an ${state.user.streak})`
+          : `bu odada ${need.value} senaryo bitir (şu an ${userArea.completedScenarios.length})`,
+    }
+  }
+
+  async function once(work: () => Promise<void>) {
+    if (busyRef.current) return
+    busyRef.current = true
+    setBusy(true)
+    try {
+      await work()
+    } finally {
+      busyRef.current = false
+      setBusy(false)
+    }
   }
 
   async function handleBuy(item: ItemDef) {
@@ -230,7 +258,10 @@ export function ShopDrawer({
       setNotice({ ok: false, text: result.error ?? 'Satın alma başarısız.' })
       return
     }
-    setNotice({ ok: true, text: `${item.nameTr} alındı! Şimdi yerini seç.` })
+    // With a single suitable place there is nothing to choose.
+    const places = getCompatibleSlots(item)
+    if (places.length === 1 && !userArea.placed[places[0].id]) return handlePlaceInSlot(item, places[0].id)
+    setNotice({ ok: true, text: `${item.nameTr} alındı. Şimdi yerini seç.` })
     setPlacingItem(item)
   }
 
@@ -246,7 +277,7 @@ export function ShopDrawer({
     }
     onItemPlaced(item.id)
     setPlacingItem(null)
-    setNotice({ ok: true, text: `${item.nameTr} yerleştirildi (+${item.power} Güç)!` })
+    setNotice({ ok: true, text: `${item.nameTr} odana yerleşti, +${item.power} güç.` })
   }
 
   function handleTryItem(item: ItemDef) {
@@ -262,7 +293,7 @@ export function ShopDrawer({
   }
 
   const selectedVocab = selectedItem ? getVocabForItem(selectedItem) : null
-  const selectedLock = selectedItem ? appActions.isItemUnlocked(selectedItem) : null
+  const selectedLock = selectedItem ? lockOf(selectedItem) : null
   const selectedOwned = selectedItem ? ownedSet.has(selectedItem.id) : false
   const selectedPlaced = selectedItem ? placedItemIds.has(selectedItem.id) : false
   const selectedUpgrade = selectedItem ? getUpgradeBadge(selectedItem) : null
@@ -370,7 +401,7 @@ export function ShopDrawer({
                   {filteredItems.map((item) => {
                     const rarity = RARITY_META[item.rarity]
                     const isSelected = selectedItem?.id === item.id
-                    const lock = appActions.isItemUnlocked(item)
+                    const lock = lockOf(item)
                     const upgrade = getUpgradeBadge(item)
 
                     return (
@@ -541,7 +572,8 @@ export function ShopDrawer({
                                   key={slot.id}
                                   type="button"
                                   data-slot={slot.id}
-                                  onClick={() => void handlePlaceInSlot(placingItem, slot.id)}
+                                  disabled={busy}
+                                  onClick={() => void once(() => handlePlaceInSlot(placingItem, slot.id))}
                                   className="min-h-11 cursor-pointer rounded-xl bg-white/10 px-4 py-1.5 text-start text-sm font-semibold text-white transition-colors hover:bg-white/15"
                                 >
                                   {slotLabel(slot.id)}
@@ -599,13 +631,15 @@ export function ShopDrawer({
                             ) : (
                               <button
                                 type="button"
-                                disabled={!selectedLock?.unlocked || !selectedCanAfford}
-                                onClick={() => void handleBuy(selectedItem)}
+                                disabled={busy || !selectedLock?.unlocked || !selectedCanAfford}
+                                onClick={() => void once(() => handleBuy(selectedItem))}
                                 className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-full bg-white px-4 text-sm font-bold text-[#14102a] transition-colors hover:bg-slate-200 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-slate-300"
                               >
                                 {!selectedLock?.unlocked
-                                  ? '🔒'
-                                  : selectedCanAfford
+                                  ? 'Kilitli'
+                                  : busy
+                                    ? 'Alınıyor…'
+                                    : selectedCanAfford
                                     ? t('shop.buy')
                                     : 'Yetersiz Bakiye'}
                               </button>

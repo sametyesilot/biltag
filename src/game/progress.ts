@@ -6,15 +6,16 @@ import {
 } from './streak.ts'
 import { visitArea } from '../firebase/visit.ts'
 import { writeStats, commitResult, recordTaskResult, type PendingResult } from '../firebase/stats.ts'
-import { buyItem, placeItem, computePower } from './economy.ts'
+import { ECONOMY_ERROR_TR, applyBonuses, buyItem, placeItem, computePower } from './economy.ts'
 import { useEffect, useState } from 'react'
-import { writeBatch, doc, getDoc, onSnapshot, runTransaction, serverTimestamp } from 'firebase/firestore'
+import { doc, getDoc, onSnapshot, runTransaction, serverTimestamp } from 'firebase/firestore'
 import { services, useAuth, watchProfile } from '../firebase/client.ts'
 import { totals } from '../firebase/leaderboard.ts'
 import { updateMyPresence, useSession } from '../multiplayer/room.ts'
 import { awaitVerdict, opponentOf, serverNow } from '../multiplayer/duel.ts'
 import { calculateDuelReward, type DuelOutcome } from './duelRewards.ts'
 import { applyDuelResult, duelDay, duelStatsToday, emptyDuelStats } from './duelStats.ts'
+import { DRILL_REWARDS, earn, nextStreak, shownStreak } from './earnings.ts'
 import { outbox } from '../offline/index.ts'
 import { taskReward } from './tasks.ts'
 import type {
@@ -33,14 +34,27 @@ type Action =
   | { type: 'solve'; scenario: string; index: number }
   | { type: 'buy'; item: string }
   | { type: 'place'; item: string; slot: string }
+  | { type: 'exam'; score: number }
+  | { type: 'practice'; outcome: DuelOutcome }
+  | { type: 'drill'; task: keyof typeof DRILL_REWARDS }
 type State = { comebackFrom?: ActivityTimestamp | null; coin: number; streak: number; area: UserArea }
 type Pending = { areaId: AreaId; action: Action }
+
+/** The saved position moved on (another tab or device solved it), so this attempt can never be saved. */
+class StaleTaskError extends Error {}
+/** Rewards a day for work without task records; each has its own event document. */
+const DAILY_REWARDS = { exam: 1, practice: 3 }
 export const emptyArea = (): UserArea => ({
   tokens: 0,
   power: 0,
   placed: {},
   owned: [],
   completedScenarios: [],
+})
+
+export const examReward = (score: number): Reward => ({
+  coin: Math.max(15, Math.round(score * 0.4)),
+  areaToken: Math.max(4, Math.round(score * 0.12)),
 })
 
 export function advance(def: AreaDef, state: State, action: Action, now = Date.now()) {
@@ -61,18 +75,37 @@ export function advance(def: AreaDef, state: State, action: Action, now = Date.n
     if (action.index === scenario.tasks.length - 1 && !area.completedScenarios.includes(scenario.id)) {
       area.completedScenarios.push(scenario.id)
     }
+  } else if (action.type === 'drill') {
+    const reward = applyBonuses(DRILL_REWARDS[action.task], area, def.items)
+    coin += reward.coin
+    earned = reward.areaToken
+    area.tokens += earned
+  } else if (action.type === 'exam' || action.type === 'practice') {
+    const reward =
+      action.type === 'exam'
+        ? applyBonuses(examReward(action.score), area, def.items)
+        : calculateDuelReward({
+            outcome: action.outcome,
+            fullRewardsToday: 0,
+            pairRewardsToday: 0,
+            areaState: area,
+            items: def.items,
+          }).reward
+    coin += reward.coin
+    earned = reward.areaToken
+    area.tokens += earned
   } else {
     const item = def.items.find((it) => it.id === action.item)
     if (!item) throw new Error('Eşya bulunamadı.')
     if (action.type === 'buy') {
       if (area.owned.includes(item.id)) throw new Error('Zaten alındı.')
       const result = buyItem(state, area, item)
-      if (!result.ok) throw new Error(result.error)
+      if (!result.ok) throw new Error(ECONOMY_ERROR_TR[result.error])
       area = result.value.areaState
       coin = result.value.user.coin
     } else {
       const result = placeItem(area, action.slot, item.id, def)
-      if (!result.ok) throw new Error(result.error)
+      if (!result.ok) throw new Error(ECONOMY_ERROR_TR[result.error])
       area = result.value
       area.power = computePower(area, def.items)
     }
@@ -87,9 +120,15 @@ export async function commitProgress(uid: string, def: AreaDef, action: Action, 
   const area = doc(user, 'areas', def.id)
   const board = doc(db, 'leaderboard', def.id, 'entries', uid)
   const global = doc(db, 'leaderboard', 'global', 'entries', uid)
-  const event = doc(user, 'events', id)
+  const today = duelDay(await serverNow())
+  const eventIds =
+    action.type === 'exam' || action.type === 'practice'
+      ? Array.from({ length: DAILY_REWARDS[action.type] }, (_, i) => [action.type, today, i].join('-'))
+      : [id]
   return runTransaction(db, async (tx) => {
-    if ((await tx.get(event)).exists()) return
+    const events = await Promise.all(eventIds.map((name) => tx.get(doc(user, 'events', name))))
+    const event = events.find((snapshot) => !snapshot.exists())?.ref
+    if (!event) return
     const [u, a, b, g] = await Promise.all([user, area, board, global].map((r) => tx.get(r)))
     const profile = u.data() as UserProfile
     const previous = (b.data() as LeaderboardEntry) ?? { power: 0, earned: 0 }
@@ -103,7 +142,7 @@ export async function commitProgress(uid: string, def: AreaDef, action: Action, 
       if (!task) throw new Error('Görev bulunamadı.')
       const run = doc(user, 'runs', def.id + ':' + action.scenario)
       const cursor = (await tx.get(run)).data()?.next ?? 0
-      if (cursor !== action.index) throw new Error('Görev sırası değişti.')
+      if (cursor !== action.index) throw new StaleTaskError('Bu görev başka bir sekmede ya da cihazda ilerlemiş.')
       const count = def.scenarios.find((s) => s.id === action.scenario)?.tasks.length
       const at = Number(id.split('-')[0]) || Date.now()
       await writeStats(
@@ -126,13 +165,26 @@ export async function commitProgress(uid: string, def: AreaDef, action: Action, 
       (shouldShowInactivityReminder(profile.lastActiveAt) ? profile.lastActiveAt : null)
     const next = advance(
       def,
-      { ...profile, comebackFrom: priorActivity, area: (a.data() as UserArea) ?? emptyArea() },
+      { ...profile, streak: shownStreak(profile, today), comebackFrom: priorActivity, area: (a.data() as UserArea) ?? emptyArea() },
       action,
     )
+    const gain = next.coin - profile.coin
+    const { granted, fields } = earn(profile, gain, today)
+    if (gain > 0) {
+      next.coin = profile.coin + granted
+      if (!granted) {
+        next.area.tokens -= next.earned
+        next.earned = 0
+      }
+    }
+    const active = action.type !== 'buy' && action.type !== 'place'
+    const streak = active ? nextStreak(profile, today, streakShield(next.area, def)) : null
     const points = { power: next.area.power, earned: previous.earned + next.earned }
     const displayName = profile.displayName
     tx.update(user, {
       coin: next.coin,
+      ...fields,
+      ...streak,
       lastActiveAt: serverTimestamp(),
       comebackFrom: action.type === 'solve' ? null : priorActivity,
     })
@@ -146,7 +198,7 @@ export async function commitProgress(uid: string, def: AreaDef, action: Action, 
         power: total.power,
         displayName,
         level: profile.level,
-        streak: profile.streak,
+        streak: streak?.streak ?? shownStreak(profile, today),
         lastActiveAt: serverTimestamp(),
       },
       { merge: true },
@@ -158,8 +210,17 @@ export async function commitProgress(uid: string, def: AreaDef, action: Action, 
       earned: next.earned,
       ts: serverTimestamp(),
     })
-    return next
+    return { ...next, reward: { coin: gain > 0 ? granted : 0, areaToken: next.earned } }
   })
+}
+
+/** Days a placed item keeps the streak alive. */
+function streakShield(area: UserArea, def: AreaDef) {
+  const placed = new Set(Object.values(area.placed))
+  const shields = def.items.map((item) =>
+    placed.has(item.id) && item.effect?.type === 'streakShield' ? item.effect.value : 0,
+  )
+  return Math.min(1, Math.max(0, ...shields))
 }
 
 export interface DuelSettlement {
@@ -196,13 +257,15 @@ async function commitDuel(uid: string, duel: DuelSession, outcome: DuelOutcome, 
     const state = (a.data() as UserArea) ?? emptyArea()
     const stats = duelStatsToday((r.data() as UserDuelStats) ?? emptyDuelStats(), day)
     const next = applyDuelResult(stats, outcome, rival, day)
-    const { awarded, limit, reward } = calculateDuelReward({
+    const { awarded, limit, reward: full } = calculateDuelReward({
       outcome,
       fullRewardsToday: stats.dayCount,
       pairRewardsToday: stats.pairCounts[rival] ?? 0,
       areaState: state,
       items: def.items,
     })
+    const { granted, fields } = earn(profile, full.coin, day)
+    const reward = granted ? { ...full, coin: granted } : { coin: 0, areaToken: 0 }
     const result: DuelSettlement = {
       outcome,
       awarded,
@@ -225,7 +288,9 @@ async function commitDuel(uid: string, duel: DuelSession, outcome: DuelOutcome, 
       const previous = (b.data() as LeaderboardEntry) ?? { power: 0, earned: 0 }
       const aggregate = (g.data() as LeaderboardEntry) ?? { power: 0, earned: 0 }
       const points = { power: state.power, earned: previous.earned + reward.areaToken }
-      tx.update(user, { coin: profile.coin + reward.coin, lastActiveAt: serverTimestamp() })
+      const streak = nextStreak(profile, day, streakShield(state, def))
+      tx.update(user, { ...fields, ...streak, lastActiveAt: serverTimestamp() })
+      tx.set(doc(user, 'summary', 'current'), { streak: streak.streak }, { merge: true })
       tx.set(area, { ...state, tokens: state.tokens + reward.areaToken }, { merge: true })
       tx.set(board, { ...points, score: points.power + points.earned, displayName })
       tx.set(global, { ...totals(aggregate, previous, points), displayName })
@@ -271,23 +336,50 @@ export async function settleDuel(
   return result
 }
 
+/** Sends the waiting work. Returns the ids that can never be saved; they must not hold up the rest. */
 export async function syncProgress(uid: string, storage?: Storage) {
-  return outbox<Pending | PendingResult>(uid, storage).flush(async (id, pending) => {
+  const stale: string[] = []
+  await outbox<Pending | PendingResult>(uid, storage).flush(async (id, pending) => {
     if ('result' in pending) return commitResult(uid, id, pending)
     const { loadArea } = await import('./areaLoader.ts')
-    return commitProgress(uid, loadArea(pending.areaId), pending.action, id)
+    try {
+      await commitProgress(uid, loadArea(pending.areaId), pending.action, id)
+    } catch (error) {
+      if (!(error instanceof StaleTaskError)) throw error
+      stale.push(id)
+    }
   })
+  return stale
 }
 
+/** The next task of every scenario in the area: the saved position plus work still waiting to be sent. */
+function nextTasks(def: AreaDef, saved: Record<string, number>, waiting: (Pending | PendingResult)[]) {
+  return Object.fromEntries(
+    def.scenarios.map(({ id, tasks }) => {
+      let next = saved[id] ?? 0
+      for (const entry of waiting) {
+        if ('result' in entry || entry.areaId !== def.id || entry.action.type !== 'solve') continue
+        if (entry.action.scenario === id && entry.action.index === next) next = (next + 1) % tasks.length
+      }
+      return [id, Math.min(next, tasks.length - 1)]
+    }),
+  )
+}
+
+export const WELCOME_COINS = 30
 export async function savePlacementLevel(level: NonNullable<UserProfile['level']>) {
   const { auth, db } = services()
   const uid = auth.currentUser?.uid
   if (!uid) throw new Error('Giriş gerekli.')
   const user = doc(db, 'users', uid)
-  const batch = writeBatch(db)
-  batch.update(user, { level })
-  batch.set(doc(user, 'summary', 'current'), { level }, { merge: true })
-  await batch.commit()
+  const today = duelDay(await serverNow())
+  await runTransaction(db, async (tx) => {
+    const profile = (await tx.get(user)).data() as UserProfile
+    // Only the first test pays the welcome reward.
+    const { fields } = earn(profile, profile.level ? 0 : WELCOME_COINS, today)
+    tx.update(user, { level, ...fields })
+    tx.set(doc(user, 'summary', 'current'), { level }, { merge: true })
+  })
 }
 
 export function useAreaProgress(areaId: AreaId) {
@@ -296,6 +388,7 @@ export function useAreaProgress(areaId: AreaId) {
   const room = useSession()
   const [profile, setProfile] = useState<UserProfile>()
   const [area, setArea] = useState<UserArea>(emptyArea)
+  const [next, setNext] = useState<{ key: string; tasks: Record<string, number> }>()
   const [error, setError] = useState<Error | null>(null)
   useEffect(() => {
     setProfile(undefined)
@@ -319,6 +412,29 @@ export function useAreaProgress(areaId: AreaId) {
       window.removeEventListener('online', visit)
     }
   }, [user, uid, areaId])
+  // Where each scenario was left. Read once per visit; the task panel counts on from there.
+  useEffect(() => {
+    if (!uid) return
+    const key = uid + areaId
+    let gone = false
+    void (async () => {
+      const { loadArea } = await import('./areaLoader.ts')
+      const def = loadArea(areaId)
+      const saved: Record<string, number> = {}
+      const runs = doc(services().db, 'users', uid)
+      await Promise.all(
+        def.scenarios.map(async ({ id }) => {
+          const run = await getDoc(doc(runs, 'runs', areaId + ':' + id)).catch(() => undefined)
+          saved[id] = run?.data()?.next ?? 0
+        }),
+      )
+      const tasks = nextTasks(def, saved, outbox<Pending | PendingResult>(uid).list())
+      if (!gone) setNext({ key, tasks })
+    })().catch(setError)
+    return () => {
+      gone = true
+    }
+  }, [uid, areaId])
   useEffect(() => {
     if (room?.areaId === areaId && room.uid === uid && profile) {
       void updateMyPresence({ power: area.power, placed: area.placed, level: profile.level }).catch(
@@ -331,10 +447,12 @@ export function useAreaProgress(areaId: AreaId) {
     const id = Date.now() + '-' + crypto.randomUUID()
     if (action.type === 'solve') {
       outbox<Pending>(uid).add(id, { areaId, action })
-      if (navigator.onLine) await syncProgress(uid)
+      if (!navigator.onLine) return
+      const stale = await syncProgress(uid)
+      if (stale.includes(id)) throw new StaleTaskError('Bu görev başka bir sekmede ya da cihazda ilerlemiş. Sayfayı yenile.')
       return
     }
-    if (!navigator.onLine) throw new Error('Mağaza için bağlantı gerekli.')
+    if (!navigator.onLine) throw new Error('Bunun için internet bağlantısı gerekli.')
     const { loadArea } = await import('./areaLoader.ts')
     return commitProgress(uid, loadArea(areaId), action, id)
   }
@@ -345,13 +463,22 @@ export function useAreaProgress(areaId: AreaId) {
       !!profile &&
       (!!profile.comebackFrom ||
         (!!profile.lastActiveAt && shouldShowInactivityReminder(profile.lastActiveAt))),
-    loading: !profile,
+    loading: !profile || next?.key !== (uid ?? '') + areaId,
+    nextTasks: next?.tasks,
     error,
     recordError: (taskType: PendingResult['result']['taskType'], word?: string) =>
       recordTaskResult({ areaId, taskType, correct: false, word }),
     completeTask: (scenario: string, index: number) => submit({ type: 'solve', scenario, index }),
     buyItem: (item: string) => submit({ type: 'buy', item }),
     placeItem: (slot: string, item: string) => submit({ type: 'place', slot, item }),
+    finishDrill: async (task: keyof typeof DRILL_REWARDS, word?: string): Promise<Reward> => {
+      const saved = await submit({ type: 'drill', task })
+      void recordTaskResult({ areaId, taskType: task, correct: true, word }).catch(() => {})
+      return saved?.reward ?? { coin: 0, areaToken: 0 }
+    },
+    /** Undefined when today's rewards of this kind are used up. */
+    finishExam: async (score: number) => (await submit({ type: 'exam', score }))?.reward,
+    finishPractice: async (outcome: DuelOutcome) => (await submit({ type: 'practice', outcome }))?.reward,
     setStatus: (status: 'idle' | 'solving', taskId?: string) =>
       room?.areaId === areaId
         ? updateMyPresence(taskId ? { status, taskId } : { status })

@@ -102,7 +102,7 @@ test('placeItem checks ownership, slot category, and single-slot placement, then
       { id: 'wall', position: [0, 1, 0], accepts: ['lighting'] },
     ]),
   )
-  assert.deepEqual(secondSlot, { ok: false, error: 'item-already-placed' })
+  assert.deepEqual(secondSlot.value.placed, { wall: 'lamp' })
 })
 
 test('placeItem rejects incompatible categories and computePower ignores unknown IDs', () => {

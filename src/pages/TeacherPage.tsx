@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import {
   AlertTriangle,
@@ -9,7 +8,6 @@ import {
   KeyRound,
   Plus,
   RefreshCw,
-  Share2,
   UserPlus,
 } from 'lucide-react'
 import type { ScenarioDef } from '@/types'
@@ -32,33 +30,30 @@ export interface TeacherStudent {
   learnedWords: { en: string; tr: string; area: string }[]
 }
 
-export interface WordMistake {
+interface WordMistake {
   word: string
-  meaningTr: string
-  areaName: string
   mistakes: number
-  accuracyPct: number
 }
 
 export interface ParentReportSummary {
   token: string
   studentName: string
   className: string
-  level: ScenarioDef['level']
+  level: ScenarioDef['level'] | null
   weekRange: string
   tasksCompleted: number
   streak: number
-  power: number
+  power: number | null
   daysInactive: number
-  strongestSkill: string
+  strongestSkill: string | null
   focusNote: string
   learnedWords: { en: string; tr: string; area: string }[]
 }
 
-export const REPORT_STORAGE_KEY = 'biltag-parent-reports-v1'
 const CLASS_CODE_STORAGE_KEY = 'biltag-teacher-class-code-v1'
 
-export const MOCK_STUDENTS: TeacherStudent[] = [
+/** Only for the sample parent report linked from the themes page. */
+const SAMPLE_STUDENTS: TeacherStudent[] = [
   {
     uid: 'stu-1',
     displayName: 'Zeynep Kaya',
@@ -157,19 +152,6 @@ export const MOCK_STUDENTS: TeacherStudent[] = [
   },
 ]
 
-export const TOP_10_MISTAKES: WordMistake[] = [
-  { word: 'prescription', meaningTr: 'reçete', areaName: 'Eczane', mistakes: 27, accuracyPct: 48 },
-  { word: 'split the bill', meaningTr: 'hesabı bölüşmek', areaName: 'Pizzacı', mistakes: 23, accuracyPct: 54 },
-  { word: 'measuring cup', meaningTr: 'ölçü kabı', areaName: 'Mutfak', mistakes: 21, accuracyPct: 58 },
-  { word: 'schedule', meaningTr: 'ders / sefer programı', areaName: 'Ulaşım', mistakes: 19, accuracyPct: 61 },
-  { word: 'borrow vs lend', meaningTr: 'ödünç almak / vermek', areaName: 'Kütüphane', mistakes: 17, accuracyPct: 63 },
-  { word: 'simmer', meaningTr: 'kısık ateşte pişirmek', areaName: 'Mutfak', mistakes: 16, accuracyPct: 65 },
-  { word: 'available', meaningTr: 'müsait / mevcut', areaName: 'Kafe', mistakes: 14, accuracyPct: 68 },
-  { word: 'symptom', meaningTr: 'belirti', areaName: 'Eczane', mistakes: 13, accuracyPct: 70 },
-  { word: 'assignment', meaningTr: 'ödev', areaName: 'Okul', mistakes: 11, accuracyPct: 73 },
-  { word: 'receipt', meaningTr: 'fiş / makbuz', areaName: 'Market', mistakes: 10, accuracyPct: 76 },
-]
-
 export function buildReportSummary(
   student: TeacherStudent,
   className: string,
@@ -198,52 +180,34 @@ export function buildReportSummary(
 
 export function getStoredParentReports(): Record<string, ParentReportSummary> {
   const map: Record<string, ParentReportSummary> = {}
-  for (const s of MOCK_STUDENTS) {
+  for (const s of SAMPLE_STUDENTS) {
     map[s.reportToken] = buildReportSummary(s, '9-A İngilizce')
-  }
-  if (typeof window === 'undefined') return map
-  try {
-    const raw = window.localStorage.getItem(REPORT_STORAGE_KEY)
-    if (raw) {
-      const parsed = JSON.parse(raw) as Record<string, ParentReportSummary>
-      return { ...map, ...parsed }
-    }
-  } catch {
-    // Ignore storage read errors.
   }
   return map
 }
 
-function generateLocalClassCode(): string {
-  const chars = 'ABCDEF0123456789'
-  let code = ''
-  for (let i = 0; i < 10; i++) {
-    code += chars[Math.floor(Math.random() * chars.length)]
-  }
-  return code
-}
-
-function formatDaysLabel(days: number): string {
-  if (days <= 0) return 'Bugün'
-  if (days === 1) return 'Dün'
-  return `${days} gün önce`
+interface LiveStudent {
+  uid: string
+  displayName: string
+  level: string | null
+  streak: number
+  power: number
+  daysInactive: number | null
 }
 
 export function TeacherPage() {
   const { user: authUser } = useAuth()
   const [className, setClassName] = useState('9-A İngilizce')
-  const [classCode, setClassCode] = useState(() => {
-    if (typeof window === 'undefined') return 'A1B2C3D4E5'
-    return window.localStorage.getItem(CLASS_CODE_STORAGE_KEY) || 'A1B2C3D4E5'
-  })
+  const [classCode, setClassCode] = useState<string | null>(null)
   const [joinCodeInput, setJoinCodeInput] = useState('')
   const [statusMessage, setStatusMessage] = useState<string | null>(null)
   const [onlyAtRisk, setOnlyAtRisk] = useState(false)
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [loadingLive, setLoadingLive] = useState(false)
-  const [usingLive, setUsingLive] = useState(false)
-  const [liveStudents, setLiveStudents] = useState<TeacherStudent[] | null>(null)
-  const [liveMistakes, setLiveMistakes] = useState<WordMistake[] | null>(null)
+  const [students, setStudents] = useState<LiveStudent[]>([])
+  const [mistakes, setMistakes] = useState<WordMistake[]>([])
+  // Kept per account: another teacher on this computer must not see this class.
+  const storageKey = authUser ? `${CLASS_CODE_STORAGE_KEY}:${authUser.uid}` : null
 
   const canUseLiveTeacher = Boolean(firebaseConfigured && authUser)
 
@@ -252,66 +216,38 @@ export function TeacherPage() {
     setLoadingLive(true)
     try {
       const res = await getClassSummary(codeToLoad)
-      const mappedStudents: TeacherStudent[] = res.students.map((s) => {
-        const lastMs = typeof s.lastActiveAt === 'number' ? s.lastActiveAt : 0
-        const daysInactive =
-          lastMs > 0
-            ? Math.max(0, Math.floor((Date.now() - lastMs) / 86_400_000))
-            : s.risk
-              ? 3
-              : 0
-        const lvl =
-          s.level === 'A1' || s.level === 'A2' || s.level === 'B1' || s.level === 'B2'
-            ? s.level
-            : 'A1'
-        return {
+      setStudents(
+        res.students.map((s) => ({
           uid: s.uid,
           displayName: String(s.displayName || 'Öğrenci'),
-          level: lvl,
+          level: typeof s.level === 'string' ? s.level : null,
           streak: typeof s.streak === 'number' ? s.streak : 0,
-          daysInactive,
-          lastSeenLabel: lastMs > 0 ? formatDaysLabel(daysInactive) : 'Bilinmiyor',
           power: typeof s.power === 'number' ? s.power : 0,
-          completedTasksThisWeek: 0,
-          reportToken: 'demo-zeynep',
-          learnedWords: [],
-        }
-      })
-
-      if (mappedStudents.length > 0) {
-        setLiveStudents(mappedStudents)
-        setUsingLive(true)
-      }
-      if (res.topMistakes.length > 0) {
-        setLiveMistakes(
-          res.topMistakes.map((m) => ({
-            word: m.word,
-            meaningTr: 'Sınıf hata kaydı',
-            areaName: 'Genel',
-            mistakes: m.count,
-            accuracyPct: Math.max(25, 100 - Math.min(75, m.count * 3)),
-          })),
-        )
-      }
-    } catch {
-      // Stay gracefully on demo list when classroom has no server record yet.
+          daysInactive:
+            s.lastActiveAt > 0 ? Math.max(0, Math.floor((Date.now() - s.lastActiveAt) / 86_400_000)) : null,
+        })),
+      )
+      setMistakes(res.topMistakes.map((m) => ({ word: m.word, mistakes: m.count })))
+    } catch (err) {
+      setStatusMessage(`Sınıf yüklenemedi: ${err instanceof Error ? err.message : 'bilinmeyen hata'}`)
     } finally {
       setLoadingLive(false)
     }
   }
 
   useEffect(() => {
-    if (canUseLiveTeacher) {
-      void refreshClassSummary(classCode)
-    }
+    if (storageKey) setClassCode(window.localStorage.getItem(storageKey))
+  }, [storageKey])
+
+  useEffect(() => {
+    if (canUseLiveTeacher && classCode) void refreshClassSummary(classCode)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canUseLiveTeacher, classCode])
 
-  const students = liveStudents ?? MOCK_STUDENTS
-  const mistakes = liveMistakes ?? TOP_10_MISTAKES
+  const isRisky = (s: LiveStudent) => s.daysInactive === null || s.daysInactive >= 3
 
   const atRiskCount = useMemo(
-    () => students.filter((s) => s.daysInactive >= 3).length,
+    () => students.filter(isRisky).length,
     [students],
   )
   const avgPower = useMemo(
@@ -322,38 +258,27 @@ export function TeacherPage() {
     [students],
   )
   const visibleStudents = useMemo(
-    () => (onlyAtRisk ? students.filter((s) => s.daysInactive >= 3) : students),
+    () => (onlyAtRisk ? students.filter(isRisky) : students),
     [students, onlyAtRisk],
   )
 
   async function handleCreateCode() {
     setStatusMessage(null)
-    if (canUseLiveTeacher) {
-      try {
-        const next = await createClass()
-        setClassCode(next)
-        window.localStorage.setItem(CLASS_CODE_STORAGE_KEY, next)
-        setStatusMessage(`Canlı sınıf kodu oluşturuldu: ${next}`)
-        return
-      } catch (err) {
-        setStatusMessage(
-          err instanceof Error ? err.message : 'Canlı sınıf oluşturulamadı.',
-        )
-      }
-    }
-    const localCode = generateLocalClassCode()
-    setClassCode(localCode)
     try {
-      window.localStorage.setItem(CLASS_CODE_STORAGE_KEY, localCode)
-    } catch {
-      // Ignore storage errors.
+      const next = await createClass()
+      setStudents([])
+      setMistakes([])
+      setClassCode(next)
+      if (storageKey) window.localStorage.setItem(storageKey, next)
+      setStatusMessage(`Sınıf kodu hazır: ${next}. Öğrencilerin bu kodla katılır.`)
+    } catch (err) {
+      setStatusMessage(err instanceof Error ? err.message : 'Sınıf oluşturulamadı.')
     }
-    setStatusMessage(`Demo sınıf kodu oluşturuldu: ${localCode}`)
   }
 
   async function handleJoinClass() {
     const trimmed = joinCodeInput.trim().toUpperCase()
-    if (!trimmed) return
+    if (!trimmed) return setStatusMessage('Önce öğretmeninin verdiği 10 haneli kodu yaz.')
     setStatusMessage(null)
     if (!canUseLiveTeacher) {
       setStatusMessage('Sınıfa katılmak için önce giriş yapmalısın.')
@@ -382,19 +307,6 @@ export function TeacherPage() {
     }, 1800)
   }
 
-  function handleShareReport(student: TeacherStudent) {
-    const summary = buildReportSummary(student, className)
-    try {
-      const existing = getStoredParentReports()
-      existing[student.reportToken] = summary
-      window.localStorage.setItem(REPORT_STORAGE_KEY, JSON.stringify(existing))
-    } catch {
-      // Ignore storage errors.
-    }
-    const url = `${window.location.origin}/rapor/${student.reportToken}`
-    handleCopy(student.uid, url)
-  }
-
   return (
     <div className="relative min-h-[100dvh] bg-day text-slate-50">
 
@@ -406,8 +318,7 @@ export function TeacherPage() {
           <div>
             <h1 className="display text-[clamp(2.4rem,5.4vw,4.5rem)]">Sınıfın</h1>
             <p className="mt-4 max-w-[46ch] text-base text-white/70 sm:text-lg">
-              Kim ilerliyor, hangi kelimeler zorluyor, kim derslerden uzaklaşıyor.{' '}
-              <span className="text-white/50">{usingLive ? 'Canlı sınıf verisi' : 'Demo verisi'}</span>
+              Kim ilerliyor, hangi kelimeler zorluyor, kim derslerden uzaklaşıyor.
             </p>
           </div>
 
@@ -422,20 +333,19 @@ export function TeacherPage() {
             <div className="flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-3 py-2">
               <KeyRound className="h-4 w-4 text-emerald-300" />
               <span className="tabular-nums text-xs font-bold tracking-wider text-emerald-200">
-                {classCode}
+                {classCode ?? 'Sınıf kodun yok'}
               </span>
-              <button
-                type="button"
-                onClick={() => handleCopy('code', classCode)}
-                className="ml-1 rounded p-1 text-emerald-200 hover:bg-emerald-500/20 cursor-pointer"
-                title="Sınıf kodunu kopyala"
-              >
-                {copiedId === 'code' ? (
-                  <Check className="h-3.5 w-3.5" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" />
-                )}
-              </button>
+              {classCode && (
+                <button
+                  type="button"
+                  onClick={() => handleCopy('code', classCode)}
+                  className="ml-1 cursor-pointer rounded p-1 text-emerald-200 hover:bg-emerald-500/20"
+                  aria-label={copiedId === 'code' ? 'Sınıf kodu kopyalandı' : 'Sınıf kodunu kopyala'}
+                  title="Sınıf kodunu kopyala"
+                >
+                  {copiedId === 'code' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                </button>
+              )}
             </div>
             <button
               type="button"
@@ -445,11 +355,12 @@ export function TeacherPage() {
               <Plus className="h-3.5 w-3.5" />
               Yeni Sınıf Kodu
             </button>
-            {canUseLiveTeacher && (
+            {canUseLiveTeacher && classCode && (
               <button
                 type="button"
                 disabled={loadingLive}
                 onClick={() => void refreshClassSummary(classCode)}
+                aria-label="Sınıf özetini yenile"
                 title="Sınıf özetini yenile"
                 className="rounded-xl border border-white/15 bg-white/8 p-2 text-slate-200 hover:bg-white/15 cursor-pointer"
               >
@@ -516,8 +427,17 @@ export function TeacherPage() {
             </div>
 
             <div className="space-y-2.5">
+              {visibleStudents.length === 0 && (
+                <p className="text-white/70">
+                  {!classCode
+                    ? 'Önce sınıf kodu oluştur, sonra kodu öğrencilerinle paylaş.'
+                    : onlyAtRisk && students.length > 0
+                      ? 'Riskli öğrenci yok.'
+                      : 'Bu sınıfa henüz kimse katılmadı. Kodu öğrencilerinle paylaş.'}
+                </p>
+              )}
               {visibleStudents.map((student) => {
-                const isAtRisk = student.daysInactive >= 3
+                const isAtRisk = isRisky(student)
                 return (
                   <motion.div
                     key={student.uid}
@@ -540,12 +460,12 @@ export function TeacherPage() {
                           {student.displayName}
                         </span>
                         <span className="rounded-md border border-white/20 bg-white/10 px-2 py-0.5 text-xs font-bold text-white/80 tabular-nums">
-                          {student.level}
+                          {student.level ?? 'Seviye yok'}
                         </span>
                         {isAtRisk && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">
                             <AlertTriangle className="h-3 w-3" />
-                            Riskli ({student.daysInactive} gün)
+                            {student.daysInactive === null ? 'Hiç görev çözmedi' : `${student.daysInactive} gündür yok`}
                           </span>
                         )}
                       </div>
@@ -559,7 +479,12 @@ export function TeacherPage() {
                             isAtRisk ? 'font-semibold text-red-300' : 'text-slate-400'
                           }
                         >
-                          Son giriş: {student.lastSeenLabel}
+                          Son çalışma:{' '}
+                          {student.daysInactive === null
+                            ? 'henüz yok'
+                            : student.daysInactive === 0
+                              ? 'bugün'
+                              : `${student.daysInactive} gün önce`}
                         </span>
                         <span className="tabular-nums text-emerald-300">
                           {student.power} Güç
@@ -567,26 +492,6 @@ export function TeacherPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleShareReport(student)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10 cursor-pointer"
-                      >
-                        {copiedId === student.uid ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-400" />
-                        ) : (
-                          <Share2 className="h-3.5 w-3.5" />
-                        )}
-                        {copiedId === student.uid ? 'Link Kopyalandı' : 'Veli Linki'}
-                      </button>
-                      <Link
-                        to={`/rapor/${student.reportToken}`}
-                        className="rounded-lg bg-white/10 border border-white/20 px-2.5 py-1.5 text-xs font-medium text-white/80 hover:bg-white/15"
-                      >
-                        Rapor
-                      </Link>
-                    </div>
                   </motion.div>
                 )
               })}
@@ -605,6 +510,9 @@ export function TeacherPage() {
             </div>
 
             <div className="space-y-2.5">
+              {mistakes.length === 0 && (
+                <p className="text-white/70">Öğrencilerin yanlış yaptıkça zorlandıkları kelimeler burada listelenir.</p>
+              )}
               {mistakes.map((item, idx) => (
                 <div
                   key={item.word}
@@ -618,20 +526,10 @@ export function TeacherPage() {
                       <span className="font-semibold text-white truncate">
                         {item.word}
                       </span>
-                      <span className="text-slate-400 truncate">— {item.meaningTr}</span>
                     </div>
                     <span className="shrink-0 tabular-nums text-rose-300 font-semibold">
                       {item.mistakes} hata
                     </span>
-                  </div>
-                  <div className="mt-1.5 flex items-center justify-between gap-2 text-xs text-slate-400">
-                    <span>{item.areaName}</span>
-                    <div className="h-1.5 w-28 overflow-hidden rounded-full bg-slate-800">
-                      <div
-                        className="h-full rounded-full bg-rose-400"
-                        style={{ width: `${100 - item.accuracyPct}%` }}
-                      />
-                    </div>
                   </div>
                 </div>
               ))}

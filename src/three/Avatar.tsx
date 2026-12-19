@@ -1,7 +1,8 @@
 import { Component, Suspense, useEffect, useMemo, useRef } from 'react'
 import type { ErrorInfo, ReactNode } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Environment, OrbitControls, useAnimations, useGLTF } from '@react-three/drei'
+import { OrbitControls, useAnimations, useGLTF } from '@react-three/drei'
+import { SafeEnvironment } from './SafeEnvironment.tsx'
 import * as THREE from 'three'
 import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import type { Avatar } from '@/types'
@@ -463,7 +464,7 @@ export function AvatarPreview({
         <ambientLight intensity={0.25} />
         <directionalLight position={[2, 4, -3]} intensity={0.7} castShadow />
         <Suspense fallback={null}>
-          <Environment preset="studio" environmentIntensity={0.5} />
+          <SafeEnvironment preset="studio" environmentIntensity={0.5} />
           <AvatarModel
             avatar={avatar}
             status={status}

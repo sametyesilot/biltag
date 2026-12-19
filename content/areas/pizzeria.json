@@ -1081,6 +1081,149 @@
       ]
     },
     {
+      "id": "pizzeria-booking-a2",
+      "areaId": "pizzeria",
+      "level": "A2",
+      "title": "Masa ayırt",
+      "npc": {
+        "role": "waiter",
+        "name": "Luca",
+        "persona": "Cheerful waiter on the phone."
+      },
+      "goal": "Telefonda masa ayırt: kişi sayısı, gün ve saat.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You call the pizzeria. How do you start?",
+          "options": [
+            "Hello, I want a book for Friday.",
+            "Hello, I'd like to book a table for Friday.",
+            "Give table Friday."
+          ],
+          "answer": 1,
+          "explanation": "Yer ayırtmak: 'book a table'.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "A table ___ four people, please.",
+          "answer": [
+            "for"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "hanging-lamp",
+          "answer": [
+            "hanging lamp",
+            "a hanging lamp",
+            "lamp"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "We're full at seven, but there's a table free at half past eight.",
+          "question": "What time can they come?",
+          "options": [
+            "At 7.00",
+            "At 7.30",
+            "At 8.30"
+          ],
+          "answer": 2,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Book a table by phone.",
+          "successCriteria": [
+            "says day and number of people",
+            "agrees on a time",
+            "gives a name"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Good evening, Luca's Pizzeria!",
+              "choices": [
+                {
+                  "text": "Hello, I'd like to book a table for four on Friday.",
+                  "correct": true,
+                  "feedback": "Kişi ve gün tek cümlede."
+                },
+                {
+                  "text": "Hello, I'm a table for four.",
+                  "correct": false,
+                  "feedback": "Sen masa değilsin. 'I'd like a table ...'"
+                },
+                {
+                  "text": "I book yesterday.",
+                  "correct": false,
+                  "feedback": "Yeni bir yer ayırtıyorsun."
+                }
+              ]
+            },
+            {
+              "npc": "Of course. What time?",
+              "choices": [
+                {
+                  "text": "In seven thirty.",
+                  "correct": false,
+                  "feedback": "Saatlerde 'at' kullanılır."
+                },
+                {
+                  "text": "Around seven thirty, if possible.",
+                  "correct": true,
+                  "feedback": "'if possible' esnek ve kibar."
+                },
+                {
+                  "text": "Seven people.",
+                  "correct": false,
+                  "feedback": "Saat sordu, kişi değil."
+                }
+              ]
+            },
+            {
+              "npc": "Perfect. And your name?",
+              "choices": [
+                {
+                  "text": "My name Deniz is.",
+                  "correct": false,
+                  "feedback": "Sıra: 'My name is Deniz'."
+                },
+                {
+                  "text": "It's for dinner.",
+                  "correct": false,
+                  "feedback": "İsim sordu."
+                },
+                {
+                  "text": "It's Deniz. That's D, E, N, I, Z.",
+                  "correct": true,
+                  "feedback": "Telefonda harflemek çok işe yarar."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "pizzeria-bill-b1",
       "areaId": "pizzeria",
       "level": "B1",
@@ -1219,6 +1362,148 @@
                   "text": "Could we split it, please?",
                   "correct": true,
                   "feedback": "'Split the bill' = hesabı bölüşmek."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pizzeria-allergy-b2",
+      "areaId": "pizzeria",
+      "level": "B2",
+      "title": "Alerji ve yanlış sipariş",
+      "npc": {
+        "role": "head waiter",
+        "name": "Sofia",
+        "persona": "Professional waiter who takes allergies seriously."
+      },
+      "goal": "Alerjini net anlat ve yanlış gelen siparişi sakince çözdür.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Which sentence makes a serious allergy clear?",
+          "options": [
+            "I'm severely allergic to nuts, so even traces can be dangerous.",
+            "I don't really love nuts.",
+            "Nuts and me are not friends."
+          ],
+          "answer": 0,
+          "explanation": "Ciddi durumda şaka değil açıklık gerekir: 'severely allergic', 'traces'.",
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Could you make sure the dish ___ prepared separately?",
+          "answer": [
+            "is",
+            "gets"
+          ],
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "garlic-bread",
+          "answer": [
+            "garlic bread"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "I do apologise. The kitchen mixed up two tables. Your new meal is on its way and dessert is on us.",
+          "question": "What will the customer get for free?",
+          "options": [
+            "The new meal and drinks",
+            "The dessert",
+            "Nothing"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Solve the problem with the waiter.",
+          "successCriteria": [
+            "explains the allergy",
+            "points out the mistake",
+            "accepts or asks for a fix"
+          ],
+          "reward": {
+            "coin": 33,
+            "areaToken": 5
+          },
+          "script": [
+            {
+              "npc": "Are you ready to order?",
+              "choices": [
+                {
+                  "text": "Does the pesto contains nuts?",
+                  "correct": false,
+                  "feedback": "'Does' varken fiil yalın kalır: 'contain'."
+                },
+                {
+                  "text": "I'm allergic with nuts.",
+                  "correct": false,
+                  "feedback": "'allergic to' olmalı."
+                },
+                {
+                  "text": "Almost. Does the pesto contain nuts? I have a severe allergy.",
+                  "correct": true,
+                  "feedback": "Sorunu ve önemini birlikte söyledin."
+                }
+              ]
+            },
+            {
+              "npc": "It does, but we can leave it out. Here is your pizza.",
+              "choices": [
+                {
+                  "text": "I'm afraid this one seems to have pesto on it.",
+                  "correct": true,
+                  "feedback": "'I'm afraid' ile kibarca hatayı gösterdin."
+                },
+                {
+                  "text": "You want to kill me?",
+                  "correct": false,
+                  "feedback": "Korkun anlaşılır ama çözüm getirmez."
+                },
+                {
+                  "text": "This is having a pesto.",
+                  "correct": false,
+                  "feedback": "'have' burada sürekli zamanda olmaz."
+                }
+              ]
+            },
+            {
+              "npc": "Oh, I'm terribly sorry. I'll replace it right away.",
+              "choices": [
+                {
+                  "text": "Replace me.",
+                  "correct": false,
+                  "feedback": "Değişecek olan pizza."
+                },
+                {
+                  "text": "Thank you. Could you please use a clean cutter as well?",
+                  "correct": true,
+                  "feedback": "Önemli ayrıntıyı hatırlattın."
+                },
+                {
+                  "text": "Never mind, I'll eat it.",
+                  "correct": false,
+                  "feedback": "Alerjin varken bunu kabul etme."
                 }
               ]
             }

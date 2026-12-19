@@ -1020,6 +1020,151 @@
       ]
     },
     {
+      "id": "kitchen-leftovers-a2",
+      "areaId": "kitchen",
+      "level": "A2",
+      "title": "Dolapta ne var?",
+      "npc": {
+        "role": "flatmate",
+        "name": "Ben",
+        "persona": "Hungry flatmate who hates wasting food."
+      },
+      "goal": "Dolaptaki malzemelere bakıp ne pişireceğinize karar verin.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Ben asks: 'Is there any milk left?' The bottle is nearly empty.",
+          "options": [
+            "There are only a few milk left.",
+            "There is only a few milks.",
+            "There's only a little milk left."
+          ],
+          "answer": 2,
+          "explanation": "Süt sayılamaz: 'a little milk'. 'a few' sayılabilenlerle kullanılır.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "We don't have ___ eggs, so let's buy some.",
+          "answer": [
+            "any",
+            "enough"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "refrigerator",
+          "answer": [
+            "refrigerator",
+            "a refrigerator",
+            "fridge",
+            "a fridge"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Don't eat the chicken. It's been in the fridge for five days. The soup is from yesterday, so it's fine.",
+          "question": "What can they eat safely?",
+          "options": [
+            "The soup",
+            "The chicken",
+            "Both of them"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Decide with Ben what to cook.",
+          "successCriteria": [
+            "says what there is",
+            "suggests a dish",
+            "shares the work"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "I'm starving. What have we got?",
+              "choices": [
+                {
+                  "text": "We've got a rice and tomato two.",
+                  "correct": false,
+                  "feedback": "'some rice' ve 'two tomatoes' denir."
+                },
+                {
+                  "text": "We've got some rice and two tomatoes.",
+                  "correct": true,
+                  "feedback": "Sayılamaz ve sayılabilen isimler doğru."
+                },
+                {
+                  "text": "We are got rice.",
+                  "correct": false,
+                  "feedback": "'We've got' ya da 'We have' kullan."
+                }
+              ]
+            },
+            {
+              "npc": "Hmm, what could we make with that?",
+              "choices": [
+                {
+                  "text": "How about to make rice?",
+                  "correct": false,
+                  "feedback": "'How about' sonrası '-ing' ya da isim gelir."
+                },
+                {
+                  "text": "You could us make.",
+                  "correct": false,
+                  "feedback": "Sözcük sırası karışık: 'We could make ...'."
+                },
+                {
+                  "text": "How about tomato rice with some cheese?",
+                  "correct": true,
+                  "feedback": "'How about ...' öneri için çok doğal."
+                }
+              ]
+            },
+            {
+              "npc": "Sounds good! What should I do?",
+              "choices": [
+                {
+                  "text": "Could you chop the tomatoes while I boil the rice?",
+                  "correct": true,
+                  "feedback": "İşi paylaştın ve kibar istedin."
+                },
+                {
+                  "text": "Chop you tomatoes.",
+                  "correct": false,
+                  "feedback": "Emir kipinde özne olmaz, 'Could you ...' daha kibar."
+                },
+                {
+                  "text": "You should to chop.",
+                  "correct": false,
+                  "feedback": "'should' sonrası 'to' gelmez."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "kitchen-dinner-b1",
       "areaId": "kitchen",
       "level": "B1",
@@ -1157,6 +1302,152 @@
                   "text": "Taste is not enough salt.",
                   "correct": false,
                   "feedback": "'The soup doesn't taste salty enough.' derdin :)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kitchen-critic-b2",
+      "areaId": "kitchen",
+      "level": "B2",
+      "title": "Yemek eleştirisi",
+      "npc": {
+        "role": "food blogger",
+        "name": "Nadia",
+        "persona": "Honest blogger who values precise, constructive comments."
+      },
+      "goal": "Bir yemeği yapıcı biçimde eleştir ve önerini gerekçelendir.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Which comment is constructive?",
+          "options": [
+            "The sauce is horrible and you can't cook.",
+            "The sauce is slightly overpowering; a little less garlic would balance it.",
+            "The sauce is sauce, so it is good."
+          ],
+          "answer": 1,
+          "explanation": "Yapıcı eleştiri sorunu ölçülü anlatır ve çözüm önerir.",
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "The meat would have been more tender if you ___ cooked it more slowly.",
+          "answer": [
+            "had",
+            "'d"
+          ],
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "chef-knife",
+          "answer": [
+            "chef knife",
+            "a chef knife",
+            "chef's knife",
+            "a chef's knife",
+            "knife"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The texture was spot on. What let the dish down was the presentation, which looked rushed.",
+          "question": "What was the weak point?",
+          "options": [
+            "How the dish felt in the mouth",
+            "How long it took to eat",
+            "How the dish looked"
+          ],
+          "answer": 2,
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Give Nadia feedback on her new dish.",
+          "successCriteria": [
+            "starts with a strength",
+            "names one problem",
+            "suggests a solution"
+          ],
+          "reward": {
+            "coin": 33,
+            "areaToken": 5
+          },
+          "script": [
+            {
+              "npc": "Be honest. What do you think of it?",
+              "choices": [
+                {
+                  "text": "The flavours work really well, though the rice is a touch undercooked.",
+                  "correct": true,
+                  "feedback": "Önce güçlü yan, sonra ölçülü eleştiri."
+                },
+                {
+                  "text": "It is raw. Bad.",
+                  "correct": false,
+                  "feedback": "Dürüst ama yapıcı değil."
+                },
+                {
+                  "text": "The rice is cooked under.",
+                  "correct": false,
+                  "feedback": "Doğru sözcük 'undercooked'."
+                }
+              ]
+            },
+            {
+              "npc": "Fair enough. How would you fix that?",
+              "choices": [
+                {
+                  "text": "I'd let it to simmer.",
+                  "correct": false,
+                  "feedback": "'let' sonrası 'to' gelmez."
+                },
+                {
+                  "text": "I'd let it simmer for another five minutes with the lid on.",
+                  "correct": true,
+                  "feedback": "Somut ve uygulanabilir öneri."
+                },
+                {
+                  "text": "You fix it, you are the cook.",
+                  "correct": false,
+                  "feedback": "Öneri istendi, geri çevirdin."
+                }
+              ]
+            },
+            {
+              "npc": "And would you order it in a restaurant?",
+              "choices": [
+                {
+                  "text": "I would, unless the rice was cooked properly.",
+                  "correct": false,
+                  "feedback": "'unless' anlamı tersine çevirir."
+                },
+                {
+                  "text": "I order it yesterday would.",
+                  "correct": false,
+                  "feedback": "Zaman ve sözcük sırası karışık."
+                },
+                {
+                  "text": "I would, provided that the rice was cooked properly.",
+                  "correct": true,
+                  "feedback": "'provided that' ile koşulu zarifçe koydun."
                 }
               ]
             }

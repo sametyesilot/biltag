@@ -164,12 +164,8 @@ export function SeatDoor({
 
       {showSign && !dimmed && (hovered || doorState.status === 'knocking') && (
         <Html position={[0, 2.3, 0]} center style={{ pointerEvents: 'none' }}>
-          <div className="rounded-full border border-amber-400/50 bg-slate-950/90 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200 shadow whitespace-nowrap">
-            {doorState.status === 'knocking'
-              ? '🚪 Tak tak! Kapı çalınıyor...'
-              : isOwnSeat
-                ? '🚪 Giriş'
-                : '🚪 Kapıyı Çal'}
+          <div className="whitespace-nowrap rounded-lg bg-[#1d1730] px-2.5 py-1 text-sm font-medium text-white">
+            {doorState.status === 'knocking' ? 'Kapı çalınıyor' : 'Düelloya çağır'}
           </div>
         </Html>
       )}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import {
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Crosshair,
   Headphones,
@@ -15,7 +16,7 @@ import type { AreaDef, DuelRound, Reward, ScenarioDef, TaskDef, UserArea } from 
 import { applyBonuses, explainReward, MAX_AREA_TOKEN_BOOST } from '@/game/economy'
 import { checkAnswer } from '@/game/tasks'
 import { useHint } from '@/multiplayer/safety'
-import { appActions, computeAreaBonuses, useAppStore } from './appStore'
+import { appActions, useAppStore } from './appStore'
 import { accessibilityActions } from './accessibility'
 import { FreeDialogueBox } from './FreeDialogueBox'
 import { useI18n } from './i18n'
@@ -33,9 +34,13 @@ interface TaskPanelProps {
   userArea?: UserArea
   clicked3DItemId: string | null
   preferEasy?: boolean
+  /** Saved position per scenario; the panel continues from there. */
+  nextTasks?: Record<string, number>
   onHighlightItem: (itemId: string | null) => void
   onRewardEarned: (reward: Reward) => void
-  onCompleteTask?: (scenarioId: string, taskIndex: number, reward: Reward) => Promise<void> | void
+  onCompleteTask?: (scenarioId: string, taskIndex: number, reward: Reward) => Promise<void>
+  /** Saves a generated task, which has no place in the story scenarios. Resolves to the paid reward. */
+  onDrill?: (task: TaskDef) => Promise<Reward>
   onRecordError?: (taskType: TaskDef['type'], word?: string) => Promise<void> | void
   onStatusChange?: (status: 'idle' | 'solving', taskId?: string) => void
   onOpenShop: () => void
@@ -48,9 +53,11 @@ export function TaskPanel({
   userArea: externalUserArea,
   clicked3DItemId,
   preferEasy = false,
+  nextTasks,
   onHighlightItem,
   onRewardEarned,
   onCompleteTask,
+  onDrill,
   onRecordError,
   onStatusChange,
   onOpenShop,
@@ -58,10 +65,6 @@ export function TaskPanel({
   const state = useAppStore()
   const { t } = useI18n()
   const userArea = externalUserArea ?? state.areas[areaDef.id]
-  const bonuses = useMemo(
-    () => computeAreaBonuses(areaDef, userArea.placed),
-    [areaDef, userArea.placed],
-  )
 
   const scenarios = areaDef.scenarios
   const [scenarioIdx, setScenarioIdx] = useState(0)
@@ -82,6 +85,18 @@ export function TaskPanel({
     }),
   )
   const [taskIdx, setTaskIdx] = useState(0)
+  // Positions reached in this visit go before the saved ones.
+  const reached = useRef<Record<string, number>>({})
+  const [saveError, setSaveError] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [listOpen, setListOpen] = useState(false)
+  function openScenario(idx: number) {
+    const id = scenarios[idx]?.id ?? ''
+    setMode('static')
+    setScenarioIdx(idx)
+    setTaskIdx(reached.current[id] ?? nextTasks?.[id] ?? 0)
+    setScenarioFinished(false)
+  }
   const [taskCompleted, setTaskCompleted] = useState(false)
   const taskIdxRef = useRef(0)
   const taskCompletedRef = useRef(false)
@@ -144,10 +159,17 @@ export function TaskPanel({
     let alive = true
     usedRandomKeysRef.current = new Set()
     const level = preferEasy ? 'A1' : (state.user.level ?? 'A1')
-    setMode('random')
+    reached.current = {}
     setRandomSetNumber(1)
-    setTaskIdx(0)
-    setScenarioFinished(false)
+    // An unfinished story goes on where it was left; otherwise start with a fresh random set.
+    const unfinished = areaDef.scenarios.findIndex((s) => (nextTasks?.[s.id] ?? 0) > 0)
+    if (unfinished >= 0) {
+      openScenario(unfinished)
+    } else {
+      setMode('random')
+      setTaskIdx(0)
+      setScenarioFinished(false)
+    }
     setRandomScenario(
       generateRandomScenario({
         areaDef,
@@ -179,7 +201,8 @@ export function TaskPanel({
     return () => {
       alive = false
     }
-  }, [areaDef, preferEasy, state.user.level])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [areaDef, preferEasy, state.user.level, nextTasks])
 
   function startNewRandomScenario(nextNumber?: number) {
     const setNum = nextNumber ?? randomSetNumber + 1
@@ -215,6 +238,7 @@ export function TaskPanel({
 
   useEffect(() => {
     setTaskCompleted(false)
+    setSaveError(null)
     setSelectedOption(null)
     setFeedback(null)
     setTextInput('')
@@ -229,12 +253,30 @@ export function TaskPanel({
     }
   }, [scenarioIdx, taskIdx, activeTask, onHighlightItem])
 
+  async function save(reward: Reward) {
+    if (!onCompleteTask || !activeScenario) return
+    setSaveError(null)
+    setSaving(true)
+    try {
+      if (isGeneratedActive) {
+        onRewardEarned((await onDrill?.(activeTask!)) ?? reward)
+        return
+      }
+      await onCompleteTask(activeScenario.id, taskIdx, reward)
+      reached.current[activeScenario.id] = (taskIdx + 1) % activeScenario.tasks.length
+      onRewardEarned(reward)
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : 'Bilinmeyen hata')
+    } finally {
+      setSaving(false)
+    }
+  }
+
   function grantReward(reward: Reward) {
     if (taskCompleted) return
     setTaskCompleted(true)
-    if (!isGeneratedActive && onCompleteTask && activeScenario) {
-      void Promise.resolve(onCompleteTask(activeScenario.id, taskIdx, reward)).catch(() => {})
-      onRewardEarned(reward)
+    if (onCompleteTask && activeScenario) {
+      void save(reward)
       return
     }
     const applied = appActions.awardTaskReward(areaDef.id, reward)
@@ -312,63 +354,76 @@ export function TaskPanel({
     activeTask?.type === 'objectName' && clicked3DItemId === activeTask.itemId
 
   return (
-    <aside className="hud-glass-strong flex h-full max-h-[calc(100dvh-7.5rem)] flex-col overflow-hidden rounded-[1.5rem] text-slate-100">
-      {/* Top Scenario Switcher */}
-      <div className="border-b border-white/10 px-4 py-3.5">
-        <div className="flex items-center justify-between gap-2 mb-2.5">
-          <div className="flex items-center gap-2 min-w-0">
-            <h2 className="truncate text-xl font-semibold tracking-tight text-white">
-              Görevler
-            </h2>
-          </div>
-          {bonuses.tokenBoost > 0 && (
-            <span className="rounded-full border border-cyan-400/35 bg-cyan-500/15 px-2 py-0.5 text-xs font-semibold text-cyan-200">
-              +{Math.round(bonuses.tokenBoost * 100)}% Jeton
-            </span>
-          )}
-        </div>
+    <aside
+      aria-label="Görevler"
+      className="room-surface flex max-h-[calc(100dvh-12rem)] flex-col overflow-hidden rounded-[1.25rem]"
+    >
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => setListOpen((v) => !v)}
+          aria-expanded={listOpen}
+          className="flex min-h-16 w-full cursor-pointer items-center gap-3 px-4 py-2 text-start hover:bg-white/5"
+        >
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/12 text-sm font-semibold">
+            {activeScenario.level}
+          </span>
+          <h2 className="min-w-0 flex-1 text-lg font-semibold leading-tight tracking-tight">{activeScenario.title}</h2>
+          <span className="flex items-center gap-1 text-sm text-white/70">
+            Değiştir
+            <ChevronDown className={`h-4 w-4 transition-transform ${listOpen ? 'rotate-180' : ''}`} strokeWidth={1.75} />
+          </span>
+        </button>
+      </div>
 
-        <div className="flex gap-1.5 overflow-x-auto pb-0.5">
-          <button
-            type="button"
-            onClick={() => startNewRandomScenario()}
-            title="Yeni rastgele kelime ve senaryo seti oluştur"
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-              mode === 'random'
-                ? 'bg-emerald-400 text-[#0c1a14]'
-                : 'border border-emerald-400/35 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
-            }`}
-          >
-            <Shuffle className="h-3 w-3" strokeWidth={2} />
-            <span>{mode === 'random' ? 'Yeni Rastgele' : 'Rastgele'}</span>
-          </button>
+      {listOpen && (
+        <ul className="max-h-72 shrink-0 overflow-y-auto border-y border-white/10 p-1.5">
+          <li>
+            <button
+              type="button"
+              aria-current={mode === 'random'}
+              onClick={() => {
+                startNewRandomScenario()
+                setListOpen(false)
+              }}
+              className={`flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl px-2.5 text-start text-sm ${
+                mode === 'random' ? 'bg-white/15' : 'hover:bg-white/10'
+              }`}
+            >
+              <Shuffle className="h-4 w-7 text-white/70" strokeWidth={1.75} />
+              <span className="flex-1 font-medium">Yeni rastgele görevler</span>
+            </button>
+          </li>
           {scenarios.map((sc, idx) => {
-            const done = userArea.completedScenarios.includes(sc.id)
-            const active = mode === 'static' && idx === scenarioIdx
+            const solved = reached.current[sc.id] ?? nextTasks?.[sc.id] ?? 0
             return (
-              <button
-                key={sc.id}
-                type="button"
-                onClick={() => {
-                  setMode('static')
-                  setScenarioIdx(idx)
-                  setTaskIdx(0)
-                  setScenarioFinished(false)
-                }}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-white text-[#14102a]'
-                    : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10'
-                }`}
-              >
-                <span className=" text-xs opacity-85">{sc.level}</span>
-                <span>{sc.title}</span>
-                {done && <CheckCircle2 className="h-3 w-3 text-emerald-300" strokeWidth={1.75} />}
-              </button>
+              <li key={sc.id}>
+                <button
+                  type="button"
+                  aria-current={mode === 'static' && idx === scenarioIdx}
+                  onClick={() => {
+                    openScenario(idx)
+                    setListOpen(false)
+                  }}
+                  className={`flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl px-2.5 text-start text-sm ${
+                    mode === 'static' && idx === scenarioIdx ? 'bg-white/15' : 'hover:bg-white/10'
+                  }`}
+                >
+                  <span className="w-7 font-semibold text-white/70">{sc.level}</span>
+                  <span className="flex-1 font-medium">{sc.title}</span>
+                  <span className="text-white/70">
+                    {userArea.completedScenarios.includes(sc.id)
+                      ? 'Bitti'
+                      : solved > 0
+                        ? `${solved} / ${sc.tasks.length}`
+                        : ''}
+                  </span>
+                </button>
+              </li>
             )
           })}
-        </div>
-      </div>
+        </ul>
+      )}
 
       {/* Body */}
       <div className="flex-1 overflow-y-auto px-4 py-4">
@@ -386,7 +441,7 @@ export function TaskPanel({
               </div>
               <div className="space-y-1">
                 <h3 className="text-lg font-bold text-white">
-                  Senaryo Tamamlandı!
+                  Senaryo bitti
                 </h3>
                 <p className="text-xs leading-relaxed text-slate-300">
                   &ldquo;{activeScenario.title}&rdquo; görevlerini bitirdin. Kazandığın puanlarla
@@ -397,34 +452,32 @@ export function TaskPanel({
                 <button
                   type="button"
                   onClick={() => startNewRandomScenario()}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400 px-5 py-2 text-xs font-semibold text-[#0c1a14] hover:bg-emerald-300 cursor-pointer"
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#1d1730] hover:bg-white/85"
                 >
                   <Shuffle className="h-3.5 w-3.5" strokeWidth={2} />
-                  <span>Yeni Rastgele Senaryo</span>
+                  <span>Yeni rastgele görevler</span>
                 </button>
                 <button
                   type="button"
                   onClick={onOpenShop}
-                  className="rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#14102a] hover:bg-white/85 cursor-pointer"
+                  className="min-h-11 cursor-pointer rounded-xl bg-white/10 px-4 text-sm font-medium hover:bg-white/20"
                 >
-                  Mağazayı Aç
+                  Mağazayı aç
                 </button>
                 <button
                   type="button"
                   onClick={() => {
-                    const nextSc = pickNextScenarioIndex(
-                      scenarios,
-                      mode === 'static' ? scenarioIdx : -1,
-                      userArea.completedScenarios,
+                    openScenario(
+                      pickNextScenarioIndex(
+                        scenarios,
+                        mode === 'static' ? scenarioIdx : -1,
+                        userArea.completedScenarios,
+                      ),
                     )
-                    setMode('static')
-                    setScenarioIdx(nextSc)
-                    setTaskIdx(0)
-                    setScenarioFinished(false)
                   }}
-                  className="rounded-full border border-white/14 bg-white/[0.05] px-4 py-2 text-xs font-medium text-slate-200 hover:bg-white/10 cursor-pointer"
+                  className="min-h-11 cursor-pointer rounded-xl bg-white/10 px-4 text-sm font-medium hover:bg-white/20"
                 >
-                  Hikaye Senaryosu
+                  Hikâye senaryosu
                 </button>
               </div>
             </motion.div>
@@ -437,28 +490,29 @@ export function TaskPanel({
               transition={{ duration: 0.22, ease: EASE_OUT }}
               className="flex flex-col gap-4"
             >
-              {/* Progress & Goal */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span className=" text-slate-400">
-                    Görev {taskIdx + 1} / {activeScenario.tasks.length}
-                  </span>
-                  <span className=" text-amber-300">
-                    +{activeTask.reward.coin} Coin · +{activeTask.reward.areaToken}{' '}
-                    {areaDef.tokenName}
-                  </span>
-                </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
                   <div
-                    className="h-full rounded-full bg-white transition-transform duration-300 origin-left"
-                    style={{
-                      transform: `scaleX(${(taskIdx + 1) / activeScenario.tasks.length})`,
-                    }}
-                  />
+                    role="img"
+                    aria-label={`Görev ${taskIdx + 1} / ${activeScenario.tasks.length}`}
+                    className="flex flex-1 gap-1"
+                  >
+                    {activeScenario.tasks.map((_, i) => (
+                      <span
+                        key={i}
+                        className={`h-1.5 flex-1 rounded-full ${
+                          i < taskIdx || (i === taskIdx && taskCompleted)
+                            ? 'bg-white'
+                            : i === taskIdx
+                              ? 'bg-white/55'
+                              : 'bg-white/15'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-sm font-semibold tabular-nums text-[#ffd479]">+{activeTask.reward.coin} coin</span>
                 </div>
-                <p className="text-sm text-white/70">
-                  <strong className="text-slate-100">{t('task.goal')}:</strong> {activeScenario.goal}
-                </p>
+                {taskIdx === 0 && <p className="text-[0.95rem] leading-snug text-white/75">{activeScenario.goal}</p>}
                 {peerHint && (
                   <div className="rounded-xl border border-amber-400/40 bg-amber-500/14 px-3 py-2 text-xs text-amber-100">
                     <p className="font-semibold text-amber-200">
@@ -472,36 +526,33 @@ export function TaskPanel({
               {/* TASK TYPE 1: CHOICE */}
               {activeTask.type === 'choice' && (
                 <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm text-white/60">
-                      {t('task.choice')}
-                    </span>
+                  <div className="flex items-start justify-between gap-2">
+                  <p className="pt-1.5 text-xl font-semibold leading-snug tracking-tight text-white">
+                    {activeTask.question}
+                  </p>
                     <button
                       type="button"
                       onClick={() => accessibilityActions.speak(activeTask.question, { force: true })}
                       aria-label={t('task.listen')}
-                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
+                      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white"
                     >
                       <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </button>
                   </div>
-                  <p className="text-lg font-semibold leading-snug text-white">
-                    {activeTask.question}
-                  </p>
                   <div className="flex flex-col gap-2">
                     {(shuffledChoice?.options ?? activeTask.options).map((opt, idx) => {
                       const originalIdx = shuffledChoice?.originalIndices[idx] ?? idx
                       const isChosen = selectedOption === idx
                       const isRight = originalIdx === activeTask.answer
                       let cls =
-                        'border-white/12 bg-white/[0.04] text-slate-100 hover:border-white/20 hover:bg-white/15'
+                        'border-transparent bg-white/10 text-white hover:bg-white/20'
                       if (taskCompleted && isRight) {
                         cls = 'border-emerald-400/60 bg-emerald-500/18 text-emerald-100'
                       } else if (isChosen && !isRight) {
                         cls = 'border-rose-400/60 bg-rose-500/16 text-rose-100'
                       }
                       return (
-                        <div key={`${idx}-${opt}`} className="flex items-center gap-1.5">
+                        <div key={`${idx}-${opt}`} className="flex items-center gap-1">
                           <button
                             type="button"
                             onClick={() =>
@@ -513,7 +564,7 @@ export function TaskPanel({
                                 'choice',
                               )
                             }
-                            className={`flex-1 rounded-2xl border px-4 py-3 text-left text-sm font-medium transition-colors cursor-pointer ${cls}`}
+                            className={`flex-1 min-h-12 rounded-xl border px-4 py-2.5 text-left text-base font-medium transition-colors cursor-pointer ${cls}`}
                           >
                             {opt}
                           </button>
@@ -521,7 +572,7 @@ export function TaskPanel({
                             type="button"
                             onClick={() => accessibilityActions.speak(opt, { force: true })}
                             aria-label={`${opt} seçeneğini dinle`}
-                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/12 hover:text-white cursor-pointer"
+                            className="flex h-12 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white"
                           >
                             <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                           </button>
@@ -548,7 +599,7 @@ export function TaskPanel({
                         )
                       }
                       aria-label={t('task.listen')}
-                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
+                      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white"
                     >
                       <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </button>
@@ -619,7 +670,7 @@ export function TaskPanel({
                         )
                       }
                       aria-label={t('task.listen')}
-                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
+                      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white"
                     >
                       <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </button>
@@ -716,14 +767,14 @@ export function TaskPanel({
                     </p>
                   )}
 
-                  <p className="text-lg font-semibold leading-snug text-white">{activeTask.question}</p>
+                  <p className="text-xl font-semibold leading-snug tracking-tight text-white">{activeTask.question}</p>
                   <div className="flex flex-col gap-2">
                     {(shuffledChoice?.options ?? activeTask.options).map((opt, idx) => {
                       const originalIdx = shuffledChoice?.originalIndices[idx] ?? idx
                       const isChosen = selectedOption === idx
                       const isRight = originalIdx === activeTask.answer
                       let cls =
-                        'border-white/12 bg-white/[0.04] text-slate-100 hover:border-white/20 hover:bg-white/15'
+                        'border-transparent bg-white/10 text-white hover:bg-white/20'
                       if (taskCompleted && isRight) {
                         cls = 'border-emerald-400/60 bg-emerald-500/18 text-emerald-100'
                       } else if (isChosen && !isRight) {
@@ -742,7 +793,7 @@ export function TaskPanel({
                               'listening',
                             )
                           }
-                          className={`rounded-2xl border px-4 py-3 text-left text-sm font-medium transition-colors cursor-pointer ${cls}`}
+                          className={`min-h-12 rounded-xl border px-4 py-2.5 text-left text-base font-medium transition-colors cursor-pointer ${cls}`}
                         >
                           {opt}
                         </button>
@@ -823,13 +874,30 @@ export function TaskPanel({
       {/* Footer Next Action */}
       {!scenarioFinished && taskCompleted && (
         <div className="border-t border-white/10 p-3.5">
+          {saveError && (
+            <div role="alert" className="mb-3 text-sm text-rose-200">
+              <p>Ödülün kaydedilemedi: {saveError}</p>
+              <button
+                type="button"
+                onClick={() => void save(activeTask.reward)}
+                className="mt-1 min-h-11 cursor-pointer font-semibold text-white underline underline-offset-4"
+              >
+                Yeniden dene
+              </button>
+            </div>
+          )}
           <button
             type="button"
+            disabled={saving}
             onClick={handleAdvanceTask}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-semibold text-[#14102a] transition-transform duration-200 hover:bg-white/85 active:scale-[0.98] cursor-pointer"
+            className="flex w-full items-center justify-center gap-2 min-h-12 rounded-xl bg-white px-4 text-base font-semibold text-[#1d1730] transition-transform duration-200 hover:bg-white/85 active:scale-[0.98] cursor-pointer"
           >
             <span>
-              {taskIdx + 1 < activeScenario.tasks.length ? 'Sonraki Görev' : 'Senaryoyu Bitir'}
+              {saving
+                ? 'Kaydediliyor…'
+                : taskIdx + 1 < activeScenario.tasks.length
+                  ? 'Sonraki görev'
+                  : 'Senaryoyu bitir'}
             </span>
             <ChevronRight className="h-4 w-4" strokeWidth={2} />
           </button>

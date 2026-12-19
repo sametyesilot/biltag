@@ -1,10 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import type { AreaId } from '@/types'
-import { firebaseConfigured, useAuth, useDuelStats, useLeaderboard } from '@/firebase'
+import type { AreaId, LeaderboardEntry } from '@/types'
+import { useAuth, useDuelStats, useLeaderboard } from '@/firebase'
 import { getAllAreas } from '@/ui/contentLoader'
-import { buildLeaderboard, useAppStore } from '@/ui/appStore'
-import type { RankedLeaderboardRow } from '@/ui/appStore'
 import { useI18n } from '@/ui/i18n'
 import { DayBackdrop } from '@/ui/DayBackdrop'
 import { FloatingNav } from '@/ui/FloatingNav'
@@ -12,6 +10,12 @@ import { PageHeader, Stat, chip, cta } from '@/ui/PageHeader'
 import { OpenLicenseFooter } from '@/ui/OpenLicenseFooter'
 
 type Scope = 'global' | 'duel' | AreaId
+
+interface RankedLeaderboardRow extends LeaderboardEntry {
+  uid: string
+  rank: number
+  isSelf: boolean
+}
 
 interface RankedDuelRow {
   uid: string
@@ -21,14 +25,6 @@ interface RankedDuelRow {
   rank: number
   isSelf: boolean
 }
-
-const DEMO_DUEL_PLAYERS: { uid: string; displayName: string; rating: number; wins: number }[] = [
-  { uid: 'demo-d1', displayName: 'Elif', rating: 1144, wins: 14 },
-  { uid: 'demo-d2', displayName: 'Mert', rating: 1096, wins: 9 },
-  { uid: 'demo-d3', displayName: 'Zeynep', rating: 1064, wins: 6 },
-  { uid: 'demo-d4', displayName: 'Kerem', rating: 1032, wins: 4 },
-  { uid: 'demo-d5', displayName: 'Selin', rating: 992, wins: 2 },
-]
 
 const DUEL_BADGE_LABELS: Record<number, string> = {
   5: 'Çırak Düellocu',
@@ -91,7 +87,6 @@ function RankList({
 
 export function LeaderboardPage() {
   const navigate = useNavigate()
-  const state = useAppStore()
   const { user: authUser } = useAuth()
   const { t } = useI18n()
   const areas = useMemo(() => getAllAreas(), [])
@@ -102,46 +97,17 @@ export function LeaderboardPage() {
   const { stats: duelStats, badges: duelBadgesList } = useDuelStats()
 
   const isDuelScope = scope === 'duel'
-  const usingLive = isDuelScope
-    ? Boolean(firebaseConfigured && authUser && liveDuelEntries.length > 0)
-    : Boolean(firebaseConfigured && authUser && liveAreaEntries.length > 0)
 
-  const rows: RankedLeaderboardRow[] = useMemo(() => {
-    if (isDuelScope) return []
-    if (usingLive) {
-      return liveAreaEntries.map((entry, idx) => ({
-        ...entry,
-        rank: idx + 1,
-        isSelf: entry.uid === authUser?.uid,
-      }))
-    }
-    return buildLeaderboard(scope, state)
-  }, [isDuelScope, usingLive, liveAreaEntries, authUser?.uid, scope, state])
-
-  const duelRows: RankedDuelRow[] = useMemo(() => {
-    if (usingLive && isDuelScope) {
-      return liveDuelEntries.map((entry, idx) => ({
-        ...entry,
-        rank: idx + 1,
-        isSelf: entry.uid === authUser?.uid,
-      }))
-    }
-    const selfUid = authUser?.uid ?? 'self'
-    const combined = [
-      ...DEMO_DUEL_PLAYERS,
-      {
-        uid: selfUid,
-        displayName: state.user.displayName,
-        rating: duelStats.rating,
-        wins: duelStats.wins,
-      },
-    ].sort((a, b) => b.rating - a.rating || b.wins - a.wins)
-    return combined.map((entry, idx) => ({
-      ...entry,
-      rank: idx + 1,
-      isSelf: entry.uid === selfUid,
-    }))
-  }, [usingLive, isDuelScope, liveDuelEntries, authUser?.uid, state.user.displayName, duelStats.rating, duelStats.wins])
+  const rows: RankedLeaderboardRow[] = liveAreaEntries.map((entry, idx) => ({
+    ...entry,
+    rank: idx + 1,
+    isSelf: entry.uid === authUser?.uid,
+  }))
+  const duelRows: RankedDuelRow[] = liveDuelEntries.map((entry, idx) => ({
+    ...entry,
+    rank: idx + 1,
+    isSelf: entry.uid === authUser?.uid,
+  }))
 
   const selfRow = rows.find((r) => r.isSelf)
   const aboveRow = selfRow && selfRow.rank > 1 ? rows[selfRow.rank - 2] : null
@@ -206,8 +172,7 @@ export function LeaderboardPage() {
             : selfRow &&
               (aboveRow
                 ? `${selfRow.rank}. sıradasın. ${aboveRow.displayName} adlı oyuncuyu geçmek için ${Math.max(1, aboveRow.score - selfRow.score)} puan daha gerekiyor.`
-                : 'Birinci sıradasın.')}{' '}
-          <span className="text-white/50">{usingLive ? t('leaderboard.live') : t('leaderboard.demo')}</span>
+                : 'Birinci sıradasın.')}
         </p>
 
         {isDuelScope && (
@@ -237,7 +202,21 @@ export function LeaderboardPage() {
           </ul>
         )}
 
-        {isDuelScope ? (
+        {(isDuelScope ? duelRows : rows).length === 0 ? (
+          <div className="border-t border-white/10 py-10">
+            <p className="text-2xl font-semibold tracking-tight">
+              {isDuelScope ? 'Henüz tamamlanmış düello yok.' : 'Bu listede henüz kimse yok.'}
+            </p>
+            <p className="mt-2 max-w-[46ch] text-white/70">
+              {isDuelScope
+                ? 'Bir odaya gir, çevrimiçi bir arkadaşını düelloya çağır. İlk sıra boş.'
+                : 'Bir görev çözünce adın burada görünür. İlk sıra boş.'}
+            </p>
+            <button type="button" onClick={() => navigate(activeArea ? `/area/${activeArea.id}` : '/map')} className={`${cta} mt-6`}>
+              {activeArea ? `${activeArea.name} odasına gir` : 'Bir oda seç'}
+            </button>
+          </div>
+        ) : isDuelScope ? (
           <RankList
             unit={t('leaderboard.rating')}
             rows={duelRows.map((r) => ({ ...r, detail: `${r.wins} ${t('leaderboard.wins')}`, score: r.rating }))}

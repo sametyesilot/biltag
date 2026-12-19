@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "node --test",
-    "check": "tsc -b && oxlint && python3 scripts/content/validate.py && npm test",
+    "check": "tsc -b && oxlint && python3 scripts/content/validate.py && python3 scripts/content/rules_prices.py --check && npm test",
     "voice": "node --env-file-if-exists=.env scripts/voice/generate.mjs",
     "preview": "vite preview"
   },

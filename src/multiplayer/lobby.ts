@@ -8,17 +8,25 @@ import type { DuelCandidate } from '../types/duel.ts'
 // open room without giving read access to other rooms' chat; private rooms stay out of it.
 type Entry = Omit<DuelCandidate, 'uid' | 'invitable'>
 
-export const isInvitable = (player: Pick<RoomPlayer, 'status' | 'dnd'>) =>
-  player.status === 'idle' && !player.dnd
+/** Why a duel invitation would be refused. Solving a task does not block one: the task panel marks everyone as solving as soon as a room opens. */
+export function duelBlockedReason(
+  player: Pick<RoomPlayer, 'status' | 'dnd'> & { online?: boolean; uid?: string },
+): string | undefined {
+  if (player.online === false) return 'Çevrimdışı'
+  if (player.status === 'duel') return 'Şu an düelloda'
+  if (player.dnd) return 'Rahatsız edilmek istemiyor'
+  return undefined
+}
+export const isInvitable = (player: Parameters<typeof duelBlockedReason>[0]) => !duelBlockedReason(player)
 
-/** Idle players only; `invitable` is false while they do not want duels. */
+/** Everyone online except you; `invitable` is false during a duel or when they do not want one. */
 export function selectCandidates(
   entries: Record<string, Entry> | null,
   self: string | undefined,
   blocked: ReadonlySet<string> = new Set(),
 ): DuelCandidate[] {
   return Object.entries(entries ?? {})
-    .filter(([uid, entry]) => uid !== self && !blocked.has(uid) && entry.status === 'idle')
+    .filter(([uid]) => uid !== self && !blocked.has(uid))
     .map(([uid, entry]) => ({ ...entry, uid, invitable: isInvitable(entry) }))
     .sort((a, b) => Number(b.invitable) - Number(a.invitable) || a.displayName.localeCompare(b.displayName, 'tr'))
 }
@@ -43,7 +51,7 @@ export function useAreaCounts(): Partial<Record<AreaId, number>> {
   return counts
 }
 
-/** Idle players in every open room of one area, or of all areas when `areaId` is omitted. */
+/** Online players of one area, or of all areas when `areaId` is omitted. */
 export function usePlayersInArea(areaId?: AreaId): DuelCandidate[] {
   const uid = useAuth().user?.uid
   const [entries, setEntries] = useState<Record<string, Entry> | null>(null)

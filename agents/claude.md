@@ -15,6 +15,7 @@
 
 - [x] **C-19 (Samet'in isteği):** Uçtan uca test; Firebase, düello ve dolap hatalarının düzeltilmesi (ayrıntı: ILERLEME → DEVİR NOTU).
   > Model: Opus 5.5 — Samet oturumu bu modelle açtı; kural, ağ ve React döngüsü hataları zor hata sınıfında.
+  > Devamı (gece): eksik listesi, tek sunucu, yeni oda ekranı. Model: Opus 5.5, aynı oturum.
 
 ### Tema içerikleri
 - [ ] ~~**C-08**~~ → **DEVREDİLDİ: sametanti T-19.** (eski tanım) **C-08 (2.02):** `content/exam.json` — Sınav Köşesi: 3 deneme seti × 20 soru (YDS/YKS-Dil tarzı: kelime, gramer, okuma, cümle tamamlama), konu etiketli.

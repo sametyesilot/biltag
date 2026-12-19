@@ -1072,6 +1072,150 @@
       ]
     },
     {
+      "id": "market-refund-a2",
+      "areaId": "market",
+      "level": "A2",
+      "title": "Ürünü geri ver",
+      "npc": {
+        "role": "shop assistant",
+        "name": "Joe",
+        "persona": "Polite assistant who follows the rules."
+      },
+      "goal": "Bozuk çıkan ürünü geri ver, fişini göster.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "The milk you bought is bad. What do you say?",
+          "options": [
+            "I buy this milk yesterday, but it's off going.",
+            "This milk is angry.",
+            "I bought this milk yesterday, but it's gone off."
+          ],
+          "answer": 2,
+          "explanation": "'go off' yiyeceğin bozulmasıdır, 'yesterday' geçmiş zaman ister.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Here is the ___. I paid by card.",
+          "answer": [
+            "receipt"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "milk-carton",
+          "answer": [
+            "milk carton",
+            "a milk carton",
+            "milk",
+            "a carton of milk"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "I can give you your money back, or you can choose another one from the shelf.",
+          "question": "What can the customer do?",
+          "options": [
+            "Get the money back or take another one",
+            "Only take another one",
+            "Only get a discount"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Return the milk.",
+          "successCriteria": [
+            "explains the problem",
+            "has a receipt",
+            "chooses money or exchange"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hi, is everything all right?",
+              "choices": [
+                {
+                  "text": "Not really. This milk smells badly.",
+                  "correct": false,
+                  "feedback": "'smell' sonrası sıfat gelir: 'bad'."
+                },
+                {
+                  "text": "Not really. This milk smells bad.",
+                  "correct": true,
+                  "feedback": "Sorunu kısa ve net söyledin."
+                },
+                {
+                  "text": "I smell bad.",
+                  "correct": false,
+                  "feedback": "Kendini anlattın!"
+                }
+              ]
+            },
+            {
+              "npc": "Oh dear. When did you buy it?",
+              "choices": [
+                {
+                  "text": "I have bought it yesterday.",
+                  "correct": false,
+                  "feedback": "'yesterday' ile 'I bought' denir."
+                },
+                {
+                  "text": "Tomorrow.",
+                  "correct": false,
+                  "feedback": "Geçmişi sordu."
+                },
+                {
+                  "text": "Yesterday evening. Here's my receipt.",
+                  "correct": true,
+                  "feedback": "Zaman ve fiş hazır."
+                }
+              ]
+            },
+            {
+              "npc": "Thanks. Would you like a refund or a new one?",
+              "choices": [
+                {
+                  "text": "A new one, please.",
+                  "correct": true,
+                  "feedback": "Kısa ve doğru seçim."
+                },
+                {
+                  "text": "I'd like refund you.",
+                  "correct": false,
+                  "feedback": "Parayı geri alan sensin: 'a refund, please'."
+                },
+                {
+                  "text": "Both for free.",
+                  "correct": false,
+                  "feedback": "Bu kabul edilmez, birini seç."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "market-checkout-b1",
       "areaId": "market",
       "level": "B1",
@@ -1208,6 +1352,150 @@
                   "text": "Yes, please. I might need it for a return.",
                   "correct": true,
                   "feedback": "İade ihtimalini söylemek çok doğal bir cevap."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market-budget-b2",
+      "areaId": "market",
+      "level": "B2",
+      "title": "Bütçe ve tüketim",
+      "npc": {
+        "role": "consumer reporter",
+        "name": "Hannah",
+        "persona": "Curious reporter asking shoppers about habits."
+      },
+      "goal": "Alışveriş alışkanlıklarını anlat, fiyat artışını ve sebebini tartış.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Which sentence describes a change in your habits?",
+          "options": [
+            "I'm cutting ready meals with a knife.",
+            "I've cut down on ready meals since prices went up.",
+            "Ready meals cut me down."
+          ],
+          "answer": 1,
+          "explanation": "'cut down on' azaltmak demektir.",
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "The ___ you buy in bulk, the less you pay per item.",
+          "answer": [
+            "more"
+          ],
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "weighing-scale",
+          "answer": [
+            "weighing scale",
+            "a weighing scale",
+            "scale",
+            "scales"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The packet costs the same, yet it holds ten per cent less. Most shoppers don't notice.",
+          "question": "What has changed?",
+          "options": [
+            "The price on the shelf",
+            "The number of shoppers",
+            "The amount in the packet"
+          ],
+          "answer": 2,
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Answer the reporter's questions.",
+          "successCriteria": [
+            "describes a habit",
+            "gives a cause",
+            "suggests something"
+          ],
+          "reward": {
+            "coin": 33,
+            "areaToken": 5
+          },
+          "script": [
+            {
+              "npc": "Have rising prices changed how you shop?",
+              "choices": [
+                {
+                  "text": "Definitely. I plan meals now instead of buying on impulse.",
+                  "correct": true,
+                  "feedback": "'on impulse' çok doğal bir ifade."
+                },
+                {
+                  "text": "Yes, I change since.",
+                  "correct": false,
+                  "feedback": "'I've changed' ve ayrıntı gerekir."
+                },
+                {
+                  "text": "Prices are rising, yes.",
+                  "correct": false,
+                  "feedback": "Soruya kendi alışkanlığınla cevap ver."
+                }
+              ]
+            },
+            {
+              "npc": "What do you think is behind the increase?",
+              "choices": [
+                {
+                  "text": "Behind the increase is a wall.",
+                  "correct": false,
+                  "feedback": "'be behind' burada sebep olmak demek."
+                },
+                {
+                  "text": "Mostly transport costs, which shops pass on to customers.",
+                  "correct": true,
+                  "feedback": "Sebep ve sonucu bağladın."
+                },
+                {
+                  "text": "Because of it increases.",
+                  "correct": false,
+                  "feedback": "'because of' sonrası isim gelir."
+                }
+              ]
+            },
+            {
+              "npc": "What should supermarkets do about it?",
+              "choices": [
+                {
+                  "text": "They should to be cheaper.",
+                  "correct": false,
+                  "feedback": "'should' sonrası 'to' gelmez."
+                },
+                {
+                  "text": "Nothing can't be done.",
+                  "correct": false,
+                  "feedback": "Çift olumsuzluk yaptın."
+                },
+                {
+                  "text": "They ought to show the price per kilo more clearly.",
+                  "correct": true,
+                  "feedback": "'ought to' ile somut öneri."
                 }
               ]
             }

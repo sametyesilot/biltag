@@ -6,6 +6,7 @@ import type { Avatar } from '@/types'
 import { AvatarModel } from '../Avatar.tsx'
 import { SEAT_SPACING } from '../areaSceneUtils.ts'
 import { acceptDoorKnock } from '../door/doorUtils.ts'
+import { firstName } from '@/ui/room/seat'
 import { resolveAvatarDuelOutcomeStatus } from './duelUtils.ts'
 
 export interface GuestAvatarProps {
@@ -79,11 +80,8 @@ export function GuestAvatar({
         position={[0, 0, 0]}
       />
       <Html position={[0, 1.85, 0]} center style={{ pointerEvents: 'none' }}>
-        <div className="flex items-center gap-1.5 rounded-full border border-pink-400/50 bg-slate-950/90 px-2.5 py-0.5 text-[11px] font-semibold text-pink-200 shadow whitespace-nowrap">
-          <span className="rounded bg-pink-500/25 px-1.5 py-0.2 text-[10px] uppercase tracking-wide text-pink-300">
-            Misafir
-          </span>
-          <span>{guestName}</span>
+        <div className="whitespace-nowrap rounded-lg bg-[#1d1730] px-2.5 py-1 text-sm font-medium text-white">
+          {firstName(guestName)}, misafir
         </div>
       </Html>
     </group>

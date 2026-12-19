@@ -40,7 +40,17 @@ export type EconomyError =
   | 'item-not-found'
   | 'slot-not-found'
   | 'category-not-accepted'
-  | 'item-already-placed'
+
+export const ECONOMY_ERROR_TR: Record<EconomyError, string> = {
+  'insufficient-coins': 'Yetersiz Coin. Görev çözerek kazanabilirsin.',
+  'insufficient-area-tokens': 'Bu alanın jetonu yetmiyor. Bu odada görev çöz.',
+  'item-locked': 'Bu eşya henüz kilitli.',
+  'invalid-price': 'Geçersiz fiyat.',
+  'item-not-owned': 'Önce eşyayı satın almalısın.',
+  'item-not-found': 'Eşya bulunamadı.',
+  'slot-not-found': 'Bu yer bulunamadı.',
+  'category-not-accepted': 'Bu eşya buraya uymuyor.',
+}
 
 export type EconomyResult<T> =
   | { ok: true; value: T }
@@ -97,7 +107,7 @@ export function buyItem<TUser extends EconomyUser>(
   }
 }
 
-function isItemUnlocked(user: EconomyUser, areaState: UserArea, item: ItemDef): boolean {
+export function isItemUnlocked(user: Pick<EconomyUser, 'streak'>, areaState: UserArea, item: ItemDef): boolean {
   if (!item.unlock) return true
   if (!Number.isFinite(item.unlock.value) || item.unlock.value < 0) return false
 
@@ -129,14 +139,9 @@ export function placeItem(
     return { ok: false, error: 'category-not-accepted' }
   }
 
-  const alreadyPlacedElsewhere = Object.entries(areaState.placed).some(
-    ([placedSlotId, placedItemId]) => placedItemId === itemId && placedSlotId !== slotId,
-  )
-  if (alreadyPlacedElsewhere) {
-    return { ok: false, error: 'item-already-placed' }
-  }
-
-  const placed = { ...areaState.placed, [slotId]: itemId }
+  // An item exists once: choosing another place moves it.
+  const elsewhere = Object.entries(areaState.placed).filter(([, placedId]) => placedId !== itemId)
+  const placed = { ...Object.fromEntries(elsewhere), [slotId]: itemId }
   return {
     ok: true,
     value: {

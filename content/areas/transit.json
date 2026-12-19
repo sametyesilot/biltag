@@ -1044,6 +1044,152 @@
       ]
     },
     {
+      "id": "transit-taxi-a2",
+      "areaId": "transit",
+      "level": "A2",
+      "title": "Havalimanına yetiş",
+      "npc": {
+        "role": "taxi driver",
+        "name": "Omar",
+        "persona": "Calm driver who likes clear destinations."
+      },
+      "goal": "Taksiciye nereye, ne zaman gideceğini söyle ve ücreti sor.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You want to know the price before the ride. What do you ask?",
+          "options": [
+            "How much will it cost to the airport?",
+            "How many is the airport?",
+            "How much money are you?"
+          ],
+          "answer": 0,
+          "explanation": "Ücret sorusu: 'How much will it cost ...?'",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I need to be there ___ six o'clock at the latest.",
+          "answer": [
+            "by",
+            "before"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "street-lamp",
+          "answer": [
+            "street lamp",
+            "a street lamp",
+            "lamp",
+            "streetlight",
+            "street light"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The main road is closed, so I'll take the coast road. It's longer, but faster today.",
+          "question": "Why does the driver take the coast road?",
+          "options": [
+            "Because it is shorter",
+            "Because the main road is closed",
+            "Because he wants to see the sea"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Take a taxi to the airport.",
+          "successCriteria": [
+            "says the destination",
+            "gives the time",
+            "asks the price"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hi there. Where to?",
+              "choices": [
+                {
+                  "text": "I go airport am.",
+                  "correct": false,
+                  "feedback": "Yalnızca 'To the airport, please' yeter."
+                },
+                {
+                  "text": "Where are you to?",
+                  "correct": false,
+                  "feedback": "Soruyu geri sordun, adresi söyle."
+                },
+                {
+                  "text": "To the airport, please. Terminal two.",
+                  "correct": true,
+                  "feedback": "Kısa, net ve kibar."
+                }
+              ]
+            },
+            {
+              "npc": "Sure. What time is your flight?",
+              "choices": [
+                {
+                  "text": "It's at eight, so I have to be there by six.",
+                  "correct": true,
+                  "feedback": "Saati ve varman gereken zamanı söyledin."
+                },
+                {
+                  "text": "It's on eight.",
+                  "correct": false,
+                  "feedback": "Saatlerde 'at' kullanılır."
+                },
+                {
+                  "text": "My flight has eight years.",
+                  "correct": false,
+                  "feedback": "Bu 'sekiz yaşında' gibi oldu."
+                }
+              ]
+            },
+            {
+              "npc": "No problem, we'll make it.",
+              "choices": [
+                {
+                  "text": "How much you are?",
+                  "correct": false,
+                  "feedback": "Kişiye fiyat sordun! 'How much will it be?'"
+                },
+                {
+                  "text": "Great. How much will it be, roughly?",
+                  "correct": true,
+                  "feedback": "'roughly' ile yaklaşık fiyat sordun."
+                },
+                {
+                  "text": "Great. Pay me.",
+                  "correct": false,
+                  "feedback": "Ödeyen sensin."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "transit-delay-b1",
       "areaId": "transit",
       "level": "B1",
@@ -1183,6 +1329,148 @@
                   "text": "So I get out to Central Station and transfer to 21th?",
                   "correct": false,
                   "feedback": "'Get off at', 'the 21' (21th değil)!"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transit-lostbag-b2",
+      "areaId": "transit",
+      "level": "B2",
+      "title": "Kayıp bavul",
+      "npc": {
+        "role": "lost property officer",
+        "name": "Grace",
+        "persona": "Patient officer who needs exact details."
+      },
+      "goal": "Kaybolan bavulunu ayrıntılı tarif et ve işlemi takip et.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Which description helps the officer most?",
+          "options": [
+            "It's a normal bag, you'd recognise it.",
+            "It's big and it has things in it.",
+            "It's a navy suitcase with a broken wheel and a yellow ribbon on the handle."
+          ],
+          "answer": 2,
+          "explanation": "Ayırt edici ayrıntılar (renk, hasar, işaret) bavulu buldurur.",
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I must ___ left it on the platform when I was buying my ticket.",
+          "answer": [
+            "have"
+          ],
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "bench",
+          "answer": [
+            "bench",
+            "a bench"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "If it hasn't turned up within three working days, we'll forward your report to the central office.",
+          "question": "What happens after three working days without success?",
+          "options": [
+            "The report goes to the central office",
+            "The case is closed",
+            "The owner gets a new suitcase"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Report your lost suitcase.",
+          "successCriteria": [
+            "says when and where",
+            "describes the bag",
+            "asks about the next step"
+          ],
+          "reward": {
+            "coin": 33,
+            "areaToken": 5
+          },
+          "script": [
+            {
+              "npc": "Good evening. How can I help?",
+              "choices": [
+                {
+                  "text": "My suitcase lost me.",
+                  "correct": false,
+                  "feedback": "Kaybolan bavul: 'I lost my suitcase'."
+                },
+                {
+                  "text": "I think I left my suitcase on the 7.40 train to the coast.",
+                  "correct": true,
+                  "feedback": "Yer ve zamanı hemen verdin."
+                },
+                {
+                  "text": "I have left it yesterday.",
+                  "correct": false,
+                  "feedback": "'yesterday' ile 'I left' kullanılır."
+                }
+              ]
+            },
+            {
+              "npc": "I'm sorry to hear that. Could you describe it?",
+              "choices": [
+                {
+                  "text": "It is like a suitcase.",
+                  "correct": false,
+                  "feedback": "Bu ayırt edici değil."
+                },
+                {
+                  "text": "It's a green dark medium suitcase sized.",
+                  "correct": false,
+                  "feedback": "Sıfat sırası karışık."
+                },
+                {
+                  "text": "It's dark green, medium-sized, and my name is on the tag.",
+                  "correct": true,
+                  "feedback": "Renk, boy ve işaret verdin."
+                }
+              ]
+            },
+            {
+              "npc": "Thank you. I've filed a report.",
+              "choices": [
+                {
+                  "text": "Will I be notified if somebody hands it in?",
+                  "correct": true,
+                  "feedback": "Edilgen yapı ve 'hand in' çok yerinde."
+                },
+                {
+                  "text": "Will I notify if found?",
+                  "correct": false,
+                  "feedback": "Bildirilecek olan sensin: 'Will I be notified'."
+                },
+                {
+                  "text": "File it good.",
+                  "correct": false,
+                  "feedback": "Sonraki adımı sor."
                 }
               ]
             }

@@ -82,6 +82,7 @@ export function playKnockSound(): boolean {
       osc.start(ctx.currentTime + offset)
       osc.stop(ctx.currentTime + offset + 0.09)
     }
+    setTimeout(() => void ctx.close().catch(() => {}), 700)
     return true
   } catch {
     return false

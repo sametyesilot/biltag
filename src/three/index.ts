@@ -55,7 +55,6 @@ export {
   computeKidsBounceOffset,
   resolveKidsSpeechText,
 } from './kidsModeUtils.ts'
-export * from './lite/index.ts'
 export { resolveAreaDef, resolveAreaWithMarkers } from './areaContent.ts'
 export {
   SEAT_SPACING,

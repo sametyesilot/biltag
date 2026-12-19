@@ -1060,6 +1060,149 @@
       ]
     },
     {
+      "id": "gym-class-a2",
+      "areaId": "gym",
+      "level": "A2",
+      "title": "Grup dersine yazıl",
+      "npc": {
+        "role": "receptionist",
+        "name": "Kim",
+        "persona": "Energetic receptionist who knows every class."
+      },
+      "goal": "Sana uygun grup dersini seç ve kaydol.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You have never done yoga. What do you ask?",
+          "options": [
+            "Is this class suitable for beginners?",
+            "Is this class suit me beginner?",
+            "Am I suitable the class?"
+          ],
+          "answer": 0,
+          "explanation": "'suitable for beginners' yeni başlayanlara uygun demek.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "The class starts ___ 6 pm on Mondays.",
+          "answer": [
+            "at"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "yoga-mat",
+          "answer": [
+            "yoga mat",
+            "a yoga mat",
+            "mat"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The Monday class is full, but there are three places left on Wednesday. Bring your own towel.",
+          "question": "What must you bring?",
+          "options": [
+            "A mat",
+            "A towel",
+            "A friend"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Join a class.",
+          "successCriteria": [
+            "asks for a beginner class",
+            "chooses a day",
+            "asks what to bring"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hi! Are you looking for a class?",
+              "choices": [
+                {
+                  "text": "Yes, I look a class.",
+                  "correct": false,
+                  "feedback": "'look for' gerekir."
+                },
+                {
+                  "text": "Yes, I'm an easy.",
+                  "correct": false,
+                  "feedback": "'I'd like something easy' de."
+                },
+                {
+                  "text": "Yes, I'd like something easy. I'm a beginner.",
+                  "correct": true,
+                  "feedback": "Seviyeni ve isteğini söyledin."
+                }
+              ]
+            },
+            {
+              "npc": "Yoga is perfect. Monday or Wednesday?",
+              "choices": [
+                {
+                  "text": "Wednesday is better for me.",
+                  "correct": true,
+                  "feedback": "Karşılaştırma doğru."
+                },
+                {
+                  "text": "Wednesday is more good.",
+                  "correct": false,
+                  "feedback": "'good' sözcüğünün karşılaştırması 'better'."
+                },
+                {
+                  "text": "Both not.",
+                  "correct": false,
+                  "feedback": "'Neither' ya da başka gün öner."
+                }
+              ]
+            },
+            {
+              "npc": "Great, you're in!",
+              "choices": [
+                {
+                  "text": "Do I need bring a thing?",
+                  "correct": false,
+                  "feedback": "'need to bring anything' olmalı."
+                },
+                {
+                  "text": "Thanks! Do I need to bring anything?",
+                  "correct": true,
+                  "feedback": "Hazırlıklı bir soru."
+                },
+                {
+                  "text": "In what?",
+                  "correct": false,
+                  "feedback": "'you're in' kaydın tamam demek."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "gym-goals-b1",
       "areaId": "gym",
       "level": "B1",
@@ -1195,6 +1338,151 @@
                   "text": "My left knee hurts sometimes, so I should avoid jumping.",
                   "correct": true,
                   "feedback": "'should avoid + -ing' ile sınırı güzel anlattın."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gym-injury-b2",
+      "areaId": "gym",
+      "level": "B2",
+      "title": "Sakatlık sonrası dönüş",
+      "npc": {
+        "role": "physiotherapist",
+        "name": "Dr. Lane",
+        "persona": "Careful physio who wants honest answers."
+      },
+      "goal": "Sakatlığını anlat, dönüş planını sorgula ve sınırlarını belirt.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Which sentence describes the pain precisely?",
+          "options": [
+            "My knee is a pain.",
+            "It hurts, you know, like pain.",
+            "It's a sharp pain that gets worse when I bend my knee."
+          ],
+          "answer": 2,
+          "explanation": "Ağrının türü ve ne zaman arttığı en yararlı bilgidir.",
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I'd rather ___ slowly than risk another injury.",
+          "answer": [
+            "progress",
+            "start",
+            "go"
+          ],
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "resistance-band",
+          "answer": [
+            "resistance band",
+            "a resistance band",
+            "band"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "You can cycle as much as you like, but hold off on running until the swelling has gone down.",
+          "question": "What should the patient avoid for now?",
+          "options": [
+            "Running",
+            "Cycling",
+            "All exercise"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Talk about your return to sport.",
+          "successCriteria": [
+            "describes the injury",
+            "asks about limits",
+            "agrees on a plan"
+          ],
+          "reward": {
+            "coin": 33,
+            "areaToken": 5
+          },
+          "script": [
+            {
+              "npc": "So, how did it happen?",
+              "choices": [
+                {
+                  "text": "I was twisting while I ran down.",
+                  "correct": false,
+                  "feedback": "Kısa olay 'twisted', süren eylem 'was running'."
+                },
+                {
+                  "text": "I twisted my ankle while I was running downhill.",
+                  "correct": true,
+                  "feedback": "Uzun eylem içinde kısa olay: doğru zamanlar."
+                },
+                {
+                  "text": "It happened good.",
+                  "correct": false,
+                  "feedback": "Nasıl olduğunu anlat."
+                }
+              ]
+            },
+            {
+              "npc": "How does it feel now?",
+              "choices": [
+                {
+                  "text": "It's better, despite it swells.",
+                  "correct": false,
+                  "feedback": "'despite' sonrası isim gelir; 'although' kullan."
+                },
+                {
+                  "text": "It feels me.",
+                  "correct": false,
+                  "feedback": "'It feels better/worse' de."
+                },
+                {
+                  "text": "It's much better, although it still swells up after a long walk.",
+                  "correct": true,
+                  "feedback": "İlerlemeyi ve kalan sorunu dengeledin."
+                }
+              ]
+            },
+            {
+              "npc": "We should build your strength up gradually.",
+              "choices": [
+                {
+                  "text": "That makes sense. How will I know if I'm overdoing it?",
+                  "correct": true,
+                  "feedback": "'overdo it' ve sınır sorusu çok yerinde."
+                },
+                {
+                  "text": "No, I'll run tomorrow.",
+                  "correct": false,
+                  "feedback": "Sakatlık riskini artırır."
+                },
+                {
+                  "text": "How will I know am I overdoing?",
+                  "correct": false,
+                  "feedback": "Dolaylı soruda düz cümle sırası gerekir."
                 }
               ]
             }

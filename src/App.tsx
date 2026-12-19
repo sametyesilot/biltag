@@ -4,6 +4,7 @@ import { RequireAuth } from './pages/RequireAuth'
 
 const Landing = lazy(() => import('./pages/landing/LandingPage').then((m) => ({ default: m.LandingPage })))
 const MapPage = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })))
+const Placement = lazy(() => import('./pages/PlacementPage').then((m) => ({ default: m.PlacementPage })))
 const Area = lazy(() => import('./pages/AreaPage').then((m) => ({ default: m.AreaPage })))
 const Leaderboard = lazy(() =>
   import('./pages/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage })),
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/map" element={<RequireAuth><MapPage /></RequireAuth>} />
         <Route path="/area/:areaId" element={<RequireAuth><Area /></RequireAuth>} />
+        <Route path="/seviye" element={<RequireAuth><Placement /></RequireAuth>} />
         <Route path="/leaderboard" element={<RequireAuth><Leaderboard /></RequireAuth>} />
         <Route path="/wardrobe" element={<RequireAuth><Wardrobe /></RequireAuth>} />
         <Route path="/teacher" element={<RequireAuth><Teacher /></RequireAuth>} />

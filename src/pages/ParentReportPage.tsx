@@ -8,6 +8,7 @@ import { getParentReport } from '@/teacher'
 import { getStoredParentReports } from './TeacherPage'
 import type { ParentReportSummary } from './TeacherPage'
 
+const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const
 const LIVE_TOKEN_REGEX = /^[a-f0-9]{32}$/
 
 export function ParentReportPage() {
@@ -43,21 +44,21 @@ export function ParentReportPage() {
           token,
           studentName: 'EduLife Öğrencisi',
           className: '7 Günlük Paylaşılan Özet',
-          level: 'A2',
+          level: LEVELS.find((l) => l === data.level) ?? null,
           weekRange: 'Son 7 Gün',
           tasksCompleted: tasks,
           streak,
-          power: tasks * 15,
-          daysInactive: streak > 0 ? 0 : 1,
-          strongestSkill: 'Düzenli Haftalık Pratik',
+          power: null,
+          daysInactive: 0,
+          strongestSkill: null,
           focusNote:
-            streak > 0
+            tasks > 0
               ? 'Düzenli pratik harika gidiyor! Günlük kısa diyalog senaryolarıyla seri devam ettirilebilir.'
               : 'Bu hafta yeni kelimeleri pekiştirmek için günde 5 dakikalık kısa bir senaryo tamamlanabilir.',
           learnedWords: words.map((w) => ({
             en: w,
-            tr: 'Haftalık pratik kelimesi',
-            area: 'EduLife',
+            tr: '',
+            area: '',
           })),
         })
       })
@@ -73,14 +74,34 @@ export function ParentReportPage() {
     }
   }, [token])
 
-  const reports = useMemo(() => getStoredParentReports(), [])
-  const fallbackReport = useMemo(() => {
-    if (token && reports[token]) return reports[token]
-    return reports['demo-zeynep']
-  }, [token, reports])
+  const demoReport = useMemo(
+    () => (token?.startsWith('demo-') ? getStoredParentReports()[token] : undefined),
+    [token],
+  )
+  const report = liveReport ?? demoReport
 
-  const report = liveReport ?? fallbackReport
-  const isKnownDemo = Boolean(!token || reports[token] || liveReport)
+  if (!report) {
+    return (
+      <div className="grid min-h-[100dvh] place-items-center bg-day px-5 text-white">
+        <main className="max-w-[46ch]" role="status">
+          {loadingLive || (token && LIVE_TOKEN_REGEX.test(token) && !liveNotFound) ? (
+            <p>Rapor yükleniyor…</p>
+          ) : (
+            <>
+              <h1 className="display text-4xl sm:text-5xl">Bu rapor açılamıyor</h1>
+              <p className="mt-4 text-lg text-white/75">
+                Bağlantı yanlış ya da 7 günlük süresi dolmuş. Öğrenciden profil sayfasındaki “Veli ile paylaş”
+                düğmesiyle yeni bir bağlantı iste.
+              </p>
+              <Link to="/" className="mt-6 inline-block underline underline-offset-4">
+                EduLife ana sayfası
+              </Link>
+            </>
+          )}
+        </main>
+      </div>
+    )
+  }
 
   return (
     <div className="relative min-h-[100dvh] bg-day px-4 py-12 text-slate-50 sm:px-8">
@@ -96,22 +117,9 @@ export function ParentReportPage() {
           </Link>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/12 px-3 py-1 text-xs text-emerald-200">
             <CheckCircle2 className="h-3.5 w-3.5" />
-            {liveReport ? 'Canlı 7 Günlük Rapor' : 'Giriş gerektirmez'}
+            {liveReport ? 'Canlı 7 Günlük Rapor' : 'Örnek rapor'}
           </span>
         </div>
-
-        {loadingLive && (
-          <div className="mb-4 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs text-white/80">
-            Canlı haftalık rapor yükleniyor...
-          </div>
-        )}
-
-        {(!isKnownDemo || liveNotFound) && !loadingLive && (
-          <div className="mb-4 rounded-xl border border-amber-400/35 bg-amber-500/15 px-4 py-2.5 text-xs text-amber-200">
-            Paylaşılan rapor kodu (<span className="tabular-nums">{token}</span>) bulunamadı
-            veya süresi dolmuş; örnek haftalık özet gösteriliyor.
-          </div>
-        )}
 
         <motion.article
           initial={{ opacity: 0, y: 12 }}
@@ -129,9 +137,11 @@ export function ParentReportPage() {
               <h1 className="display text-4xl text-white sm:text-5xl">
                 {report.studentName}
               </h1>
-              <p className="text-xs text-slate-300">
-                Güçlü yön: <span className="font-semibold text-white">{report.strongestSkill}</span>
-              </p>
+              {report.strongestSkill && (
+                <p className="text-xs text-slate-300">
+                  Güçlü yön: <span className="font-semibold text-white">{report.strongestSkill}</span>
+                </p>
+              )}
             </div>
 
             <div className="flex items-center gap-2 self-start rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5">
@@ -140,7 +150,7 @@ export function ParentReportPage() {
                 <p className="text-xs text-white/80">
                   Seviye
                 </p>
-                <p className="text-lg font-bold text-white tabular-nums">{report.level}</p>
+                <p className="text-lg font-bold text-white tabular-nums">{report.level ?? 'Belirlenmedi'}</p>
               </div>
             </div>
           </div>
@@ -160,9 +170,9 @@ export function ParentReportPage() {
             </div>
             <div>
               <p className="text-3xl font-semibold tracking-tight text-white tabular-nums">
-                {report.power}
+                {report.power ?? report.learnedWords.length}
               </p>
-              <p className="text-xs text-slate-400">Güç Skoru</p>
+              <p className="text-xs text-slate-400">{report.power === null ? 'Öğrenilen Kelime' : 'Güç Skoru'}</p>
             </div>
           </div>
 
@@ -181,9 +191,9 @@ export function ParentReportPage() {
                       <p className="font-semibold text-white">{w.en}</p>
                       <p className="text-slate-400">{w.tr}</p>
                     </div>
-                    <span className="rounded-full bg-white/8 px-2 py-0.5 text-xs text-slate-300">
-                      {w.area}
-                    </span>
+                    {w.area && (
+                      <span className="rounded-full bg-white/8 px-2 py-0.5 text-xs text-slate-300">{w.area}</span>
+                    )}
                   </div>
                 ))}
               </div>

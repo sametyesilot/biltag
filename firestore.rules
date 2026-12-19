@@ -9,13 +9,61 @@ service cloud.firestore {
     function named(d) {
       return d.displayName is string && d.displayName.size() > 0 && d.displayName.size() <= 80;
     }
+    // PRICES-START (rules_prices.py)
+    // [coin, area token] of every shop item.
+    function itemPrices(areaId) {
+      return areaId == 'cafe' ? {'cafe-chair': [30, 0], 'coffee-cup': [25, 0], 'cafe-menu': [35, 0], 'cafe-plant': [30, 0], 'pastry-plate': [80, 8], 'pendant-lamp': [85, 9], 'chalkboard-menu': [75, 8], 'french-press': [90, 10], 'cafe-sofa': [210, 24], 'coffee-grinder': [160, 19], 'record-player': [150, 18], 'vintage-espresso-machine': [300, 40], 'ceramic-mug': [40, 0], 'string-lights': [40, 0], 'herb-pot': [30, 0], 'cafe-rug': [40, 0], 'glass-latte-cup': [85, 9], 'wicker-chair': [80, 9], 'sheer-curtain': [75, 8], 'gold-rim-cup': [170, 19], 'cake-stand': [190, 21], 'copper-coffee-roaster': [330, 43]}
+        : areaId == 'gym' ? {'yoga-mat': [30, 0], 'dumbbells': [40, 0], 'water-bottle': [25, 0], 'towel': [25, 0], 'jump-rope': [70, 8], 'stopwatch': [80, 9], 'kettlebell': [90, 10], 'treadmill': [220, 25], 'weight-bench': [170, 20], 'wall-mirror': [150, 18], 'gold-trophy': [300, 40], 'resistance-band': [28, 0], 'lifting-gloves': [35, 0], 'gym-bag': [30, 0], 'protein-shaker': [25, 0], 'insulated-bottle': [75, 8], 'thick-exercise-mat': [80, 9], 'foam-roller': [75, 8], 'punching-bag': [105, 11], 'dumbbell-set': [160, 19], 'smart-rack': [215, 25], 'neon-fitness-sign': [300, 40]}
+        : areaId == 'kitchen' ? {'wooden-spoon': [25, 0], 'chopping-board': [30, 0], 'frying-pan': [40, 0], 'fruit-bowl': [30, 0], 'chef-knife': [75, 8], 'kitchen-timer': [70, 8], 'spice-rack': [95, 10], 'recipe-book': [105, 12], 'copper-pot-set': [150, 18], 'stand-mixer': [190, 22], 'refrigerator': [220, 25], 'professional-range': [300, 40], 'toaster': [45, 0], 'plate-set': [35, 0], 'basil-pot': [30, 0], 'salt-and-pepper-shakers': [25, 0], 'cast-iron-skillet': [85, 9], 'butcher-block': [90, 10], 'pendant-lights': [95, 10], 'knife-block-set': [170, 20], 'espresso-machine': [200, 23], 'brick-pizza-oven': [330, 42]}
+        : areaId == 'library' ? {'library-chair': [30, 0], 'book-stack': [25, 0], 'notebook-pen': [35, 0], 'potted-fern': [35, 0], 'reading-lamp': [85, 9], 'globe': [90, 10], 'wall-clock': [70, 8], 'bookcase': [110, 12], 'library-ladder': [170, 20], 'e-reader': [150, 18], 'leather-armchair': [220, 25], 'stained-glass-window': [300, 40], 'bound-book-set': [45, 0], 'reading-rug': [40, 0], 'pencil-cup': [30, 0], 'windowsill-succulent': [35, 0], 'cushioned-reading-chair': [80, 9], 'lace-curtain': [75, 8], 'first-edition-collection': [100, 11], 'brass-banker-lamp': [170, 20], 'persian-rug': [190, 21], 'crystal-chandelier': [320, 42], 'classic-books': [38, 0]}
+        : areaId == 'market' ? {'shopping-basket': [30, 0], 'apples': [25, 0], 'loaf-of-bread': [30, 0], 'milk-carton': [35, 0], 'price-sign': [70, 8], 'weighing-scale': [80, 9], 'shopping-cart': [90, 10], 'produce-stand': [150, 18], 'cash-register': [180, 20], 'fridge-display': [220, 25], 'neon-sale-sign': [300, 40], 'baguette': [28, 0], 'frozen-peas': [28, 0], 'bananas': [25, 0], 'paper-bag': [28, 0], 'fruit-crate': [75, 8], 'bakery-rack': [95, 10], 'hanging-aisle-sign': [100, 11], 'ice-cream-freezer': [85, 9], 'smart-cart': [190, 22], 'glass-bakery-case': [170, 20], 'golden-shopping-cart': [320, 42]}
+        : areaId == 'pharmacy' ? {'first-aid-kit': [40, 0], 'thermometer': [30, 0], 'pill-bottle': [25, 0], 'bandages': [25, 0], 'stethoscope': [80, 9], 'wall-clock': [70, 8], 'medicine-shelf': [110, 12], 'exam-table': [200, 22], 'blood-pressure-monitor': [180, 20], 'waiting-sofa': [150, 18], 'pharmacy-sign': [300, 40], 'face-masks': [25, 0], 'hand-sanitizer': [28, 0], 'vitamin-bottle': [30, 0], 'cough-syrup': [30, 0], 'digital-thermometer': [80, 9], 'pill-organizer': [70, 8], 'hanging-lamp': [85, 9], 'eye-chart': [75, 8], 'infrared-thermometer': [170, 20], 'pill-dispenser-cabinet': [190, 22], 'golden-mortar-pestle': [320, 42]}
+        : areaId == 'pizzeria' ? {'pizzeria-chair': [30, 0], 'pizza-menu': [25, 0], 'checkered-tablecloth': [35, 0], 'olive-oil': [40, 0], 'margherita-pizza': [90, 10], 'garlic-bread': [80, 9], 'hanging-lamp': [85, 9], 'italy-poster': [70, 8], 'red-booth': [210, 24], 'neon-sign': [160, 19], 'pizza-board': [150, 18], 'jukebox': [300, 40], 'plain-plate': [30, 0], 'soda-glass': [30, 0], 'basil-pot': [35, 0], 'string-lights': [40, 0], 'trattoria-plate': [85, 9], 'wine-glass': [80, 9], 'padded-bench': [90, 10], 'hand-painted-plate': [165, 19], 'wine-decanter': [180, 21], 'wood-fired-oven-mini': [330, 43], 'olive-tree': [95, 10]}
+        : areaId == 'room' ? {'basic-chair': [30, 0], 'laptop': [50, 0], 'mouse-keyboard': [40, 0], 'succulent': [25, 0], 'desk-lamp': [80, 8], 'headphones': [90, 10], 'wall-clock': [70, 8], 'monitor-27': [180, 20], 'gaming-chair': [220, 25], 'bookshelf': [110, 12], 'led-strip': [150, 18], 'neon-sign': [320, 40], 'coffee-mug': [28, 0], 'desk-calendar': [30, 0], 'round-rug': [35, 0], 'photo-frame': [30, 0], 'monitor-24': [90, 10], 'office-chair': [85, 9], 'mechanical-keyboard': [100, 11], 'rgb-gaming-keyboard': [170, 19], 'persian-rug': [190, 21], 'ultrawide-curved-monitor': [340, 44], 'paper-lantern': [40, 0]}
+        : areaId == 'school' ? {'student-desk': [35, 0], 'school-chair': [30, 0], 'pencil-case': [25, 0], 'backpack': [40, 0], 'globe': [80, 9], 'world-map': [70, 8], 'classroom-clock': [75, 8], 'locker': [100, 11], 'whiteboard': [170, 20], 'projector': [200, 22], 'microscope': [160, 18], 'trophy-cabinet': [300, 40], 'textbook': [30, 0], 'potted-plant': [30, 0], 'football': [35, 0], 'calculator': [30, 0], 'colored-pencil-set': [75, 8], 'padded-chair': [85, 9], 'periodic-table-poster': [90, 10], 'art-supply-set': [160, 19], 'telescope': [190, 21], 'interactive-smartboard': [330, 43]}
+        : areaId == 'transit' ? {'bus-stop-sign': [30, 0], 'bench': [40, 0], 'trash-bin': [25, 0], 'bike-rack': [35, 0], 'transit-map': [75, 8], 'ticket-machine': [100, 11], 'digital-timetable': [105, 12], 'street-lamp': [80, 9], 'bus-shelter': [180, 20], 'electric-scooter': [160, 18], 'city-bike': [150, 18], 'double-decker-bus': [320, 40], 'recycling-bin': [35, 0], 'flower-planter': [35, 0], 'newspaper-box': [40, 0], 'route-number-sign': [30, 0], 'heated-bench': [95, 10], 'coffee-kiosk': [100, 11], 'bus-stop-banner': [80, 9], 'smart-bench': [190, 22], 'led-info-totem': [200, 23], 'electric-tram': [330, 43]}
+        : {};
+    }
+    function wardrobePrices() {
+      return {'hair-curly': 80, 'hair-bun': 80, 'top-hoodie': 40, 'top-shirt': 90, 'top-leather-jacket': 200, 'bottom-shorts': 35, 'bottom-cargo': 85, 'shoes-boots': 95, 'shoes-gold-sneakers': 350, 'acc-glasses': 30, 'acc-cap': 35, 'acc-headphones': 100, 'acc-watch': 180, 'acc-crown': 400};
+    }
+    // PRICES-END
+    function today(key) {
+      return key.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}') && request.time.date() ==
+        timestamp.date(int(key.split('-')[0]), int(key.split('-')[1]), int(key.split('-')[2]));
+    }
     match /users/{uid} {
       allow get: if own(uid);
-      allow create, update: if own(uid) && validProfile(request.resource.data)
-        && (resource != null || (request.resource.data.coin == 100 && request.resource.data.level == null
-          && request.resource.data.streak == 0));
+      allow create: if own(uid) && validProfile(request.resource.data)
+        && request.resource.data.coin == 100 && request.resource.data.level == null
+        && request.resource.data.streak == 0
+        && !request.resource.data.keys().hasAny(['wardrobe','streakDay','earnDay','earnToday']);
+      allow update: if own(uid) && validProfile(request.resource.data)
+        && coins(request.resource.data, resource.data)
+        && streaks(request.resource.data, resource.data)
+        && clothes(request.resource.data, resource.data);
+      // Spending is free; a rise must be counted in the day's earnings (src/game/earnings.ts).
+      function coins(d, old) {
+        let before = old.get('earnDay','') == d.get('earnDay','') ? old.get('earnToday',0) : 0;
+        return d.coin <= old.coin
+            && d.get('earnToday',0) == old.get('earnToday',0) && d.get('earnDay','') == old.get('earnDay','')
+          || d.coin > old.coin && d.coin - old.coin <= 80 && today(d.earnDay)
+            && d.earnToday == before + (d.coin - old.coin) && d.earnToday <= 1500;
+      }
+      // At most one day more per day.
+      function streaks(d, old) {
+        return d.streak == old.streak && d.get('streakDay','') == old.get('streakDay','')
+          || today(d.streakDay) && (d.streak <= old.streak + 1 && d.streakDay != old.get('streakDay',''));
+      }
+      function clothes(d, old) {
+        let had = old.get('wardrobe',[]);
+        let added = d.get('wardrobe',[]).removeAll(had);
+        return d.get('wardrobe',[]) == had
+          || d.wardrobe.size() == had.size() + 1 && added.size() == 1
+            && added[0] in wardrobePrices() && old.coin - d.coin >= wardrobePrices()[added[0]];
+      }
       function validProfile(d) {
-        return d.keys().hasOnly(['displayName','coin','level','streak','lastActiveAt','avatar','comebackFrom','wardrobe'])
+        return d.keys().hasOnly(['displayName','coin','level','streak','lastActiveAt','avatar','comebackFrom','wardrobe','streakDay','earnDay','earnToday'])
           && d.get('wardrobe',[]) is list && d.get('wardrobe',[]).size() <= 100
           && (d.get('comebackFrom',null) == null || d.comebackFrom is timestamp)
           && named(d) && amount(d.coin) && amount(d.streak)
@@ -61,10 +109,6 @@ service cloud.firestore {
           {'rating':1000,'wins':0,'losses':0,'streak':0,'dayKey':'','dayCount':0,'pairCounts':{}});
         allow update: if own(uid) && step(request.resource.data, resource.data);
         function receiptPath(id) { return /databases/$(database)/documents/users/$(uid)/duelReceipts/$(id); }
-        function today(key) {
-          return key.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}') && request.time.date() ==
-            timestamp.date(int(key.split('-')[0]), int(key.split('-')[1]), int(key.split('-')[2]));
-        }
         function step(d, old) {
           let receipt = getAfter(receiptPath(d.lastDuelId)).data;
           let rival = receipt.opponentUid;
@@ -115,7 +159,7 @@ service cloud.firestore {
       match /events/{id} {
         allow read: if own(uid);
         allow create: if own(uid) && request.resource.data.ts == request.time
-          && request.resource.data.kind in ['solve','buy','place']
+          && request.resource.data.kind in ['solve','buy','place','exam','practice','drill']
           && area(request.resource.data.areaId) && amount(request.resource.data.earned);
       }
       match /teachers/{teacher} {
@@ -134,12 +178,28 @@ service cloud.firestore {
       }
       match /areas/{id} {
         allow read: if own(uid);
-        allow create, update: if own(uid) && area(id) && validArea(request.resource.data);
+        allow create: if own(uid) && area(id) && validArea(request.resource.data)
+          && fair(request.resource.data, {'tokens':0,'owned':[]});
+        allow update: if own(uid) && area(id) && validArea(request.resource.data)
+          && fair(request.resource.data, resource.data);
+        function wallet() { return get(/databases/$(database)/documents/users/$(uid)).data.coin; }
+        function walletAfter() { return getAfter(/databases/$(database)/documents/users/$(uid)).data.coin; }
+        // Tokens rise only together with coins; a new item costs its full price in the same write.
+        function fair(d, old) {
+          return d.owned == old.owned
+              && (d.tokens <= old.tokens || d.tokens - old.tokens <= 40 && walletAfter() > wallet())
+            || d.owned.size() == old.owned.size() + 1 && d.owned.hasAll(old.owned)
+              && paid(d, old, d.owned.removeAll(old.owned)[0]);
+        }
+        function paid(d, old, item) {
+          let price = itemPrices(id)[item];
+          return wallet() - walletAfter() >= price[0] && old.tokens - d.tokens >= price[1];
+        }
         function validArea(d) {
           return d.keys().hasOnly(['tokens','power','placed','owned','completedScenarios','dusty','lastVisitedAt'])
             && d.get('dusty',false) is bool && d.get('lastVisitedAt',request.time) is timestamp
             && amount(d.tokens) && amount(d.power) && d.placed is map
-            && d.owned is list && d.completedScenarios is list;
+            && d.owned is list && d.completedScenarios is list && d.owned.hasAll(d.placed.values());
         }
       }
     }
@@ -161,7 +221,8 @@ service cloud.firestore {
     match /reports/{token} {
       allow get: if resource.data.createdAt + duration.value(7,'d') > request.time;
       allow create: if request.auth != null && token.matches('[a-f0-9]{32}')
-        && request.resource.data.keys().hasOnly(['createdAt','words','streak','tasks'])
+        && request.resource.data.keys().hasOnly(['createdAt','words','streak','tasks','level'])
+        && request.resource.data.get('level',null) in [null,'A1','A2','B1','B2']
         && request.resource.data.createdAt == request.time && request.resource.data.words is list
         && amount(request.resource.data.tasks) && amount(request.resource.data.streak);
     }

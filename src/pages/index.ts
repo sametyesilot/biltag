@@ -1,4 +1,4 @@
-export { LoginPage } from './LoginPage'
+export { PlacementPage } from './PlacementPage'
 export { MapPage } from './MapPage'
 export { AreaPage } from './AreaPage'
 export { WardrobePage } from './WardrobePage'

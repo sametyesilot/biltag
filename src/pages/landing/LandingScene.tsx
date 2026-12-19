@@ -1,6 +1,7 @@
 import { Suspense, useMemo, useRef, type MutableRefObject } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { ContactShadows, Environment, Html, useAnimations, useGLTF } from '@react-three/drei'
+import { ContactShadows, Html, useAnimations, useGLTF } from '@react-three/drei'
+import { SafeEnvironment } from '@/three/SafeEnvironment'
 import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { applyGltfOutfitVisibility } from '@/three/avatarUtils'
 import { AvatarModel } from '@/three/Avatar'
@@ -814,7 +815,7 @@ export function LandingScene({ phases, reduced }: { phases: PhasesRef; reduced: 
       <ambientLight intensity={0.35} />
       <directionalLight position={[3, 6, 3]} intensity={1.4} castShadow />
       <Suspense fallback={null}>
-        <Environment preset="apartment" />
+        <SafeEnvironment preset="apartment" />
         {/* Karakterler ve coinler odanın içinde: oda küçülürken onlar da birlikte küçülür. */}
         <StoryRoom phases={smoothed}>
           <Characters phases={smoothed} />

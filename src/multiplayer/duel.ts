@@ -4,7 +4,7 @@ import { services, useAuth } from '../firebase/client.ts'
 import type { DuelOutcome } from '../game/duelRewards.ts'
 import type { AreaId, RoomPlayer } from '../types/index.ts'
 import type { DuelDef, DuelGuest, DuelInvite, DuelMode, DuelSession } from '../types/duel.ts'
-import { requireSession, updateMyPresence, useSession } from './room.ts'
+import { PUBLIC_ROOM, requireSession, setDuelPresence, updateMyPresence, useSession, type Member } from './room.ts'
 import { useBlocked } from './safety.ts'
 import {
   INVITES_PER_MINUTE,
@@ -75,7 +75,8 @@ export async function sendInvite(toUid: string, mode: DuelMode = 'quick', def?: 
   if (blocked.exists()) throw new Error('Engellediğin oyuncuya davet gönderemezsin.')
   if (!target) throw new Error(secret ? 'Özel odada yalnız odadakileri davet edebilirsin.' : 'Oyuncu şu an bir odada değil.')
   if (target.dnd) throw new Error('Oyuncu rahatsız edilmek istemiyor.')
-  if (target.status !== 'idle') throw new Error(target.status === 'duel' ? 'Oyuncu başka bir düelloda.' : 'Oyuncu şu an görev çözüyor.')
+  // Solving is fine: the task panel marks everyone as solving as soon as a room opens.
+  if (target.status === 'duel') throw new Error('Oyuncu başka bir düelloda.')
   // The theme is the challenged player's area; the challenger visits it.
   const areaId: AreaId = inRoom.exists() ? hostAreaId : listed.child('areaId').val()
   const duel = await content(areaId, def)
@@ -292,14 +293,8 @@ export function watchDuel(
   let visiting: string | undefined
   let busy = false
 
-  async function presence(status: RoomPlayer['status']) {
-    try {
-      requireSession()
-    } catch {
-      return
-    }
-    await updateMyPresence({ status }).catch(() => {})
-  }
+  const presence = (on: boolean) =>
+    setDuelPresence(on, latest && latest.hostUid !== uid ? latest.hostUid : undefined).catch(() => {})
   // The challenger visits the other player's room: listed next to the seats, never in one.
   async function visit(duel: DuelSession) {
     if (visiting || duel.hostUid !== uid) return
@@ -354,10 +349,12 @@ export function watchDuel(
       const next = isOver(latest) ? 'over' : latest.status === 'invited' ? 'waiting' : 'playing'
       if (next === 'playing') {
         // Repeated on purpose: rejoining the room after a connection loss resets both.
-        void presence('duel')
+        void presence(true)
+        // An accepted knock resets the waiting time, so a rematch can be offered at once.
+        knocks.delete(opponentOf(latest, uid))
         void visit(latest).catch(() => {})
       } else if (state === 'playing') {
-        void presence('idle')
+        void presence(false)
         void endVisit().catch(() => {})
       }
       state = next
@@ -384,9 +381,11 @@ export function watchDuel(
     stopLink()
     if (state === 'playing') {
       void set(gone, serverTimestamp()).catch(() => {})
-      void presence('idle')
+      void presence(false)
       void endVisit().catch(() => {})
     }
+    // Nobody else closes an unanswered knock once its sender has left.
+    if (latest?.status === 'invited' && latest.hostUid === uid) void cancelInvite(duelId).catch(() => {})
     void onDisconnect(gone).cancel().catch(() => {})
   }
 }
@@ -490,4 +489,40 @@ export function useDuelGuests(): DuelGuest[] {
     )
   }, [session])
   return guests
+}
+
+export type OnlinePlayer = Member & { areaId: AreaId }
+/** Live copy of another online player, whatever area they are in. Null until known, or while offline. */
+export function useOnlinePlayer(uid: string | undefined): OnlinePlayer | null {
+  const session = useSession()
+  const [listed, setListed] = useState<{ uid: string; areaId: AreaId } | null>(null)
+  const [player, setPlayer] = useState<OnlinePlayer | null>(null)
+  // Private rooms are not listed; their members can only meet inside.
+  const secret = session?.invite === undefined ? undefined : session
+  const ready = Boolean(session)
+  useEffect(() => {
+    if (!ready || !uid) return
+    return onValue(
+      at('areaPlayers/' + safeKey(uid) + '/areaId'),
+      (s) => setListed(s.exists() ? { uid, areaId: s.val() } : null),
+      () => {},
+    )
+  }, [ready, uid])
+  const areaId = secret?.areaId ?? (listed?.uid === uid ? listed?.areaId : undefined)
+  const room = secret?.path ?? (areaId && ['rooms', areaId, PUBLIC_ROOM].join('/'))
+  useEffect(() => {
+    setPlayer(null)
+    if (!uid || !areaId || !room) return
+    return onValue(
+      at(room + '/players/' + safeKey(uid)),
+      (s) => {
+        const value = s.val() as RoomPlayer | null
+        if (!value) return
+        const avatar = { ...value.avatar, outfitIds: value.avatar.outfitIds ?? [] }
+        setPlayer({ ...value, uid, areaId, placed: value.placed ?? {}, avatar })
+      },
+      () => {},
+    )
+  }, [uid, areaId, room])
+  return player?.uid === uid ? player : null
 }

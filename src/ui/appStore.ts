@@ -5,7 +5,6 @@ import type {
   Avatar,
   ChatMessage,
   ItemDef,
-  LeaderboardEntry,
   Reaction,
   Reward,
   RoomPlayer,
@@ -22,6 +21,9 @@ import {
   MAX_AREA_TOKEN_BOOST,
   placeItem as economyPlaceItem,
 } from '@/game'
+import { ECONOMY_ERROR_TR } from '@/game/economy'
+import { duelDay } from '@/game/duelStats'
+import { shownStreak } from '@/game/earnings'
 import { moderate } from '@/ai'
 import { AREA_ORDER, getAreaById, getWardrobeItems } from './contentLoader'
 
@@ -381,18 +383,6 @@ export function useAppStore(): PersistedAppState {
   return useSyncExternalStore(subscribeAppStore, getAppState, getAppState)
 }
 
-const ECONOMY_ERROR_TR: Record<string, string> = {
-  'insufficient-coins': 'Yetersiz Coin',
-  'insufficient-area-tokens': 'Yetersiz alan jetonu',
-  'item-locked': 'Bu eşya henüz kilitli',
-  'invalid-price': 'Geçersiz fiyat',
-  'item-not-owned': 'Önce eşyayı satın almalısın',
-  'item-not-found': 'Eşya bulunamadı',
-  'slot-not-found': 'Slot bulunamadı',
-  'category-not-accepted': 'Bu eşya bu slota uygun değil',
-  'item-already-placed': 'Bu eşya zaten başka bir slotta takılı',
-}
-
 export const appActions = {
   /** Live profile replaces the sample user. */
   syncProfile(uid: string, profile: UserProfile) {
@@ -404,7 +394,7 @@ export const appActions = {
         displayName: profile.displayName,
         level: profile.level,
         coin: profile.coin,
-        streak: profile.streak,
+        streak: shownStreak(profile, duelDay(Date.now())),
         authMode: 'google',
         avatar: dressed ? profile.avatar : DEFAULT_AVATAR,
         ownedWardrobe: [
@@ -459,18 +449,6 @@ export const appActions = {
           correct: prev.correct + (correct ? 1 : 0),
           attempts: prev.attempts + 1,
         },
-      },
-    }
-    emit()
-  },
-
-  completePlacement(level: ScenarioDef['level']) {
-    state = {
-      ...state,
-      user: {
-        ...state.user,
-        level,
-        coin: state.user.level ? state.user.coin : state.user.coin + 30,
       },
     }
     emit()
@@ -595,7 +573,7 @@ export const appActions = {
 
     const res = economyBuyItem(state.user, userArea, item)
     if (!res.ok) {
-      return { ok: false, error: ECONOMY_ERROR_TR[res.error] ?? res.error }
+      return { ok: false, error: ECONOMY_ERROR_TR[res.error] }
     }
 
     state = {
@@ -786,67 +764,3 @@ export const appActions = {
   },
 }
 
-const LEADERBOARD_BOTS: {
-  uid: string
-  displayName: string
-  basePower: number
-  baseEarned: number
-}[] = [
-  { uid: 'bot-1', displayName: 'Selin T.', basePower: 185, baseEarned: 420 },
-  { uid: 'bot-2', displayName: 'Mert Y.', basePower: 152, baseEarned: 365 },
-  { uid: 'bot-3', displayName: 'Elif K.', basePower: 128, baseEarned: 310 },
-  { uid: 'bot-4', displayName: 'Arda B.', basePower: 94, baseEarned: 240 },
-  { uid: 'bot-5', displayName: 'Zeynep A.', basePower: 76, baseEarned: 195 },
-  { uid: 'bot-6', displayName: 'Kaan D.', basePower: 52, baseEarned: 135 },
-  { uid: 'bot-7', displayName: 'Deniz S.', basePower: 30, baseEarned: 88 },
-]
-
-export interface RankedLeaderboardRow extends LeaderboardEntry {
-  uid: string
-  rank: number
-  isSelf: boolean
-}
-
-export function buildLeaderboard(
-  scope: AreaId | 'global',
-  currentState: PersistedAppState,
-): RankedLeaderboardRow[] {
-  const areaIdx = scope === 'global' ? 0 : AREA_ORDER.indexOf(scope)
-  const multiplier = scope === 'global' ? 4.2 : 1
-
-  const myPower =
-    scope === 'global'
-      ? AREA_ORDER.reduce((sum, id) => sum + currentState.areas[id].power, 0)
-      : currentState.areas[scope].power
-  const myEarned =
-    scope === 'global'
-      ? AREA_ORDER.reduce((sum, id) => sum + (currentState.areaEarned[id] ?? 0), 0)
-      : currentState.areaEarned[scope] ?? 0
-
-  const rows: Omit<RankedLeaderboardRow, 'rank'>[] = [
-    ...LEADERBOARD_BOTS.map((bot, idx) => {
-      const jitter = ((idx * 17 + areaIdx * 23) % 29) - 10
-      const power = Math.max(10, Math.round((bot.basePower + jitter) * multiplier))
-      const earned = Math.max(20, Math.round((bot.baseEarned + jitter * 2) * multiplier))
-      return {
-        uid: bot.uid,
-        displayName: bot.displayName,
-        power,
-        earned,
-        score: power + earned,
-        isSelf: false,
-      }
-    }),
-    {
-      uid: currentState.user.uid,
-      displayName: currentState.user.displayName,
-      power: myPower,
-      earned: myEarned,
-      score: myPower + myEarned,
-      isSelf: true,
-    },
-  ]
-
-  rows.sort((a, b) => b.score - a.score)
-  return rows.map((row, i) => ({ ...row, rank: i + 1 }))
-}

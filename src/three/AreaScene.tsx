@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { ContactShadows, Environment } from '@react-three/drei'
+import { ContactShadows } from '@react-three/drei'
 import * as THREE from 'three'
 import type { AreaDef, AreaId, Avatar } from '@/types'
 import { resolveAreaWithMarkers } from './areaContent.ts'
@@ -20,11 +20,8 @@ import { InteractiveItem } from './ItemInteractive.tsx'
 import { AvatarModel } from './Avatar.tsx'
 import { CameraRig } from './CameraRig.tsx'
 import { SeatDoor } from './door/SeatDoor.tsx'
-import { FpsWatch } from './FpsWatch.tsx'
 import { useKidsMode } from './kidsMode.ts'
-import { LiteAreaScene } from './lite/LiteAreaScene.tsx'
-import { isWebGLAvailable } from './lite/liteUtils.ts'
-import { useLiteMode } from './lite/useLiteMode.ts'
+import { SafeEnvironment } from './SafeEnvironment.tsx'
 import { MentorCharacter } from './MentorCharacter.tsx'
 import { useCameraMode } from './useCameraMode.ts'
 
@@ -186,7 +183,6 @@ export function AreaContent({
 export interface AreaSceneProps extends AreaContentProps {
   className?: string
   showShadows?: boolean
-  force3D?: boolean
   controls?: ReactNode
 }
 
@@ -196,44 +192,19 @@ export function AreaScene({
   placed = {},
   className = 'h-full w-full',
   showShadows = true,
-  force3D = false,
   controls,
   children,
   ...rest
 }: AreaSceneProps) {
-  const { enabled: liteEnabled } = useLiteMode()
-  const { kidsMode: storeKidsMode } = useKidsMode()
-  const effectiveKidsMode = rest.kidsMode ?? storeKidsMode
   const { areaDef, markers } = useMemo(
     () => resolveAreaWithMarkers(areaId, explicitAreaDef),
     [areaId, explicitAreaDef],
   )
   const envPreset = getEnvironmentPresetForTime(areaDef.timeOfDay)
-  const useLite = (liteEnabled && !force3D) || !isWebGLAvailable()
 
   useEffect(() => {
-    if (useLite) return
     preloadAreaModels(areaDef)
-  }, [areaDef, useLite])
-
-  if (useLite) {
-    return (
-      <LiteAreaScene
-        areaId={areaId}
-        areaDef={areaDef}
-        placed={placed}
-        className={className}
-        kidsMode={effectiveKidsMode}
-        highlightedItemId={rest.highlightedItemId}
-        recentlyPlacedItemId={rest.recentlyPlacedItemId}
-        avatar={rest.avatar}
-        avatarStatus={rest.avatarStatus}
-        onItemClick={rest.onItemClick}
-        onItemHover={rest.onItemHover}
-        onKidsSpeak={rest.onKidsSpeak}
-      />
-    )
-  }
+  }, [areaDef])
 
   const placedAccessibilityItems = useMemo(
     () => resolvePlacedItems(areaDef, placed),
@@ -296,7 +267,7 @@ export function AreaScene({
         />
 
         <Suspense fallback={null}>
-          <Environment preset={envPreset} />
+          <SafeEnvironment preset={envPreset} />
           <AreaContent
             areaId={areaId}
             areaDef={areaDef}
@@ -316,7 +287,6 @@ export function AreaScene({
           )}
         </Suspense>
 
-        <FpsWatch />
         {controls ?? <CameraRig ownSeat={0} totalSeats={1} markers={markers} />}
       </Canvas>
     </div>

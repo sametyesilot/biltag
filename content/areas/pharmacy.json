@@ -1045,6 +1045,151 @@
       ]
     },
     {
+      "id": "pharmacy-cold-a2",
+      "areaId": "pharmacy",
+      "level": "A2",
+      "title": "Soğuk algınlığı",
+      "npc": {
+        "role": "pharmacist",
+        "name": "Anna",
+        "persona": "Careful pharmacist who asks short questions."
+      },
+      "goal": "Belirtilerini anlat, ilacın nasıl kullanılacağını sor.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "How do you say how long you've been ill?",
+          "options": [
+            "I have a cough since three days ago.",
+            "I've had a cough for three days.",
+            "I had a cough for three days ago."
+          ],
+          "answer": 1,
+          "explanation": "Süren durum: 'I've had ... for three days'.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Take this medicine twice ___ day.",
+          "answer": [
+            "a",
+            "per",
+            "each",
+            "every"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "thermometer",
+          "answer": [
+            "thermometer",
+            "a thermometer"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Take one tablet after breakfast and one after dinner. Don't take them on an empty stomach.",
+          "question": "When should you take the tablets?",
+          "options": [
+            "Before meals",
+            "Only at night",
+            "After meals"
+          ],
+          "answer": 2,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Ask the pharmacist for help.",
+          "successCriteria": [
+            "describes symptoms",
+            "answers about allergies",
+            "asks how to take it"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hello, you don't look well.",
+              "choices": [
+                {
+                  "text": "I've got a sore throat and a runny nose.",
+                  "correct": true,
+                  "feedback": "Belirtiler için doğru kalıplar."
+                },
+                {
+                  "text": "My throat is sorry.",
+                  "correct": false,
+                  "feedback": "'sore throat' boğaz ağrısı demek."
+                },
+                {
+                  "text": "I look well.",
+                  "correct": false,
+                  "feedback": "Belirtilerini anlat."
+                }
+              ]
+            },
+            {
+              "npc": "Are you allergic to anything?",
+              "choices": [
+                {
+                  "text": "Yes, I'm nothing.",
+                  "correct": false,
+                  "feedback": "'No, nothing' demelisin."
+                },
+                {
+                  "text": "Not that I know of.",
+                  "correct": true,
+                  "feedback": "Çok doğal bir cevap."
+                },
+                {
+                  "text": "I allergic not.",
+                  "correct": false,
+                  "feedback": "'I'm not allergic to anything' olmalı."
+                }
+              ]
+            },
+            {
+              "npc": "Then this syrup should help.",
+              "choices": [
+                {
+                  "text": "How many often I take?",
+                  "correct": false,
+                  "feedback": "'How often should I take it?' olmalı."
+                },
+                {
+                  "text": "How much is it often?",
+                  "correct": false,
+                  "feedback": "Fiyatla sıklığı karıştırdın."
+                },
+                {
+                  "text": "How often should I take it?",
+                  "correct": true,
+                  "feedback": "Sıklığı doğru sordun."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "pharmacy-medicine-b1",
       "areaId": "pharmacy",
       "level": "B1",
@@ -1183,6 +1328,149 @@
                   "text": "Yes, are there any side effects I should know about?",
                   "correct": true,
                   "feedback": "Güvenlik için çok doğru bir soru."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacy-sideeffects-b2",
+      "areaId": "pharmacy",
+      "level": "B2",
+      "title": "Yan etkiyi konuş",
+      "npc": {
+        "role": "doctor",
+        "name": "Dr. Evans",
+        "persona": "Attentive doctor who explains options."
+      },
+      "goal": "İlacın yan etkisini anlat, seçenekleri tart ve karar ver.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Which sentence reports a side effect clearly?",
+          "options": [
+            "Ever since I started the tablets, I've been feeling dizzy in the mornings.",
+            "The tablets feel dizzy.",
+            "I'm dizzy, maybe the weather, maybe not."
+          ],
+          "answer": 0,
+          "explanation": "Başlangıç ('Ever since') ve süren durum birlikte doktora yol gösterir.",
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Is it safe to stop taking it, or ___ I reduce the dose gradually?",
+          "answer": [
+            "should",
+            "must"
+          ],
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "stethoscope",
+          "answer": [
+            "stethoscope",
+            "a stethoscope"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The benefits outweigh the risks, but if the dizziness persists, we'll switch to something milder.",
+          "question": "When will the doctor change the medicine?",
+          "options": [
+            "Immediately",
+            "If the dizziness continues",
+            "If the patient feels better"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Discuss the side effect with your doctor.",
+          "successCriteria": [
+            "reports the effect",
+            "asks about alternatives",
+            "confirms the plan"
+          ],
+          "reward": {
+            "coin": 33,
+            "areaToken": 5
+          },
+          "script": [
+            {
+              "npc": "How have you been getting on with the tablets?",
+              "choices": [
+                {
+                  "text": "I got on the tablets.",
+                  "correct": false,
+                  "feedback": "'get on with' burada nasıl gittiği demek."
+                },
+                {
+                  "text": "They do me drowsy.",
+                  "correct": false,
+                  "feedback": "'make me drowsy' denir."
+                },
+                {
+                  "text": "They've eased the pain, but they make me very drowsy.",
+                  "correct": true,
+                  "feedback": "Yarar ve yan etkiyi birlikte anlattın."
+                }
+              ]
+            },
+            {
+              "npc": "That's quite common at first.",
+              "choices": [
+                {
+                  "text": "I see. Is there an alternative that's less likely to do that?",
+                  "correct": true,
+                  "feedback": "Kibarca seçenek sordun."
+                },
+                {
+                  "text": "Common is good, no?",
+                  "correct": false,
+                  "feedback": "Sorunun çözülmedi, seçenek sor."
+                },
+                {
+                  "text": "Is there other alternative less?",
+                  "correct": false,
+                  "feedback": "'an alternative' ve tam cümle gerekir."
+                }
+              ]
+            },
+            {
+              "npc": "There is. We could also try taking it at night.",
+              "choices": [
+                {
+                  "text": "Let's to try.",
+                  "correct": false,
+                  "feedback": "'Let's' sonrası yalın fiil gelir."
+                },
+                {
+                  "text": "Let's try that first and review it in two weeks.",
+                  "correct": true,
+                  "feedback": "Karar verdin ve kontrol zamanı koydun."
+                },
+                {
+                  "text": "Take it at night yourself.",
+                  "correct": false,
+                  "feedback": "Karar sana ait, kibar kal."
                 }
               ]
             }

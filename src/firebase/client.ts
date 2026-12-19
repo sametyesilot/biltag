@@ -1,6 +1,7 @@
 import { shouldShowInactivityReminder } from '../game/streak.ts'
 import { getApps, initializeApp } from 'firebase/app'
 import { getAI, GoogleAIBackend } from 'firebase/ai'
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check'
 import { connectAuthEmulator, getAuth, GoogleAuthProvider, onAuthStateChanged, getRedirectResult, signInWithPopup, signInWithRedirect, signOut, type User } from 'firebase/auth'
 import { connectFirestoreEmulator, setDoc, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getFirestore, doc, onSnapshot, runTransaction, serverTimestamp } from 'firebase/firestore'
 import { connectDatabaseEmulator, getDatabase } from 'firebase/database'
@@ -28,6 +29,13 @@ export function services() {
   const app = existing ?? initializeApp(config)
   if (!existing && typeof indexedDB !== 'undefined') {
     initializeFirestore(app, {localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})
+  }
+  // App Check starts only when the site key exists, see .env.example.
+  if (!existing && !emulate && typeof document !== 'undefined' && env.VITE_RECAPTCHA_SITE_KEY) {
+    initializeAppCheck(app, {
+      provider: new ReCaptchaEnterpriseProvider(env.VITE_RECAPTCHA_SITE_KEY),
+      isTokenAutoRefreshEnabled: true,
+    })
   }
   if (!existing && emulate) {
     connectAuthEmulator(getAuth(app),'http://127.0.0.1:19099')

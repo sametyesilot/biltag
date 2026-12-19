@@ -268,3 +268,16 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 | yunusclaude | Yunus'un isteği | Menü sayfalarının zemini ana sayfaya yaklaştırıldı: arkada oda görüntüsü (`DayBackdrop`, `public/models/thumbs/backdrops/`, 5 dosya, 0,5 MB), üst menü şeffaf, Günün Rotası'nda ufuk rengi öndeki mekânın saatine göre değişiyor. `LandingPage.tsx` içindeki gökyüzü renkleri `src/ui/daySky.ts` dosyasına taşındı, ana sayfanın görünümü aynı.
 - 2026-12-19 20:15 | yunusanti | T-35 | Dinamik rastgele senaryo & kelime görev üretici (`src/ui/randomScenario.ts`, `randomScenarioLoader.ts`) ve `TaskPanel.tsx` "Yeni Rastgele" modu + seçenek karıştırma + tekrar etmeyen kelime/dinleme/boşluk/3D nesne/durum havuzu eklendi; 4 yeni test (toplam 114/114), `tsc -b`, `oxlint` ve `vite build` 0 hata.
 - 2026-12-19 | yunusclaude | Yunus'un isteği | ElevenLabs sesleri için altyapı: `npm run voice` (`scripts/voice/`) uygulamada okunan İngilizce metinleri `eleven_flash_v2_5` ile mp3'e çevirir, `public/audio/voice/` altına koyar. Anahtar yalnızca `.env` içinde `ELEVENLABS_API_KEY` (VITE_ ile başlatmayın). Kaydı olmayan metinde tarayıcı sesi devam eder. Sesler henüz üretilmedi, anahtar bekleniyor. İçerik notu: `content/duels/market.json` ve `transit.json` cevap seçeneklerinde Türkçe ipucu cümleleri var, düzeltilmeli.
+
+**2026-12-19 gece, eksiklerin kapatılması ve yeni oda ekranı (claude):**
+- **Oda ekranı baştan tasarlandı** (`src/ui/room/`): altta beş koltuk, üstte coin/mağaza/menü, solda sohbet, sağda görevler. Kişiye dokununca kartı açılır ("Düelloya çağır", kıyasla, beğen, tepki, engelle, ipucu). `RoomSocialPanel` silindi.
+- **Hafif Mod kaldırıldı**, sahne her zaman 3D. Dış HDR dosyası yüklenmezse sahne çökmez (`src/three/SafeEnvironment.tsx`).
+- **Tek sunucu, 5 kişi:** herkes aynı odaya girer, dolunca "Sunucu dolu (5/5)". Görev çözen oyuncu da düelloya çağrılabilir (önceden davet reddediliyordu). Davet kartı her sayfada çıkar (`src/ui/DuelInvites.tsx`).
+- **Mağaza:** kilit kuralı tek yerde (`economy.isItemUnlocked`), hata mesajları Türkçe, yerleşik eşya başka yere taşınabilir, tek uygun yer varsa eşya doğrudan yerleşir. Kuyrukta takılan bayat görev artık sonraki kayıtları engellemez.
+- **İlerleme:** görev sayfa yenilenince kaldığı yerden sürer, seri (UTC gün) çalışır, sınav (günde 1) ve pratik düello (günde 3) ödülü kaydedilir, günlük kazanç sınırı 1500 coin (`src/game/earnings.ts`).
+- **Seviye testi** `/seviye`: yeni hesap önce buraya gelir, atlanabilir. `LoginPage` silindi.
+- Sıralama, öğretmen paneli ve veli raporundaki örnek kişiler kaldırıldı. Örnek rapor yalnız `demo-*` bağlantısında.
+- **Firestore kuralları:** coin artışı, seri, dolap ve eşya fiyatı doğrulanır. Fiyat tablosu içerikten üretilir: fiyat değişince `python3 scripts/content/rules_prices.py` çalıştır (`npm run check` farkı yakalar).
+- **İçerik:** her alana bir A2 ve bir B2 senaryosu eklendi (alan başına 5 senaryo, 25 görev).
+- Yayın notu: yeni istemci ile Firestore ve RTDB kuralları **birlikte** yayınlanmalı.
+- Bilinen eksikler: canlı yapay zekâ kapalı (Firebase AI Logic 403 veriyor), App Check için `VITE_RECAPTCHA_SITE_KEY` gerekiyor, sıralama puanı kurallarda doğrulanmıyor.

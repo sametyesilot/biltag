@@ -1,7 +1,7 @@
-import { Suspense, useEffect, useMemo } from 'react'
+import { Suspense, useEffect, useMemo, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { ContactShadows, Environment, Html } from '@react-three/drei'
+import { ContactShadows, Html } from '@react-three/drei'
 import * as THREE from 'three'
 import type { AreaDef, AreaId, RoomPlayer } from '@/types'
 import { resolveAreaWithMarkers } from './areaContent.ts'
@@ -20,25 +20,27 @@ import {
 } from './duel/duelUtils.ts'
 import type { DuelStageState } from './duel/duelUtils.ts'
 import { GuestAvatar } from './duel/GuestAvatar.tsx'
-import { FpsWatch } from './FpsWatch.tsx'
 import { useKidsMode } from './kidsMode.ts'
-import { LiteRoomScene } from './lite/LiteRoomScene.tsx'
-import { isWebGLAvailable } from './lite/liteUtils.ts'
-import { useLiteMode } from './lite/useLiteMode.ts'
+import { SafeEnvironment } from './SafeEnvironment.tsx'
 import { preloadAreaModels } from './ModelLoader.tsx'
 import { computeSeatDetailLevel } from './performanceUtils.ts'
 import { buildRoomSeats } from './roomSceneUtils.ts'
 import { useCameraMode } from './useCameraMode.ts'
+import { useDuelGuests } from '@/multiplayer'
+import { firstName } from '@/ui/room/seat'
+import { triggerDoorEntry } from './door/doorUtils.ts'
+
+const STATUS_DOT: Record<RoomPlayer['status'], string> = { idle: '#7ddc9a', solving: '#ffd27a', duel: '#ff9bb0' }
 
 export interface RoomSceneProps {
   areaId?: AreaId
   areaDef?: AreaDef
   seats?: number
-  players?: RoomPlayer[]
+  /** Live players also carry `uid`, and `duelHost` while they duel as a guest. */
+  players?: (RoomPlayer & { uid?: string; duelHost?: string })[]
   activeSeat?: number
   className?: string
   kidsMode?: boolean
-  force3D?: boolean
   duel?: DuelStageState
   highlightedItemId?: string | null
   recentlyPlacedItemId?: string | null
@@ -58,7 +60,6 @@ export function RoomScene({
   activeSeat = 0,
   className = 'h-full w-full',
   kidsMode: explicitKidsMode,
-  force3D = false,
   duel: explicitDuel,
   highlightedItemId = null,
   recentlyPlacedItemId = null,
@@ -69,7 +70,6 @@ export function RoomScene({
   renderSeatOverlay,
   controls,
 }: RoomSceneProps) {
-  const { enabled: liteEnabled } = useLiteMode()
   const { kidsMode: storeKidsMode } = useKidsMode()
   const storeDuel = useDuelStage()
   const duel = explicitDuel ?? storeDuel
@@ -78,6 +78,30 @@ export function RoomScene({
   // Aynı odadaki rakip düello başlayınca kalkıp kapılardan geçerek ev sahibinin odasına yürür.
   const guestWalking =
     showDuel && !duel.isCrossAreaGuest && duel.opponentSeat !== undefined && duel.opponentSeat !== duel.hostSeat
+  // Duels of the others in this room. Our own is drawn from the duel stage.
+  const visitors = useDuelGuests()
+  const watched = kidsMode
+    ? []
+    : players.flatMap((guest) => {
+        if (guest.status !== 'duel' || !guest.duelHost || guest.seat === activeSeat) return []
+        const host = players.find((p) => p.uid === guest.duelHost)
+        const visitor = host ? undefined : visitors.find((v) => v.uid === guest.duelHost)
+        return host?.seat === activeSeat || (!host && !visitor) ? [] : [{ guest, host, visitor }]
+      })
+  const away = new Set(watched.filter((w) => w.host).map((w) => w.guest.seat as number))
+  if (guestWalking) away.add(duel.opponentSeat!)
+
+  // The door opens for someone who has just arrived, not for those already here.
+  const known = useRef<Set<string> | null>(null)
+  useEffect(() => {
+    const here = new Set(players.flatMap((p) => p.uid ?? []))
+    if (!here.size) return
+    if (known.current) {
+      for (const p of players) if (p.uid && !known.current.has(p.uid)) triggerDoorEntry(p.seat)
+    }
+    known.current = here
+  }, [players])
+
   const { areaDef, markers } = useMemo(
     () => resolveAreaWithMarkers(areaId, explicitAreaDef),
     [areaId, explicitAreaDef],
@@ -88,32 +112,10 @@ export function RoomScene({
   )
   const envPreset = getEnvironmentPresetForTime(areaDef.timeOfDay)
   const { mode, focusedSeat } = useCameraMode()
-  const useLite = (liteEnabled && !force3D) || !isWebGLAvailable()
 
   useEffect(() => {
-    if (useLite) return
     preloadAreaModels(areaDef)
-  }, [areaDef, useLite])
-
-  if (useLite) {
-    return (
-      <LiteRoomScene
-        areaId={areaId}
-        areaDef={areaDef}
-        seats={seats}
-        players={players}
-        activeSeat={activeSeat}
-        kidsMode={kidsMode}
-        duel={showDuel ? duel : undefined}
-        highlightedItemId={highlightedItemId}
-        recentlyPlacedItemId={recentlyPlacedItemId}
-        onItemClick={onItemClick}
-        onItemHover={onItemHover}
-        onKidsSpeak={onKidsSpeak}
-        className={className}
-      />
-    )
-  }
+  }, [areaDef])
 
   const activePlacedItems = useMemo(() => {
     const activePlayer = seatViews.find((s) => s.seatIndex === activeSeat)?.player
@@ -148,7 +150,7 @@ export function RoomScene({
                 onClick={() => onDoorKnock?.(seatIndex)}
                 className="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2 py-1 text-xs font-medium text-amber-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
-                Kapıyı Çal
+                Düelloya çağır
               </button>
             )}
           </div>
@@ -197,7 +199,7 @@ export function RoomScene({
         />
 
         <Suspense fallback={null}>
-          <Environment preset={envPreset} />
+          <SafeEnvironment preset={envPreset} />
 
           {seatViews.map(({ seatIndex, position, player, isEmpty }) => {
             const isOwnOrActiveSeat = seatIndex === activeSeat
@@ -233,7 +235,7 @@ export function RoomScene({
                 {player && (
                   <>
                     {/* 1. şahısta kendi avatarını çizme: kameranın içinde kalan yüz (burun) ekranın altında görünüyordu. */}
-                    {!(isOwnOrActiveSeat && mode === '1P') && !(isGuestDuel && guestWalking) && <AvatarModel
+                    {!(isOwnOrActiveSeat && mode === '1P') && !away.has(seatIndex) && <AvatarModel
                       avatar={player.avatar}
                       status={avatarStatus}
                       position={[
@@ -248,12 +250,11 @@ export function RoomScene({
                       <Html
                         position={[0, 2.2, -0.4]}
                         center
-                        distanceFactor={8}
                         style={{ pointerEvents: 'none' }}
                       >
-                        <div className="rounded-full bg-slate-900/80 px-2.5 py-0.5 text-xs font-medium text-white shadow ring-1 ring-white/15 whitespace-nowrap">
-                          {player.displayName} · ⚡{player.power}
-                          {player.status === 'solving' ? ' ✏️' : ''}
+                        <div className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#1d1730] px-2 py-0.5 text-sm font-medium text-white">
+                          <span className="size-2 rounded-full" style={{ backgroundColor: STATUS_DOT[player.status] }} />
+                          {firstName(player.displayName)}
                         </div>
                       </Html>
                     )}
@@ -269,7 +270,6 @@ export function RoomScene({
                     <SideDoor
                       dimmed={isEmpty}
                       onKnock={neighbour && onDoorKnock && !kidsMode ? () => onDoorKnock(target!) : undefined}
-                      knockLabel={neighbour ? `${neighbour.displayName}'in kapısını çal` : undefined}
                     />
                   )
                 })()}
@@ -286,6 +286,25 @@ export function RoomScene({
               avatar={seatViews.find((v) => v.seatIndex === duel.opponentSeat)?.player?.avatar ?? duel.guestAvatar}
               seat={markers.seat as [number, number, number]}
             />
+          )}
+          {watched.map(({ guest, host, visitor }) =>
+            host ? (
+              <DuelWalker
+                key={guest.uid}
+                fromSeat={guest.seat}
+                toSeat={host.seat}
+                avatar={guest.avatar}
+                seat={markers.seat as [number, number, number]}
+              />
+            ) : (
+              <GuestAvatar
+                key={guest.uid}
+                visible
+                hostSeat={guest.seat}
+                guestName={visitor!.displayName}
+                guestAvatar={visitor!.avatar}
+              />
+            ),
           )}
           {duel.isCrossAreaGuest && !kidsMode && (
             <GuestAvatar
@@ -308,7 +327,6 @@ export function RoomScene({
           />
         </Suspense>
 
-        <FpsWatch />
         {controls ?? (
           <CameraRig ownSeat={activeSeat} totalSeats={seats} markers={markers} />
         )}

@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import * as THREE from 'three'
@@ -15,8 +15,9 @@ const HEIGHT = 2.06
  * sağdaki komşunun sol duvarı da bu odanın sağ sınırıdır, böylece her komşu arasında bir kapı olur.
  * Düelloda yürüyen karakter yaklaşınca kendiliğinden açılır.
  */
-export function SideDoor({ dimmed = false, onKnock, knockLabel }: { dimmed?: boolean; onKnock?: () => void; knockLabel?: string }) {
+export function SideDoor({ dimmed = false, onKnock }: { dimmed?: boolean; onKnock?: () => void }) {
   const root = useRef<THREE.Group>(null)
+  const [hovered, setHovered] = useState(false)
   const leaf = useRef<THREE.Group>(null)
   const world = useMemo(() => new THREE.Vector3(), [])
   const mats = useMemo(() => {
@@ -45,12 +46,12 @@ export function SideDoor({ dimmed = false, onKnock, knockLabel }: { dimmed?: boo
       ref={root}
       position={[SIDE_DOOR_X, 0, SIDE_DOOR_Z]}
       onClick={onKnock ? (e) => { e.stopPropagation(); onKnock() } : undefined}
-      onPointerOver={onKnock ? (e) => { e.stopPropagation(); document.body.style.cursor = 'pointer' } : undefined}
-      onPointerOut={onKnock ? () => { document.body.style.cursor = 'auto' } : undefined}
+      onPointerOver={onKnock ? (e) => { e.stopPropagation(); document.body.style.cursor = 'pointer'; setHovered(true) } : undefined}
+      onPointerOut={onKnock ? () => { document.body.style.cursor = 'auto'; setHovered(false) } : undefined}
     >
-      {onKnock && knockLabel && (
-        <Html position={[0, HEIGHT + 0.35, 0]} center distanceFactor={7} style={{ pointerEvents: 'none' }}>
-          <div className="whitespace-nowrap rounded-full bg-slate-900/85 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/15">🚪 {knockLabel}</div>
+      {onKnock && hovered && (
+        <Html position={[0, HEIGHT + 0.2, 0]} center style={{ pointerEvents: 'none' }}>
+          <div className="whitespace-nowrap rounded-lg bg-[#1d1730] px-2.5 py-1 text-sm font-medium text-white">Düelloya çağır</div>
         </Html>
       )}
       {/* Kasa: duvarın iki yüzünden de görünür (komşu odadan da) */}

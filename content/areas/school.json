@@ -1053,6 +1053,149 @@
       ]
     },
     {
+      "id": "school-partner-a2",
+      "areaId": "school",
+      "level": "A2",
+      "title": "Proje arkadaşı bul",
+      "npc": {
+        "role": "classmate",
+        "name": "Lily",
+        "persona": "Organised classmate who likes planning early."
+      },
+      "goal": "Bir arkadaşına birlikte proje yapmayı teklif et ve buluşma ayarla.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You want to work with Lily. What do you say?",
+          "options": [
+            "Do you like working me?",
+            "Would you like to work with me on the project?",
+            "You work with me, I decided."
+          ],
+          "answer": 1,
+          "explanation": "Teklif: 'Would you like to ...?'",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Let's meet ___ the library after class.",
+          "answer": [
+            "at",
+            "in"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "globe",
+          "answer": [
+            "globe",
+            "a globe"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The project is due next Friday, so we should finish the research by Tuesday.",
+          "question": "When should the research be ready?",
+          "options": [
+            "By Friday",
+            "By Thursday",
+            "By Tuesday"
+          ],
+          "answer": 2,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Plan a project with Lily.",
+          "successCriteria": [
+            "invites her",
+            "chooses a topic",
+            "agrees on a time"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hi! Have you found a partner yet?",
+              "choices": [
+                {
+                  "text": "Not yet. Would you like to work together?",
+                  "correct": true,
+                  "feedback": "Doğrudan ve kibar bir teklif."
+                },
+                {
+                  "text": "Yet not. Work?",
+                  "correct": false,
+                  "feedback": "Fazla kısa. Tam cümleyle teklif et."
+                },
+                {
+                  "text": "I don't found.",
+                  "correct": false,
+                  "feedback": "'I haven't found one yet' olmalı."
+                }
+              ]
+            },
+            {
+              "npc": "I'd love to! What should it be about?",
+              "choices": [
+                {
+                  "text": "I'm interesting in space.",
+                  "correct": false,
+                  "feedback": "'interested' olmalı, 'interesting' ilginç demek."
+                },
+                {
+                  "text": "I'm interested in space. What do you think?",
+                  "correct": true,
+                  "feedback": "'interested in' doğru, fikrini de sordun."
+                },
+                {
+                  "text": "About a project.",
+                  "correct": false,
+                  "feedback": "Konu söylemedin."
+                }
+              ]
+            },
+            {
+              "npc": "Space is perfect. When can we start?",
+              "choices": [
+                {
+                  "text": "Are you free in Wednesday?",
+                  "correct": false,
+                  "feedback": "Günlerde 'on' kullanılır."
+                },
+                {
+                  "text": "We started tomorrow.",
+                  "correct": false,
+                  "feedback": "Yarın için geçmiş zaman olmaz."
+                },
+                {
+                  "text": "Are you free on Wednesday after school?",
+                  "correct": true,
+                  "feedback": "Gün önerip uygunluk sordun."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "school-presentation-b1",
       "areaId": "school",
       "level": "B1",
@@ -1189,6 +1332,149 @@
                   "text": "Yes, how you calculate marks, tell me.",
                   "correct": false,
                   "feedback": "Emir gibi oldu :) 'Could you explain ...?'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-debate-b2",
+      "areaId": "school",
+      "level": "B2",
+      "title": "Münazarada savun",
+      "npc": {
+        "role": "debate coach",
+        "name": "Mr. Reed",
+        "persona": "Challenging coach who asks for evidence."
+      },
+      "goal": "Telefonların derste kullanımı hakkında fikrini kanıtla savun, karşı görüşe cevap ver.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Which sentence answers an opposing view well?",
+          "options": [
+            "While phones can distract students, clear rules reduce that risk.",
+            "Phones are good because they are good.",
+            "People who disagree know nothing."
+          ],
+          "answer": 0,
+          "explanation": "Karşı görüşü kabul edip ('While ...') cevap vermek güçlü bir savunmadır.",
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "There is little evidence ___ banning phones improves results.",
+          "answer": [
+            "that"
+          ],
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "whiteboard",
+          "answer": [
+            "whiteboard",
+            "a whiteboard",
+            "board"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Your argument is convincing, but you jumped to the conclusion before dealing with the cost.",
+          "question": "What was missing in the speech?",
+          "options": [
+            "A conclusion",
+            "The question of cost",
+            "A convincing argument"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Defend your opinion against the coach.",
+          "successCriteria": [
+            "states a position",
+            "gives a reason or evidence",
+            "answers the objection"
+          ],
+          "reward": {
+            "coin": 33,
+            "areaToken": 5
+          },
+          "script": [
+            {
+              "npc": "So, should phones be allowed in class?",
+              "choices": [
+                {
+                  "text": "Yes because yes.",
+                  "correct": false,
+                  "feedback": "Gerekçe vermelisin."
+                },
+                {
+                  "text": "I'm agree with phones.",
+                  "correct": false,
+                  "feedback": "'I agree' denir, 'I'm agree' yanlıştır."
+                },
+                {
+                  "text": "I'd argue they should, as long as teachers set the limits.",
+                  "correct": true,
+                  "feedback": "Net görüş ve koşul."
+                }
+              ]
+            },
+            {
+              "npc": "But don't they distract everybody?",
+              "choices": [
+                {
+                  "text": "They can, yet so can a window. What matters is how they're used.",
+                  "correct": true,
+                  "feedback": "Karşı görüşü kabul edip çürüttün."
+                },
+                {
+                  "text": "No, never, nobody.",
+                  "correct": false,
+                  "feedback": "Kesin inkâr inandırıcı değil."
+                },
+                {
+                  "text": "They distract, so you are right, finish.",
+                  "correct": false,
+                  "feedback": "Savunmayı bıraktın."
+                }
+              ]
+            },
+            {
+              "npc": "Can you back that up?",
+              "choices": [
+                {
+                  "text": "My back is fine.",
+                  "correct": false,
+                  "feedback": "'back up' burada kanıtlamak demek."
+                },
+                {
+                  "text": "In our class, quiz scores went up after we started using a vocabulary app.",
+                  "correct": true,
+                  "feedback": "Somut örnek verdin."
+                },
+                {
+                  "text": "Everybody knows it.",
+                  "correct": false,
+                  "feedback": "Bu kanıt değil."
                 }
               ]
             }

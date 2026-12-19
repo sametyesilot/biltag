@@ -2,12 +2,11 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 import type { AreaId } from '@/types'
-import { useLiteMode } from '@/three/lite/useLiteMode'
 import { RING_ORDER, ringSettle, ringStop, shortName } from './routeRingMath'
 import { skyForTime } from './daySky'
 import { AREA_ROUTE_META, getAreaById } from './contentLoader'
 import { useAccessibility } from './accessibility'
-import { AreaErrorBoundary, detectWebGLAvailable } from './AreaErrorBoundary'
+import { AreaErrorBoundary } from './AreaErrorBoundary'
 import { useI18n } from './i18n'
 import { cta } from './PageHeader'
 
@@ -24,8 +23,6 @@ export function RouteRing({ startId, note }: { startId: AreaId; note: string }) 
   const navigate = useNavigate()
   const { t } = useI18n()
   const { reducedMotion } = useAccessibility()
-  const { enabled: lite } = useLiteMode()
-  const [webgl] = useState(detectWebGLAvailable)
   const section = useRef<HTMLElement>(null)
   const zone = useRef<HTMLDivElement>(null)
   const start = Math.max(0, RING_ORDER.indexOf(startId))
@@ -160,21 +157,17 @@ export function RouteRing({ startId, note }: { startId: AreaId; note: string }) 
         ref={zone}
         className="day-horizon absolute inset-0 touch-pan-y select-none [mask-image:linear-gradient(to_top,transparent,#000_30%)]"
       >
-        {lite || !webgl ? (
-          poster
-        ) : (
-          <AreaErrorBoundary label={t('map.title')} fallback={poster}>
-            <Suspense fallback={null}>
-              <RingScene
-                target={target}
-                  sky={skyForTime(area.timeOfDay)[0]!}
-                active={active}
-                reduced={reducedMotion}
-                onSelect={(areaId) => navigate(`/area/${areaId}`)}
-              />
-            </Suspense>
-          </AreaErrorBoundary>
-        )}
+        <AreaErrorBoundary label={t('map.title')} fallback={poster}>
+          <Suspense fallback={null}>
+            <RingScene
+              target={target}
+              sky={skyForTime(area.timeOfDay)[0]!}
+              active={active}
+              reduced={reducedMotion}
+              onSelect={(areaId) => navigate(`/area/${areaId}`)}
+            />
+          </Suspense>
+        </AreaErrorBoundary>
       </div>
 
       <div className="pointer-events-none relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-5 pb-10 pt-24 md:px-10 md:pb-14 md:pt-28">

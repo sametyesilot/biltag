@@ -22,6 +22,12 @@ export function outbox<T>(uid: string, storage: Storage = localStorage) {
     add(id: string, action: T) {
       storage.setItem(prefix + id, JSON.stringify(action))
     },
+    list(): T[] {
+      return Object.keys(storage)
+        .filter((key) => key.startsWith(prefix))
+        .sort()
+        .map((key) => JSON.parse(storage.getItem(key)!) as T)
+    },
     async flush(send: (id: string, action: T) => Promise<unknown>) {
       for (const key of Object.keys(storage)
         .filter((key) => key.startsWith(prefix))

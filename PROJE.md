@@ -23,7 +23,7 @@ Ana odak Alt Tema 2; diğer alt başlıklara **hafif ama görünür** birer öze
 |---|---|---|
 | **1 · Engelsiz Erişim — "Kim dışarıda kalıyor?"** | | |
 | 01 Erişilebilir Öğrenme | Erişilebilirlik paneli: her NPC repliği/kelime için sesli okuma (Web Speech API), altyazı, yüksek kontrast, disleksi dostu font, klavyeyle tam kullanım, azaltılmış hareket | yunusanti |
-| 02 Dezavantajlı Bölgelere Erişim | **Hafif Mod:** zayıf cihaz/yavaş internet algılanınca 3D yerine thumbnail tabanlı 2D sahne; düşük veri | sametanti |
+| 02 Dezavantajlı Bölgelere Erişim | **Kademeli 3D yükleme:** sahne her zaman 3D; modeller küçültülmüş ve önbelleğe alınır (2D Hafif Mod Samet'in isteğiyle kaldırıldı, 2026-12-19) | sametanti |
 | 03 Kriz Anında Kesintisiz Eğitim | **Çevrimdışı mod (PWA):** içerik ve modeller önbellekte, görevler internetsiz çözülür, ilerleme bağlantı gelince senkronlanır | sametcodex |
 | 04 Dil Bariyerini Aşmak | Arayüz ve açıklama dili seçimi: **Türkçe / Arapça / Ukraynaca / İngilizce** (göçmen ve mülteci öğrenciler); açıklamalar ana dilde | yunusanti (altyapı) + claude (çeviri) |
 | 05 Kız Çocuklarının Eğitimi | **Güvenli oda:** takma ad, fotoğrafsız avatar, sohbette engelle/şikâyet et, sadece arkadaşlar odası; NPC'lerde kadın rol modeller (mühendis, doktor, kaptan) | sametcodex (güvenlik) + claude (NPC) |
@@ -147,7 +147,7 @@ Alan senaryosuna bağlı, karışık türler:
 | oda alanı dijital güvenlik senaryosu (`content/areas/room.json` → scenarios), `scripts/e2e/` | sametanti (Sprint 5) |
 | `content/i18n/` (AR/UK görev çevirileri), `content/duels/{gym,pharmacy}.json` | yunusanti |
 | `content/duels/_schema.md`, `content/duels/{cafe,kitchen,pizzeria}.json`, düello doğrulaması (`validate.py` düello bölümü) | yunuscodex |
-| `src/pages/TeacherPage.tsx`, `src/pages/ParentReportPage.tsx`, `src/three/lite/` | sametanti |
+| `src/pages/TeacherPage.tsx`, `src/pages/ParentReportPage.tsx` | sametanti |
 | `src/offline/`, `src/teacher/` (veri servisi) | sametcodex |
 | `src/ui/exam/`, `src/ui/mentor/`, `src/pages/ThemesPage.tsx`, `src/pages/SkillsPage.tsx` | sametanti (yunusanti'den devir, Sprint 2) |
 | `src/firebase/stats.ts` (kullanıcı istatistikleri) | sametcodex |

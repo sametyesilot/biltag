@@ -1078,6 +1078,150 @@
       ]
     },
     {
+      "id": "library-late-a2",
+      "areaId": "library",
+      "level": "A2",
+      "title": "Geciken kitap",
+      "npc": {
+        "role": "librarian",
+        "name": "Mrs. Green",
+        "persona": "Kind librarian who explains rules slowly."
+      },
+      "goal": "Geciktirdiğin kitabı açıkla, cezayı sor ve süre uzat.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Your book is three days late. What do you say?",
+          "options": [
+            "I'm sorry, I forgot bringing back it.",
+            "Sorry, the book is late to me.",
+            "I'm sorry, I forgot to bring it back."
+          ],
+          "answer": 2,
+          "explanation": "Yapılmamış iş için 'forget to do' kullanılır.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Can I keep this book for ___ week?",
+          "answer": [
+            "another",
+            "one more"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "bookcase",
+          "answer": [
+            "bookcase",
+            "a bookcase",
+            "bookshelf"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "You can renew a book twice, unless another reader is waiting for it.",
+          "question": "When can't you renew a book?",
+          "options": [
+            "When someone else is waiting for it",
+            "When you have renewed it once",
+            "When it is a new book"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Return a late book.",
+          "successCriteria": [
+            "apologises",
+            "asks about the fine",
+            "asks to renew"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hello. This book was due on Monday.",
+              "choices": [
+                {
+                  "text": "Monday is not my problem.",
+                  "correct": false,
+                  "feedback": "Kaba oldu, önce özür dile."
+                },
+                {
+                  "text": "I'm so sorry. I was ill this week.",
+                  "correct": true,
+                  "feedback": "Özür ve sebep bir arada."
+                },
+                {
+                  "text": "I was illness.",
+                  "correct": false,
+                  "feedback": "'I was ill' ya da 'I had an illness'."
+                }
+              ]
+            },
+            {
+              "npc": "I hope you're better now.",
+              "choices": [
+                {
+                  "text": "Is there a fine weather?",
+                  "correct": false,
+                  "feedback": "'fine' burada para cezası demek."
+                },
+                {
+                  "text": "Yes, I'm fine to pay no.",
+                  "correct": false,
+                  "feedback": "Anlaşılmıyor. 'Do I have to pay a fine?'"
+                },
+                {
+                  "text": "Much better, thanks. Is there a fine?",
+                  "correct": true,
+                  "feedback": "Teşekkür edip cezayı sordun."
+                }
+              ]
+            },
+            {
+              "npc": "Just sixty cents. Are you finished with it?",
+              "choices": [
+                {
+                  "text": "Not quite. Could I renew it, please?",
+                  "correct": true,
+                  "feedback": "'Not quite' ve 'renew' çok yerinde."
+                },
+                {
+                  "text": "I'm not finish.",
+                  "correct": false,
+                  "feedback": "'I haven't finished' olmalı."
+                },
+                {
+                  "text": "Yes no.",
+                  "correct": false,
+                  "feedback": "Kararını net söyle."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "library-study-b1",
       "areaId": "library",
       "level": "B1",
@@ -1215,6 +1359,151 @@
                   "text": "Sure! If you like it, you should try the author's first book.",
                   "correct": true,
                   "feedback": "'You should try ...' öneri vermenin kolay yolu."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "library-research-b2",
+      "areaId": "library",
+      "level": "B2",
+      "title": "Kaynak taraması",
+      "npc": {
+        "role": "research librarian",
+        "name": "Dr. Shah",
+        "persona": "Precise librarian who helps students judge sources."
+      },
+      "goal": "Araştırma konunu daralt ve kaynakların güvenilirliğini tartış.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Which topic is narrow enough for a short paper?",
+          "options": [
+            "Everything about sleep",
+            "How later school start times affect teenagers' sleep",
+            "Sleep and life and health"
+          ],
+          "answer": 1,
+          "explanation": "İyi bir konu tek bir ilişkiye odaklanır.",
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "The study was funded by a drinks company, ___ makes me question its results.",
+          "answer": [
+            "which"
+          ],
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "book-stack",
+          "answer": [
+            "book stack",
+            "a book stack",
+            "stack of books",
+            "a stack of books",
+            "books"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The article is widely cited; however, it was published before the new data became available.",
+          "question": "What is the problem with the article?",
+          "options": [
+            "Nobody uses it",
+            "It has no author",
+            "It is out of date"
+          ],
+          "answer": 2,
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Discuss your sources with Dr. Shah.",
+          "successCriteria": [
+            "narrows the topic",
+            "evaluates a source",
+            "asks for a better source"
+          ],
+          "reward": {
+            "coin": 33,
+            "areaToken": 5
+          },
+          "script": [
+            {
+              "npc": "What are you working on?",
+              "choices": [
+                {
+                  "text": "I'm looking into how screen time affects sleep in teenagers.",
+                  "correct": true,
+                  "feedback": "Dar ve net bir konu."
+                },
+                {
+                  "text": "I'm working on internet.",
+                  "correct": false,
+                  "feedback": "Çok geniş. İlişkiyi belirt."
+                },
+                {
+                  "text": "I look after screen time.",
+                  "correct": false,
+                  "feedback": "'look after' bakmak demek, 'look into' araştırmak."
+                }
+              ]
+            },
+            {
+              "npc": "Interesting. How reliable is this website?",
+              "choices": [
+                {
+                  "text": "Very, it has nice colours.",
+                  "correct": false,
+                  "feedback": "Görünüş ölçüt değildir."
+                },
+                {
+                  "text": "I'm not sure. It doesn't name an author or cite any studies.",
+                  "correct": true,
+                  "feedback": "Güvenilirliği ölçütlerle değerlendirdin."
+                },
+                {
+                  "text": "It is relying.",
+                  "correct": false,
+                  "feedback": "'reliable' olmalı."
+                }
+              ]
+            },
+            {
+              "npc": "Good point. So what do you need?",
+              "choices": [
+                {
+                  "text": "Give a research true.",
+                  "correct": false,
+                  "feedback": "'reliable research' de ve kibarca iste."
+                },
+                {
+                  "text": "I need to nothing.",
+                  "correct": false,
+                  "feedback": "Kaynak istemelisin."
+                },
+                {
+                  "text": "Could you point me towards some peer-reviewed research?",
+                  "correct": true,
+                  "feedback": "'point me towards' doğal bir istek."
                 }
               ]
             }

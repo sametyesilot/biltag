@@ -1,9 +1,9 @@
 import { Suspense, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Environment } from '@react-three/drei'
 import * as THREE from 'three'
 import type { AreaId } from '@/types'
 import { AreaRing, RING_AREAS } from '@/three/AreaRing'
+import { SafeEnvironment } from '@/three/SafeEnvironment'
 
 const N = RING_AREAS.length
 
@@ -59,7 +59,7 @@ export default function RouteRingScene({ target, sky, active, reduced, onSelect 
       <ambientLight intensity={0.35} />
       <directionalLight position={[3, 6, 3]} intensity={1.4} />
       <Suspense fallback={null}>
-        <Environment preset="apartment" />
+        <SafeEnvironment preset="apartment" />
       </Suspense>
       <AreaRing read={() => ({ index: index.current, presence: 1 })} onSelect={onSelect} isLoaded={isLoaded} />
       <Rig sky={sky} target={target} index={index} reduced={reduced} />

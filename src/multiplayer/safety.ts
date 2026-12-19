@@ -3,7 +3,10 @@ import { get, onValue, push, ref, serverTimestamp, set } from 'firebase/database
 import { doc, increment, runTransaction } from 'firebase/firestore'
 import { services } from '../firebase/client.ts'
 import type { RoomPlayer, UserProfile } from '../types/index.ts'
-import { requireSession, useSession } from './room.ts'
+import { earn } from '../game/earnings.ts'
+import { duelDay } from '../game/duelStats.ts'
+import { serverNow } from './duel.ts'
+import { currentSession, requireSession, useSession } from './room.ts'
 
 export const inviteCode = () => crypto.randomUUID().replaceAll('-', '').slice(0, 16).toUpperCase()
 export function privateRoomId(value: string) {
@@ -55,6 +58,14 @@ export function reportMessage(messageId: string, reason: string) {
 type Level = UserProfile['level']
 export const canMentor = (mentor: Level, student: Level, status: RoomPlayer['status']) =>
   !!mentor && ['A2', 'B1', 'B2'].includes(mentor) && student === 'A1' && status === 'solving'
+/** True only when sendHint would be accepted for this player of the current room. */
+export function canHint(player: Pick<RoomPlayer, 'level' | 'status' | 'taskId'> & { uid?: string }) {
+  const me = currentSession()
+  return Boolean(
+    me && player.uid && player.uid !== me.uid && player.taskId &&
+      canMentor(me.player.level ?? null, player.level ?? null, player.status),
+  )
+}
 
 type Hint = { from: string; text: string; ts: number }
 async function claimHintBonus(uid: string, area: string, task: string, student: string) {
@@ -62,10 +73,13 @@ async function claimHintBonus(uid: string, area: string, task: string, student: 
   if (uid !== auth.currentUser?.uid) throw new Error('Oturum değişti.')
   const user = doc(db, 'users', uid)
   const receipt = doc(user, 'hintBonuses', [area, key(student), key(task)].join(':'))
+  const today = duelDay(await serverNow())
   await runTransaction(db, async (tx) => {
-    if ((await tx.get(receipt)).exists()) return
+    const [claimed, profile] = await Promise.all([tx.get(receipt), tx.get(user)])
+    if (claimed.exists()) return
     tx.set(receipt, { task, student })
-    tx.update(user, { coin: increment(2) })
+    const { granted, fields } = earn(profile.data() as UserProfile, 2, today)
+    if (granted) tx.update(user, fields)
     if (uid !== student) tx.set(doc(user, 'badges', 'mentor'), { count: increment(1) }, { merge: true })
   })
 }

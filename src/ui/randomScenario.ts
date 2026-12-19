@@ -1,4 +1,5 @@
-import type { AreaDef, DuelRound, Reward, ScenarioDef, TaskDef } from '../types/index.ts'
+import { DRILL_REWARDS } from '../game/earnings.ts'
+import type { AreaDef, DuelRound, ScenarioDef, TaskDef } from '../types/index.ts'
 
 export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2'
 
@@ -52,13 +53,8 @@ const RANDOM_TITLES = [
   'Canlı Kelime Avı',
 ] as const
 
-const BASE_REWARDS: Record<TaskDef['type'], Reward> = {
-  choice: { coin: 12, areaToken: 5 },
-  listening: { coin: 14, areaToken: 6 },
-  fillBlank: { coin: 15, areaToken: 6 },
-  objectName: { coin: 14, areaToken: 6 },
-  dialogue: { coin: 18, areaToken: 8 },
-}
+// The saved amounts; progress.ts pays exactly these.
+const BASE_REWARDS = DRILL_REWARDS
 
 export function shuffleArray<T>(items: readonly T[], rng: () => number = Math.random): T[] {
   const copy = [...items]

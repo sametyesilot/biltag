@@ -15,6 +15,7 @@ import {
   formatExamDuration,
 } from './examUtils.ts'
 import type { ExamQuestion } from './examUtils.ts'
+import type { Reward } from '../../types/index.ts'
 
 interface ExamContentFile {
   questions?: ExamQuestion[]
@@ -35,7 +36,8 @@ function loadExamQuestions(): ExamQuestion[] {
 }
 
 export interface ExamCornerPanelProps {
-  onComplete?: (scorePct: number) => void
+  /** Resolves to the paid reward, or undefined when today's exam reward was already taken. */
+  onComplete?: (scorePct: number) => Promise<Reward | undefined>
   onClose?: () => void
 }
 
@@ -45,6 +47,7 @@ export function ExamCornerPanel({ onComplete, onClose }: ExamCornerPanelProps) {
   const [selected, setSelected] = useState<Record<string, number>>({})
   const [elapsedSec, setElapsedSec] = useState(0)
   const [finished, setFinished] = useState(false)
+  const [rewardNote, setRewardNote] = useState<string | null>(null)
 
   useEffect(() => {
     if (finished) return
@@ -70,7 +73,14 @@ export function ExamCornerPanel({ onComplete, onClose }: ExamCornerPanelProps) {
     } else {
       setFinished(true)
       const res = analyzeExamByTopic(questions, nextSelected)
+      setRewardNote('Ödül kaydediliyor…')
       onComplete?.(res.overallPct)
+        .then((reward) =>
+          setRewardNote(
+            reward ? `Ödül: +${reward.coin} Coin` : 'Bugünün sınav ödülünü aldın. Yarın yeniden kazanabilirsin.',
+          ),
+        )
+        .catch((error: Error) => setRewardNote(`Ödül kaydedilemedi: ${error.message}`))
     }
   }
 
@@ -79,6 +89,7 @@ export function ExamCornerPanel({ onComplete, onClose }: ExamCornerPanelProps) {
     setSelected({})
     setElapsedSec(0)
     setFinished(false)
+    setRewardNote(null)
   }
 
   return (
@@ -161,6 +172,11 @@ export function ExamCornerPanel({ onComplete, onClose }: ExamCornerPanelProps) {
                 <p className="text-xs text-emerald-200/80">
                   Süre: {formatExamDuration(elapsedSec)}
                 </p>
+                {rewardNote && (
+                  <p role="status" className="text-xs text-white">
+                    {rewardNote}
+                  </p>
+                )}
               </div>
             </div>
             <button

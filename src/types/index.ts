@@ -55,6 +55,9 @@ export interface UserProfile {
   level: ScenarioDef['level'] | null
   coin: number
   streak: number
+  streakDay?: string            // serinin son günü (UTC, YYYY-AA-GG)
+  earnDay?: string              // günlük coin sınırı sayacı
+  earnToday?: number
   lastActiveAt: import('firebase/firestore').Timestamp
   avatar: Avatar
   wardrobe?: string[]           // satın alınan kıyafetler (varsayılanlar hariç)

@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useKidsMode } from '@/three/kidsMode'
-import { useLiteMode } from '@/three/lite/useLiteMode'
 import { DayBackdrop } from '@/ui/DayBackdrop'
 import { FloatingNav } from '@/ui/FloatingNav'
 import { PageHeader, chip } from '@/ui/PageHeader'
@@ -55,10 +54,10 @@ const SUB_THEMES: SubThemeCard[] = [
     code: '1.02',
     group: '1',
     title: 'Dezavantajlı Bölgelere Erişim',
-    feature: '2D Hafif Mod',
-    description: 'Zayıf cihaz veya 2G/3G bağlantıda otomatik olarak 256px PNG thumbnail tabanlı hafif 2D sahneye geçiş.',
+    feature: 'Kademeli 3D Yükleme',
+    description: 'Önce oturduğun oda, sonra komşular yüklenir; uzak odalar sade çizilir. Böylece 3D sahne zayıf cihaz ve yavaş bağlantıda da açılır.',
     to: '/area/room',
-    cta: 'Hafif Modda Dene',
+    cta: '3D Odayı Aç',
     owner: 'sametanti',
   },
   {
@@ -248,7 +247,6 @@ const ACTION =
 
 export function ThemesPage() {
   const [filter, setFilter] = useState<ThemeGroupId>('all')
-  const { enabled: liteEnabled, toggleLiteMode } = useLiteMode()
   const { kidsMode, toggleKidsMode } = useKidsMode()
 
   const visibleGroups = useMemo(
@@ -267,9 +265,6 @@ export function ThemesPage() {
           title="20 alt başlık, 20 çalışan özellik"
           lead="Eğitimde eşitlik temasının üç eksenindeki her alt başlık, uygulamada açıp deneyebileceğin bir özelliğe bağlı."
         >
-          <button type="button" aria-pressed={liteEnabled} onClick={toggleLiteMode} className={chip(liteEnabled)}>
-            Hafif mod: {liteEnabled ? 'açık' : 'kapalı'}
-          </button>
           <button type="button" aria-pressed={kidsMode} onClick={toggleKidsMode} className={chip(kidsMode)}>
             Çocuk modu: {kidsMode ? 'açık' : 'kapalı'}
           </button>

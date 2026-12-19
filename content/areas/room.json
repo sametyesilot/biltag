@@ -1071,6 +1071,149 @@
       ]
     },
     {
+      "id": "room-chores-a2",
+      "areaId": "room",
+      "level": "A2",
+      "title": "Ev işlerini paylaş",
+      "npc": {
+        "role": "roommate",
+        "name": "Emma",
+        "persona": "Friendly roommate who wants a fair cleaning plan."
+      },
+      "goal": "Ev arkadaşınla temizlik işlerini paylaş ve bir gün üzerinde anlaş.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Emma asks: 'Whose turn is it to clean the room?' You cleaned it last week.",
+          "options": [
+            "It's my turn. I clean last week.",
+            "It's your turn. I cleaned it last week.",
+            "It turns clean last week."
+          ],
+          "answer": 1,
+          "explanation": "Geçen hafta bitmiş bir iş: geçmiş zaman, 'cleaned'.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Can you take ___ the rubbish, please?",
+          "answer": [
+            "out"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "bookshelf",
+          "answer": [
+            "bookshelf",
+            "a bookshelf",
+            "bookcase"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "I'll vacuum on Saturday, but I can't do it in the morning because I work.",
+          "question": "When will Emma vacuum?",
+          "options": [
+            "On Saturday morning",
+            "On Sunday",
+            "On Saturday afternoon or evening"
+          ],
+          "answer": 2,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Make a cleaning plan with Emma.",
+          "successCriteria": [
+            "offers a chore",
+            "agrees on a day",
+            "stays polite"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "This room is a mess. Can we make a plan?",
+              "choices": [
+                {
+                  "text": "Good idea. I can clean the desk and the floor.",
+                  "correct": true,
+                  "feedback": "Önce onayladın, sonra iş önerdin."
+                },
+                {
+                  "text": "I am clean.",
+                  "correct": false,
+                  "feedback": "Bu 'ben temizim' demek. İş önermek için 'I can clean ...'."
+                },
+                {
+                  "text": "You mess the room.",
+                  "correct": false,
+                  "feedback": "Suçlayıcı ve dilbilgisi hatalı. Öneriyle başla."
+                }
+              ]
+            },
+            {
+              "npc": "Great. Who should do the dishes?",
+              "choices": [
+                {
+                  "text": "I will make the dishes.",
+                  "correct": false,
+                  "feedback": "Bulaşık için 'make' değil 'do the dishes' denir."
+                },
+                {
+                  "text": "You cook, so I'll do the dishes.",
+                  "correct": true,
+                  "feedback": "'do the dishes' doğru kalıp, paylaşım da adil."
+                },
+                {
+                  "text": "Dishes do themselves.",
+                  "correct": false,
+                  "feedback": "Komik ama planı ilerletmiyor."
+                }
+              ]
+            },
+            {
+              "npc": "Deal. Which day is best for you?",
+              "choices": [
+                {
+                  "text": "I am Sunday.",
+                  "correct": false,
+                  "feedback": "'Sunday is best for me' demelisin."
+                },
+                {
+                  "text": "In Sunday I free.",
+                  "correct": false,
+                  "feedback": "Günlerde 'on' kullanılır ve 'I'm free' gerekir."
+                },
+                {
+                  "text": "Sunday is best because I'm free all day.",
+                  "correct": true,
+                  "feedback": "Gün ve sebep verdin."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "room-tech-b1",
       "areaId": "room",
       "level": "B1",
@@ -1206,6 +1349,150 @@
                   "text": "In the left of plant.",
                   "correct": false,
                   "feedback": "'on the left' ve 'next to the plant' olmalı."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "room-landlord-b2",
+      "areaId": "room",
+      "level": "B2",
+      "title": "Ev sahibiyle anlaş",
+      "npc": {
+        "role": "landlord",
+        "name": "Mr. Collins",
+        "persona": "Reasonable but busy landlord who wants clear facts."
+      },
+      "goal": "Bozuk ısıtmayı ev sahibine anlat, sonuç isteyen ama kibar bir dille anlaş.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Which sentence complains clearly but politely?",
+          "options": [
+            "I've reported the heating twice, and I'd appreciate it if you could fix it this week.",
+            "You never fix anything, so fix the heating now.",
+            "The heating maybe has some thing, no problem."
+          ],
+          "answer": 0,
+          "explanation": "Olguyu söyleyip 'I'd appreciate it if ...' ile istekte bulunmak hem net hem kibardır.",
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "If the heating had been repaired earlier, we ___ have had to buy a heater.",
+          "answer": [
+            "wouldn't",
+            "would not"
+          ],
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "desk-lamp",
+          "answer": [
+            "desk lamp",
+            "a desk lamp",
+            "lamp"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "I can't send anyone before Thursday, but I'm willing to take the cost of the heater off your rent.",
+          "question": "What does the landlord offer?",
+          "options": [
+            "To repair the heating on Wednesday",
+            "To reduce the rent by the price of the heater",
+            "To buy a new heater himself"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Negotiate the repair with your landlord.",
+          "successCriteria": [
+            "states the problem and its length",
+            "asks for a date",
+            "confirms the agreement"
+          ],
+          "reward": {
+            "coin": 33,
+            "areaToken": 5
+          },
+          "script": [
+            {
+              "npc": "Hello, what seems to be the issue?",
+              "choices": [
+                {
+                  "text": "The heating is off since Monday.",
+                  "correct": false,
+                  "feedback": "Süren durumda 'has been off since' gerekir."
+                },
+                {
+                  "text": "Issue is cold, you know why.",
+                  "correct": false,
+                  "feedback": "Sorunu tahmin ettirme, açıkça söyle."
+                },
+                {
+                  "text": "The heating has been off since Monday, and the room is below fifteen degrees.",
+                  "correct": true,
+                  "feedback": "Süre ve somut bilgi verdin."
+                }
+              ]
+            },
+            {
+              "npc": "I see. I'm rather busy this week, though.",
+              "choices": [
+                {
+                  "text": "I understand, but could you at least give me a date?",
+                  "correct": true,
+                  "feedback": "Anlayış gösterip yine de tarih istedin."
+                },
+                {
+                  "text": "Then I will be busy to pay the rent.",
+                  "correct": false,
+                  "feedback": "Tehdit, anlaşmayı zorlaştırır."
+                },
+                {
+                  "text": "Okay, no date is okay.",
+                  "correct": false,
+                  "feedback": "Haklarından vazgeçtin, sorun çözülmez."
+                }
+              ]
+            },
+            {
+              "npc": "All right, Thursday at ten. Does that work?",
+              "choices": [
+                {
+                  "text": "Yes, confirm me it.",
+                  "correct": false,
+                  "feedback": "Doğrusu 'confirm it to me' ya da 'confirm that'."
+                },
+                {
+                  "text": "It does. Would you mind confirming that by email?",
+                  "correct": true,
+                  "feedback": "Onayladın ve yazılı teyit istedin."
+                },
+                {
+                  "text": "Thursday works you.",
+                  "correct": false,
+                  "feedback": "'Thursday works for me' demelisin."
                 }
               ]
             }

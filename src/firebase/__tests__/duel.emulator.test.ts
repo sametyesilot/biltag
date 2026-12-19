@@ -7,7 +7,7 @@ import { connectDatabaseEmulator, equalTo, get, getDatabase, goOffline, goOnline
 import { connectFirestoreEmulator, doc, getDoc, getFirestore, setDoc, updateDoc } from 'firebase/firestore'
 import { settleDuel } from '../../game/progress.ts'
 import {
-  advanceRound, blockPlayer, claimSeat, finishDuel, joinRoom, leaveRoom, respondInvite, sendInvite, setDnd, submitAnswer, watchDuel,
+  advanceRound, blockPlayer, claimSeat, currentSession, duelBlockedReason, finishDuel, joinRoom, leaveRoom, respondInvite, RoomFullError, sendChat, sendInvite, setDnd, submitAnswer, updateMyPresence, watchDuel,
 } from '../../multiplayer/index.ts'
 import type { AreaDef } from '../../types/index.ts'
 import type { DuelDef, DuelSession } from '../../types/duel.ts'
@@ -24,6 +24,8 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 test('Duel: invite, rules, forfeit, agreement, limits (6 clients)', { skip: !enabled, timeout: 240_000 }, async (t) => {
   const def: DuelDef = read('duels/cafe.json')
   const area: AreaDef = read('areas/cafe.json')
+  const farDef: DuelDef = read('duels/kitchen.json')
+  const farArea: AreaDef = read('areas/kitchen.json')
   const clients = Array.from({ length: 6 }, (_, i) => {
     const app = initializeApp(
       { projectId: 'demo-biltag', apiKey: 'demo-key', databaseURL: 'https://demo-biltag-default-rtdb.firebaseio.com' },
@@ -41,13 +43,20 @@ test('Duel: invite, rules, forfeit, agreement, limits (6 clients)', { skip: !ena
   await Promise.all(clients.slice(1).map((x) => signInAnonymously(x.auth)))
   const player = { displayName: 'Rakip', avatar: { hair: 'default', outfitIds: [] }, placed: {}, power: 0, status: 'idle', online: true } as const
   const mine = await joinRoom('cafe')
-  const seats = await Promise.all(clients.slice(1).map((x) => claimSeat(x.rt, 'cafe', x.uid, player)))
+  // One room per area: the sixth player is turned away, and no second room can be made by hand.
+  const seats = await Promise.all(clients.slice(1, 5).map((x) => claimSeat(x.rt, 'cafe', x.uid, player)))
+  assert.deepEqual([...new Set([mine, ...seats].map((s) => s.roomId))], ['room-1'])
+  assert.equal(new Set([mine, ...seats].map((s) => s.seat)).size, 5)
+  await assert.rejects(claimSeat(f.rt, 'cafe', f.uid, player), RoomFullError)
+  await assert.rejects(update(ref(f.rt, 'rooms/cafe/room-2'), { 'seats/0': f.uid, ['players/' + f.uid]: { ...player, dnd: false, seat: 0 } }))
+  seats.push(await claimSeat(f.rt, 'kitchen', f.uid, player))
 
   // Discovery covers every room and cannot be forged for someone else.
-  assert.equal(Object.keys((await get(query(ref(a.rt, 'areaPlayers'), orderByChild('areaId'), equalTo('cafe')))).val()).length, 6)
+  assert.equal(Object.keys((await get(query(ref(a.rt, 'areaPlayers'), orderByChild('areaId'), equalTo('cafe')))).val()).length, 5)
+  assert.equal(Object.keys((await get(ref(a.rt, 'areaPlayers'))).val()).length, 6)
   await assert.rejects(set(ref(b.rt, 'areaPlayers/' + c.uid + '/status'), 'duel'))
-  const far = clients[1 + seats.findIndex((s) => s.roomId !== mine.roomId)]
-  const near = [b, c, d, e, f].filter((x) => x !== far)
+  const far = f
+  const near = [b, c, d, e]
 
   const at = (x: typeof a, id: string, path = '') => ref(x.rt, 'duels/' + id + path)
   const load = async (id: string): Promise<DuelSession> => (await get(at(a, id))).val()
@@ -58,7 +67,7 @@ test('Duel: invite, rules, forfeit, agreement, limits (6 clients)', { skip: !ena
     }
     throw new Error('Timed out: ' + JSON.stringify(await load(id)))
   }
-  const choice = (id: string, quality: number) => def.rounds.find((r) => r.id === id)!.options.findIndex((o) => o.quality === quality)
+  const choice = (id: string, quality: number) => [...def.rounds, ...farDef.rounds].find((r) => r.id === id)!.options.findIndex((o) => o.quality === quality)
   const reply = (x: typeof a, duel: DuelSession, id: string, quality: number, ms = 500) =>
     set(at(x, id, '/answers/' + x.uid + '/' + duel.roundIds[duel.round]), { choice: choice(duel.roundIds[duel.round], quality), ms })
   const accept = async (x: typeof a, id: string) => {
@@ -92,14 +101,51 @@ test('Duel: invite, rules, forfeit, agreement, limits (6 clients)', { skip: !ena
     assert.equal((await get(ref(a.rt, 'duelLimits/' + a.uid))).exists(), false)
   })
 
-  await t.test('full duel with a visitor from another room', async () => {
-    const id = await sendInvite(far.uid, 'quick', def)
+  await t.test('likes: one per person, never your own or in another name', async () => {
+    await set(ref(a.rt, 'likes/' + b.uid + '/' + a.uid), true)
+    await set(ref(c.rt, 'likes/' + b.uid + '/' + c.uid), true)
+    assert.equal((await get(ref(d.rt, 'likes/' + b.uid))).size, 2)
+    await remove(ref(a.rt, 'likes/' + b.uid + '/' + a.uid))
+    assert.equal((await get(ref(d.rt, 'likes/' + b.uid))).size, 1)
+    await assert.rejects(set(ref(b.rt, 'likes/' + b.uid + '/' + b.uid), true))
+    await assert.rejects(set(ref(b.rt, 'likes/' + a.uid + '/' + c.uid), true))
+    await assert.rejects(set(ref(a.rt, 'likes/' + b.uid + '/' + a.uid), 5))
+  })
+
+  await t.test('chat carries the real name only', async () => {
+    await sendChat('Hello room')
+    const rows = Object.values((await get(ref(b.rt, mine.path + '/chat'))).val()) as { name: string; text: string }[]
+    assert.deepEqual(rows.map((row) => [row.name, row.text]), [['Misafir', 'Hello room']])
+    const ts = serverTimestamp()
+    const forged = (name: string) => update(ref(b.rt), {
+      ['chatLimits/' + b.uid]: { id: 'x1', ts, room: 'room-1', area: 'cafe' },
+      [mine.path + '/chat/x1']: { uid: b.uid, text: 'hi', ts, name },
+    })
+    await assert.rejects(forged('Misafir'))
+    await forged('Rakip')
+  })
+
+  await t.test('a lost seat is taken back, as after a reload or closing a second tab', async () => {
+    const lost = currentSession()!
+    await update(ref(a.rt), { [lost.path + '/seats/' + lost.seat]: null, [lost.path + '/players/' + a.uid]: null, ['areaPlayers/' + a.uid]: null })
+    for (let i = 0; i < 50 && !(await get(ref(b.rt, 'areaPlayers/' + a.uid))).exists(); i++) await sleep(100)
+    assert.equal((await get(ref(b.rt, 'areaPlayers/' + a.uid + '/areaId'))).val(), 'cafe')
+    assert.equal((await get(ref(b.rt, lost.path + '/players/' + a.uid + '/displayName'))).val(), 'Misafir')
+  })
+
+  await t.test('full duel with a solving visitor from another area', async () => {
+    await update(ref(far.rt), { [seats[4].path + '/players/' + far.uid + '/status']: 'duel', ['areaPlayers/' + far.uid + '/status']: 'duel' })
+    await assert.rejects(sendInvite(far.uid, 'quick', farDef), /başka bir düelloda/)
+    // The task panel marks everyone as solving as soon as a room opens; that must not refuse a knock.
+    await update(ref(far.rt), { [seats[4].path + '/players/' + far.uid + '/status']: 'solving', ['areaPlayers/' + far.uid + '/status']: 'solving' })
+    assert.equal(duelBlockedReason({ status: 'solving', online: true }), undefined)
+    const id = await sendInvite(far.uid, 'quick', farDef)
     assert.equal((await get(ref(far.rt, 'duelInbox/' + far.uid + '/' + id))).val().from, a.uid)
     await assert.rejects(get(at(near[0], id)))
     await assert.rejects(get(ref(near[0].rt, 'duelInbox/' + far.uid)))
     await assert.rejects(set(at(a, id, '/status'), 'active'))
     await assert.rejects(update(at(a, id), { status: 'countdown', roundStartedAt: serverTimestamp() }))
-    const stop = watchDuel(id, () => {}, undefined, def)
+    const stop = watchDuel(id, () => {}, undefined, farDef)
     await accept(far, id)
     await assert.rejects(update(at(a, id), { status: 'active', roundStartedAt: serverTimestamp() }))
     await assert.rejects(update(at(far, id), { status: 'active', roundStartedAt: serverTimestamp() }))
@@ -107,6 +153,9 @@ test('Duel: invite, rules, forfeit, agreement, limits (6 clients)', { skip: !ena
     await assert.rejects(set(ref(near[0].rt, farPath + '/duelGuests/' + near[0].uid), { duelId: id, displayName: 'x', avatar: player.avatar }))
 
     const duel = await until(id, (s) => s.status === 'active')
+    assert.equal((await get(ref(a.rt, mine.path + '/players/' + a.uid + '/status'))).val(), 'duel')
+    // The task panel closing at this moment must not hide the duel; its report counts afterwards.
+    await updateMyPresence({ status: 'idle' })
     assert.equal((await get(ref(a.rt, mine.path + '/players/' + a.uid + '/status'))).val(), 'duel')
     // The challenger appears in the other room without taking one of its seats.
     assert.equal((await get(ref(far.rt, farPath + '/duelGuests/' + a.uid))).val().duelId, id)
@@ -131,10 +180,10 @@ test('Duel: invite, rules, forfeit, agreement, limits (6 clients)', { skip: !ena
     assert.equal((await get(ref(far.rt, farPath + '/duelGuests/' + a.uid))).exists(), false)
     stop()
 
-    const results = await Promise.all([settleDuel(id, { area, duel: def }), settleDuel(id, { area, duel: def })])
+    const results = await Promise.all([1, 2].map(() => settleDuel(id, { area: farArea, duel: farDef })))
     for (const result of results) assert.deepEqual([result.outcome, result.awarded, result.reward], ['win', true, { coin: 25, areaToken: 10 }])
     assert.equal(await coins(), before + 25)
-    assert.equal((await getDoc(doc(account, 'areas', 'cafe'))).get('tokens'), 10)
+    assert.equal((await getDoc(doc(account, 'areas', 'kitchen'))).get('tokens'), 10)
     const stats = (await getDoc(doc(account, 'duel', 'stats'))).data()!
     assert.deepEqual([stats.rating, stats.wins, stats.dayCount, stats.pairCounts], [1016, 1, 1, { [far.uid]: 1 }])
     assert.equal((await getDoc(doc(account, 'badges', 'duel'))).get('count'), 1)
@@ -202,7 +251,7 @@ test('Duel: invite, rules, forfeit, agreement, limits (6 clients)', { skip: !ena
       const base = { areaId: 'cafe', mode: 'quick', expiresAt: Date.now() + 14_000 }
       const room = (await get(ref(host.rt, 'areaPlayers/' + a.uid + '/roomId'))).val()
       await update(ref(host.rt), {
-        ['duels/' + id]: { ...base, status: 'invited', hostUid: host.uid, guestUid: a.uid, hostName: 'Rakip', hostAreaId: 'cafe', guestName: 'Misafir',
+        ['duels/' + id]: { ...base, status: 'invited', hostUid: host.uid, guestUid: a.uid, hostName: 'Rakip', hostAreaId: seats[clients.indexOf(host) - 1].areaId, guestName: 'Misafir',
           hostRoomId: seats[clients.indexOf(host) - 1].roomId, guestRoomId: room, roundIds, roundCount: 5, round: 0,
           scores: { [host.uid]: 0, [a.uid]: 0 }, limitSlot: slot, createdAt: serverTimestamp() },
         ['duelInbox/' + a.uid + '/' + id]: { ...base, from: host.uid, name: 'Rakip' },
@@ -237,7 +286,7 @@ test('Duel: invite, rules, forfeit, agreement, limits (6 clients)', { skip: !ena
       const at0 = Date.now() + 14_000
       const ids = def.rounds.slice(0, 5).map((r) => r.id)
       await update(ref(host.rt), {
-        ['duels/' + id]: { areaId: 'cafe', mode: 'quick', expiresAt: at0, status: 'invited', hostUid: host.uid, guestUid: a.uid, hostName: 'Rakip', hostAreaId: 'cafe',
+        ['duels/' + id]: { areaId: 'cafe', mode: 'quick', expiresAt: at0, status: 'invited', hostUid: host.uid, guestUid: a.uid, hostName: 'Rakip', hostAreaId: seats[clients.indexOf(host) - 1].areaId,
           guestName: 'Misafir', hostRoomId: seats[clients.indexOf(host) - 1].roomId, guestRoomId: room, roundIds: ids, roundCount: 5, round: 0,
           scores: { [host.uid]: 0, [a.uid]: 0 }, limitSlot: slot, createdAt: serverTimestamp() },
         ['duelLimits/' + host.uid + '/' + slot]: { id, ts: serverTimestamp() },

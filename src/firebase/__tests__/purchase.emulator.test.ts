@@ -81,6 +81,65 @@ test('Shop purchase passes the Firestore rules', { skip: !enabled, timeout: 60_0
     assert.equal((await getDoc(doc(db, 'users', uid))).get('coin'), 100 - first.price.coin)
   })
 
+  await t.test('moving an item, daily exam and practice rewards, streak and resume', async () => {
+    const { uid } = await login()
+    const user = doc(db, 'users', uid)
+    const fits = def.items.find(
+      (i) => !i.unlock && i.price.areaToken === 0 && def.slots.filter((s) => s.accepts.includes(i.category)).length > 1,
+    )
+    if (fits) {
+      const [from, to] = def.slots.filter((s) => s.accepts.includes(fits.category))
+      await run(uid, { type: 'buy', item: fits.id })
+      await run(uid, { type: 'place', item: fits.id, slot: from.id })
+      await run(uid, { type: 'place', item: fits.id, slot: to.id })
+      assert.deepEqual((await getDoc(doc(user, 'areas', def.id))).get('placed'), { [to.id]: fits.id })
+    }
+    const scenario = def.scenarios[0].id
+    await run(uid, { type: 'solve', scenario, index: 0 })
+    assert.equal((await getDoc(user)).get('streak'), 1)
+    await run(uid, { type: 'solve', scenario, index: 1 })
+    assert.equal((await getDoc(user)).get('streak'), 1)
+    await assert.rejects(run(uid, { type: 'solve', scenario, index: 0 }))
+
+    const before = (await getDoc(user)).get('coin')
+    await run(uid, { type: 'drill', task: 'choice' })
+    assert.equal((await getDoc(user)).get('coin'), before + 12)
+
+    const paid = async (id: string, action: Parameters<typeof commitProgress>[2]) =>
+      (await commitProgress(uid, def, action, id))?.reward
+    assert.ok((await paid('exam', { type: 'exam', score: 100 }))!.coin > 0)
+    assert.equal(await paid('exam', { type: 'exam', score: 100 }), undefined)
+    for (let i = 0; i < 3; i++) assert.ok(await paid('practice', { type: 'practice', outcome: 'win' }))
+    assert.equal(await paid('practice', { type: 'practice', outcome: 'win' }), undefined)
+  })
+
+  await t.test('every shop item of this area can be priced by the rules', async () => {
+    const { uid } = await login()
+    const area = doc(db, 'users', uid, 'areas', def.id)
+    for (const item of def.items.filter((i) => i.price.coin > 100))
+      await assert.rejects(run(uid, { type: 'buy', item: item.id }), /Coin|kilitli/)
+    await run(uid, { type: 'buy', item: first.id })
+    await assert.rejects(updateDoc(area, { owned: [first.id, def.items.at(-1)!.id] }), /PERMISSION_DENIED/)
+    await assert.rejects(updateDoc(area, { tokens: 30 }), /PERMISSION_DENIED/)
+  })
+
+  await t.test('coins, streak and clothes cannot be forged', async () => {
+    const { uid } = await login()
+    const user = doc(db, 'users', uid)
+    const day = new Date().toISOString().slice(0, 10)
+    for (const forged of [
+      { coin: 5000 },
+      { coin: 150 },
+      { coin: 1600, earnDay: day, earnToday: 1500 },
+      { coin: 150, earnDay: day, earnToday: 10 },
+      { streak: 50, streakDay: day },
+      { streak: 1 },
+      { wardrobe: ['not-a-real-thing'] },
+      { earnToday: 0, earnDay: '2020-01-01' },
+    ])
+      await assert.rejects(updateDoc(user, forged), /PERMISSION_DENIED/, JSON.stringify(forged))
+  })
+
   await t.test('validation stays strict', async () => {
     const { uid } = await login()
     const user = doc(db, 'users', uid)

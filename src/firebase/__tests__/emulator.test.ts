@@ -105,10 +105,12 @@ test(
       online: true,
     } as const
     const sessions = await Promise.all(
-      clients.map((c) => claimSeat(c.rt, 'room', c.auth.currentUser!.uid, player)),
+      clients.slice(0, 5).map((c) => claimSeat(c.rt, 'room', c.auth.currentUser!.uid, player)),
     )
-    assert.equal(new Set(sessions.map((s) => s.path + '/' + s.seat)).size, 6)
-    assert.equal(sessions.filter((s) => s.roomId === 'room-1').length, 5)
+    assert.equal(new Set(sessions.map((s) => s.seat)).size, 5)
+    assert.equal(new Set(sessions.map((s) => s.path)).size, 1)
+    // One server with five seats: the sixth person has to wait.
+    await assert.rejects(claimSeat(clients[5].rt, 'room', clients[5].auth.currentUser!.uid, player))
     const first = sessions[0]
     await assert.rejects(set(ref(b.rt, first.path + '/players/' + user.uid + '/power'), 77))
     goOffline(a.rt)
@@ -125,7 +127,8 @@ test(
     assert.notEqual(other.seat, session.seat)
     await sendChat('hello')
     const incoming = (await get(ref(b.rt, other.path + '/chat'))).val()
-    assert.equal(Object.values(incoming)[0].text, 'hello')
+    // Earlier test files may have left messages in the one public room.
+    assert.ok(Object.values<{ text: string }>(incoming).some((m) => m.text === 'hello'))
     const reply = { uid: peer, text: 'hello back', ts: serverTimestamp() }
     await update(ref(b.rt), {
       ['chatLimits/' + peer]: { id: 'reply', area: 'cafe', room: other.roomId, ts: reply.ts },
@@ -145,7 +148,8 @@ test(
     await assert.rejects(
       set(ref(a.rt, session.path + '/chat/forged'), { uid: user.uid, text: 'test', ts: 1 }),
     )
-    const message = Object.keys((await get(ref(a.rt, session.path + '/chat'))).val())[0]
+    const chat = (await get(ref(a.rt, session.path + '/chat'))).val()
+    const message = Object.keys(chat).find((id) => chat[id].text === 'hello')!
     await reportMessage(message, 'test')
     await assert.rejects(get(ref(a.rt, session.path + '/reports')))
     const buddy = b.auth.currentUser!.uid
@@ -225,7 +229,7 @@ test(
     await recordMistake('Lamp')
     const def = {
       id: 'room',
-      items: [{ id: 'lamp', category: 'light', price: { coin: 3, areaToken: 1 }, power: 7 }],
+      items: [{ id: 'succulent', category: 'light', price: { coin: 25, areaToken: 0 }, power: 7 }],
       slots: [{ id: 'desk', accepts: ['light'] }],
       scenarios: [
         {
@@ -237,7 +241,7 @@ test(
     const action = { type: 'solve', scenario: 'intro', index: 0 }
     await commitProgress(student.uid, def, action, 'once')
     await commitProgress(student.uid, def, action, 'once')
-    assert.equal((await getDoc(doc(a.db, 'users', student.uid))).get('coin'), 107)
+    assert.equal((await getDoc(doc(a.db, 'users', student.uid))).get('coin'), 137)
     const stats = doc(a.db, 'users', student.uid, 'stats', 'summary')
     const failure = { at: Date.now(), result: { correct: false, areaId: 'room', taskType: 'listening' } }
     const memory = {
@@ -261,10 +265,10 @@ test(
     assert.equal(summaryStats?.wrongWords[0].count, 1)
     await assert.rejects(getDoc(doc(b.db, 'users', student.uid, 'stats', 'summary')))
     await assert.rejects(updateDoc(stats, { 'byType.vocabulary.ok': 999 }))
-    await commitProgress(student.uid, def, { type: 'buy', item: 'lamp' }, 'purchase')
-    await commitProgress(student.uid, def, { type: 'place', item: 'lamp', slot: 'desk' }, 'placement')
+    await commitProgress(student.uid, def, { type: 'buy', item: 'succulent' }, 'purchase')
+    await commitProgress(student.uid, def, { type: 'place', item: 'succulent', slot: 'desk' }, 'placement')
     assert.equal((await getDoc(doc(a.db, 'leaderboard/global/entries', student.uid))).get('score'), 9)
-    assert.equal((await getDoc(doc(a.db, 'users', student.uid))).get('coin'), 104)
+    assert.equal((await getDoc(doc(a.db, 'users', student.uid))).get('coin'), 112)
     const accountRef = doc(a.db, 'users', student.uid)
     const history = doc(accountRef, 'stats', 'adaptive')
     const saved = (await getDoc(history)).data()
@@ -285,7 +289,7 @@ test(
     assert.ok((await getDoc(accountRef)).get('comebackFrom'))
     await Promise.all(['return-a', 'return-b'].map((id) => commitProgress(student.uid, def, action, id)))
     const returned = await getDoc(accountRef)
-    assert.equal(returned.get('coin'), 119)
+    assert.equal(returned.get('coin'), 127)
     assert.equal(returned.get('comebackFrom'), null)
     assert.equal((await getDoc(roomRef)).get('dusty'), false)
     const token = await shareWeeklyReport()

@@ -1050,6 +1050,150 @@
       ]
     },
     {
+      "id": "cafe-lostphone-a2",
+      "areaId": "cafe",
+      "level": "A2",
+      "title": "Telefonumu unuttum",
+      "npc": {
+        "role": "barista",
+        "name": "Mia",
+        "persona": "Helpful barista with a good memory."
+      },
+      "goal": "Kafede unuttuğun telefonu tarif et ve geri al.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You were in the café an hour ago. What do you say?",
+          "options": [
+            "I was here an hour ago and I think I left my phone.",
+            "I am here an hour ago and I leave my phone.",
+            "I was here since an hour and leave."
+          ],
+          "answer": 0,
+          "explanation": "'ago' geçmiş zaman ister: 'was', 'left'.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "My phone is black and it ___ a red case.",
+          "answer": [
+            "has"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "cafe-sofa",
+          "answer": [
+            "sofa",
+            "a sofa",
+            "cafe sofa",
+            "couch"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Someone found a phone under the sofa. I put it behind the counter.",
+          "question": "Where is the phone now?",
+          "options": [
+            "Under the sofa",
+            "Behind the counter",
+            "On the table"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Get your phone back.",
+          "successCriteria": [
+            "explains the problem",
+            "describes the phone",
+            "thanks the barista"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hi again! Did you forget something?",
+              "choices": [
+                {
+                  "text": "Yes, I forget my phone at home.",
+                  "correct": false,
+                  "feedback": "Evde değil, burada unuttun."
+                },
+                {
+                  "text": "Yes, my phone forgot me.",
+                  "correct": false,
+                  "feedback": "Özne ters döndü."
+                },
+                {
+                  "text": "Yes, I think I left my phone here.",
+                  "correct": true,
+                  "feedback": "'left' ile unuttuğunu söyledin."
+                }
+              ]
+            },
+            {
+              "npc": "Let me check. What does it look like?",
+              "choices": [
+                {
+                  "text": "It's black with a small crack on the screen.",
+                  "correct": true,
+                  "feedback": "Ayırt edici bir ayrıntı verdin."
+                },
+                {
+                  "text": "It looks at me.",
+                  "correct": false,
+                  "feedback": "'look like' nasıl göründüğünü sorar."
+                },
+                {
+                  "text": "It likes black.",
+                  "correct": false,
+                  "feedback": "'like' fiil gibi oldu. 'It's black' de."
+                }
+              ]
+            },
+            {
+              "npc": "Is this the one?",
+              "choices": [
+                {
+                  "text": "Yes, I am this one.",
+                  "correct": false,
+                  "feedback": "'That's mine' ya da 'that's it' de."
+                },
+                {
+                  "text": "Yes, that's it! Thank you so much.",
+                  "correct": true,
+                  "feedback": "Doğal ve sıcak bir teşekkür."
+                },
+                {
+                  "text": "This one is phone.",
+                  "correct": false,
+                  "feedback": "Onu tanıdığını söyle."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "cafe-custom-b1",
       "areaId": "cafe",
       "level": "B1",
@@ -1186,6 +1330,151 @@
                   "text": "Yes, why not? I'll take a slice, please.",
                   "correct": true,
                   "feedback": "'Why not?' = neden olmasın."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cafe-interview-b2",
+      "areaId": "cafe",
+      "level": "B2",
+      "title": "Kafede iş görüşmesi",
+      "npc": {
+        "role": "café manager",
+        "name": "Tom",
+        "persona": "Fair manager looking for a reliable part-time barista."
+      },
+      "goal": "Yarı zamanlı iş için deneyimini anlat, zor soruya dürüst cevap ver.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Tom asks about your weaknesses. Which answer is best?",
+          "options": [
+            "I have no weaknesses at all.",
+            "I'm lazy, but it's not a problem.",
+            "I used to take on too much, so I've learned to ask for help early."
+          ],
+          "answer": 2,
+          "explanation": "Gerçek bir zayıflık ve onu nasıl geliştirdiğin iyi bir cevaptır.",
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I'm used to ___ under pressure during busy hours.",
+          "answer": [
+            "working"
+          ],
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "vintage-espresso-machine",
+          "answer": [
+            "espresso machine",
+            "an espresso machine",
+            "coffee machine",
+            "a coffee machine",
+            "vintage espresso machine"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "We'd normally want a year's experience, but we're prepared to train the right person.",
+          "question": "What does the manager mean?",
+          "options": [
+            "A good person can get the job with less experience",
+            "Only experienced people can apply",
+            "The training takes a year"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Do the job interview.",
+          "successCriteria": [
+            "talks about experience",
+            "handles a difficult question",
+            "asks a question back"
+          ],
+          "reward": {
+            "coin": 33,
+            "areaToken": 5
+          },
+          "script": [
+            {
+              "npc": "Tell me a bit about yourself.",
+              "choices": [
+                {
+                  "text": "I study here since two years.",
+                  "correct": false,
+                  "feedback": "'I've been studying here for two years' olmalı."
+                },
+                {
+                  "text": "I've been studying here for two years and I've worked weekends at a bakery.",
+                  "correct": true,
+                  "feedback": "Süren durum ve deneyim doğru zamanlarda."
+                },
+                {
+                  "text": "I'm a bit about myself.",
+                  "correct": false,
+                  "feedback": "Kendinden söz et: okul, iş, ilgi."
+                }
+              ]
+            },
+            {
+              "npc": "How would you deal with an angry customer?",
+              "choices": [
+                {
+                  "text": "I would angry too.",
+                  "correct": false,
+                  "feedback": "'be angry' gerekir ve yaklaşım yanlış."
+                },
+                {
+                  "text": "I'd deal him out.",
+                  "correct": false,
+                  "feedback": "Böyle bir kalıp yok, 'deal with him' de."
+                },
+                {
+                  "text": "I'd listen first, apologise, and then offer a solution.",
+                  "correct": true,
+                  "feedback": "Sıralı ve sakin bir yaklaşım."
+                }
+              ]
+            },
+            {
+              "npc": "Nice. Is there anything you'd like to ask?",
+              "choices": [
+                {
+                  "text": "Yes, what would a typical shift look like?",
+                  "correct": true,
+                  "feedback": "İlgini gösteren iyi bir soru."
+                },
+                {
+                  "text": "No, bye.",
+                  "correct": false,
+                  "feedback": "Soru sormamak ilgisiz görünür."
+                },
+                {
+                  "text": "What is your salary?",
+                  "correct": false,
+                  "feedback": "Kendi maaşını değil, onunkini sordun."
                 }
               ]
             }

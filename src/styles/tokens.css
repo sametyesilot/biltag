@@ -199,6 +199,12 @@
    Reusable HUD Glass & Rarity Utility Classes
    ========================================================================== */
 
+.room-surface {
+  background-color: #1d1730;
+  color: #fff;
+  box-shadow: 0 10px 28px rgb(20 12 40 / 0.28);
+}
+
 .hud-glass {
   background-color: var(--color-hud-bg);
   backdrop-filter: blur(var(--blur-hud));
@@ -283,6 +289,10 @@
   --color-ring: #fde047;
 }
 
+:root[data-contrast='high'] .room-surface {
+  background-color: #000;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
 :root[data-contrast='high'] .hud-glass,
 :root[data-contrast='high'] .hud-glass-strong {
   border-width: 2px;

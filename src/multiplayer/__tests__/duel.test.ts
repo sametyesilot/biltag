@@ -5,7 +5,7 @@ import { applyDuelResult, duelBadges, duelDay, emptyDuelStats } from '../../game
 import type { DuelDef, DuelSession } from '../../types/duel.ts'
 import { calculateDuelReward } from '../../game/duelRewards.ts'
 import { judgeDuel, knockWait, nextStep, normalizeDuel, pickRounds, sideOf, tallyDuel, winnerOf } from '../duel.ts'
-import { selectCandidates } from '../lobby.ts'
+import { duelBlockedReason, selectCandidates } from '../lobby.ts'
 
 const def: DuelDef = JSON.parse(readFileSync(new URL('../../../content/duels/cafe.json', import.meta.url), 'utf8'))
 const roundIds = def.rounds.slice(0, 5).map((round) => round.id)
@@ -104,5 +104,7 @@ test('candidates: idle players only, invitable first, never self or blocked', ()
     { me: row('Ben', 'idle'), a: row('Can', 'idle'), b: row('Ada', 'idle', true), c: row('Ece', 'solving'), d: row('Efe', 'duel'), e: row('Su', 'idle') },
     'me', new Set(['e']),
   )
-  assert.deepEqual(list.map((p) => [p.uid, p.invitable]), [['a', true], ['b', false]])
+  assert.deepEqual(list.map((p) => [p.uid, p.invitable]), [['a', true], ['c', true], ['b', false], ['d', false]])
+  assert.equal(duelBlockedReason({ status: 'solving' }), undefined)
+  assert.ok(duelBlockedReason({ status: 'duel' }) && duelBlockedReason({ status: 'idle', dnd: true }) && duelBlockedReason({ status: 'idle', online: false }))
 })

@@ -9,7 +9,7 @@ import { shareWeeklyReport } from '@/teacher'
 import { useAppStore } from '@/ui/appStore'
 import { DayBackdrop } from '@/ui/DayBackdrop'
 import { FloatingNav } from '@/ui/FloatingNav'
-import { PageHeader, cta } from '@/ui/PageHeader'
+import { chip, PageHeader, cta } from '@/ui/PageHeader'
 
 interface SkillAxis {
   key: 'listening' | 'vocabulary' | 'dialogue' | 'reading'
@@ -161,17 +161,19 @@ export function SkillsPage() {
     ]
   }, [totalStatsAttempts, liveProfile.badges, axes, totalPower, state.user.streak])
 
+  const [shareError, setShareError] = useState<string | null>(null)
+
   async function handleShareReport() {
     setSharing(true)
     setShareNote(null)
+    setShareError(null)
     try {
       const token = await shareWeeklyReport()
       setShareToken(token)
       setShareNote('7 günlük veli raporu bağlantısı oluşturuldu!')
-    } catch {
-      const fallbackToken = 'demo-zeynep'
-      setShareToken(fallbackToken)
-      setShareNote('Giriş yapılmadığı için örnek veli raporu bağlantısı üretildi.')
+    } catch (error) {
+      setShareToken(null)
+      setShareError(`Rapor oluşturulamadı: ${error instanceof Error ? error.message : 'bilinmeyen hata'}`)
     } finally {
       setSharing(false)
     }
@@ -208,7 +210,11 @@ export function SkillsPage() {
           <button type="button" disabled={sharing} onClick={() => void handleShareReport()} className={cta}>
             {sharing ? 'Oluşturuluyor' : 'Veli ile paylaş'}
           </button>
+          <Link to="/seviye" className={chip(false)}>
+            {state.user.level ? `Seviyen ${state.user.level}, testi yenile` : 'Seviye testini çöz'}
+          </Link>
         </PageHeader>
+        {shareError && <p role="alert" className="mb-6 text-rose-300">{shareError}</p>}
 
         {shareToken && (
           <motion.div

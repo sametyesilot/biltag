@@ -36,7 +36,7 @@ export default defineConfig({
         const entry = chunks.find(
           (chunk) => chunk.isEntry && chunk.facadeModuleId?.endsWith('/index.html'),
         )
-        const login = chunks.find((chunk) => chunk.facadeModuleId?.endsWith('/pages/LoginPage.tsx'))
+        const login = chunks.find((chunk) => chunk.facadeModuleId?.endsWith('/pages/landing/LandingPage.tsx'))
         if (!entry || !login) return this.warn('Giriş paketi ölçülemedi.')
         const seen = new Set<string>()
         function size(file: string): number {

@@ -3,7 +3,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import {
   Clock,
-  DoorOpen,
   Drama,
   Flag,
   RefreshCw,
@@ -13,26 +12,27 @@ import {
   WifiOff,
   X,
 } from 'lucide-react'
-import type { AreaDef, AreaId, RoomPlayer, UserArea } from '@/types'
+import type { AreaDef, AreaId, Reward, RoomPlayer, UserArea } from '@/types'
 import type { DuelDef, DuelMode, DuelRound, RoleCard } from '@/types/duel'
 import {
   DUEL_DAILY_FULL_REWARD_LIMIT,
   DUEL_PAIR_FULL_REWARD_LIMIT,
-  calculateDuelReward,
   resolveDuelWinner,
   scoreDuelAnswer,
 } from '@/game'
-import type { DuelRewardResult } from '@/game'
+import type { DuelOutcome } from '@/game'
 import { settleDuel } from '@/game/progress'
 import type { DuelSettlement } from '@/game/progress'
 import {
   cancelInvite,
   forfeitDuel,
+  inviteSecondsLeft,
   sendInvite,
   chatSeconds,
   serverNow,
   submitAnswer,
   useDuel,
+  useOnlinePlayer,
 } from '@/multiplayer'
 import {
   acceptDoorKnock,
@@ -43,6 +43,8 @@ import {
   triggerKnock,
 } from '@/three'
 import { accessibilityActions } from './accessibility'
+import { getAreaById } from './contentLoader'
+import { genitive } from './turkish'
 
 const duelLoaders = import.meta.glob<{ default: DuelDef }>(
   '../../content/duels/*.json',
@@ -154,19 +156,22 @@ export interface DuelPanelProps {
   initialLiveDuelId?: string | null
   /** True when Firebase auth + live room are active and opponent has a real uid. */
   canUseLiveDuel?: boolean
+  /** Live duels only: the reward is already saved, this plays the animation. */
   onFinishReward: (coin: number, areaToken: number) => void
+  /** Saves a practice duel. Undefined means today's practice rewards are used up. */
+  onPracticeFinish?: (outcome: DuelOutcome) => Promise<Reward | undefined>
   onClose: () => void
 }
 
 export function DuelPanel({
   areaDef,
-  userArea,
   selfPlayer,
   opponent,
   mySeat,
   initialLiveDuelId = null,
   canUseLiveDuel = false,
   onFinishReward,
+  onPracticeFinish,
   onClose,
 }: DuelPanelProps) {
   const [liveDuelId, setLiveDuelId] = useState<string | null>(initialLiveDuelId)
@@ -179,7 +184,15 @@ export function DuelPanel({
   // Keep useDuel mounted for the entire live duel lifecycle (never call advanceRound/finishDuel manually).
   const live = useDuel(liveDuelId)
   const isLiveSession = Boolean(liveDuelId)
+  // The rival as the server sees them now: real outfit and seat, in whatever area they are.
+  const rivalUid = live.opponent?.uid ?? opponent.uid
+  const online = useOnlinePlayer(rivalUid)
   const contentAreaId: AreaId = live.session?.areaId ?? areaDef.id
+
+  // An invitation accepted while this panel is open (a rematch) replaces the duel it shows.
+  useEffect(() => {
+    if (initialLiveDuelId) setLiveDuelId(initialLiveDuelId)
+  }, [initialLiveDuelId])
 
   // Sync server clock offset once for accurate remaining time with session.roundStartedAt.
   useEffect(() => {
@@ -221,7 +234,6 @@ export function DuelPanel({
   const inviteLines = loadedDef?.inviteLines?.length
     ? loadedDef.inviteLines
     : DEFAULT_INVITE_LINES
-  const acceptLines = loadedDef?.acceptLines ?? []
   const roleCards: RoleCard[] = loadedDef?.roleCards ?? []
 
   // Demo-mode rounds (fallback when offline / no live opponent UID).
@@ -254,7 +266,7 @@ export function DuelPanel({
   const [demoGuestScore, setDemoGuestScore] = useState(0)
   const [demoFeedback, setDemoFeedback] = useState<string | null>(null)
   const [demoLocked, setDemoLocked] = useState(false)
-  const [demoSettlement, setDemoSettlement] = useState<DuelRewardResult | null>(null)
+  const [practice, setPractice] = useState<{ saving?: boolean; reward?: Reward; error?: string }>({})
 
   const liveRound: DuelRound | undefined = useMemo(() => {
     if (!live.session) return undefined
@@ -304,47 +316,53 @@ export function DuelPanel({
     }
   }, [])
 
-  // Sync live session scores & status with 3D DuelStageOverlay & CameraRig.
+  // Same room: the invited player walks to the host's desk, and both clients show the same scene.
+  // Different areas: each player sees the rival as a visitor next to their own desk.
+  const rivalSeat = online?.seat ?? (opponent.uid && opponent.uid === rivalUid ? opponent.seat : undefined)
+  const rivalAvatar = online?.avatar ?? opponent.avatar
+  const { session: liveSession, me: liveMe, opponent: liveRival, isHost } = live
+  const stagedRef = useRef('')
   useEffect(() => {
-    if (!live.session || !live.me || !live.opponent) return
-    const { status } = live.session
-    if (status === 'countdown' || status === 'active') {
-      acceptDoorKnock(opponent.seat)
-      setDuelSeats(mySeat, opponent.seat)
-      setDuelStage({
-        active: true,
-        hostSeat: mySeat,
-        opponentSeat: opponent.seat,
-        hostName: live.me.displayName,
-        guestName: live.opponent.displayName,
-        hostScore: live.me.score,
-        guestScore: live.opponent.score,
-        hostAvatar: selfPlayer.avatar,
-        guestAvatar: opponent.avatar,
-        winner: null,
-      })
-      setCameraMode('duel')
-    } else if (status === 'finished' || status === 'forfeit') {
-      const w = resolveDuelWinner(live.me.score, live.opponent.score)
-      setDuelStage({
-        active: true,
-        hostSeat: mySeat,
-        opponentSeat: opponent.seat,
-        hostName: live.me.displayName,
-        guestName: live.opponent.displayName,
-        hostScore: live.me.score,
-        guestScore: live.opponent.score,
-        winner:
-          live.session.winnerUid === null
-            ? 'draw'
-            : live.session.winnerUid === live.me.uid
-              ? 'host'
-              : live.session.winnerUid === live.opponent.uid
-                ? 'guest'
-                : w,
-      })
+    if (!liveSession || !liveMe || !liveRival) return
+    const over = liveSession.status === 'finished' || liveSession.status === 'forfeit'
+    if (!over && liveSession.status !== 'countdown' && liveSession.status !== 'active') return
+    const sameRoom = liveSession.hostAreaId === liveSession.areaId && liveSession.hostRoomId === liveSession.guestRoomId
+    if (sameRoom && rivalSeat === undefined) return
+    const meFirst = !sameRoom || isHost
+    const [first, second] = meFirst ? [liveMe, liveRival] : [liveRival, liveMe]
+    const hostSeat = meFirst ? mySeat : rivalSeat!
+    const guestSeat = !sameRoom ? undefined : meFirst ? rivalSeat : mySeat
+    setDuelStage({
+      active: true,
+      hostSeat,
+      opponentSeat: guestSeat,
+      isCrossAreaGuest: !sameRoom,
+      hostName: first.displayName,
+      guestName: second.displayName,
+      hostScore: first.score,
+      guestScore: second.score,
+      hostAvatar: meFirst ? selfPlayer.avatar : rivalAvatar,
+      guestAvatar: meFirst ? rivalAvatar : selfPlayer.avatar,
+      winner: !over ? null : !liveSession.winnerUid ? 'draw' : liveSession.winnerUid === first.uid ? 'host' : 'guest',
+    })
+    // Doors and camera move once per duel, not on every answer.
+    const scene = [liveSession.id, hostSeat, guestSeat].join()
+    if (over || stagedRef.current === scene) return
+    stagedRef.current = scene
+    acceptDoorKnock(hostSeat)
+    setDuelSeats(hostSeat, guestSeat ?? hostSeat)
+    setCameraMode('duel')
+  }, [liveSession, liveMe, liveRival, isHost, mySeat, rivalSeat, rivalAvatar, selfPlayer.avatar])
+
+  // A rematch starts clean: no result of the previous duel may stay on screen.
+  useEffect(() => {
+    setLiveSettlement(null)
+    setLiveSettleState('idle')
+    setLiveSettleMessage(null)
+    return () => {
+      if (settleRetryTimerRef.current) window.clearTimeout(settleRetryTimerRef.current)
     }
-  }, [live.session, live.me, live.opponent, mySeat, opponent.seat, opponent.avatar, selfPlayer.avatar])
+  }, [liveDuelId])
 
   // Clear round feedback when moving to next live round.
   useEffect(() => {
@@ -354,8 +372,8 @@ export function DuelPanel({
   // Live timer synced from session.roundStartedAt + serverNow() offset.
   useEffect(() => {
     if (!live.session) return
-    const { status, roundStartedAt, mode: sessionMode } = live.session
-    if (status !== 'countdown' && status !== 'active') return
+    const { status, roundStartedAt, expiresAt, mode: sessionMode } = live.session
+    if (status !== 'invited' && status !== 'countdown' && status !== 'active') return
     const limitSec =
       status === 'countdown'
         ? 3
@@ -364,6 +382,10 @@ export function DuelPanel({
           : (liveRound?.timeLimitSec ?? 15)
 
     function tick() {
+      if (status === 'invited') {
+        setLiveTimeLeft(inviteSecondsLeft(expiresAt, Date.now() + serverOffsetMs))
+        return
+      }
       if (!roundStartedAt) {
         setLiveTimeLeft(limitSec)
         return
@@ -422,39 +444,27 @@ export function DuelPanel({
     void runLiveSettlement(id, 0)
   }, [live.session?.id, live.session?.status, runLiveSettlement])
 
-  // Demo solo-vs-bot settlement using @/game scoreDuelAnswer & resolveDuelWinner.
+  const savePractice = useCallback(
+    async (outcome: DuelOutcome) => {
+      if (!onPracticeFinish) return
+      setPractice({ saving: true })
+      try {
+        setPractice({ reward: await onPracticeFinish(outcome) })
+      } catch (err) {
+        setPractice({ error: err instanceof Error ? err.message : 'Ödül kaydedilemedi.' })
+      }
+    },
+    [onPracticeFinish],
+  )
+
   const settleDemo = useCallback(
     (finalHost: number, finalGuest: number) => {
       const winner = resolveDuelWinner(finalHost, finalGuest)
-      setDuelStage({
-        hostScore: finalHost,
-        guestScore: finalGuest,
-        winner,
-      })
-
-      const safeArea: UserArea = userArea ?? {
-        tokens: 0,
-        power: selfPlayer.power,
-        placed: selfPlayer.placed,
-        owned: [],
-        completedScenarios: [],
-      }
-
-      const rewardResult = calculateDuelReward({
-        outcome: winner === 'host' ? 'win' : winner === 'draw' ? 'draw' : 'loss',
-        fullRewardsToday: 0,
-        pairRewardsToday: 0,
-        areaState: safeArea,
-        items: areaDef.items,
-      })
-
-      setDemoSettlement(rewardResult)
+      setDuelStage({ hostScore: finalHost, guestScore: finalGuest, winner })
       setDemoPhase('finished')
-      if (rewardResult.awarded) {
-        onFinishReward(rewardResult.reward.coin, rewardResult.reward.areaToken)
-      }
+      void savePractice(winner === 'host' ? 'win' : winner === 'draw' ? 'draw' : 'loss')
     },
-    [areaDef.items, onFinishReward, selfPlayer.placed, selfPlayer.power, userArea],
+    [savePractice],
   )
 
   const advanceDemoRound = useCallback(
@@ -508,40 +518,53 @@ export function DuelPanel({
     advanceDemoRound,
   ])
 
-  async function handleKnockAndInvite() {
+  async function invite(inviteMode: DuelMode) {
+    if (!rivalUid || sendingInvite) return
     setLiveInviteError(null)
-    triggerKnock(opponent.seat)
-    const line = inviteLines[selectedInvite]?.en
-    if (line) accessibilityActions.speak(line)
+    setSendingInvite(true)
+    try {
+      const duelId = await sendInvite(
+        rivalUid,
+        inviteMode,
+        loadedDef && (online?.areaId ?? areaDef.id) === loadedDef.areaId ? loadedDef : undefined,
+      )
+      if (rivalSeat !== undefined && (!online || online.areaId === areaDef.id)) triggerKnock(rivalSeat)
+      clearDuelStage()
+      setCameraMode('3P')
+      setLiveDuelId(duelId)
+    } catch (err) {
+      setLiveInviteError(err instanceof Error ? err.message : 'Davet gönderilemedi.')
+    } finally {
+      setSendingInvite(false)
+    }
+  }
 
-    if (canUseLiveDuel && opponent.uid) {
-      setSendingInvite(true)
-      try {
-        const duelId = await sendInvite(
-          opponent.uid,
-          mode,
-          loadedDef ?? undefined,
-        )
-        setLiveDuelId(duelId)
-      } catch (err) {
-        setLiveInviteError(
-          err instanceof Error ? err.message : 'Davet gönderilemedi.',
-        )
-      } finally {
-        setSendingInvite(false)
+  async function handleKnockAndInvite() {
+    const line = inviteLines[selectedInvite]?.en
+    if (opponent.uid) {
+      // A real person is never replaced by the practice bot.
+      if (!canUseLiveDuel) {
+        setLiveInviteError('Sunucuya bağlanılıyor. Birazdan tekrar dene.')
+        return
       }
+      if (line) accessibilityActions.speak(line)
+      await invite(mode)
       return
     }
+    setLiveInviteError(null)
+    if (line) accessibilityActions.speak(line)
+    triggerKnock(mySeat)
 
     // Demo / offline flow
     setDemoPhase('knocking')
     window.setTimeout(() => {
-      acceptDoorKnock(opponent.seat)
-      setDuelSeats(mySeat, opponent.seat)
+      acceptDoorKnock(mySeat)
+      setDuelSeats(mySeat, mySeat)
       setDuelStage({
         active: true,
         hostSeat: mySeat,
-        opponentSeat: opponent.seat,
+        opponentSeat: undefined,
+        isCrossAreaGuest: true,
         hostName: selfPlayer.displayName,
         guestName: opponent.displayName,
         hostScore: 0,
@@ -628,7 +651,7 @@ export function DuelPanel({
     : selfPlayer.displayName
   const oppDisplayName = isLiveSession
     ? (live.opponent?.displayName ?? opponent.displayName)
-    : opponent.displayName
+    : (online?.displayName ?? opponent.displayName)
   const myScore = isLiveSession ? (live.me?.score ?? 0) : demoHostScore
   const oppScore = isLiveSession ? (live.opponent?.score ?? 0) : demoGuestScore
   const totalRounds = isLiveSession
@@ -644,133 +667,179 @@ export function DuelPanel({
   const isCancelled =
     isLiveSession && (liveStatus === 'declined' || liveStatus === 'expired')
 
+  // The duel may be gone, for example after opening an old link.
+  const unavailable = isLiveSession && !live.session && Boolean(live.error)
+  const waiting = isLiveSession && !unavailable && (!liveStatus || liveStatus === 'invited')
+  const starting = liveStatus === 'countdown' || (!isLiveSession && demoPhase === 'knocking')
+  const inviting = !isLiveSession && demoPhase === 'invite'
+  const chatting = isLiveSession
+    ? liveStatus === 'active' && live.session?.mode === 'chat'
+    : demoPhase === 'roleplay'
+  const quizzing = isLiveSession
+    ? liveStatus === 'active' && live.session?.mode === 'quick'
+    : demoPhase === 'active'
+  const running = isLiveSession && (liveStatus === 'active' || liveStatus === 'countdown')
+  const subtitle = inviting
+    ? opponent.uid
+      ? 'Düello türünü ve davet cümleni seç'
+      : 'Pratik düello, rakibin bir bot'
+    : waiting
+      ? 'Davet gönderildi'
+      : starting
+        ? 'Düello başlıyor'
+        : chatting
+          ? 'Sohbet düellosu'
+          : quizzing
+            ? `Tur ${shownRoundNum} / ${totalRounds}, ${activeRound?.level ?? 'A2'}`
+            : isCancelled || unavailable
+              ? 'Davet sonuçlandı'
+              : 'Düello bitti'
+  const myRole = activeRoleCard && (isLiveSession && !live.isHost ? activeRoleCard.roleB : activeRoleCard.roleA)
+  const rivalRole = activeRoleCard && (isLiveSession && !live.isHost ? activeRoleCard.roleA : activeRoleCard.roleB)
+
+  function resultTitle() {
+    if (isLiveSession && liveStatus === 'forfeit') {
+      return live.session?.winnerUid === live.me?.uid ? `${oppDisplayName} ayrıldı, kazandın` : 'Düellodan çekildin'
+    }
+    const outcome =
+      isLiveSession && liveSettlement
+        ? liveSettlement.outcome
+        : myScore > oppScore
+          ? 'win'
+          : oppScore > myScore
+            ? 'loss'
+            : 'draw'
+    if (outcome === 'win') return 'Kazandın'
+    if (outcome === 'draw') return 'Berabere bitti'
+    if (outcome === 'loss') return `${oppDisplayName} kazandı`
+    return 'Düello geçersiz sayıldı'
+  }
+
+  function rewardLine() {
+    if (!isLiveSession) {
+      if (!onPracticeFinish) return null
+      if (practice.saving) return <p className="text-white/75">Ödülün kaydediliyor…</p>
+      if (practice.error) return <p role="alert" className="text-rose-200">{practice.error}</p>
+      if (!practice.reward) {
+        return <p className="text-white/75">Bugünkü 3 pratik ödülünü aldın. Yarın yeniden kazanabilirsin.</p>
+      }
+      return (
+        <p className="font-semibold text-emerald-200">
+          Ödül: +{practice.reward.coin} coin, +{practice.reward.areaToken} {areaDef.tokenName}
+        </p>
+      )
+    }
+    if (!liveSettlement) {
+      return (
+        <div className="flex flex-col items-center gap-3">
+          <p className="text-white/75">{liveSettleMessage ?? 'Sonuç doğrulanıyor…'}</p>
+          {liveSettleState === 'error' && live.session && (
+            <button
+              type="button"
+              onClick={() => void runLiveSettlement(live.session!.id, 0)}
+              className={`${SECONDARY} inline-flex items-center gap-2`}
+            >
+              <RefreshCw className="size-4" strokeWidth={1.75} aria-hidden />
+              Sonucu tekrar kontrol et
+            </button>
+          )}
+        </div>
+      )
+    }
+    const { awarded, reward, limit, rating, ratingChange } = liveSettlement
+    return (
+      <div>
+        <p className={awarded ? 'font-semibold text-emerald-200' : 'text-white/75'}>
+          {awarded
+            ? `Ödül: +${reward.coin} coin, +${reward.areaToken} ${getAreaById(contentAreaId).tokenName}${limit === 'daily' ? ' (günlük sınırdan sonra yarım)' : ''}`
+            : limit === 'pair'
+              ? `Bu rakiple günlük ${DUEL_PAIR_FULL_REWARD_LIMIT} ödül sınırı doldu.`
+              : limit === 'daily'
+                ? `Günlük ${DUEL_DAILY_FULL_REWARD_LIMIT} ödül sınırı doldu.`
+                : 'Ödül uygulanmadı.'}
+        </p>
+        {typeof rating === 'number' && (
+          <p className="mt-1 text-white/70">
+            Düello puanı {rating} ({ratingChange >= 0 ? '+' : ''}
+            {ratingChange})
+          </p>
+        )}
+      </div>
+    )
+  }
+
   return (
-    <motion.div
+    <motion.section
+      aria-label="Düello"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 12 }}
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-      className="pointer-events-auto hud-glass-strong w-[min(35rem,calc(100vw-1.5rem))] overflow-hidden rounded-[1.75rem] border border-white/20 text-slate-100"
+      className="room-surface pointer-events-auto flex max-h-[min(40rem,calc(100dvh-8rem))] w-[min(35rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-[1.25rem] text-sm"
     >
-      {/* Header */}
-      <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-amber-400/40 bg-amber-500/15 text-amber-300">
-            <Swords className="h-4 w-4" strokeWidth={1.5} />
-          </span>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-white">
-                VS Düello · {myDisplayName} vs {oppDisplayName}
-              </h2>
-              <span
-                className={`rounded-full border px-2 py-0.5 text-xs font-medium ${
-                  isLiveSession
-                    ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
-                    : 'border-white/15 bg-white/5 text-slate-300'
-                }`}
-              >
-                {isLiveSession ? 'Canlı' : 'Pratik'}
-              </span>
-            </div>
-            <p className="text-xs text-slate-400">
-              {!isLiveSession && demoPhase === 'invite'
-                ? 'Kapıyı çal ve İngilizce davet gönder'
-                : (isLiveSession && liveStatus === 'invited') ||
-                    demoPhase === 'knocking'
-                  ? 'Kapı çalınıyor, yanıt bekleniyor...'
-                  : liveStatus === 'countdown'
-                    ? `Başlıyor… (${shownTimeLeft}s)`
-                    : (isLiveSession &&
-                          liveStatus === 'active' &&
-                          live.session?.mode === 'chat') ||
-                        demoPhase === 'roleplay'
-                      ? 'Rol Kartı Canlandırma Pratiği'
-                      : (isLiveSession && liveStatus === 'active') ||
-                          demoPhase === 'active'
-                        ? `Tur ${shownRoundNum} / ${totalRounds} · ${activeRound?.level ?? 'A2'}`
-                        : isCancelled
-                          ? 'Davet sonuçlandı'
-                          : 'Düello tamamlandı!'}
-            </p>
-          </div>
+      <div className="flex items-center justify-between gap-3 px-5 pt-4 pb-3">
+        <div className="min-w-0">
+          <h2 className="truncate text-lg font-semibold leading-tight">
+            {waiting || inviting ? `${oppDisplayName} ile düello` : `${myDisplayName} ve ${oppDisplayName}`}
+          </h2>
+          <p className="text-sm text-white/70">{subtitle}</p>
         </div>
-
         <button
           type="button"
           onClick={() => void handleExit()}
-          aria-label={
-            isLiveSession && liveStatus === 'active'
-              ? 'Düellodan çekil'
-              : 'Düellodan çık'
-          }
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/5 text-slate-300 hover:bg-white/15 cursor-pointer"
+          aria-label={running ? 'Düellodan çekil' : 'Düelloyu kapat'}
+          title={running ? 'Düellodan çekil' : undefined}
+          className="-mr-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white"
         >
-          {isLiveSession && liveStatus === 'active' ? (
-            <Flag className="h-3.5 w-3.5 text-rose-300" strokeWidth={1.5} />
-          ) : (
-            <X className="h-4 w-4" strokeWidth={1.5} />
-          )}
+          {running ? <Flag className="size-5" strokeWidth={1.75} /> : <X className="size-5" strokeWidth={1.75} />}
         </button>
       </div>
 
-      {/* Live Error Banner */}
-      {(live.error || liveInviteError) && (
-        <div className="border-b border-rose-400/30 bg-rose-500/15 px-5 py-2 text-xs text-rose-200">
-          {liveInviteError ?? live.error?.message}
-        </div>
+      {liveInviteError && (
+        <p role="alert" className="mx-5 mb-3 rounded-xl bg-rose-500/20 px-4 py-2.5 text-rose-100">
+          {liveInviteError}
+        </p>
       )}
 
-      {/* Body */}
-      <div className="p-5">
-        {/* INVITE PHASE (before liveDuelId is created) */}
-        {!isLiveSession && demoPhase === 'invite' && (
+      <div className="min-h-0 overflow-y-auto px-5 pb-5">
+        {inviting && (
           <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => setMode('quick')}
-                className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                  mode === 'quick'
-                    ? 'border-amber-400/70 bg-amber-500/18 text-amber-100'
-                    : 'border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10'
-                }`}
-              >
-                <Swords className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>Hızlı Düello (5 Tur)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode('chat')}
-                disabled={roleCards.length === 0 && !canUseLiveDuel}
-                className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors disabled:opacity-45 cursor-pointer ${
-                  mode === 'chat'
-                    ? 'border-white/20 bg-white/10 text-white/80'
-                    : 'border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10'
-                }`}
-              >
-                <Drama className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>Rol Kartı ({roleCards.length || 3})</span>
-              </button>
+            <div className="grid grid-cols-2 gap-2" role="group" aria-label="Düello türü">
+              {(
+                [
+                  ['quick', 'Hızlı düello', '5 soru, süreli', Swords],
+                  ['chat', 'Sohbet düellosu', 'Sırayla 10 mesaj', Drama],
+                ] as const
+              ).map(([id, label, note, Icon]) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={mode === id}
+                  disabled={id === 'chat' && roleCards.length === 0 && !canUseLiveDuel}
+                  onClick={() => setMode(id)}
+                  className={`flex cursor-pointer items-center gap-3 rounded-xl px-4 py-3 text-left disabled:opacity-45 ${choice(mode === id)}`}
+                >
+                  <Icon className="size-5 shrink-0" strokeWidth={1.75} aria-hidden />
+                  <span>
+                    <span className="block font-semibold">{label}</span>
+                    <span className="block opacity-75">{note}</span>
+                  </span>
+                </button>
+              ))}
             </div>
-
-            <p className="text-xs text-slate-300">
-              Komşunun kapısını çalarken söyleyeceğin İngilizce davet cümlesini seç:
-            </p>
-            <div className="flex flex-col gap-2">
+            <div className="space-y-2" role="group" aria-label="Davet cümlesi">
               {inviteLines.map((line, i) => (
                 <button
                   key={line.en}
                   type="button"
+                  aria-pressed={selectedInvite === i}
                   onClick={() => setSelectedInvite(i)}
-                  className={`rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors cursor-pointer ${
-                    selectedInvite === i
-                      ? 'border-white/20 bg-white/10 text-white'
-                      : 'border-white/10 bg-white/[0.04] text-slate-200 hover:bg-white/10'
+                  className={`w-full cursor-pointer rounded-xl px-4 py-2.5 text-left ${
+                    selectedInvite === i ? 'bg-white/20' : 'bg-white/5 hover:bg-white/10'
                   }`}
                 >
-                  <p className="font-semibold">{line.en}</p>
-                  <p className="mt-0.5 text-xs text-slate-400">{line.tr}</p>
+                  <span className="block font-semibold">{line.en}</span>
+                  <span className="block text-white/70">{line.tr}</span>
                 </button>
               ))}
             </div>
@@ -778,383 +847,236 @@ export function DuelPanel({
               type="button"
               disabled={sendingInvite}
               onClick={() => void handleKnockAndInvite()}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#14102a] hover:bg-white/85 disabled:opacity-60 cursor-pointer"
+              className={`${PRIMARY} w-full`}
             >
-              <DoorOpen className="h-4 w-4" strokeWidth={1.5} />
-              <span>
-                {sendingInvite
-                  ? 'Davet gönderiliyor...'
-                  : mode === 'chat'
-                    ? 'Kapıyı Çal & Rol Kartı Daveti Gönder'
-                    : 'Kapıyı Çal & Düello Daveti Gönder'}
-              </span>
+              {sendingInvite ? 'Davet gönderiliyor…' : opponent.uid ? 'Düelloya çağır' : 'Pratiğe başla'}
             </button>
           </div>
         )}
 
-        {/* KNOCKING / WAITING FOR ACCEPTANCE / COUNTDOWN */}
-        {((!isLiveSession && demoPhase === 'knocking') ||
-          (isLiveSession &&
-            (!liveStatus || liveStatus === 'invited' || liveStatus === 'countdown'))) && (
-          <div className="flex flex-col items-center gap-3 py-6 text-center">
-            <DoorOpen className="h-10 w-10 text-amber-300 animate-pulse" strokeWidth={1.5} />
-            <p className="text-sm font-semibold text-white">
-              {liveStatus === 'countdown'
-                ? `Kapı açıldı! ${shownTimeLeft} saniye içinde başlıyor…`
-                : `${oppDisplayName} kapıyı açıyor…`}
+        {waiting && (
+          <div className="flex flex-col items-center gap-4 py-5 text-center">
+            <p role="status" className="text-lg font-semibold">
+              {liveStatus
+                ? `${genitive(oppDisplayName)} yanıtı bekleniyor, ${shownTimeLeft} sn`
+                : 'Düelloya bağlanılıyor…'}
             </p>
-            <p className="text-xs text-slate-400">
-              {liveStatus === 'countdown'
-                ? (acceptLines[0]?.en ?? 'Kamera 3D VS Düello sahnesine geçiyor!')
-                : 'Davet 15 saniye boyunca geçerli.'}
+            <button type="button" onClick={() => void handleExit()} className={SECONDARY}>
+              {liveStatus ? 'Daveti iptal et' : 'Vazgeç'}
+            </button>
+          </div>
+        )}
+
+        {starting && (
+          <p role="status" className="py-8 text-center text-lg font-semibold">
+            {isLiveSession ? `${shownTimeLeft} saniye içinde başlıyor` : 'Başlıyor…'}
+          </p>
+        )}
+
+        {(isCancelled || unavailable) && (
+          <div className="flex flex-col items-center gap-4 py-5 text-center">
+            <p role="status" className="text-lg font-semibold">
+              {unavailable
+                ? 'Bu düelloya artık ulaşılamıyor.'
+                : liveStatus === 'declined'
+                  ? live.isHost
+                    ? `${oppDisplayName} daveti reddetti.`
+                    : 'Daveti reddettin.'
+                  : live.isHost
+                    ? `${oppDisplayName} yanıt vermedi.`
+                    : 'Davetin süresi doldu.'}
             </p>
-            {isLiveSession && liveStatus === 'invited' && live.isHost && (
+            <div className="flex gap-3">
+              {live.isHost && live.session && (
+                <button
+                  type="button"
+                  disabled={sendingInvite}
+                  onClick={() => void invite(live.session!.mode)}
+                  className={PRIMARY}
+                >
+                  Tekrar çağır
+                </button>
+              )}
+              <button type="button" onClick={() => void handleExit()} className={SECONDARY}>
+                Odaya dön
+              </button>
+            </div>
+          </div>
+        )}
+
+        {(chatting || quizzing) && isLiveSession && live.opponent && !live.opponent.connected && (
+          <p role="status" className="mb-3 flex items-center gap-2 rounded-xl bg-amber-500/20 px-4 py-2.5 text-amber-100">
+            <WifiOff className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
+            {genitive(oppDisplayName)} bağlantısı koptu. 10 saniye içinde dönmezse kazanırsın.
+          </p>
+        )}
+
+        {chatting && activeRoleCard && myRole && rivalRole && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              {isLiveSession ? (
+                <span className="inline-flex items-center gap-1.5 tabular-nums text-white/75">
+                  <Clock className="size-4" strokeWidth={1.75} aria-hidden />
+                  {shownTimeLeft} sn, {activeRoleCard.level}
+                </span>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {roleCards.map((card, idx) => (
+                    <button
+                      key={card.id}
+                      type="button"
+                      aria-pressed={idx === selectedRoleIdx}
+                      onClick={() => setSelectedRoleIdx(idx)}
+                      className={`h-11 cursor-pointer rounded-xl px-4 font-semibold ${choice(idx === selectedRoleIdx)}`}
+                    >
+                      Kart {idx + 1}, {card.level}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <ListenButton text={activeRoleCard.openingLine} label="Açılış cümlesini dinle" />
+            </div>
+            <div className="rounded-xl bg-white/10 px-4 py-3">
+              <p className="font-semibold">Rolün: {myRole.role}</p>
+              <p className="mt-0.5 text-white/80">{myRole.goal}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {myRole.targetPhrases.map((phrase) => (
+                  <button
+                    key={phrase}
+                    type="button"
+                    title="Dinle"
+                    onClick={() => accessibilityActions.speak(phrase, { force: true })}
+                    className="cursor-pointer rounded-xl bg-white/10 px-3 py-1.5 text-left hover:bg-white/20"
+                  >
+                    {phrase}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <p className="text-white/70">
+              {oppDisplayName}: {rivalRole.role}
+            </p>
+            {!isLiveSession ? (
               <button
                 type="button"
-                onClick={() => void handleExit()}
-                className="mt-1 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs text-slate-300 hover:bg-white/12 cursor-pointer"
+                onClick={() => {
+                  setDemoHostScore(100)
+                  setDemoGuestScore(100)
+                  settleDemo(100, 100)
+                }}
+                className={`${PRIMARY} w-full`}
               >
-                Daveti İptal Et
+                Rol pratiğini tamamla
               </button>
+            ) : live.session && myUidForChat ? (
+              <LiveChatDuel
+                duel={live.session}
+                myUid={myUidForChat}
+                myName={myDisplayName}
+                oppName={oppDisplayName}
+                situation={`${myRole.role}: ${myRole.goal}`}
+                openingHint={live.isHost ? activeRoleCard.openingLine : undefined}
+                targetPhrases={myRole.targetPhrases}
+              />
+            ) : null}
+          </div>
+        )}
+
+        {quizzing && activeRound && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-2.5 font-semibold tabular-nums">
+              <span>
+                {myDisplayName} {myScore}
+              </span>
+              <span className={shownTimeLeft <= 5 ? 'text-rose-200' : 'text-white/75'}>{shownTimeLeft} sn</span>
+              <span>
+                {oppScore} {oppDisplayName}
+              </span>
+            </div>
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-white/70">{activeRound.situation.tr}</p>
+                <p className="mt-0.5 text-base font-semibold">{activeRound.npc}</p>
+              </div>
+              <ListenButton text={activeRound.npc} label="Soruyu dinle" />
+            </div>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="group" aria-label="Cevaplar">
+              {displayedOptions.map((opt) => (
+                <button
+                  key={`${activeRound.id}-${opt.originalIndex}`}
+                  type="button"
+                  disabled={isLiveSession ? Boolean(live.me?.answered) : demoLocked}
+                  onClick={() => void handlePickOption(opt)}
+                  className="min-h-11 cursor-pointer rounded-xl bg-white/10 px-4 py-2.5 text-left hover:bg-white/20 disabled:opacity-55"
+                >
+                  {opt.text}
+                </button>
+              ))}
+            </div>
+            {(isLiveSession ? liveRoundFeedback : demoFeedback) ? (
+              <p role="status" className="rounded-xl bg-emerald-500/15 px-4 py-2.5 text-emerald-100">
+                {isLiveSession ? liveRoundFeedback : demoFeedback}
+              </p>
+            ) : (
+              isLiveSession &&
+              live.me?.answered && (
+                <p role="status" className="text-white/70">
+                  Yanıtın gönderildi, {oppDisplayName} bekleniyor…
+                </p>
+              )
             )}
           </div>
         )}
 
-        {/* DECLINED / EXPIRED */}
-        {isCancelled && (
-          <div className="flex flex-col items-center gap-3 py-5 text-center">
-            <p className="text-sm font-semibold text-white">
-              {liveStatus === 'declined'
-                ? `${oppDisplayName} şu an meşgul — belki birazdan!`
-                : 'Davet süresi doldu.'}
-            </p>
-            <button
-              type="button"
-              onClick={() => void handleExit()}
-              className="rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#14102a] hover:bg-white/85 cursor-pointer"
-            >
-              Odaya Dön
-            </button>
-          </div>
-        )}
-
-        {/* ROLE CARD MODE (live chat mode or demo roleplay) */}
-        {((!isLiveSession && demoPhase === 'roleplay') ||
-          (isLiveSession &&
-            liveStatus === 'active' &&
-            live.session?.mode === 'chat')) &&
-          activeRoleCard && (
-            <div className="space-y-3.5">
-              <div className="flex items-center justify-between gap-2">
-                {!isLiveSession ? (
-                  <div className="flex flex-wrap gap-1.5">
-                    {roleCards.map((rc, idx) => (
-                      <button
-                        key={rc.id}
-                        type="button"
-                        onClick={() => setSelectedRoleIdx(idx)}
-                        className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer ${
-                          idx === selectedRoleIdx
-                            ? 'border-white/20 bg-white/10 text-white'
-                            : 'border-white/12 bg-white/5 text-slate-300 hover:bg-white/10'
-                        }`}
-                      >
-                        {rc.level} · {rc.durationSec}sn
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs tabular-nums text-white/80">
-                    <Clock className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    {activeRoleCard.level} · {shownTimeLeft}sn
-                  </span>
-                )}
-                <button
-                  type="button"
-                  onClick={() =>
-                    accessibilityActions.speak(activeRoleCard.openingLine, {
-                      force: true,
-                    })
-                  }
-                  aria-label="Açılış cümlesini dinle"
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
-                >
-                  <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
-                </button>
-              </div>
-
-              <div className="rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs">
-                <p className="text-xs font-semibold text-white/80">
-                  Açılış Repliği
-                </p>
-                <p className="mt-0.5 font-semibold text-white">
-                  “{activeRoleCard.openingLine}”
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {(() => {
-                  const myRole =
-                    isLiveSession && !live.isHost
-                      ? activeRoleCard.roleB
-                      : activeRoleCard.roleA
-                  const oppRole =
-                    isLiveSession && !live.isHost
-                      ? activeRoleCard.roleA
-                      : activeRoleCard.roleB
-                  return (
-                    <>
-                      <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-3 text-xs">
-                        <p className="font-bold text-emerald-200">
-                          Sen: {myRole.role}
-                        </p>
-                        <p className="mt-1 text-xs text-slate-200">
-                          {myRole.goal}
-                        </p>
-                        <div className="mt-2 flex flex-wrap gap-1">
-                          {myRole.targetPhrases.map((phrase) => (
-                            <button
-                              key={phrase}
-                              type="button"
-                              onClick={() =>
-                                accessibilityActions.speak(phrase, { force: true })
-                              }
-                              className="rounded-full border border-emerald-400/35 bg-black/25 px-2 py-0.5 text-xs text-emerald-100 hover:bg-emerald-500/20 cursor-pointer"
-                            >
-                              🔊 {phrase}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 p-3 text-xs">
-                        <p className="font-bold text-amber-200">
-                          {oppDisplayName}: {oppRole.role}
-                        </p>
-                        <p className="mt-1 text-xs text-slate-200">
-                          {oppRole.goal}
-                        </p>
-                        <div className="mt-2 flex flex-wrap gap-1">
-                          {oppRole.targetPhrases.map((phrase) => (
-                            <button
-                              key={phrase}
-                              type="button"
-                              onClick={() =>
-                                accessibilityActions.speak(phrase, { force: true })
-                              }
-                              className="rounded-full border border-amber-400/35 bg-black/25 px-2 py-0.5 text-xs text-amber-100 hover:bg-amber-500/20 cursor-pointer"
-                            >
-                              🔊 {phrase}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    </>
-                  )
-                })()}
-              </div>
-
-              {!isLiveSession ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDemoHostScore(100)
-                    setDemoGuestScore(100)
-                    settleDemo(100, 100)
-                  }}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 cursor-pointer"
-                >
-                  <span>Rol Pratiğini Tamamla &amp; Katılım Ödülü Al</span>
-                </button>
-              ) : (
-                live.session && myUidForChat ? (
-                  <LiveChatDuel
-                    duel={live.session}
-                    myUid={myUidForChat}
-                    myName={myDisplayName}
-                    oppName={oppDisplayName}
-                    situation={`${live.isHost ? activeRoleCard.roleA.role : activeRoleCard.roleB.role}: ${live.isHost ? activeRoleCard.roleA.goal : activeRoleCard.roleB.goal}`}
-                    openingHint={live.isHost ? activeRoleCard.openingLine : undefined}
-                    targetPhrases={(live.isHost ? activeRoleCard.roleA : activeRoleCard.roleB).targetPhrases}
-                  />
-                ) : null
-              )}
-            </div>
-          )}
-
-        {/* ACTIVE QUICK DUEL (live or demo) */}
-        {((!isLiveSession && demoPhase === 'active') ||
-          (isLiveSession &&
-            liveStatus === 'active' &&
-            live.session?.mode === 'quick')) &&
-          activeRound && (
-            <div className="space-y-3.5">
-              {/* Opponent Disconnect Warning */}
-              {isLiveSession && live.opponent && !live.opponent.connected && (
-                <div className="flex items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-2 text-xs text-amber-100">
-                  <WifiOff className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
-                  <span>
-                    {oppDisplayName} bağlantısını kaybetti — 10 sn içinde dönmezse hükmen galip olacaksın.
-                  </span>
-                </div>
-              )}
-
-              {/* Live Scoreboard + Timer */}
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-4 py-2 text-xs">
-                <span className="font-bold text-white/80">
-                  {myDisplayName}: {myScore}
-                </span>
-                <span
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold ${
-                    shownTimeLeft <= 5
-                      ? 'bg-rose-500/25 text-rose-200'
-                      : 'bg-white/10 text-amber-300'
-                  }`}
-                >
-                  <Clock className="h-3 w-3" strokeWidth={1.5} />
-                  {shownTimeLeft}s
-                </span>
-                <span className="font-bold text-emerald-300">
-                  {oppDisplayName}: {oppScore}
-                </span>
-              </div>
-
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <p className="text-xs text-white/80">
-                    {activeRound.situation.tr}
-                  </p>
-                  <p className="mt-0.5 text-sm font-semibold text-white">
-                    {activeRound.npc}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    accessibilityActions.speak(activeRound.npc, { force: true })
-                  }
-                  aria-label="Soruyu dinle"
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
-                >
-                  <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {displayedOptions.map((opt) => (
-                  <button
-                    key={`${activeRound.id}-${opt.originalIndex}`}
-                    type="button"
-                    disabled={isLiveSession ? Boolean(live.me?.answered) : demoLocked}
-                    onClick={() => void handlePickOption(opt)}
-                    className="rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-left text-xs text-slate-100 transition-colors hover:border-white/20 hover:bg-white/15 disabled:opacity-55 cursor-pointer"
-                  >
-                    {opt.text}
-                  </button>
-                ))}
-              </div>
-
-              {isLiveSession && live.me?.answered && !liveRoundFeedback && (
-                <p className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs text-white/80">
-                  Yanıtın gönderildi — {oppDisplayName} bekleniyor…
-                </p>
-              )}
-
-              {(isLiveSession ? liveRoundFeedback : demoFeedback) && (
-                <p className="rounded-xl border border-emerald-400/35 bg-emerald-500/12 px-3 py-2 text-xs text-emerald-100">
-                  {isLiveSession ? liveRoundFeedback : demoFeedback}
-                </p>
-              )}
-            </div>
-          )}
-
-        {/* FINISHED SCREEN (live settlement or demo settlement) */}
         {isFinished && (
           <div className="flex flex-col items-center gap-4 py-4 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-amber-400/45 bg-amber-500/18 text-amber-300">
-              <Trophy className="h-6 w-6" strokeWidth={1.5} />
-            </div>
+            <Trophy className="size-9 text-amber-300" strokeWidth={1.5} aria-hidden />
             <div>
-              <h3 className="text-lg font-bold text-white">
-                {isLiveSession && liveSettlement
-                  ? liveSettlement.outcome === 'win'
-                    ? 'Kazandın! Harika performans!'
-                    : liveSettlement.outcome === 'draw'
-                      ? 'Berabere! İkiniz de süperdiniz!'
-                      : liveSettlement.outcome === 'loss'
-                        ? `${oppDisplayName} önde bitirdi — harika pratik!`
-                        : 'Düello geçersiz sayıldı'
-                  : myScore > oppScore
-                    ? 'Kazandın! Harika performans!'
-                    : oppScore > myScore
-                      ? `${oppDisplayName} önde bitirdi — harika pratik!`
-                      : 'Berabere! İkiniz de süperdiniz!'}
-              </h3>
-              <p className="mt-1 text-xs text-slate-300">
-                {myDisplayName} {myScore} — {oppScore} {oppDisplayName}
+              <h3 className="text-xl font-semibold">{resultTitle()}</h3>
+              <p className="mt-1 tabular-nums text-white/75">
+                {myDisplayName} {myScore}, {oppDisplayName} {oppScore}
               </p>
+              {isLiveSession && liveStatus === 'finished' && myScore === oppScore && live.session?.winnerUid && (
+                <p className="text-white/75">Puanlar eşit, daha hızlı cevaplayan kazandı.</p>
+              )}
             </div>
-
-            {isLiveSession ? (
-              liveSettlement ? (
-                <div className="flex flex-col items-center gap-2">
-                  {liveSettlement.awarded ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-1 text-xs font-semibold text-emerald-200">
-                      Ödül: +{liveSettlement.reward.coin} Coin · +
-                      {liveSettlement.reward.areaToken} {areaDef.tokenName}
-                      {liveSettlement.limit === 'daily' ? ' (%50 günlük)' : ''}
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-500/40 bg-slate-800/70 px-3.5 py-1 text-xs text-slate-300">
-                      {liveSettlement.limit === 'pair'
-                        ? `Bu rakiple günlük ${DUEL_PAIR_FULL_REWARD_LIMIT} ödül sınırı doldu — pratik serbest!`
-                        : liveSettlement.limit === 'daily'
-                          ? `Günlük ${DUEL_DAILY_FULL_REWARD_LIMIT} ödül sınırına ulaşıldı.`
-                          : 'Ödül uygulanmadı.'}
-                    </span>
-                  )}
-                  {typeof liveSettlement.rating === 'number' && (
-                    <span className="text-xs text-white/80">
-                      Düello Puanı: {liveSettlement.rating} (
-                      {liveSettlement.ratingChange >= 0 ? '+' : ''}
-                      {liveSettlement.ratingChange})
-                    </span>
-                  )}
-                </div>
-              ) : (
-                <div className="flex flex-col items-center gap-2">
-                  <p className="text-xs text-slate-300">
-                    {liveSettleMessage ?? 'Sonuç doğrulanıyor…'}
-                  </p>
-                  {liveSettleState === 'error' && live.session && (
-                    <button
-                      type="button"
-                      onClick={() => void runLiveSettlement(live.session!.id, 0)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white/80 hover:bg-white/15 cursor-pointer"
-                    >
-                      <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      <span>Sonucu Tekrar Kontrol Et</span>
-                    </button>
-                  )}
-                </div>
-              )
-            ) : demoSettlement?.awarded ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-1 text-xs font-semibold text-emerald-200">
-                Ödül: +{demoSettlement.reward.coin} Coin · +
-                {demoSettlement.reward.areaToken} {areaDef.tokenName}
-              </span>
-            ) : null}
-
-            <button
-              type="button"
-              onClick={() => void handleExit()}
-              className="rounded-full bg-white px-6 py-2 text-xs font-bold text-[#14102a] hover:bg-white/85 cursor-pointer"
-            >
-              Odaya Dön
-            </button>
+            {rewardLine()}
+            <div className="flex gap-3">
+              {isLiveSession && live.session && (
+                <button
+                  type="button"
+                  disabled={sendingInvite}
+                  onClick={() => void invite(live.session!.mode)}
+                  className={PRIMARY}
+                >
+                  {sendingInvite ? 'Davet gönderiliyor…' : 'Rövanş'}
+                </button>
+              )}
+              <button type="button" onClick={() => void handleExit()} className={isLiveSession ? SECONDARY : PRIMARY}>
+                Odaya dön
+              </button>
+            </div>
           </div>
         )}
       </div>
-    </motion.div>
+    </motion.section>
+  )
+}
+
+const PRIMARY =
+  'h-11 cursor-pointer rounded-xl bg-white px-5 font-semibold text-[#1d1730] hover:bg-white/85 disabled:opacity-60'
+const SECONDARY = 'h-11 cursor-pointer rounded-xl bg-white/10 px-5 font-semibold text-white hover:bg-white/20'
+const choice = (selected: boolean) => (selected ? 'bg-white text-[#1d1730]' : 'bg-white/10 text-white hover:bg-white/20')
+
+function ListenButton({ text, label }: { text: string; label: string }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={() => accessibilityActions.speak(text, { force: true })}
+      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl bg-white/10 hover:bg-white/20"
+    >
+      <Volume2 className="size-5" strokeWidth={1.75} />
+    </button>
   )
 }

@@ -4,6 +4,9 @@ import type { UserProfile } from '../types/index.ts'
 
 // Pure duel timing and scoring. database.rules.json enforces the same numbers.
 export const INVITE_MS = 15_000
+/** Whole seconds left to answer; never more than the full time, whatever the clock estimate says. */
+export const inviteSecondsLeft = (expiresAt: number, now: number) =>
+  Math.ceil(Math.min(INVITE_MS, Math.max(0, expiresAt - now)) / 1000)
 export const COUNTDOWN_MS = 3_000
 export const REVEAL_MS = 1_500
 export const LATE_MS = 2_000

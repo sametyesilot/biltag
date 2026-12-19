@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useEffect } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { logout, useAuth } from '@/firebase'
+import { DuelInvites } from '@/ui/DuelInvites'
 import { useLiveAccount } from '@/ui/useLiveAccount'
 
 /** Uygulama sayfaları sadece Google hesabıyla giriş yapmış kullanıcıya açılır. */
@@ -27,5 +28,10 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   if (!user || anonymous) {
     return <Navigate to="/" replace state={{ from: location.pathname, needLogin: true }} />
   }
-  return <>{children}</>
+  return (
+    <>
+      {children}
+      <DuelInvites />
+    </>
+  )
 }

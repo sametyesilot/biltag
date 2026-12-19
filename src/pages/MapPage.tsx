@@ -1,10 +1,10 @@
 import { useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { AREA_ROUTE_META, getAllAreas } from '@/ui/contentLoader'
 import { useAppStore } from '@/ui/appStore'
-import { useAdaptiveUser } from '@/firebase'
+import { useAdaptiveUser, useAuth } from '@/firebase'
 import { useAreaCounts } from '@/multiplayer/lobby'
 import { recommendNext } from '@/game/adaptive'
 import { isReducedMotionPreferred } from '@/ui/accessibility'
@@ -30,6 +30,9 @@ const PERIOD_FILTER_KEYS = [
 export function MapPage() {
   const state = useAppStore()
   const adaptiveUser = useAdaptiveUser()
+  const { user: authUser } = useAuth()
+  // The saved level can reach the page a moment after the test sends the learner here.
+  const levelSaved = Boolean((useLocation().state as { levelSaved?: boolean } | null)?.levelSaved)
   const onlineCounts = useAreaCounts()
   const { t } = useI18n()
   const containerRef = useRef<HTMLDivElement>(null)
@@ -89,6 +92,11 @@ export function MapPage() {
     },
     { scope: containerRef, dependencies: [period] },
   )
+
+  // A new account has no level yet: the test comes first, and can be skipped there.
+  if (!levelSaved && state.user.authMode === 'google' && state.user.uid === authUser?.uid && !state.user.level) {
+    return <Navigate to="/seviye" replace />
+  }
 
   const heroArea = recommended?.area ?? allAreas[0]!
   const rec = recommended?.rec

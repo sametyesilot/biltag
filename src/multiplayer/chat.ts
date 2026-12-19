@@ -5,6 +5,9 @@ import { services } from '../firebase/index.ts'
 import { requireSession, useSession } from './room.ts'
 import type { ChatMessage, Reaction } from '../types/index.ts'
 
+/** The sender's name travels with the message: people who left can no longer be looked up. */
+export type RoomChatMessage = ChatMessage & { id: string; name?: string }
+
 export function validateMessage(raw: string, now: number, previous: number) {
   const text = raw.trim()
   if (!text || text.length > 200) throw new Error('Mesaj 1–200 karakter olmalı.')
@@ -28,10 +31,16 @@ export async function sendChat(raw: string) {
   const ts = serverTimestamp()
   validateMessage(text, Date.now(), last)
   last = Date.now()
-  await update(ref(db), {
-    ['chatLimits/' + uid]: { id, ts, room:session.roomId, area:session.areaId },
-    [path + '/chat/' + id]: { uid, text, ts },
-  })
+  try {
+    await update(ref(db), {
+      ['chatLimits/' + uid]: { id, ts, room:session.roomId, area:session.areaId },
+      [path + '/chat/' + id]: { uid, text, ts, name: session.player.displayName },
+    })
+  } catch (error) {
+    // The server also counts messages sent from the same account's other tabs.
+    if (/permission.denied/i.test(String(error))) throw new Error('Çok hızlı yazdın. Bir saniye bekleyip tekrar dene.')
+    throw error
+  }
 }
 export function sendReaction(toUid: string, emoji: string) {
   const { uid, path } = requireSession()
@@ -55,9 +64,9 @@ function useFeed<T>(kind: 'chat'|'reactions', count: number) {
   }, [session, kind, count])
   return rows
 }
-export function useChat() {
+export function useChat(): RoomChatMessage[] {
   const blocked = useBlocked()
-  const messages = useFeed<ChatMessage>('chat',50)
+  const messages = useFeed<RoomChatMessage>('chat',50)
   return blocked ? messages.filter(message=>!blocked.has(message.uid)) : []
 }
 export const useReactions = () => useFeed<Reaction>('reactions',20)

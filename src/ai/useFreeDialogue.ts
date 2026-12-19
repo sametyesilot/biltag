@@ -26,7 +26,7 @@ export interface FreeDialogueState {
 
 const env = import.meta.env ?? {}
 const AI_ENABLED = env.VITE_AI_ENABLED === 'true'
-const ANSWER_TIMEOUT_MS = 2000
+const ANSWER_TIMEOUT_MS = 15_000
 
 function initialHistory(task: DialogueTask): DialogueTurn[] {
   const firstLine = task.script[0]?.npc || task.prompt

@@ -68,8 +68,8 @@ def check_area(data):
         errors.append(f"kalıp az: {len(data.get('phrases', []))}")
 
     scenarios = data.get('scenarios', [])
-    if len(scenarios) != 3:
-        errors.append('3 senaryo olmalı')
+    if len(scenarios) < 3:
+        errors.append('en az 3 senaryo olmalı')
     for scenario in scenarios:
         if scenario.get('areaId') != area_id or scenario.get('level') not in LEVELS:
             errors.append(f"{scenario.get('id')} areaId/level")

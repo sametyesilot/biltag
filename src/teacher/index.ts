@@ -114,6 +114,7 @@ export async function shareWeeklyReport() {
   const token = crypto.randomUUID().replaceAll('-', '')
   await setDoc(doc(db, 'reports', token), {
     ...weeklySummary(solved, profile.get('streak')),
+    level: profile.get('level') ?? null,
     createdAt: serverTimestamp(),
   })
   return token
