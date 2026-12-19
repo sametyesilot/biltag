@@ -1,4 +1,5 @@
-import type { AreaDef, ScenarioDef, TaskDef } from '../types/index.ts'
+import type { AreaDef, ScenarioDef, TaskDef, UserLevel } from '../types/index.ts'
+import { levelRank } from './level.ts'
 
 export const REVIEW_INTERVAL_DAYS = [1, 3, 7] as const
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -10,7 +11,6 @@ const TASK_TYPE_ORDER: readonly TaskDef['type'][] = [
   'speaking',
   'choice',
 ]
-const LEVEL_ORDER: readonly NonNullable<ScenarioDef['level']>[] = ['A1', 'A2', 'B1', 'B2']
 
 export interface TaskAttempt {
   scenarioId?: string
@@ -29,7 +29,7 @@ export interface ReviewCard {
 }
 
 export interface AdaptiveUser {
-  level: ScenarioDef['level'] | null
+  level: UserLevel | null
   attempts?: readonly TaskAttempt[]
   reviewQueue?: readonly ReviewCard[]
 }
@@ -144,10 +144,6 @@ export function recordReviewAnswer(
         dueAt: now + REVIEW_INTERVAL_DAYS[nextStep] * DAY_MS,
       }
     : entry)
-}
-
-function levelRank(level: ScenarioDef['level'] | null): number {
-  return LEVEL_ORDER.indexOf(level ?? 'A1')
 }
 
 function selectScenario(

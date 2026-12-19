@@ -68,7 +68,7 @@ service cloud.firestore {
           && d.get('wardrobe',[]) is list && d.get('wardrobe',[]).size() <= 100
           && (d.get('comebackFrom',null) == null || d.comebackFrom is timestamp)
           && named(d) && amount(d.coin) && amount(d.streak)
-          && d.level in [null,'A1','A2','B1','B2'] && d.lastActiveAt is timestamp
+          && d.level in [null,'A1','A2','B1','B2','C1','C2'] && d.lastActiveAt is timestamp
           && d.avatar.hair is string && d.avatar.outfitIds is list;
       }
       match /hintBonuses/{id} {
@@ -223,7 +223,7 @@ service cloud.firestore {
       allow get: if resource.data.createdAt + duration.value(7,'d') > request.time;
       allow create: if request.auth != null && token.matches('[a-f0-9]{32}')
         && request.resource.data.keys().hasOnly(['createdAt','words','streak','tasks','level'])
-        && request.resource.data.get('level',null) in [null,'A1','A2','B1','B2']
+        && request.resource.data.get('level',null) in [null,'A1','A2','B1','B2','C1','C2']
         && request.resource.data.createdAt == request.time && request.resource.data.words is list
         && amount(request.resource.data.tasks) && amount(request.resource.data.streak);
     }

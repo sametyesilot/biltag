@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { contentLevel } from '@/game/level'
 import type { AreaDef } from '@/types'
 import { useAppStore } from '../appStore'
 import { Listen, Segmented } from '../room/kit'
@@ -27,7 +28,7 @@ export function LevelWords({ areaDef }: { areaDef: AreaDef }) {
   const userLevel = useAppStore().user.level
   const [picked, setPicked] = useState<WordLevel | 'area' | null>(null)
   const [loaded, setLoaded] = useState<{ areaId: string; words: LevelWord[] | null } | null>(null)
-  const tab = picked ?? userLevel ?? 'A1'
+  const tab = picked ?? contentLevel(userLevel)
 
   useEffect(() => {
     let active = true
@@ -53,7 +54,11 @@ export function LevelWords({ areaDef }: { areaDef: AreaDef }) {
         value={tab}
         onChange={setPicked}
       />
-      {tab === userLevel && <p className="text-sm text-white/65">Senin seviyen</p>}
+      {tab === contentLevel(userLevel) && (
+        <p className="text-sm text-white/65">
+          {userLevel && userLevel !== tab ? `Seviyen ${userLevel}, en yakın liste ${tab}` : 'Senin seviyen'}
+        </p>
+      )}
 
       {tab === 'area' ? (
         areaDef.vocabulary.map((word, i) => <WordCard key={`${word.en}-${i}`} {...word} />)

@@ -1,5 +1,6 @@
 import type { DuelDef, DuelSession } from '../types/duel.ts'
 import { resolveDuelWinner, scoreDuelAnswer, selectDuelRoundIds } from '../game/duel.ts'
+import { levelRank } from '../game/level.ts'
 import type { UserProfile } from '../types/index.ts'
 
 // Pure duel timing and scoring. database.rules.json enforces the same numbers.
@@ -93,11 +94,10 @@ export function winnerOf(duel: DuelSession, scores: Record<string, number>): str
   return gap === 0 ? null : gap < 0 ? duel.hostUid : duel.guestUid
 }
 
-const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const
 type Level = UserProfile['level'] | undefined
 /** Fairness: rounds (or the role card) sit as close as possible to the weaker player's level. */
 export function pickRounds(def: DuelDef, mode: DuelSession['mode'], seed: string, a: Level, b: Level): string[] {
-  const rank = (level: Level) => (level ? LEVELS.indexOf(level) : 0)
+  const rank = (level: Level) => levelRank(level)
   const target = Math.min(rank(a), rank(b))
   const pool = mode === 'chat' ? def.roleCards : def.rounds
   const distance = new Map(pool.map((item) => [item.id, Math.abs(rank(item.level) - target)]))

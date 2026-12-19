@@ -18,7 +18,9 @@ import { applyDuelResult, duelDay, duelStatsToday, emptyDuelStats } from './duel
 import { DRILL_REWARDS, HINT_COST, WRONG_ANSWER_COST, earn, nextStreak, shownStreak } from './earnings.ts'
 import { SessionChangedError, isRefused, outbox } from '../offline/index.ts'
 import { taskReward } from './tasks.ts'
+import { contentLevel } from './level.ts'
 import type {
+  UserLevel,
   AreaDef,
   AreaId,
   DuelDef,
@@ -386,7 +388,22 @@ function nextTasks(def: AreaDef, saved: Record<string, number>, waiting: (Pendin
 }
 
 export const WELCOME_COINS = 30
-export async function savePlacementLevel(level: NonNullable<UserProfile['level']>) {
+/**
+ * Returns the saved level. Published rules from before C1 and C2 refuse those two; the learner then gets B2
+ * instead of being stuck on the test.
+ */
+export async function savePlacementLevel(level: UserLevel): Promise<UserLevel> {
+  try {
+    await writeLevel(level)
+    return level
+  } catch (e) {
+    if (contentLevel(level) === level || (e as { code?: string }).code !== 'permission-denied') throw e
+    await writeLevel(contentLevel(level))
+    return contentLevel(level)
+  }
+}
+
+async function writeLevel(level: UserLevel) {
   const { auth, db } = services()
   const uid = auth.currentUser?.uid
   if (!uid) throw new Error('Giriş gerekli.')

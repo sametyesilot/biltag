@@ -45,9 +45,12 @@ export interface WardrobeItem {        // content/wardrobe.json → items[]
   default?: boolean;            // başlangıçta verilir
   unlock?: { type: 'streak'|'areaComplete'; value: number };
 }
-export interface PlacementChoice { level: 'A1'|'A2'|'B1'|'B2'; question: string; options: string[]; answer: number }
+/** A learner's level. Stories and word lists stop at B2 (src/game/level.ts). */
+export type UserLevel = 'A1'|'A2'|'B1'|'B2'|'C1'|'C2'
+
+export interface PlacementChoice { level: UserLevel; question: string; options: string[]; answer: number }
 /** The learner types the missing word; `question` has one `___`, `tr` is its meaning. */
-export interface PlacementBlank { level: PlacementChoice['level']; type: 'fillBlank'; question: string; tr: string; answers: string[] }
+export interface PlacementBlank { level: UserLevel; type: 'fillBlank'; question: string; tr: string; answers: string[] }
 export type PlacementQuestion = PlacementChoice | PlacementBlank  // content/placement.json → questions[]
 
 export interface Avatar {
@@ -58,7 +61,7 @@ export interface Avatar {
 export interface UserProfile {
   comebackFrom?: import('firebase/firestore').Timestamp | null
   displayName: string
-  level: ScenarioDef['level'] | null
+  level: UserLevel | null
   coin: number
   streak: number
   streakDay?: string            // serinin son günü (UTC, YYYY-AA-GG)

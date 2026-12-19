@@ -44,7 +44,7 @@ export interface DuelInvite {          // RTDB duelInbox/{uid}/{duelId}
   id: string; from: string; name: string; areaId: AreaId; mode: DuelMode; expiresAt: number;
 }
 export interface DuelCandidate {       // RTDB areaPlayers/{uid}
-  uid: string; areaId: AreaId; displayName: string; roomId: string; level?: 'A1'|'A2'|'B1'|'B2'|null;
+  uid: string; areaId: AreaId; displayName: string; roomId: string; level?: import('./index.ts').UserLevel | null;
   status: 'idle'|'solving'|'duel'; dnd: boolean; invitable: boolean;
 }
 export interface DuelGuest {           // RTDB rooms/{areaId}/{roomId}/duelGuests/{uid}; davet eden misafir

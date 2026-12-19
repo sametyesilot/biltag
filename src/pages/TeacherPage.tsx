@@ -10,7 +10,7 @@ import {
   RefreshCw,
   UserPlus,
 } from 'lucide-react'
-import type { ScenarioDef } from '@/types'
+import type { UserLevel } from '@/types'
 import { firebaseConfigured, useAuth } from '@/firebase'
 import { createClass, getClassSummary, joinClass } from '@/teacher'
 import { DayBackdrop } from '@/ui/DayBackdrop'
@@ -20,7 +20,7 @@ import { Stat } from '@/ui/PageHeader'
 export interface TeacherStudent {
   uid: string
   displayName: string
-  level: ScenarioDef['level']
+  level: UserLevel
   streak: number
   daysInactive: number
   lastSeenLabel: string
@@ -39,7 +39,7 @@ export interface ParentReportSummary {
   token: string
   studentName: string
   className: string
-  level: ScenarioDef['level'] | null
+  level: UserLevel | null
   weekRange: string
   tasksCompleted: number
   streak: number
@@ -168,7 +168,7 @@ export function buildReportSummary(
     power: student.power,
     daysInactive: student.daysInactive,
     strongestSkill:
-      student.level === 'B2' || student.level === 'B1'
+      student.level && student.level !== 'A1' && student.level !== 'A2'
         ? 'Gerçek Hayat Diyaloğu'
         : 'Görsel Kelime Tanıma',
     focusNote: isAtRisk

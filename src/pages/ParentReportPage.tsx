@@ -4,11 +4,11 @@ import { Link, useParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { CheckCircle2, GraduationCap } from 'lucide-react'
 import { firebaseConfigured } from '@/firebase'
+import { LEVELS } from '@/game/level'
 import { getParentReport } from '@/teacher'
 import { getStoredParentReports } from './TeacherPage'
 import type { ParentReportSummary } from './TeacherPage'
 
-const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const
 const LIVE_TOKEN_REGEX = /^[a-f0-9]{32}$/
 
 export function ParentReportPage() {

@@ -1,6 +1,7 @@
-import type { AreaId } from '@/types'
+import { LEVELS } from '@/game/level'
+import type { AreaId, UserLevel } from '@/types'
 
-export type Level = 'A1' | 'A2' | 'B1' | 'B2'
+export type Level = UserLevel
 
 export interface LaptopVideo {
   id: string
@@ -48,6 +49,8 @@ const LEVEL_WORD: Record<Level, string> = {
   A2: 'easy elementary',
   B1: 'intermediate',
   B2: 'upper intermediate',
+  C1: 'advanced',
+  C2: 'advanced native speed',
 }
 
 export const SEGMENT_SECONDS = 60
@@ -62,7 +65,6 @@ function isoSeconds(iso: string): number {
   return m ? (+(m[1] ?? 0)) * 3600 + (+(m[2] ?? 0)) * 60 + +(m[3] ?? 0) : 0
 }
 
-const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 /** Başlıkta başka bir seviye yazan ya da seviyeye uymayan videoları eler (ör. B2 için "C1 Level"). */
 export function fitsLevel(title: string, level: Level): boolean {
   const t = title.toUpperCase()

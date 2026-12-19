@@ -57,7 +57,7 @@ export function reportMessage(messageId: string, reason: string) {
 
 type Level = UserProfile['level']
 export const canMentor = (mentor: Level, student: Level, status: RoomPlayer['status']) =>
-  !!mentor && ['A2', 'B1', 'B2'].includes(mentor) && student === 'A1' && status === 'solving'
+  !!mentor && mentor !== 'A1' && student === 'A1' && status === 'solving'
 /** True only when sendHint would be accepted for this player of the current room. */
 export function canHint(player: Pick<RoomPlayer, 'level' | 'status' | 'taskId'> & { uid?: string }) {
   const me = currentSession()

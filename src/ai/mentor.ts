@@ -1,4 +1,5 @@
-import type { AreaId, SkillType, UserStats } from '../types/index.ts'
+import { LEVELS } from '../game/level.ts'
+import type { AreaId, SkillType, UserLevel, UserStats } from '../types/index.ts'
 
 /** Shared by the skills page and the server (server/mentorApi.ts). Holds no secrets. */
 export const MIN_ATTEMPTS = 5
@@ -25,7 +26,7 @@ export const AREA_TR: Record<AreaId, string> = {
 
 /** Everything that leaves the device: no name, no e-mail, no account id. */
 export interface MentorInput {
-  level: 'A1' | 'A2' | 'B1' | 'B2' | null
+  level: UserLevel | null
   skills: Record<SkillType, { ok: number; total: number }>
   wrongWords: string[]
 }
@@ -70,7 +71,7 @@ export function mentorInput(stats: UserStats, level: MentorInput['level']): Ment
 export function parseMentorInput(value: unknown): MentorInput | null {
   const data = value as Partial<MentorInput> | null
   if (!data || typeof data !== 'object' || !data.skills || !Array.isArray(data.wrongWords)) return null
-  if (data.level !== null && !['A1', 'A2', 'B1', 'B2'].includes(String(data.level))) return null
+  if (data.level !== null && !LEVELS.some((level) => level === data.level)) return null
   const skills = {} as MentorInput['skills']
   for (const skill of SKILLS) {
     const { ok, total } = data.skills[skill] ?? {}

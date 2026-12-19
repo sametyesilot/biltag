@@ -8,7 +8,7 @@ import type {
   Reaction,
   Reward,
   RoomPlayer,
-  ScenarioDef,
+  UserLevel,
   TaskDef,
   UserArea,
   UserProfile,
@@ -51,7 +51,7 @@ export interface RewardBreakdown {
 export interface ClientUser {
   uid: string
   displayName: string
-  level: ScenarioDef['level'] | null
+  level: UserLevel | null
   coin: number
   streak: number
   authMode: 'none' | 'guest' | 'google'

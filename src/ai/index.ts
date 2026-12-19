@@ -7,6 +7,7 @@ import {
   type AdaptiveRecommendation,
   type AdaptiveUser,
 } from '../game/adaptive.ts'
+import { levelRank } from '../game/level.ts'
 import { normalizeAnswer } from '../game/tasks.ts'
 
 export {
@@ -393,8 +394,7 @@ export async function nextScenario(
   if (!fallback || fallback.kind === 'review') return fallback
 
   const candidates = area.scenarios.filter((scenario) =>
-    ['A1', 'A2', 'B1', 'B2'].indexOf(scenario.level)
-      <= ['A1', 'A2', 'B1', 'B2'].indexOf(user.level ?? 'A1'))
+    levelRank(scenario.level) <= levelRank(user.level))
   if (candidates.length < 2) return fallback
 
   const focusTaskType = weakestTaskType(user.attempts ?? [], new Set(

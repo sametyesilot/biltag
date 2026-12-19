@@ -5,17 +5,19 @@ import { savePlacementLevel, WELCOME_COINS } from '@/game/progress'
 import { getPlacementQuestions } from '@/ui/contentLoader'
 import { scorePlacement, shortTest } from '@/ui/placement'
 import type { PlacementAnswer } from '@/ui/placement'
+import type { UserLevel } from '@/types'
 import { useAppStore } from '@/ui/appStore'
 import { FloatingNav } from '@/ui/FloatingNav'
 import { chip, cta } from '@/ui/PageHeader'
 
-type Level = 'A1' | 'A2' | 'B1' | 'B2'
 
-const ABOUT: Record<Level, string> = {
+const ABOUT: Record<UserLevel, string> = {
   A1: 'Tanışma, sipariş ve kısa günlük cümlelerle başlıyorsun.',
   A2: 'Günlük işleri İngilizce halledebiliyorsun. Yol sorma, randevu ve sohbet seni bekliyor.',
   B1: 'Kendini rahat anlatıyorsun. Sorun çözme ve uzun sohbetlerle devam ediyorsun.',
   B2: 'Ayrıntılı konuşabiliyorsun. Şikâyet, pazarlık ve fikir savunma görevleri sana göre.',
+  C1: 'Karmaşık konuları akıcı ve rahat anlatıyorsun. Odalarda en zor (B2) hikâyelerle devam ediyorsun.',
+  C2: 'İngilizceyi ince anlam farklarına kadar kullanıyorsun. Odalarda en zor (B2) hikâyelerle devam ediyorsun.',
 }
 
 /** First visit after sign-up, and again whenever the learner wants to retake the test. */
@@ -29,19 +31,18 @@ export function PlacementPage() {
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<Record<number, PlacementAnswer>>({})
   const [typed, setTyped] = useState('')
-  const [result, setResult] = useState<{ level: Level; welcome: boolean } | null>(null)
+  const [result, setResult] = useState<{ level: UserLevel; saved: UserLevel; welcome: boolean } | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const questions = useMemo(() => (full ? all : shortTest(all)), [all, full])
   const question = questions[index]
 
-  async function save(level: Level, then: () => void) {
+  async function save(level: UserLevel, then: (saved: UserLevel) => void) {
     setBusy(true)
     setError(null)
     try {
-      await savePlacementLevel(level)
-      then()
+      then(await savePlacementLevel(level))
     } catch (e) {
       setError(`Seviyen kaydedilemedi: ${e instanceof Error ? e.message : 'bilinmeyen hata'}`)
     } finally {
@@ -56,7 +57,7 @@ export function PlacementPage() {
     if (index + 1 < questions.length) return setIndex(index + 1)
     const level = scorePlacement(questions, next)
     const welcome = !current
-    void save(level, () => setResult({ level, welcome }))
+    void save(level, (saved) => setResult({ level, saved, welcome }))
   }
 
   return (
@@ -67,6 +68,11 @@ export function PlacementPage() {
           <section role="status">
             <h1 className="display text-[clamp(3rem,10vw,6rem)]">Seviyen {result.level}</h1>
             <p className="mt-5 max-w-[46ch] text-lg text-white/75">{ABOUT[result.level]}</p>
+            {result.saved !== result.level && (
+              <p className="mt-3 max-w-[46ch] text-gold">
+                {result.level} henüz hesaplara kaydedilemiyor, profilinde şimdilik {result.saved} görünecek.
+              </p>
+            )}
             {result.welcome && <p className="mt-3 text-lg">Hoş geldin hediyen: {WELCOME_COINS} coin.</p>}
             <button type="button" onClick={() => navigate('/map', { state: { levelSaved: true } })} className={`${cta} mt-8`}>
               Odaları gör

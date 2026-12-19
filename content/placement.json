@@ -1,5 +1,5 @@
 {
-  "description": "Seviye testi: 12 soru, A1→B2; her seviyede 2 çoktan seçmeli, 1 boşluk doldurma (`type: \"fillBlank\"`, kabul edilen yanıtlar `answers`). Sonuç: bir seviyedeki soruların en az 2/3'ü doğruysa o seviye geçilmiş sayılır; geçilen en yüksek seviye kullanıcı seviyesidir (hiçbiri → A1).",
+  "description": "Seviye testi: 18 soru, A1→C2; her seviyede 2 çoktan seçmeli, 1 boşluk doldurma (`type: \"fillBlank\"`, kabul edilen yanıtlar `answers`). Sonuç: hem o seviyedeki hem de o seviyeye kadarki tüm soruların en az 2/3'ü doğruysa seviye geçilir; geçilen en yüksek seviye kullanıcı seviyesidir (hiçbiri → A1).",
   "questions": [
     {
       "level": "A1",
@@ -116,6 +116,66 @@
         "split",
         "break",
         "cut"
+      ],
+      "answer": 0
+    },
+    {
+      "level": "C1",
+      "question": "Hardly ___ the station when the train left.",
+      "options": [
+        "had I reached",
+        "I had reached",
+        "did I reach"
+      ],
+      "answer": 0
+    },
+    {
+      "level": "C1",
+      "type": "fillBlank",
+      "question": "It was not ___ I got home that I realised my phone was missing.",
+      "tr": "Telefonumun kayıp olduğunu ancak eve varınca fark ettim.",
+      "answers": [
+        "until",
+        "till"
+      ]
+    },
+    {
+      "level": "C1",
+      "question": "'She tends to play down her achievements' means that she…",
+      "options": [
+        "is very proud of them",
+        "talks about them often",
+        "makes them seem less important"
+      ],
+      "answer": 2
+    },
+    {
+      "level": "C2",
+      "type": "fillBlank",
+      "question": "Try ___ he might, he could not open the jar.",
+      "tr": "Ne kadar uğraştıysa da kavanozu açamadı.",
+      "answers": [
+        "as",
+        "though"
+      ]
+    },
+    {
+      "level": "C2",
+      "question": "The minister's statement did little to ___ public fears.",
+      "options": [
+        "alloy",
+        "allay",
+        "ally"
+      ],
+      "answer": 1
+    },
+    {
+      "level": "C2",
+      "question": "'It was a thinly veiled threat' means that the threat was…",
+      "options": [
+        "easy to recognise",
+        "completely hidden",
+        "not serious"
       ],
       "answer": 0
     }
