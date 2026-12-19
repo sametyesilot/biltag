@@ -137,6 +137,9 @@ function SegmentPlayer({ video, seg, onBack, onDone }: {
   const [reward, setReward] = useState<string>('')
   const start = seg * SEGMENT_SECONDS
   const end = start + SEGMENT_SECONDS
+  // `onDone` oda her çizildiğinde yenilenir; oynatıcıyı baştan kurdurmasın, ödül de bir kez verilsin.
+  const doneRef = useRef(onDone)
+  useEffect(() => { doneRef.current = onDone })
 
   useEffect(() => {
     let player: any
@@ -144,8 +147,9 @@ function SegmentPlayer({ video, seg, onBack, onDone }: {
     let last = start
     let watchedSec = 0
     let finished = false
+    let gone = false
     loadYT().then((YT) => {
-      if (!host.current) return
+      if (gone || !host.current) return
       player = new YT.Player(host.current, {
         videoId: video.id,
         playerVars: { start, end, controls: 0, disablekb: 1, modestbranding: 1, rel: 0, cc_load_policy: 1, cc_lang_pref: 'en', playsinline: 1 },
@@ -167,16 +171,16 @@ function SegmentPlayer({ video, seg, onBack, onDone }: {
             finished = true
             player.pauseVideo()
             setState('done')
-            onDone().then(
-              (r) => setReward(r && r.coin > 0 ? `+${r.coin} jeton, +${r.areaToken} alan puanı` : 'Bugünkü izleme ödülü doldu.'),
+            doneRef.current().then(
+              (r) => setReward(r && r.coin > 0 ? `+${r.coin} coin, +${r.areaToken} alan puanı` : 'Bugünkü izleme ödülü doldu.'),
               () => setReward('Ödül kaydedilemedi.'),
             )
           } else { player.seekTo(last - 1, true) }
         }
       }, 500)
     })
-    return () => { clearInterval(timer); player?.destroy?.() }
-  }, [video.id, start, end, onDone])
+    return () => { gone = true; clearInterval(timer); player?.destroy?.() }
+  }, [video.id, start, end])
 
   return (
     <div className="relative h-full w-full bg-black">
