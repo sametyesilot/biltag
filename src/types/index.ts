@@ -5,7 +5,7 @@ export interface AreaDef {            // content/areas/<id>.json
   id: AreaId; name: string; nameEn: string; timeOfDay: string;
   tokenName: string;            // alan puanının adı (ör. "Pizza Dilimi")
   baseModel: string;            // public/models/areas/<id>/base.glb (boş alan, ör. sadece masa)
-  slots: { id: string; position: [number,number,number]; rotation?: [number,number,number]; accepts: string[] }[];
+  slots: { id: string; position: [number,number,number]; rotation?: [number,number,number]; accepts: string[]; replaces?: string }[];
   items: ItemDef[];
   vocabulary: { en: string; tr: string; example: string; itemId?: string }[];
   phrases: { en: string; tr: string; context: string }[];
@@ -16,6 +16,7 @@ export interface ItemDef {
   model: string;                // public/models/items/<areaId>/<id>.glb
   rarity: Rarity; price: { coin: number; areaToken: number };
   power: number;                // Güç Skoru katkısı
+  variantOf?: string; tier?: 1|2|3|4;
   effect?: { type: 'tokenBoost'|'extraTime'|'dailyHint'|'streakShield'; value: number };
   unlock?: { type: 'streak'|'areaComplete'; value: number };
 }
