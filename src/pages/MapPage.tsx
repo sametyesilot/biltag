@@ -24,13 +24,13 @@ gsap.registerPlugin(useGSAP)
 
 type PeriodFilter = 'all' | 'morning' | 'midday' | 'afternoon' | 'evening'
 
-const PERIOD_FILTERS: { id: PeriodFilter; label: string }[] = [
-  { id: 'all', label: 'Tüm Gün (10)' },
-  { id: 'morning', label: 'Sabah' },
-  { id: 'midday', label: 'Gün İçi' },
-  { id: 'afternoon', label: 'Ara' },
-  { id: 'evening', label: 'Akşam' },
-]
+const PERIOD_FILTER_KEYS = [
+  { id: 'all', key: 'map.period.all' },
+  { id: 'morning', key: 'map.period.morning' },
+  { id: 'midday', key: 'map.period.midday' },
+  { id: 'afternoon', key: 'map.period.afternoon' },
+  { id: 'evening', key: 'map.period.evening' },
+] as const
 
 export function MapPage() {
   const navigate = useNavigate()
@@ -111,7 +111,7 @@ export function MapPage() {
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium uppercase tracking-[0.18em] text-emerald-200">
               <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-              <span>Tüm 10 Mekân Açık · Kilit Yok</span>
+              <span>{t('map.badge')}</span>
             </div>
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl font-[var(--font-heading)]">
               {t('map.title')}
@@ -125,13 +125,17 @@ export function MapPage() {
           <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-1.5">
             <div className="grid grid-cols-3 gap-4 rounded-[calc(1.75rem-0.375rem)] bg-[#101727] px-5 py-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)]">
               <div>
-                <p className="text-xs uppercase tracking-[0.12em] text-slate-400">Toplam Güç</p>
+                <p className="text-xs uppercase tracking-[0.12em] text-slate-400">
+                  {t('map.totalPower')}
+                </p>
                 <p className="mt-1 text-xl font-bold text-emerald-300 font-[var(--font-mono)] tabular-nums">
                   {totalPower}
                 </p>
               </div>
               <div className="border-s border-white/10 ps-4">
-                <p className="text-xs uppercase tracking-[0.12em] text-slate-400">Senaryo</p>
+                <p className="text-xs uppercase tracking-[0.12em] text-slate-400">
+                  {t('map.scenarios')}
+                </p>
                 <p className="mt-1 text-xl font-bold text-indigo-300 font-[var(--font-mono)] tabular-nums">
                   {totalCompleted}
                 </p>
@@ -159,7 +163,7 @@ export function MapPage() {
             <div className="flex-1 space-y-1 px-1">
               <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-200">
                 <Sparkles className="h-3.5 w-3.5 text-emerald-300" strokeWidth={1.5} />
-                <span>Senin İçin Sıradaki</span>
+                <span>{t('map.nextForYou')}</span>
               </p>
               {recommended.rec.kind === 'review' ? (
                 <>
@@ -191,7 +195,7 @@ export function MapPage() {
               onClick={() => navigate(`/area/${recommended.area.id}`)}
               className="group inline-flex w-fit shrink-0 items-center min-h-11 gap-2.5 rounded-full bg-indigo-600 ps-5 pe-2 py-2 text-sm font-semibold text-white hover:bg-indigo-500 cursor-pointer"
             >
-              <span>Hemen Başla</span>
+              <span>{t('map.startNow')}</span>
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </span>
@@ -201,7 +205,7 @@ export function MapPage() {
 
         {/* Time-of-Day Filter Bar */}
         <div role="group" aria-label="Günün saatine göre süz" className="mb-6 flex flex-wrap items-center gap-2">
-          {PERIOD_FILTERS.map((item) => {
+          {PERIOD_FILTER_KEYS.map((item) => {
             const active = period === item.id
             return (
               <button
@@ -215,7 +219,7 @@ export function MapPage() {
                     : 'bg-white/[0.07] text-slate-200 hover:bg-white/15 hover:text-white'
                 }`}
               >
-                {item.label}
+                {t(item.key)}
               </button>
             )
           })}

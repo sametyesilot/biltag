@@ -2,15 +2,21 @@
   "areaId": "gym",
   "inviteLines": [
     { "en": "Want to warm up with a quick gym English duel?", "tr": "Hızlı bir spor salonu İngilizce düellosuyla ısınmak ister misin?" },
-    { "en": "Ready to team up for a workout dialogue challenge?", "tr": "Antrenman diyaloğu meydan okumasına hazır mısın?" }
+    { "en": "Ready to team up for a workout dialogue challenge?", "tr": "Antrenman diyaloğu meydan okumasına hazır mısın?" },
+    { "en": "Care to do a 5-round gym English set together?", "tr": "Birlikte 5 turluk spor salonu İngilizce seti yapalım mı?" },
+    { "en": "Hey! Want to practise workout phrases at the park?", "tr": "Selam! Parkta antrenman kalıpları pratiği yapalım mı?" }
   ],
   "acceptLines": [
     { "en": "Let's do it! I'm warmed up and ready.", "tr": "Hadi yapalım! Isındım ve hazırım." },
-    { "en": "Sounds fun! Let's start the first set.", "tr": "Kulağa eğlenceli geliyor! İlk sete başlayalım." }
+    { "en": "Sounds fun! Let's start the first set.", "tr": "Kulağa eğlenceli geliyor! İlk sete başlayalım." },
+    { "en": "Sure! Count me in for a quick workout duel.", "tr": "Tabii! Hızlı bir antrenman düellosu için varım." },
+    { "en": "Awesome, let's get moving and practise!", "tr": "Harika, harekete geçip pratik yapalım!" }
   ],
   "declineLines": [
     { "en": "I'm taking a short break right now, maybe next round!", "tr": "Şu an kısa bir mola veriyorum, belki bir sonraki turda!" },
-    { "en": "Thanks for asking, let's play after my stretch.", "tr": "Sorduğun için sağ ol, esneme sonrası oynayalım." }
+    { "en": "Thanks for asking, let's play after my stretch.", "tr": "Sorduğun için sağ ol, esneme sonrası oynayalım." },
+    { "en": "I'm catching my breath right now, let's team up soon!", "tr": "Şu an nefesleniyorum, birazdan birlikte oynayalım!" },
+    { "en": "Not right now, thanks—catch you after my run!", "tr": "Şu an değil, teşekkürler—koşudan sonra görüşelim!" }
   ],
   "rounds": [
     {
@@ -178,8 +184,8 @@
       "openingLine": "Welcome to the gym! Is this your first workout here?",
       "roleA": {
         "role": "Member",
-        "goal": "İlk günün olduğunu söyle, bir aletin nasıl kullanıldığını ve kaç tekrar yapman gerektiğini sor.",
-        "targetPhrases": ["It's my first day.", "Can you show me how to use this?", "How many reps should I do?"]
+        "goal": "Bir aletin boş olup olmadığını, nasıl kullanıldığını ve kaç tekrar yapman gerektiğini sor.",
+        "targetPhrases": ["Is this machine free?", "Can you show me how to use this machine?", "How many reps should I do?"]
       },
       "roleB": {
         "role": "Coach",
@@ -194,13 +200,13 @@
       "openingLine": "Hey! Is this yoga mat area free? I'm about to start stretching.",
       "roleA": {
         "role": "Gym Partner A",
-        "goal": "Alanı paylaşmayı kabul et, bacaklarının biraz ağrıdığını söyle ve kısa bir mola öner.",
-        "targetPhrases": ["Sure, it's free!", "My legs are a bit sore.", "Let's take a short break."]
+        "goal": "Bacaklarının ağrıdığını ve nefes nefese kaldığını paylaş, ne sıklıkla spor yaptığını sor.",
+        "targetPhrases": ["My legs are sore.", "I'm out of breath.", "How often do you work out?"]
       },
       "roleB": {
         "role": "Gym Partner B",
-        "goal": "Teşekkür et, arkadaşını cesaretlendir ve hafif bir esneme hareketi öner.",
-        "targetPhrases": ["Thanks a lot!", "Keep going, you're doing great!", "Let's stretch together."]
+        "goal": "Arkadaşını cesaretlendir, kısa mola öner ve ısınmayı hatırlat.",
+        "targetPhrases": ["Take a short break.", "Keep going, you're almost there!", "Don't forget to warm up."]
       }
     },
     {
@@ -210,13 +216,13 @@
       "openingLine": "Let's design a realistic workout plan that fits around your classes this month.",
       "roleA": {
         "role": "Student Athlete",
-        "goal": "Dayanıklılık hedefini paylaş, hafif bir yorgunluk/ağrı için düşük etkili alternatif iste.",
-        "targetPhrases": ["I'd like to build stamina.", "Could you suggest a low-impact option?", "Three days a week works for me."]
+        "goal": "Antrenman sıklığını konuş, yeni aleti sor ve tekrar sayısını öğren.",
+        "targetPhrases": ["How often do you work out?", "Can you show me how to use this machine?", "How many reps should I do?"]
       },
       "roleB": {
         "role": "Strength & Wellness Coach",
-        "goal": "Sürdürülebilir haftalık plan öner, ısınma ve dinlenme günlerinin önemini açıkla.",
-        "targetPhrases": ["Rest days are just as important.", "Let's start gradually.", "How does that schedule sound?"]
+        "goal": "Sürdürülebilir set planı öner, mola ve motivasyon desteği ver.",
+        "targetPhrases": ["Let's do three sets of ten.", "Take a short break.", "Keep going, you're almost there!"]
       }
     }
   ]

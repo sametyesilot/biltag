@@ -2,15 +2,21 @@
   "areaId": "pharmacy",
   "inviteLines": [
     { "en": "Want to practise a pharmacy and doctor dialogue together?", "tr": "Birlikte eczane ve doktor diyaloğu pratiği yapmak ister misin?" },
-    { "en": "Ready for a quick health-English duel?", "tr": "Hızlı bir sağlık İngilizcesi düellosuna hazır mısın?" }
+    { "en": "Ready for a quick health-English duel?", "tr": "Hızlı bir sağlık İngilizcesi düellosuna hazır mısın?" },
+    { "en": "Care to practise describing symptoms in English?", "tr": "İngilizce şikâyet anlatma pratiği yapalım mı?" },
+    { "en": "Hey! Up for a 5-round clinic role-play challenge?", "tr": "Selam! 5 turluk klinik rol oyunu meydan okumasına var mısın?" }
   ],
   "acceptLines": [
     { "en": "Yes, that's super useful in real life! Let's go.", "tr": "Evet, gerçek hayatta çok işe yarar! Başlayalım." },
-    { "en": "Sure! Let's practise explaining symptoms clearly.", "tr": "Tabii! Şikâyetleri net anlatma pratiği yapalım." }
+    { "en": "Sure! Let's practise explaining symptoms clearly.", "tr": "Tabii! Şikâyetleri net anlatma pratiği yapalım." },
+    { "en": "Count me in! Let's start the pharmacy duel.", "tr": "Ben de varım! Eczane düellosunu başlatalım." },
+    { "en": "Great idea, I'm ready for round one!", "tr": "Harika fikir, ilk tura hazırım!" }
   ],
   "declineLines": [
     { "en": "Maybe in a few minutes, thanks for inviting me!", "tr": "Belki birkaç dakika sonra, davet için teşekkürler!" },
-    { "en": "Not right now, let's team up next time.", "tr": "Şu an değil ama bir dahaki sefere birlikte oynayalım." }
+    { "en": "Not right now, let's team up next time.", "tr": "Şu an değil ama bir dahaki sefere birlikte oynayalım." },
+    { "en": "I'm finishing a task right now—maybe right after!", "tr": "Şu an bir görevi bitiriyorum—belki hemen ardından!" },
+    { "en": "Thanks for asking, let's play a bit later.", "tr": "Sorduğun için teşekkürler, biraz sonra oynayalım." }
   ],
   "rounds": [
     {
@@ -183,8 +189,8 @@
       },
       "roleB": {
         "role": "Pharmacist",
-        "goal": "Belirtileri dinle, uygun ürünü öner ve günde kaç kez alınacağını basitçe söyle.",
-        "targetPhrases": ["What seems to be the problem?", "No prescription is needed.", "Take one tablet twice a day, after meals."]
+        "goal": "Belirtileri dinle, dozajı ve dinlenme/su önerisini basitçe paylaş.",
+        "targetPhrases": ["What seems to be the problem?", "Take one tablet twice a day, after meals.", "Get plenty of rest and drink lots of water."]
       }
     },
     {
@@ -194,29 +200,29 @@
       "openingLine": "Hello! Have a seat. How long have you had these symptoms?",
       "roleA": {
         "role": "Patient",
-        "goal": "Dünden beri ateşin olduğunu söyle, yan etkileri sor ve gerekirse kontrol randevusu iste.",
-        "targetPhrases": ["I've had a fever since yesterday.", "Are there any side effects?", "I'd like to make a follow-up appointment."]
+        "goal": "Dünden beri ateşin olduğunu söyle, yan etkileri sor ve randevu iste.",
+        "targetPhrases": ["I've had a fever since yesterday.", "Are there any side effects?", "I'd like to make an appointment."]
       },
       "roleB": {
         "role": "Doctor",
-        "goal": "Süreyi ve belirtileri sor, dinlenme/sıvı öner ve ilaç kullanımını açıkla.",
-        "targetPhrases": ["How long have you felt this way?", "Get plenty of rest and water.", "Take this after meals."]
+        "goal": "Şikâyeti sor, dinlenme/sıvı öner ve ilaç kullanımını açıkla.",
+        "targetPhrases": ["What seems to be the problem?", "Get plenty of rest and drink lots of water.", "Take one tablet twice a day, after meals."]
       }
     },
     {
       "id": "pharmacy-b1-safe-medication-check",
       "level": "B1",
       "durationSec": 90,
-      "openingLine": "Before I hand over this prescription, let's review your allergies and daily supplements.",
+      "openingLine": "Before I hand over this prescription, let's review your allergies and symptoms.",
       "roleA": {
         "role": "Patient / Caregiver",
-        "goal": "Alerji veya kullandığın takviyeyi bildir, uyku yapmayan alternatif ve net takip belirtileri sor.",
-        "targetPhrases": ["I'm allergic to ...", "Could this interact with ...?", "What warning signs should I watch for?"]
+        "goal": "Polen alerjini bildir, reçete ve yan etki durumunu teyit et.",
+        "targetPhrases": ["I'm allergic to pollen.", "Do I need a prescription?", "Are there any side effects?"]
       },
       "roleB": {
         "role": "Clinical Pharmacist",
-        "goal": "Güvenli alternatifi teyit et, dozaj saatlerini sade biçimde anlat ve ne zaman doktora dönüleceğini belirt.",
-        "targetPhrases": ["Let's choose a non-drowsy option.", "Space them a few hours apart.", "See a doctor if symptoms don't improve."]
+        "goal": "Şikâyeti teyit et, dozaj saatlerini sade biçimde anlat ve dinlenme öner.",
+        "targetPhrases": ["What seems to be the problem?", "Take one tablet twice a day, after meals.", "Get plenty of rest and drink lots of water."]
       }
     }
   ]

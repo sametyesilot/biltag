@@ -7,22 +7,24 @@ import { AvatarPreview } from '@/three'
 import { RARITY_META } from '@/styles/tailwind-theme'
 import { getWardrobeItems } from '@/ui/contentLoader'
 import { appActions, computeWardrobeStyleScore, useAppStore } from '@/ui/appStore'
+import { useI18n } from '@/ui/i18n'
 import { FloatingNav } from '@/ui/FloatingNav'
 import { OpenLicenseFooter } from '@/ui/OpenLicenseFooter'
 
 type SlotFilter = 'all' | WardrobeItem['slot']
 
-const SLOT_TABS: { id: SlotFilter; label: string }[] = [
-  { id: 'all', label: 'Tümü' },
-  { id: 'hair', label: 'Saç' },
-  { id: 'top', label: 'Üst' },
-  { id: 'bottom', label: 'Alt' },
-  { id: 'shoes', label: 'Ayakkabı' },
-  { id: 'accessory', label: 'Aksesuar' },
-]
+const SLOT_TABS = [
+  { id: 'all', key: 'wardrobe.slot.all' },
+  { id: 'hair', key: 'wardrobe.slot.hair' },
+  { id: 'top', key: 'wardrobe.slot.top' },
+  { id: 'bottom', key: 'wardrobe.slot.bottom' },
+  { id: 'shoes', key: 'wardrobe.slot.shoes' },
+  { id: 'accessory', key: 'wardrobe.slot.accessory' },
+] as const
 
 export function WardrobePage() {
   const { user } = useAppStore()
+  const { t } = useI18n()
   const catalog = useMemo(() => getWardrobeItems(), [])
   const [slotFilter, setSlotFilter] = useState<SlotFilter>('all')
   const [pose, setPose] = useState<'idle' | 'solving'>('idle')
@@ -78,21 +80,20 @@ export function WardrobePage() {
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/12 px-3.5 py-1 text-xs font-medium uppercase tracking-[0.18em] text-violet-200">
               <Shirt className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>3D Avatar Dolabı</span>
+              <span>{t('wardrobe.badge')}</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white font-[var(--font-heading)]">
-              Karakterini Özelleştir
+              {t('wardrobe.title')}
             </h1>
             <p className="max-w-2xl text-sm text-slate-300 sm:text-base">
-              Kıyafetler tüm odalarda diğer oyunculara anlık görünür ve kıyaslamada Stil Puanı
-              kazandırır.
+              {t('wardrobe.subtitle')}
             </p>
           </div>
 
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-500/20 px-4 py-2 text-sm font-bold tabular-nums text-indigo-100">
               <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
-              Stil Puanı: {styleScore}
+              {t('wardrobe.styleScore')}: {styleScore}
             </span>
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-500/20 px-4 py-2 text-sm font-bold tabular-nums text-amber-200">
               <Coins className="h-3.5 w-3.5 text-amber-400" strokeWidth={1.5} />
@@ -117,7 +118,7 @@ export function WardrobePage() {
                         pose === 'idle' ? 'bg-indigo-600 text-white' : 'text-slate-300'
                       }`}
                     >
-                      Rahat
+                      {t('wardrobe.poseIdle')}
                     </button>
                     <button
                       type="button"
@@ -127,7 +128,7 @@ export function WardrobePage() {
                         pose === 'solving' ? 'bg-indigo-600 text-white' : 'text-slate-300'
                       }`}
                     >
-                      Çalışıyor
+                      {t('wardrobe.poseSolving')}
                     </button>
                   </div>
                 </div>
@@ -169,7 +170,7 @@ export function WardrobePage() {
                       : 'bg-white/[0.07] text-slate-200 hover:bg-white/15'
                   }`}
                 >
-                  {tab.label}
+                  {t(tab.key)}
                 </button>
               ))}
             </div>
@@ -245,21 +246,21 @@ export function WardrobePage() {
                     {isEquipped ? (
                       <span className="inline-flex min-h-11 items-center justify-center gap-1.5 text-sm font-semibold text-emerald-300">
                         <Check className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                        Üzerinde
+                        {t('wardrobe.equipped')}
                       </span>
                     ) : (
                       <button
                         type="button"
                         disabled={!isOwned && (!lock.unlocked || missingCoin > 0)}
                         onClick={() => handleSelectItem(item)}
-                        aria-label={`${item.nameTr}: ${isOwned ? 'giy' : lock.unlocked ? 'satın al' : 'kilitli'}`}
+                        aria-label={`${item.nameTr}: ${isOwned ? t('wardrobe.equip') : lock.unlocked ? t('shop.buy') : 'locked'}`}
                         className={`min-h-11 cursor-pointer rounded-full px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-slate-300 ${
                           isOwned
                             ? 'bg-indigo-600 text-white hover:bg-indigo-500'
                             : 'bg-white text-[#0b101b] hover:bg-slate-200'
                         }`}
                       >
-                        {isOwned ? 'Giy' : lock.unlocked ? 'Satın Al' : 'Kilitli'}
+                        {isOwned ? t('wardrobe.equip') : lock.unlocked ? t('shop.buy') : '🔒'}
                       </button>
                     )}
                   </motion.article>

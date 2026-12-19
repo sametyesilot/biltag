@@ -17,6 +17,7 @@ import {
 import type { AreaDef, ItemDef, Rarity, UserArea } from '@/types'
 import { RARITY_META } from '@/styles/tailwind-theme'
 import { appActions, useAppStore } from './appStore'
+import { useI18n } from './i18n'
 import { ShopItemPreview } from './ShopItemPreview'
 
 interface ShopDrawerProps {
@@ -31,13 +32,13 @@ interface ShopDrawerProps {
   onTryInRoom: (item: ItemDef, slotId: string) => void
 }
 
-const RARITY_FILTERS: { id: 'all' | Rarity; label: string }[] = [
-  { id: 'all', label: 'Tümü' },
-  { id: 'common', label: 'Sıradan' },
-  { id: 'rare', label: 'Nadir' },
-  { id: 'epic', label: 'Epik' },
-  { id: 'legendary', label: 'Efsanevi' },
-]
+const RARITY_FILTER_KEYS = [
+  { id: 'all', key: 'shop.all' },
+  { id: 'common', key: 'shop.rarity.common' },
+  { id: 'rare', key: 'shop.rarity.rare' },
+  { id: 'epic', key: 'shop.rarity.epic' },
+  { id: 'legendary', key: 'shop.rarity.legendary' },
+] as const
 
 function formatEffectBadge(effect: NonNullable<ItemDef['effect']>): string {
   switch (effect.type) {
@@ -101,6 +102,7 @@ export function ShopDrawer({
   onTryInRoom,
 }: ShopDrawerProps) {
   const state = useAppStore()
+  const { t } = useI18n()
   const userArea = externalArea ?? state.areas[areaDef.id]
   const coinBalance = externalCoin ?? state.user.coin
   const [rarityFilter, setRarityFilter] = useState<'all' | Rarity>('all')
@@ -315,7 +317,7 @@ export function ShopDrawer({
                   <ShoppingBag className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <h2 id="shop-title" className="truncate text-lg font-bold text-white sm:text-xl">
-                  {areaDef.name} Mağazası
+                  {areaDef.name} · {t('shop.title')}
                 </h2>
               </div>
 
@@ -350,7 +352,7 @@ export function ShopDrawer({
                   aria-label="Nadirliğe göre süz"
                   className="flex flex-wrap gap-2 px-4 pb-1 pt-4 sm:px-6"
                 >
-                  {RARITY_FILTERS.map((f) => {
+                  {RARITY_FILTER_KEYS.map((f) => {
                     const count =
                       f.id === 'all'
                         ? areaDef.items.length
@@ -368,7 +370,7 @@ export function ShopDrawer({
                             : 'bg-white/[0.07] text-slate-200 hover:bg-white/15'
                         }`}
                       >
-                        {f.label}
+                        {t(f.key)}
                         <span className={`tabular-nums ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
                           {count}
                         </span>
@@ -594,7 +596,7 @@ export function ShopDrawer({
                               className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-white/10 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/20"
                             >
                               <Eye className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                              Alanımda Dene
+                              {t('shop.tryInRoom')}
                             </button>
                             {selectedOwned ? (
                               <button
@@ -605,7 +607,7 @@ export function ShopDrawer({
                                 }}
                                 className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"
                               >
-                                {selectedPlaced ? 'Yerini Değiştir' : 'Yerleştir'}
+                                {selectedPlaced ? t('shop.placed') : t('shop.place')}
                               </button>
                             ) : (
                               <button
@@ -615,9 +617,9 @@ export function ShopDrawer({
                                 className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-full bg-white px-4 text-sm font-bold text-[#0b101b] transition-colors hover:bg-slate-200 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-slate-300"
                               >
                                 {!selectedLock?.unlocked
-                                  ? 'Kilitli'
+                                  ? '🔒'
                                   : selectedCanAfford
-                                    ? 'Satın Al'
+                                    ? t('shop.buy')
                                     : 'Yetersiz Bakiye'}
                               </button>
                             )}

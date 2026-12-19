@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { ArrowUpRight, Award, Crown, Flame, ShieldCheck, Sparkles, Swords, Trophy } from 'lucide-react'
+import { ArrowUpRight, Crown, Flame, ShieldCheck, Sparkles, Swords, Trophy } from 'lucide-react'
 import type { AreaId } from '@/types'
 import { firebaseConfigured, useAuth, useDuelStats, useLeaderboard } from '@/firebase'
 import { getAllAreas } from '@/ui/contentLoader'
 import { buildLeaderboard, useAppStore } from '@/ui/appStore'
 import type { RankedLeaderboardRow } from '@/ui/appStore'
+import { useI18n } from '@/ui/i18n'
 import { FloatingNav } from '@/ui/FloatingNav'
 import { OpenLicenseFooter } from '@/ui/OpenLicenseFooter'
 
@@ -45,6 +46,7 @@ export function LeaderboardPage() {
   const navigate = useNavigate()
   const state = useAppStore()
   const { user: authUser } = useAuth()
+  const { t } = useI18n()
   const areas = useMemo(() => getAllAreas(), [])
   const [scope, setScope] = useState<Scope>('global')
 
@@ -116,7 +118,7 @@ export function LeaderboardPage() {
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/12 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-amber-200">
                 <Trophy className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>Anlık Toplam Sıralama</span>
+                <span>{t('leaderboard.badge')}</span>
               </div>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium ${
@@ -130,14 +132,14 @@ export function LeaderboardPage() {
                     usingLive ? 'bg-emerald-400' : 'bg-indigo-400'
                   }`}
                 />
-                {usingLive ? 'Canlı Firestore' : 'Demo Sıralama'}
+                {usingLive ? t('leaderboard.live') : t('leaderboard.demo')}
               </span>
             </div>
             <h1 className="text-4xl font-bold tracking-tight text-white font-[var(--font-heading)]">
-              Liderlik Tablosu
+              {t('leaderboard.title')}
             </h1>
             <p className="text-sm text-slate-300">
-              Alan Güç Skoru ve kazanılan puanların birleşimiyle genel veya alan bazlı sıralama.
+              {t('leaderboard.subtitle')}
             </p>
           </div>
 
@@ -166,7 +168,7 @@ export function LeaderboardPage() {
                 : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10'
             }`}
           >
-            Genel Sıralama
+            {t('leaderboard.global')}
           </button>
           <button
             type="button"
@@ -178,7 +180,7 @@ export function LeaderboardPage() {
             }`}
           >
             <Swords className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>Düello Sıralaması</span>
+            <span>{t('leaderboard.duel')}</span>
           </button>
           {areas.map((area) => (
             <button
@@ -204,7 +206,7 @@ export function LeaderboardPage() {
               <div className="lg:col-span-5 flex flex-col justify-between gap-4 rounded-[1.5rem] border border-amber-400/35 bg-amber-500/10 p-5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs text-amber-200">Senin Düello Kartın</p>
+                    <p className="text-xs text-amber-200">{t('leaderboard.duelCard')}</p>
                     <p className="text-lg font-bold text-white font-[var(--font-heading)]">
                       {state.user.displayName}
                       {selfDuelRow ? ` · #${selfDuelRow.rank}` : ''}
@@ -216,15 +218,21 @@ export function LeaderboardPage() {
                 </div>
                 <div className="grid grid-cols-3 gap-2 border-t border-white/10 pt-3 text-center font-[var(--font-mono)]">
                   <div>
-                    <p className="text-[10px] text-slate-400 font-[var(--font-body)]">Rating</p>
+                    <p className="text-[10px] text-slate-400 font-[var(--font-body)]">
+                      {t('leaderboard.rating')}
+                    </p>
                     <p className="text-base font-bold text-amber-300">{duelStats.rating}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-slate-400 font-[var(--font-body)]">Galibiyet</p>
+                    <p className="text-[10px] text-slate-400 font-[var(--font-body)]">
+                      {t('leaderboard.wins')}
+                    </p>
                     <p className="text-base font-bold text-emerald-300">{duelStats.wins}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-slate-400 font-[var(--font-body)]">Seri</p>
+                    <p className="text-[10px] text-slate-400 font-[var(--font-body)]">
+                      {t('leaderboard.streak')}
+                    </p>
                     <p className="inline-flex items-center gap-0.5 text-base font-bold text-orange-300">
                       <Flame className="h-3.5 w-3.5" strokeWidth={1.5} />
                       {duelStats.streak}
@@ -243,10 +251,18 @@ export function LeaderboardPage() {
                         : 'border-white/10 bg-white/[0.03]'
                     }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <Award
-                        className={`h-5 w-5 ${badge.earned ? 'text-emerald-300' : 'text-slate-400'}`}
-                        strokeWidth={1.5}
+                    <div className="flex items-center justify-between gap-2">
+                      <img
+                        src={`/models/props/badge-${badge.wins}.png`}
+                        alt={DUEL_BADGE_LABELS[badge.wins] ?? `${badge.wins}`}
+                        width={48}
+                        height={48}
+                        loading="lazy"
+                        className={`h-11 w-11 object-contain transition-all ${
+                          badge.earned
+                            ? 'drop-shadow-[0_0_12px_rgba(52,211,153,0.45)]'
+                            : 'opacity-50 grayscale'
+                        }`}
                       />
                       <span className="font-[var(--font-mono)] text-xs font-bold text-white">
                         {Math.min(duelStats.wins, badge.wins)}/{badge.wins}
@@ -254,10 +270,12 @@ export function LeaderboardPage() {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-white font-[var(--font-heading)]">
-                        {DUEL_BADGE_LABELS[badge.wins] ?? `${badge.wins} Galibiyet`}
+                        {DUEL_BADGE_LABELS[badge.wins] ?? `${badge.wins} ${t('leaderboard.wins')}`}
                       </p>
                       <p className="text-[11px] text-slate-400">
-                        {badge.earned ? 'Kazanıldı!' : `${badge.wins} düello galibiyeti`}
+                        {badge.earned
+                          ? t('leaderboard.earnedBadge')
+                          : `${badge.wins} ${t('leaderboard.wins')}`}
                       </p>
                     </div>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
@@ -420,21 +438,21 @@ export function LeaderboardPage() {
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400">
-                  <th className="px-5 py-3.5">Sıra</th>
-                  <th className="px-5 py-3.5">Oyuncu</th>
+                  <th className="px-5 py-3.5">{t('leaderboard.rank')}</th>
+                  <th className="px-5 py-3.5">{t('leaderboard.player')}</th>
                   <th className="px-5 py-3.5 text-right">
                     <span className="inline-flex items-center gap-1">
                       <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" strokeWidth={1.5} />
-                      Güç Skoru
+                      {t('leaderboard.power')}
                     </span>
                   </th>
                   <th className="px-5 py-3.5 text-right">
                     <span className="inline-flex items-center gap-1">
                       <Sparkles className="h-3.5 w-3.5 text-amber-300" strokeWidth={1.5} />
-                      Kazanılan
+                      {t('leaderboard.earned')}
                     </span>
                   </th>
-                  <th className="px-5 py-3.5 text-right">Toplam Skor</th>
+                  <th className="px-5 py-3.5 text-right">{t('leaderboard.total')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/8">

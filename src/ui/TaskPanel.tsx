@@ -7,9 +7,6 @@ import {
   Headphones,
   Info,
   Lightbulb,
-  MessageSquare,
-  Mic,
-  Send,
   Sparkles,
   Volume2,
   XCircle,
@@ -20,6 +17,7 @@ import { checkAnswer } from '@/game/tasks'
 import { useHint } from '@/multiplayer/safety'
 import { appActions, computeAreaBonuses, useAppStore } from './appStore'
 import { accessibilityActions } from './accessibility'
+import { FreeDialogueBox } from './FreeDialogueBox'
 import { useI18n } from './i18n'
 
 interface TaskPanelProps {
@@ -33,13 +31,6 @@ interface TaskPanelProps {
   onRecordError?: (taskType: TaskDef['type'], word?: string) => Promise<void> | void
   onStatusChange?: (status: 'idle' | 'solving', taskId?: string) => void
   onOpenShop: () => void
-}
-
-interface DialogueMessage {
-  sender: 'npc' | 'user'
-  text: string
-  feedback?: string
-  correct?: boolean
 }
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const
@@ -80,13 +71,6 @@ export function TaskPanel({
   // FillBlank / ObjectName state
   const [textInput, setTextInput] = useState('')
   const [hintVisible, setHintVisible] = useState(false)
-
-  // Dialogue state
-  const [dialogueStep, setDialogueStep] = useState(0)
-  const [dialogueLog, setDialogueLog] = useState<DialogueMessage[]>([])
-  const [freeWriteMode, setFreeWriteMode] = useState(false)
-  const [freeInput, setFreeInput] = useState('')
-  const [isListeningMic, setIsListeningMic] = useState(false)
 
   const activeScenario: ScenarioDef | undefined = scenarios[scenarioIdx]
   const activeTask: TaskDef | undefined = activeScenario?.tasks[taskIdx]
@@ -148,26 +132,11 @@ export function TaskPanel({
     setHintVisible(false)
     setShowTranscript(false)
     setShowWhyScore(false)
-    setDialogueStep(0)
-    setFreeInput('')
 
     if (activeTask?.type === 'objectName') {
       onHighlightItem(activeTask.itemId)
     } else {
       onHighlightItem(null)
-    }
-
-    if (activeTask?.type === 'dialogue') {
-      const firstNpcLine = activeTask.script?.[0]?.npc
-      setDialogueLog(
-        firstNpcLine
-          ? [{ sender: 'npc', text: firstNpcLine }]
-          : [{ sender: 'npc', text: activeTask.prompt }],
-      )
-      setFreeWriteMode(!activeTask.script || activeTask.script.length === 0)
-    } else {
-      setDialogueLog([])
-      setFreeWriteMode(false)
     }
   }, [scenarioIdx, taskIdx, activeTask, onHighlightItem])
 
@@ -234,89 +203,6 @@ export function TaskPanel({
     setIsSpeaking(true)
     accessibilityActions.speak(text, { rate, force: true })
     window.setTimeout(() => setIsSpeaking(false), 1800)
-  }
-
-  function handleDialogueChoice(
-    choice: { text: string; correct: boolean; feedback: string },
-    task: Extract<TaskDef, { type: 'dialogue' }>,
-  ) {
-    if (taskCompleted) return
-    appActions.recordTaskOutcome('dialogue', choice.correct)
-    const nextLog: DialogueMessage[] = [
-      ...dialogueLog,
-      { sender: 'user', text: choice.text, feedback: choice.feedback, correct: choice.correct },
-    ]
-
-    if (!choice.correct) {
-      void Promise.resolve(onRecordError?.('dialogue')).catch(() => {})
-      setDialogueLog(nextLog)
-      return
-    }
-
-    const nextStep = dialogueStep + 1
-    if (nextStep < task.script.length) {
-      nextLog.push({ sender: 'npc', text: task.script[nextStep].npc })
-      setDialogueLog(nextLog)
-      setDialogueStep(nextStep)
-    } else {
-      setDialogueLog(nextLog)
-      grantReward(task.reward)
-    }
-  }
-
-  function handleFreeDialogueSubmit(task: Extract<TaskDef, { type: 'dialogue' }>) {
-    const clean = freeInput.trim()
-    if (!clean || taskCompleted) return
-    const words = clean.split(/\s+/).filter(Boolean)
-    const politeOrFull = words.length >= 4
-    appActions.recordTaskOutcome('dialogue', politeOrFull)
-    const nextLog: DialogueMessage[] = [
-      ...dialogueLog,
-      {
-        sender: 'user',
-        text: clean,
-        correct: politeOrFull,
-        feedback: politeOrFull
-          ? 'Güzel ve doğal bir cümle! (Faz 2 Gemini değerlendirmesi hazır olduğunda detaylı gramer geri bildirimi verecek.)'
-          : 'Biraz daha uzun ve tam bir İngilizce cümle kurmayı dene (en az 4 kelime).',
-      },
-    ]
-    setDialogueLog(nextLog)
-    setFreeInput('')
-    if (politeOrFull) {
-      grantReward(task.reward)
-    }
-  }
-
-  function handleMicInput() {
-    type SpeechRecCtor = new () => {
-      lang: string
-      interimResults: boolean
-      onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
-      onend: (() => void) | null
-      onerror: (() => void) | null
-      start: () => void
-    }
-    const win = window as unknown as {
-      SpeechRecognition?: SpeechRecCtor
-      webkitSpeechRecognition?: SpeechRecCtor
-    }
-    const Rec = win.SpeechRecognition ?? win.webkitSpeechRecognition
-    if (!Rec) {
-      setFeedback({ ok: false, text: 'Tarayıcın sesli tanımayı desteklemiyor; yazarak devam et.' })
-      return
-    }
-    const recognition = new Rec()
-    recognition.lang = 'en-US'
-    recognition.interimResults = false
-    setIsListeningMic(true)
-    recognition.onresult = (event) => {
-      const transcript = event.results[0]?.[0]?.transcript ?? ''
-      if (transcript) setFreeInput(transcript)
-    }
-    recognition.onend = () => setIsListeningMic(false)
-    recognition.onerror = () => setIsListeningMic(false)
-    recognition.start()
   }
 
   if (!activeScenario) {
@@ -747,147 +633,22 @@ export function TaskPanel({
                 </div>
               )}
 
-              {/* TASK TYPE 5: DIALOGUE (NPC Chat Bubbles — Faz 1 Choices + Faz 2 Free Write) */}
+              {/* TASK TYPE 5: DIALOGUE (T-30 @/ai useFreeDialogue + Safe Scripted Fallback) */}
               {activeTask.type === 'dialogue' && (
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-500/25 border border-indigo-400/40 text-xs font-bold text-indigo-200">
-                        {activeScenario.npc.name[0]}
-                      </span>
-                      <div>
-                        <p className="text-xs font-semibold text-white">
-                          {activeScenario.npc.name}
-                        </p>
-                        <p className="text-[10px] capitalize text-slate-400">
-                          {activeScenario.npc.role}
-                        </p>
-                      </div>
-                    </div>
-
-                    {activeTask.script && activeTask.script.length > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => setFreeWriteMode((prev) => !prev)}
-                        className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-1 text-[10px] font-medium text-slate-300 hover:bg-white/10 cursor-pointer"
-                      >
-                        <MessageSquare className="h-3 w-3" strokeWidth={1.5} />
-                        <span>{freeWriteMode ? 'Seçenekli Mod' : 'Serbest Yaz'}</span>
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Chat Bubble Stream */}
-                  <div className="flex max-h-52 flex-col gap-2.5 overflow-y-auto rounded-2xl border border-white/8 bg-[#0b101b]/90 p-3">
-                    {dialogueLog.map((entry, idx) => (
-                      <div
-                        key={idx}
-                        className={`flex flex-col gap-1 ${
-                          entry.sender === 'user' ? 'items-end' : 'items-start'
-                        }`}
-                      >
-                        <div className="flex items-start gap-1.5 max-w-[95%]">
-                          <div
-                            className={`rounded-2xl px-3.5 py-2 text-xs leading-relaxed ${
-                              entry.sender === 'user'
-                                ? entry.correct
-                                  ? 'bg-indigo-600 text-white rounded-br-sm'
-                                  : 'bg-rose-500/25 border border-rose-400/40 text-rose-100 rounded-br-sm'
-                                : 'bg-white/[0.08] border border-white/10 text-slate-100 rounded-bl-sm'
-                            }`}
-                          >
-                            {entry.text}
-                          </div>
-                          {entry.sender === 'npc' && (
-                            <button
-                              type="button"
-                              onClick={() => accessibilityActions.speak(entry.text, { force: true })}
-                              aria-label="NPC repliğini dinle"
-                              className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
-                            >
-                              <Volume2 className="h-3 w-3" strokeWidth={1.5} />
-                            </button>
-                          )}
-                        </div>
-                        {entry.feedback && (
-                          <span
-                            className={`text-[10px] px-1 ${
-                              entry.correct ? 'text-emerald-300' : 'text-amber-300'
-                            }`}
-                          >
-                            {entry.feedback}
-                          </span>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Faz 1: Scripted Choices */}
-                  {!freeWriteMode &&
-                    !taskCompleted &&
-                    activeTask.script?.[dialogueStep] && (
-                      <div className="flex flex-col gap-2">
-                        {activeTask.script[dialogueStep].choices.map((choice) => (
-                          <div key={choice.text} className="flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => handleDialogueChoice(choice, activeTask)}
-                              className="flex-1 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-left text-xs text-slate-100 transition-colors hover:border-indigo-400/55 hover:bg-indigo-500/15 cursor-pointer"
-                            >
-                              {choice.text}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => accessibilityActions.speak(choice.text, { force: true })}
-                              aria-label={`${choice.text} seçeneğini dinle`}
-                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/12 hover:text-white cursor-pointer"
-                            >
-                              <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                  {/* Faz 2: Free Text + Optional Mic */}
-                  {freeWriteMode && !taskCompleted && (
-                    <form
-                      onSubmit={(e) => {
-                        e.preventDefault()
-                        handleFreeDialogueSubmit(activeTask)
-                      }}
-                      className="flex items-center gap-2"
-                    >
-                      <button
-                        type="button"
-                        onClick={handleMicInput}
-                        aria-label="Sesli konuş"
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border cursor-pointer ${
-                          isListeningMic
-                            ? 'border-rose-400 bg-rose-500/25 text-rose-200'
-                            : 'border-white/12 bg-white/[0.05] text-slate-300 hover:bg-white/10'
-                        }`}
-                      >
-                        <Mic className="h-4 w-4" strokeWidth={1.5} />
-                      </button>
-                      <input
-                        type="text"
-                        value={freeInput}
-                        onChange={(e) => setFreeInput(e.target.value)}
-                        placeholder="İngilizce cevabını yaz..."
-                        className="flex-1 rounded-xl border border-white/14 bg-white/[0.05] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
-                      />
-                      <button
-                        type="submit"
-                        disabled={!freeInput.trim()}
-                        aria-label="Gönder"
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white hover:bg-indigo-500 disabled:opacity-40 cursor-pointer"
-                      >
-                        <Send className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      </button>
-                    </form>
-                  )}
-                </div>
+                <FreeDialogueBox
+                  task={activeTask}
+                  scenario={activeScenario}
+                  completed={taskCompleted}
+                  onComplete={(reward) => {
+                    appActions.recordTaskOutcome('dialogue', true)
+                    grantReward(reward)
+                  }}
+                  onWrongChoice={() => {
+                    appActions.recordTaskOutcome('dialogue', false)
+                    void Promise.resolve(onRecordError?.('dialogue')).catch(() => {})
+                  }}
+                  onFeedback={setFeedback}
+                />
               )}
 
               {/* Feedback Banner */}

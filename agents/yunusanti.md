@@ -62,5 +62,7 @@
   > Model: Gemini Pro (düşük düşünme) — Mevcut RTDB/Firestore düello servis sözleşmelerine arayüz, gelen kutusu, lobi ve DND bağlantısı standart geliştirme kademesinde.
 - [x] **T-31 (AreaPage ErrorBoundary + WebGL Otomatik Hafif Mod):** `src/ui/AreaErrorBoundary.tsx` eklendi (`AreaErrorBoundary` + `detectWebGLAvailable`); `AreaPage` 3D sahnesi ve panelleri hata sınırıyla sarıldı, WebGL yoksa otomatik `LiteRoomScene` açılıyor; `AreaPage` `progress` callback'leri sabitlendi.
   > Model: Gemini Pro (düşük düşünme) — React ErrorBoundary ve WebGL özellik algılama dayanıklılık katmanı standart geliştirme kademesinde.
-- [x] **T-32 (Düello Sıralaması & Rozetler):** `LeaderboardPage` içine `@/firebase` `useLeaderboard('duel')` ve `useDuelStats()` (5/25/100 galibiyet rozetleri + Rating/Galibiyet/Seri kartı) bağlandı.
+- [x] **T-32 (Düello Sıralaması & Rozetler):** `LeaderboardPage` içine `@/firebase` `useLeaderboard('duel')` ve `useDuelStats()` (5/25/100 galibiyet rozetleri `/models/props/badge-{5,25,100}.png` + Rating/Galibiyet/Seri kartı) bağlandı.
   > Model: Gemini Pro (düşük düşünme) — Liderlik tablosuna yeni düello sekmesi ve rozet ilerleme kartı eklenmesi standart geliştirme kademesinde.
+- [x] **T-34 (4 Dil Denetimi + Gemini Serbest Diyalog UI):** `src/ui/i18n/{tr,en,ar,uk}.json` sözlükleri 99 ortak anahtara genişletildi (`MapPage`, `WardrobePage`, `ShopDrawer`, `LeaderboardPage` 4 dilde + AR RTL tam bağlı); `FreeDialogueBox` üzerinden `yunuscodex` `@/ai` `useFreeDialogue(task, scenario)` (2 sn timeout + PII koruması + çevrimdışı/hata fallback) `TaskPanel`'e bağlandı.
+  > Model: Gemini Pro (düşük düşünme) — 4 dilli i18n kapsam genişletmesi ve mevcut `useFreeDialogue` hook'una UI entegrasyonu standart geliştirme kademesinde.

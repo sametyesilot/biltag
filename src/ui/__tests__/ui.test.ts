@@ -160,4 +160,11 @@ describe('T-23 Duel Content (gym & pharmacy)', () => {
       }
     }
   })
+
+  it('verifies duel badge PNGs (5, 25, 100 wins) exist on disk for LeaderboardPage', () => {
+    for (const wins of [5, 25, 100]) {
+      const badgePath = path.join(ROOT, 'public/models/props', `badge-${wins}.png`)
+      assert.ok(fs.existsSync(badgePath), `Missing duel badge PNG: ${badgePath}`)
+    }
+  })
 })
