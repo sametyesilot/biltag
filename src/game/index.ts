@@ -8,6 +8,12 @@ export {
   placeItem,
 } from './economy.ts'
 export type { RewardExplanationInput } from './economy.ts'
+export {
+  calculateDuelReward,
+  DUEL_DAILY_FULL_REWARD_LIMIT,
+  DUEL_PAIR_FULL_REWARD_LIMIT,
+} from './duelRewards.ts'
+export type { DuelOutcome, DuelRewardInput, DuelRewardResult } from './duelRewards.ts'
 export type { ActivityTimestamp, DustyAreaState } from './streak.ts'
 export {
   clearAreaDustAfterTask,

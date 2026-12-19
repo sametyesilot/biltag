@@ -39,6 +39,10 @@
 - [x] **T-09 (Faz 1):** `src/ai/` içinde `moderate(text) → { ok, reason }` yerel sohbet filtresi; `src/game/` içinde `explainReward()` ile ödül kırılımını kullanıcıya açıklayan saf fonksiyon.
   > Model: GPT-6 (orta reasoning) — iki küçük, deterministik yardımcı fonksiyon mevcut sözleşmelere uyarlanacak.
 
+### Düello Oyun Mantığı (Sprint 4)
+- [x] **T-10:** `src/game/duelRewards.ts`: düello sonucuna ve günlük/ikili ödül sayaçlarına göre katılım/kazanan ödülünü belirle; alan eşyalarının jeton bonusunu `applyBonuses()` ile %25 sınırında uygula. Firestore idempotency ve sayaç doğrulaması çağıran serviste kalır.
+  > Model: GPT-6 (orta reasoning) — ekonomiyle uyumlu saf ödül hesabı ve limit kenar durumları orta kapsamlıdır.
+
 ### Düello İçerikleri (claude devri; öncelik sırası ILERLEME.md'de)
 - [x] **T-14:** `content/duels/_schema.md` oluştur; veri sözleşmesini `src/types/duel.ts` ile birebir belgeleyip örnek JSON ekle.
   > Model: GPT-6 (orta reasoning) — mevcut TypeScript sözleşmesinden doğrulanabilir içerik şeması çıkarmak küçük kapsamlı iştir.
