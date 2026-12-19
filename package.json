@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test": "node --test",
+    "check": "tsc -b && oxlint && python3 scripts/content/validate.py && npm test",
     "preview": "vite preview"
   },
   "dependencies": {

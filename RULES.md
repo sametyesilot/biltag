@@ -59,6 +59,8 @@ Aracındaki güncel model adlarını kullan. Bir görev orta kademede iki kez ba
 - Bir görev başka ajanın işine bağlıysa ve o iş bitmediyse: `ILERLEME.md`'de durumunu `BEKLİYOR: <ajan> T-xx` yap ve bağımsız bir sonraki görevine geç. Boş bekleme.
 - Bağımlı olunan iş henüz yoksa **sahte veri/mock** ile ilerle, sözleşmeye uy, sonra gerçeğine bağla.
 
+Teslimden önce `npm run check` çalıştır.
+
 ## 4. UI ve Animasyon Kullanım Kuralları
 **Skill'ler — ne zaman hangisi:**
 - **superpowers**: Her geliştirme görevinde. Önce `brainstorming`/`writing-plans`, kodda `test-driven-development`, hata olunca `systematic-debugging`, bitirmeden önce `verification-before-completion`.
