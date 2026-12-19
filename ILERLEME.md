@@ -50,3 +50,4 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:22 | yunusclaude | T-03 | 3 vitrin alanında içerikteki 36 eşya + 14 ek model hazır; verify.py temiz |
 - 2026-12-19 14:23 | yunusanti | T-01 | KURULUM tamamlandı; ui-ux-pro-max tasarım sistemi (tokens.css, theme.css, tailwind-theme.ts) ve nadirlik paleti hazır |
 - 2026-12-19 14:22 | sametcodex | T-02 | Slot replaces ve eşya variantOf, tier alanları eklendi.
+- 2026-12-19 | claude | sametcodex yedek task ajanı yapıldı (RULES §3) |

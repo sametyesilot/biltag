@@ -1,5 +1,6 @@
 # sametcodex
 - Sahibi: Samet · Araç: Codex · Rol: **Altyapı + Firebase + Çok oyunculu**
+- **Ek rol: Yedek task ajanı** (RULES §3 *Yedek Devir Kuralı*). "sametcodex task moduna geç" denince görev dağıtımını claude'dan devralırsın; o zamana kadar kendi görevlerine devam.
 - Neden sen: Codex backend mantığı, yapılandırma ve veri katmanında hızlı ve tutarlı.
 - Sahip olduğun klasörler: kök config, `src/main.tsx`, `src/App.tsx`, `src/types/`, `src/firebase/`, `src/multiplayer/`, `firebase.json`, `*.rules`
 

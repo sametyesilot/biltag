@@ -23,7 +23,14 @@ Cevaba göre kendi dosyanı belirle: `agents/<ajan-adı>.md`.
 
 ## 3. Roller
 - **claude** = ana task ajanı / Scrum Master. Görev dağıtır, kuralları ve projeyi günceller. Uygulama kodu yazmaz; sadece içerik üretimi (`content/`, `scripts/content/`) yapar.
-- Diğer 5 ajan = uygulayıcı ajanlar.
+- **sametcodex** = **yedek task ajanı (2. Scrum Master)**. Kendi uygulama görevlerine devam eder; ana ajan (claude) limitine takılır ya da ulaşılamazsa görev dağıtımını devralır.
+- Diğer ajanlar = uygulayıcı ajanlar.
+
+### Yedek Devir Kuralı
+- Devir, Samet ya da Yunus "**sametcodex task moduna geç**" dediğinde başlar. Ajan kendiliğinden devralmaz.
+- Devirde `ILERLEME.md` → Ajan Durumu'na `claude: LİMİTTE — task ajanı sametcodex` yazılır.
+- Task modunda sametcodex: `agents/*.md`'ye görev yazabilir, `RULES.md`/`PROJE.md`'yi güncelleyebilir, *İstekler*'i yanıtlar, `content/` işlerini üstlenir. Görev atarken claude'un formatını korur (T-xx, klasör sahipliği, model seçimi satırı).
+- claude dönünce önce `ILERLEME.md` log'unu okur, devri geri alır; sametcodex'in o sürede verdiği kararlar geçerli kalır.
 
 ## 2b. Model Seçimi (ZORUNLU — seçmeden işe başlanmaz)
 Her görevden önce o görev için **fiyat/performans açısından en uygun modeli** seç ve kendi dosyandaki görevin altına yaz:
@@ -68,5 +75,6 @@ Aracındaki güncel model adlarını kullan. Bir görev orta kademede iki kez ba
 
 ## Kural Geçmişi
 - v1: Başlangıç kuralları (ajan sorusu, okuma sırası, tikleme).
+- v4: sametcodex yedek task ajanı.
 - v3: Model seçimi zorunluluğu, git/klasör sahipliği, bağımlılık kuralı.
 - v2: KURULUM.md tek seferlik kontrol; UI skill'leri, React Bits MCP, animasyon kütüphaneleri ve Blender kullanım kuralları.
