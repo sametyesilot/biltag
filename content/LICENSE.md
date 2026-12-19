@@ -14,3 +14,6 @@ Bu lisansa uyduğunuz sürece aşağıdaki haklara sahipsiniz:
 > "BilTAG Açık İngilizce Öğrenme İçerikleri" — BilTAG Projesi (CC BY 4.0: https://creativecommons.org/licenses/by/4.0/)
 
 Tam lisans metni için: https://creativecommons.org/licenses/by/4.0/legalcode
+
+## İstisna: `content/vocabulary/`
+Bu klasördeki kelime seviyeleri (CEFR-J), örnek cümleler (Tatoeba, CC BY 2.0 FR) ve VOA replikleri kendi kaynaklarının koşullarına tabidir. Ayrıntı ve atıf metinleri: [vocabulary/README.md](./vocabulary/README.md)

@@ -1,0 +1,620 @@
+{
+  "areaId": "pharmacy",
+  "words": [
+    {
+      "en": "doctor",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "doktor",
+      "example": "The doctor administered medicine to the patient.",
+      "exampleTr": "Doktor ilacı hastaya verdi.",
+      "tatoeba": {
+        "en": 27997,
+        "enBy": "CK",
+        "tr": 5434475,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Thanks, Ms. Weaver. I'll call right now. I'm calling my doctor.",
+        "lesson": "Lesson 27: I Can't Come In",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-27-i-cant-come-in/3457316.html"
+      }
+    },
+    {
+      "en": "nurse",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "hemşire",
+      "example": "The nurse took his temperature.",
+      "exampleTr": "Hemşire onun ateşini ölçtü.",
+      "tatoeba": {
+        "en": 20986,
+        "enBy": "CK",
+        "tr": 1568389,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Well, I'm off to the nurse. Bye, Ashley.",
+        "lesson": "Lesson 30: Dream a Little Dream",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-30/4465315.html"
+      }
+    },
+    {
+      "en": "hospital",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "hastane",
+      "example": "The doctor works in a hospital.",
+      "exampleTr": "Doktor hastanede çalışır.",
+      "tatoeba": {
+        "en": 462676,
+        "enBy": "lukaszpp",
+        "tr": 5315266,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "sick",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "hasta",
+      "example": "I've been sick since Sunday.",
+      "exampleTr": "Pazar gününden beri hastayım.",
+      "tatoeba": {
+        "en": 1691348,
+        "enBy": "aka_aj",
+        "tr": 3866545,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "I think I'm sick.",
+        "lesson": "Lesson 27: I Can't Come In",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-27-i-cant-come-in/3457316.html"
+      }
+    },
+    {
+      "en": "help",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "yardım etmek",
+      "example": "She should help her mother.",
+      "exampleTr": "O, annesine yardım etmeli.",
+      "tatoeba": {
+        "en": 310645,
+        "enBy": "CK",
+        "tr": 1319868,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Really, Anna? Can you help me?",
+        "lesson": "Lesson 20: What Can You Do?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-20-what-can-you-do/3384429.html"
+      }
+    },
+    {
+      "en": "head",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "baş, kafa",
+      "example": "I have a head cold.",
+      "exampleTr": "Baş nezlem var.",
+      "tatoeba": {
+        "en": 318209,
+        "enBy": "CM",
+        "tr": 2046312,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Anna, look! An airplane is flying right over our heads!",
+        "lesson": "Lesson 7: Tip Your Tour Guide",
+        "url": "https://learningenglish.voanews.com/a/lesson-7-tip-your-tour-guide/4064769.html"
+      }
+    },
+    {
+      "en": "eye",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "göz",
+      "example": "I had my eyes checked.",
+      "exampleTr": "Gözlerimi kontrol ettirdim.",
+      "tatoeba": {
+        "en": 1887335,
+        "enBy": "CK",
+        "tr": 2081842,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Sure, Pete! Come on over. What happened to your eye?",
+        "lesson": "Lesson 26: Look-alikes",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-26/4350607.html"
+      }
+    },
+    {
+      "en": "tooth",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "diş",
+      "example": "My teeth chattered with cold.",
+      "exampleTr": "Dişlerim soğuktan birbirine vurdu.",
+      "tatoeba": {
+        "en": 21142,
+        "enBy": "speedwell",
+        "tr": 5594488,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Oh Pete, there's something between your teeth.",
+        "lesson": "Lesson 26: Look-alikes",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-26/4350607.html"
+      }
+    },
+    {
+      "en": "ear",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kulak",
+      "example": "My ears are cold.",
+      "exampleTr": "Kulaklarım üşüyor.",
+      "tatoeba": {
+        "en": 7046388,
+        "enBy": "CK",
+        "tr": 7047840,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "medicine",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "ilaç",
+      "example": "This medicine will help you.",
+      "exampleTr": "Bu ilaç size yardımcı olacaktır.",
+      "tatoeba": {
+        "en": 413825,
+        "enBy": "CK",
+        "tr": 1335824,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "stomach",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "mide, karın",
+      "example": "My stomach is rumbling.",
+      "exampleTr": "Karnım gurulduyor.",
+      "tatoeba": {
+        "en": 28163,
+        "enBy": "zvzuibqx",
+        "tr": 3711617,
+        "trBy": "vvv123"
+      }
+    },
+    {
+      "en": "blood",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "kan",
+      "example": "The sight of blood turned his stomach.",
+      "exampleTr": "Kan görme onun midesini bulandırdı.",
+      "tatoeba": {
+        "en": 238760,
+        "enBy": "CM",
+        "tr": 5566689,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Now, let's talk about your blood test. Your cholesterol is really low.",
+        "lesson": "Lesson 30: Dream a Little Dream",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-30/4465315.html"
+      }
+    },
+    {
+      "en": "pill",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "hap",
+      "example": "I have to take two pills every six hours.",
+      "exampleTr": "Her altı saatte iki hap almalıyım.",
+      "tatoeba": {
+        "en": 252616,
+        "enBy": "CK",
+        "tr": 1774592,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "patient",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "hasta",
+      "example": "She looked after the patient.",
+      "exampleTr": "O, hastayla ilgilendi.",
+      "tatoeba": {
+        "en": 311404,
+        "enBy": "CK",
+        "tr": 1363271,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "toothache",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "diş ağrısı",
+      "example": "The dentist gave me some pills for my toothache.",
+      "exampleTr": "Dişçi, diş ağrım için bana bazı haplar verdi.",
+      "tatoeba": {
+        "en": 3259757,
+        "enBy": "CM",
+        "tr": 3310561,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "ill",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "hasta",
+      "example": "The nurse is ill.",
+      "exampleTr": "Hemşire hasta.",
+      "tatoeba": {
+        "en": 2779121,
+        "enBy": "sundown",
+        "tr": 4469328,
+        "trBy": "maydoo"
+      }
+    },
+    {
+      "en": "temperature",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "ateş, sıcaklık",
+      "example": "A nurse took my temperature.",
+      "exampleTr": "Bir hemşire ateşimi ölçtü.",
+      "tatoeba": {
+        "en": 20987,
+        "enBy": "CK",
+        "tr": 1324810,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "drug",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "ilaç",
+      "example": "What are some of the side effects of this drug?",
+      "exampleTr": "Bu ilacın yan etkilerinden bazıları nelerdir?",
+      "tatoeba": {
+        "en": 4134976,
+        "enBy": "CK",
+        "tr": 4139149,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "dizzy",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "başı dönen",
+      "example": "I just feel a little dizzy.",
+      "exampleTr": "Biraz başım dönüyor.",
+      "tatoeba": {
+        "en": 2362158,
+        "enBy": "CK",
+        "tr": 4067175,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "emergency",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "acil durum",
+      "example": "In case of an emergency, push this button.",
+      "exampleTr": "Acil bir durumda, bu düğmeye basın.",
+      "tatoeba": {
+        "en": 18800,
+        "enBy": "frpzzd",
+        "tr": 1089322,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Let's talk about those emergency exits.",
+        "lesson": "Lesson 29: Where There's Smoke...",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-29/4423736.html"
+      }
+    },
+    {
+      "en": "flu",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "grip",
+      "example": "The flu and the common cold are very contagious.",
+      "exampleTr": "Grip ve soğuk algınlığı çok bulaşıcı.",
+      "tatoeba": {
+        "en": 4440280,
+        "enBy": "patgfisher",
+        "tr": 4453496,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "rest",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "dinlenmek",
+      "example": "The doctor ordered me to rest fully.",
+      "exampleTr": "Doktor bana tam bir dinlenme emretti.",
+      "tatoeba": {
+        "en": 27967,
+        "enBy": "Lumi_alt",
+        "tr": 4574109,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "You should call your doctor. And get lots of rest!",
+        "lesson": "Lesson 27: I Can't Come In",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-27-i-cant-come-in/3457316.html"
+      }
+    },
+    {
+      "en": "disease",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "hastalık",
+      "example": "The doctor cured her of her disease.",
+      "exampleTr": "Doktor onun hastalığını tedavi etti.",
+      "tatoeba": {
+        "en": 49623,
+        "enBy": "CK",
+        "tr": 1680561,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "wound",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "yara",
+      "example": "His wounded leg began to bleed again.",
+      "exampleTr": "Onun yaralı bacağı tekrar kanamaya başladı.",
+      "tatoeba": {
+        "en": 287445,
+        "enBy": "CK",
+        "tr": 1699854,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "treatment",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "tedavi",
+      "example": "A treatment will cure the disease.",
+      "exampleTr": "Bir tedavi hastalığı tedavi edecektir.",
+      "tatoeba": {
+        "en": 680615,
+        "enBy": "Source_VOA",
+        "tr": 1625576,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "recover",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "iyileşmek",
+      "example": "He is seriously ill and unlikely to recover.",
+      "exampleTr": "O, ağır hasta ve iyileşmesi olasılığı yok.",
+      "tatoeba": {
+        "en": 299361,
+        "enBy": "CK",
+        "tr": 1847387,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "cure",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "tedavi, çare",
+      "example": "There is a cure.",
+      "exampleTr": "Bir çare var.",
+      "tatoeba": {
+        "en": 5416397,
+        "enBy": "CK",
+        "tr": 5416502,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "infection",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "enfeksiyon",
+      "example": "If it's an infection, you might need antibiotics.",
+      "exampleTr": "Eğer bu bir enfeksiyon ise, antibiyotiklere ihtiyacınız olabilir.",
+      "tatoeba": {
+        "en": 1187447,
+        "enBy": "FiRez",
+        "tr": 5890136,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "bleed",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "kanamak",
+      "example": "The wound started to bleed.",
+      "exampleTr": "Yara kanamaya başladı.",
+      "tatoeba": {
+        "en": 2753625,
+        "enBy": "MarijnKp",
+        "tr": 5330311,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "tablet",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "tablet (ilaç)",
+      "example": "The tablets are swallowed with water.",
+      "exampleTr": "Tabletler su ile yutulur.",
+      "tatoeba": {
+        "en": 4339665,
+        "enBy": "corvard",
+        "tr": 5339842,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "throat",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "boğaz",
+      "example": "You have a temperature and your throat hurts?",
+      "exampleTr": "Ateşin var mı ve boğazın ağrıyor mu?",
+      "tatoeba": {
+        "en": 434590,
+        "enBy": "lukaszpp",
+        "tr": 3651664,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Yes. I have a sore throat.",
+        "lesson": "Lesson 27: I Can't Come In",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-27-i-cant-come-in/3457316.html"
+      }
+    },
+    {
+      "en": "sneeze",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "hapşırmak",
+      "example": "When I have a cold, I sneeze and cough.",
+      "exampleTr": "Ben üşüttüğümde hapşırırım ve öksürürüm.",
+      "tatoeba": {
+        "en": 5096995,
+        "enBy": "Muelisto",
+        "tr": 5097305,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "vitamin",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "vitamin",
+      "example": "Take lots of vitamin C to avoid catching cold.",
+      "exampleTr": "Soğuk algınlığından korunmak için bol miktarda C vitamini al.",
+      "tatoeba": {
+        "en": 319779,
+        "enBy": "CM",
+        "tr": 4459758,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "dose",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "doz",
+      "example": "Please be sure to take one dose three times a day.",
+      "exampleTr": "Lütfen günde üç kez bir doz aldığından emin ol.",
+      "tatoeba": {
+        "en": 73078,
+        "enBy": "CK",
+        "tr": 1468534,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "injection",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "iğne, enjeksiyon",
+      "example": "Tom winced as the nurse gave him an injection.",
+      "exampleTr": "Tom, hemşire ona bir iğne yaparken ürktü.",
+      "tatoeba": {
+        "en": 2537841,
+        "enBy": "CK",
+        "tr": 12050878,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "vaccine",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "aşı",
+      "example": "Which vaccine did you get?",
+      "exampleTr": "Hangi aşıyı oldunuz?",
+      "tatoeba": {
+        "en": 9945233,
+        "enBy": "maaster",
+        "tr": 9945260,
+        "trBy": "SSibelty"
+      }
+    },
+    {
+      "en": "bruise",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "çürük, morluk",
+      "example": "Sami had a bruise under his right eye.",
+      "exampleTr": "Sami'nin sağ gözünün altında bir çürük vardı.",
+      "tatoeba": {
+        "en": 6710044,
+        "enBy": "OsoHombre",
+        "tr": 6761787,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "prescribe",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "(ilaç) yazmak",
+      "example": "The doctor prescribed her medicine.",
+      "exampleTr": "Doktor ona ilacı reçete etti.",
+      "tatoeba": {
+        "en": 1229114,
+        "enBy": "Scott",
+        "tr": 5306067,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "therapy",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "terapi",
+      "example": "Tom might need physical therapy.",
+      "exampleTr": "Tom'un fizik tedaviye ihtiyacı olabilir.",
+      "tatoeba": {
+        "en": 6523449,
+        "enBy": "CK",
+        "tr": 7353403,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "itch",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "kaşınmak",
+      "example": "My nose itches.",
+      "exampleTr": "Burnum kaşınıyor.",
+      "tatoeba": {
+        "en": 1369203,
+        "enBy": "sacredceltic",
+        "tr": 1254871,
+        "trBy": "duran"
+      }
+    }
+  ]
+}

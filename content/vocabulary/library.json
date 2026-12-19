@@ -1,0 +1,559 @@
+{
+  "areaId": "library",
+  "words": [
+    {
+      "en": "story",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "hikâye",
+      "example": "I found the story interesting.",
+      "exampleTr": "Hikayeyi ilginç buldum.",
+      "tatoeba": {
+        "en": 254635,
+        "enBy": "Eldad",
+        "tr": 3496481,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "This story is very sad.",
+        "lesson": "Lesson 18: She Always Does That",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-18-she-always-does-that/3357748.html"
+      }
+    },
+    {
+      "en": "page",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "sayfa",
+      "example": "Read the bottom of the page.",
+      "exampleTr": "Sayfanın altını oku.",
+      "tatoeba": {
+        "en": 34031,
+        "enBy": "CK",
+        "tr": 930169,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "What do you mean \"page 1?\"",
+        "lesson": "Lesson 45: This Land is Your  Land",
+        "url": "https://learningenglish.voanews.com/a/lesson-45-this-land-is-your-land/3710209.html"
+      }
+    },
+    {
+      "en": "word",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kelime",
+      "example": "Please read this word again.",
+      "exampleTr": "Lütfen bu kelimeyi tekrar okuyun.",
+      "tatoeba": {
+        "en": 13146474,
+        "enBy": "atitarev",
+        "tr": 13148342,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Did you find more two-word verbs? Here is the list.",
+        "lesson": "Lesson 2: The Interview",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-2/3960471.html"
+      }
+    },
+    {
+      "en": "magazine",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "dergi",
+      "example": "This magazine is widely read.",
+      "exampleTr": "Bu dergi çok okunmaktadır.",
+      "tatoeba": {
+        "en": 59200,
+        "enBy": "CK",
+        "tr": 1120940,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "newspaper",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "gazete",
+      "example": "The newspaper hasn't published our article yet.",
+      "exampleTr": "Gazete, makalemizi henüz yayınlamadı.",
+      "tatoeba": {
+        "en": 3049520,
+        "enBy": "patgfisher",
+        "tr": 3055888,
+        "trBy": "Themis06"
+      }
+    },
+    {
+      "en": "find",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "bulmak",
+      "example": "He found the door closed.",
+      "exampleTr": "O, kapıyı kapalı buldu.",
+      "tatoeba": {
+        "en": 291896,
+        "enBy": "CM",
+        "tr": 2941225,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Now, let's find another tourist!",
+        "lesson": "Lesson 16: Where Are You From?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-16-where-are-you-from/3355849.html"
+      }
+    },
+    {
+      "en": "open",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "açık",
+      "example": "I left the window open.",
+      "exampleTr": "Pencereyi açık bıraktım.",
+      "tatoeba": {
+        "en": 2377311,
+        "enBy": "CK",
+        "tr": 2898740,
+        "trBy": "Adelpa"
+      },
+      "voa": {
+        "line": "Let me open a window for you.",
+        "lesson": "Lesson 27: Fish out of Water",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-27/4374632.html"
+      }
+    },
+    {
+      "en": "closed",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "kapalı",
+      "example": "The post office is closed.",
+      "exampleTr": "Postane kapalı.",
+      "tatoeba": {
+        "en": 4080949,
+        "enBy": "CK",
+        "tr": 4243337,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "By Saturday night, stores and restaurants had closed. Did you bring enough food?",
+        "lesson": "Lesson 11: The Big Snow",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-11-the-big-snow/4102755.html"
+      }
+    },
+    {
+      "en": "table",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "masa",
+      "example": "Everything is on the table.",
+      "exampleTr": "Her şey masanın üstünde.",
+      "tatoeba": {
+        "en": 4501248,
+        "enBy": "CK",
+        "tr": 4865350,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "card",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kart",
+      "example": "He sent a card to Maria.",
+      "exampleTr": "O, Maria'ya kart gönderdi.",
+      "tatoeba": {
+        "en": 10480337,
+        "enBy": "Lebensfreude",
+        "tr": 10481315,
+        "trBy": "turkiccorpus"
+      },
+      "voa": {
+        "line": "Here's her card.",
+        "lesson": "Lesson 12: Run! Bees!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-12-run-bees/4139015.html"
+      }
+    },
+    {
+      "en": "lend",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "ödünç vermek",
+      "example": "Lend me some books to read.",
+      "exampleTr": "Okumak için bana bazı kitaplar ödünç ver.",
+      "tatoeba": {
+        "en": 25048,
+        "enBy": "CK",
+        "tr": 1307224,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Excuse me, would you mind lending me your phone light for a minute?",
+        "lesson": "Lesson 19: Movie Night",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-19/4242927.html"
+      }
+    },
+    {
+      "en": "fiction",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "kurgu",
+      "example": "This is a work of fiction.",
+      "exampleTr": "Bu bir kurgu eseridir.",
+      "tatoeba": {
+        "en": 2060833,
+        "enBy": "Tamy",
+        "tr": 6028995,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "chapter",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "bölüm",
+      "example": "I've read only the first three chapters.",
+      "exampleTr": "Sadece ilk üç bölümü okudum.",
+      "tatoeba": {
+        "en": 2258902,
+        "enBy": "_undertoad",
+        "tr": 2864243,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "research",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "araştırma",
+      "example": "Their research used a survey method.",
+      "exampleTr": "Onların araştırması bir anket yöntemi kullandı.",
+      "tatoeba": {
+        "en": 681464,
+        "enBy": "Source_VOA",
+        "tr": 1681558,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Okay, Pete, let me see your research first.",
+        "lesson": "Lesson 18: Flour Baby, Part 2",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-18/4231290.html"
+      }
+    },
+    {
+      "en": "publish",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "yayımlamak",
+      "example": "We discussed the article I published.",
+      "exampleTr": "Yayınladığım makaleyi tartıştık.",
+      "tatoeba": {
+        "en": 2349883,
+        "enBy": "AlanF_US",
+        "tr": 3592801,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "summary",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "özet",
+      "example": "I have read the article and now I am writing a summary.",
+      "exampleTr": "Ben yazıyı okudum ve şimdi bir özet yazıyorum.",
+      "tatoeba": {
+        "en": 5228828,
+        "enBy": "joshodude_1308",
+        "tr": 5229597,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "fascinating",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "büyüleyici",
+      "example": "I found the subject fascinating.",
+      "exampleTr": "Konuyu büyüleyici buldum.",
+      "tatoeba": {
+        "en": 953456,
+        "enBy": "CK",
+        "tr": 1427535,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "editor",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "editör",
+      "example": "You don't want to be an editor?",
+      "exampleTr": "Bir editör olmak istemez misin?",
+      "tatoeba": {
+        "en": 2090865,
+        "enBy": "CK",
+        "tr": 3275776,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "silent",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "sessiz",
+      "example": "Her sorrow found expression in silent tears.",
+      "exampleTr": "Onun üzüntüsü sessiz gözyaşları içinde ifadesini buldu.",
+      "tatoeba": {
+        "en": 309650,
+        "enBy": "Dejo",
+        "tr": 5325431,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "search",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "aramak",
+      "example": "If you search well, you will find.",
+      "exampleTr": "İyi araştırırsanız bulursunuz.",
+      "tatoeba": {
+        "en": 3100618,
+        "enBy": "mhenderson5",
+        "tr": 4801897,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "recommend",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "tavsiye etmek",
+      "example": "Can you recommend a good dictionary to me?",
+      "exampleTr": "Bana iyi bir sözlük önerebilir misin?",
+      "tatoeba": {
+        "en": 250032,
+        "enBy": "CK",
+        "tr": 1791193,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "translate",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "çevirmek",
+      "example": "That word is very hard to translate.",
+      "exampleTr": "O kelimeyi çevirmek çok zor.",
+      "tatoeba": {
+        "en": 664064,
+        "enBy": "Zifre",
+        "tr": 4511662,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "literature",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "edebiyat",
+      "example": "I majored in literature at the university.",
+      "exampleTr": "Ben üniversitede edebiyat alanında ihtisas yaptım.",
+      "tatoeba": {
+        "en": 2728880,
+        "enBy": "Amastan",
+        "tr": 5548426,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "poetry",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "şiir",
+      "example": "His poetry does not translate into Japanese.",
+      "exampleTr": "Onun şiiri Japoncaya çevrilmiyor.",
+      "tatoeba": {
+        "en": 286510,
+        "enBy": "CK",
+        "tr": 1753780,
+        "trBy": "freefighter"
+      },
+      "voa": {
+        "line": "Yes! I can recite poetry.",
+        "lesson": "Lesson 21: Can You Come to the Party?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-21-can-you-come-to-the-party/3406732.html"
+      }
+    },
+    {
+      "en": "biography",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "biyografi",
+      "example": "Have you finished reading the biography of Jobs?",
+      "exampleTr": "Jobs'un biyografisini okumayı bitirdin mi?",
+      "tatoeba": {
+        "en": 1247225,
+        "enBy": "mookeee",
+        "tr": 3337977,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "edition",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "baskı",
+      "example": "This edition is limited to seven thousand copies.",
+      "exampleTr": "Bu baskı yedi bin nüsha ile sınırlı.",
+      "tatoeba": {
+        "en": 57480,
+        "enBy": "sundown",
+        "tr": 1625597,
+        "trBy": "freefighter"
+      }
+    },
+    {
+      "en": "whisper",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "fısıldamak",
+      "example": "She whispered to me that she was hungry.",
+      "exampleTr": "O, bana aç olduğunu fısıldadı.",
+      "tatoeba": {
+        "en": 314121,
+        "enBy": "CK",
+        "tr": 1037042,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "translation",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "çeviri",
+      "example": "I have read many of his novels in translation.",
+      "exampleTr": "Ben onun çevirideki romanlarının çoğunu okudum.",
+      "tatoeba": {
+        "en": 260673,
+        "enBy": "CM",
+        "tr": 4526497,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "reference",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "kaynak, referans",
+      "example": "I can't find any reference to it.",
+      "exampleTr": "Buna herhangi bir referans bulamıyorum.",
+      "tatoeba": {
+        "en": 5726491,
+        "enBy": "CM",
+        "tr": 6037215,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "catalogue",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "katalog",
+      "example": "Yvonne ordered a new sofa from the catalogue.",
+      "exampleTr": "Ivone katalogdan yeni bir divan siparişi verdi.",
+      "tatoeba": {
+        "en": 2860454,
+        "enBy": "Anon",
+        "tr": 6067055,
+        "trBy": "uptonpark1973"
+      }
+    },
+    {
+      "en": "quotation",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "alıntı",
+      "example": "I must know where these quotations originate.",
+      "exampleTr": "Bu alıntıların nereden kaynaklandığını bilmeliyim.",
+      "tatoeba": {
+        "en": 253799,
+        "enBy": "AlanF_US",
+        "tr": 4809765,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "bestseller",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "çok satan kitap",
+      "example": "Her book quickly became a bestseller.",
+      "exampleTr": "Onun kitabı hızla çok satanlara girdi.",
+      "tatoeba": {
+        "en": 1702461,
+        "enBy": "Spamster",
+        "tr": 3182528,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "masterpiece",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "başyapıt",
+      "example": "This is a masterpiece.",
+      "exampleTr": "Bu bir şaheser.",
+      "tatoeba": {
+        "en": 5881879,
+        "enBy": "mailohilohi",
+        "tr": 8317888,
+        "trBy": "tulin"
+      }
+    },
+    {
+      "en": "publication",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "yayın",
+      "example": "We are expecting the publication of his book.",
+      "exampleTr": "Biz kitabının yayınlanmasını bekliyoruz.",
+      "tatoeba": {
+        "en": 674846,
+        "enBy": "darinmex",
+        "tr": 5559598,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "synonym",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "eş anlamlı kelime",
+      "example": "Find me a synonym of this word.",
+      "exampleTr": "Bana bu kelimenin eş anlamlısını bul.",
+      "tatoeba": {
+        "en": 12057112,
+        "enBy": "Aghanim",
+        "tr": 12057273,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "fictional",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "kurgusal",
+      "example": "Who's your favorite fictional character?",
+      "exampleTr": "En sevdiğiniz kurgusal karakter kim?",
+      "tatoeba": {
+        "en": 908706,
+        "enBy": "CK",
+        "tr": 1770479,
+        "trBy": "duran"
+      }
+    }
+  ]
+}

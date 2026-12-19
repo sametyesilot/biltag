@@ -1,0 +1,560 @@
+{
+  "areaId": "transit",
+  "words": [
+    {
+      "en": "bus",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "otobüs",
+      "example": "The bus has just left.",
+      "exampleTr": "Otobüs az önce ayrıldı.",
+      "tatoeba": {
+        "en": 35302,
+        "enBy": "CK",
+        "tr": 1072313,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "No, I mean drive a taxi or drive a bus.",
+        "lesson": "Lesson 20: What Can You Do?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-20-what-can-you-do/3384429.html"
+      }
+    },
+    {
+      "en": "train",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "tren",
+      "example": "No train would wait for passengers.",
+      "exampleTr": "Hiçbir tren, yolcular için beklemez.",
+      "tatoeba": {
+        "en": 2900452,
+        "enBy": "AlanF_US",
+        "tr": 4806568,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "How long have you been training?",
+        "lesson": "Lesson 51: A Good Habit",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-51-a-good-habit/3773577.html"
+      }
+    },
+    {
+      "en": "car",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "araba",
+      "example": "The car turned right.",
+      "exampleTr": "Araba sağa döndü.",
+      "tatoeba": {
+        "en": 4506293,
+        "enBy": "CK",
+        "tr": 4623359,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Look out for that car! Brake! Brake!!",
+        "lesson": "Lesson 28: I Passed It!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-28-i-passed-it/3487865.html"
+      }
+    },
+    {
+      "en": "taxi",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "taksi",
+      "example": "The taxi is waiting outside.",
+      "exampleTr": "Taksi dışarıda bekliyor.",
+      "tatoeba": {
+        "en": 40978,
+        "enBy": "CK",
+        "tr": 1326001,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "No, I mean drive a taxi or drive a bus.",
+        "lesson": "Lesson 20: What Can You Do?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-20-what-can-you-do/3384429.html"
+      }
+    },
+    {
+      "en": "station",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "istasyon",
+      "example": "The train already left the station.",
+      "exampleTr": "Tren çoktan istasyondan ayrıldı.",
+      "tatoeba": {
+        "en": 5104514,
+        "enBy": "Airvian",
+        "tr": 5104609,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "We're back at Union Station!",
+        "lesson": "Lesson 7: Tip Your Tour Guide",
+        "url": "https://learningenglish.voanews.com/a/lesson-7-tip-your-tour-guide/4064769.html"
+      }
+    },
+    {
+      "en": "street",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "sokak, cadde",
+      "example": "The street was crowded with cars.",
+      "exampleTr": "Cadde arabalarla doluydu.",
+      "tatoeba": {
+        "en": 278363,
+        "enBy": "CK",
+        "tr": 1620302,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "It is on this street on the corner.",
+        "lesson": "Lesson 11: This Is My Neighborhood",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-11-this-is-my-neighborhood/3293986.html"
+      }
+    },
+    {
+      "en": "map",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "harita",
+      "example": "Please show me on the map.",
+      "exampleTr": "Lütfen bana haritada göster.",
+      "tatoeba": {
+        "en": 1063648,
+        "enBy": "ae5s",
+        "tr": 4126198,
+        "trBy": "Miremir"
+      },
+      "voa": {
+        "line": "Anna, it is a map.",
+        "lesson": "Lesson 4: What Is It?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html"
+      }
+    },
+    {
+      "en": "right",
+      "pos": "adverb",
+      "level": "A1",
+      "tr": "sağ",
+      "example": "Go straight, then turn right.",
+      "exampleTr": "Düz gidin sonra sağa dönün.",
+      "tatoeba": {
+        "en": 1635237,
+        "enBy": "Amastan",
+        "tr": 5469910,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "That's right! My nationality is Bangladeshi.",
+        "lesson": "Lesson 16: Where Are You From?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-16-where-are-you-from/3355849.html"
+      }
+    },
+    {
+      "en": "wait",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "beklemek",
+      "example": "I waited for the bus.",
+      "exampleTr": "Otobüsü bekledim.",
+      "tatoeba": {
+        "en": 2230905,
+        "enBy": "CM",
+        "tr": 4680504,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "It's time! It's time! I can't wait!",
+        "lesson": "Lesson 33: Learning America's Sport",
+        "url": "https://learningenglish.voanews.com/a/lesson-33-learning-americas-sport/3555047.html"
+      }
+    },
+    {
+      "en": "late",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "geç",
+      "example": "Sorry. The train was late.",
+      "exampleTr": "Üzgünüm. Tren geç kaldı.",
+      "tatoeba": {
+        "en": 56385,
+        "enBy": "CM",
+        "tr": 4561260,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Am I late?",
+        "lesson": "Lesson 50: Back to School",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-50-back-to-school/3771173.html"
+      }
+    },
+    {
+      "en": "road",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "yol",
+      "example": "Take the road on the right.",
+      "exampleTr": "Sağdaki yoldan gidin.",
+      "tatoeba": {
+        "en": 27074,
+        "enBy": "CK",
+        "tr": 8441529,
+        "trBy": "soliloquist"
+      },
+      "voa": {
+        "line": "This is amazing, Anna. There are so many beautiful buildings along this road!",
+        "lesson": "Lesson 6: Will It Float?",
+        "url": "https://learningenglish.voanews.com/a/lesson-6-will-it-float/4064553.html"
+      }
+    },
+    {
+      "en": "left",
+      "pos": "adverb",
+      "level": "A2",
+      "tr": "sol",
+      "example": "Turn left at the first light.",
+      "exampleTr": "İlk ışıkta sola dön.",
+      "tatoeba": {
+        "en": 244028,
+        "enBy": "CK",
+        "tr": 1353064,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Okay. Exit Metro, turn right, turn left, then go straight ahead?",
+        "lesson": "Lesson 10: Come Over to My Place",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-10/3285228.html"
+      }
+    },
+    {
+      "en": "passenger",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "yolcu",
+      "example": "The taxi picked up two passengers.",
+      "exampleTr": "Taksi iki yolcu aldı.",
+      "tatoeba": {
+        "en": 40947,
+        "enBy": "CK",
+        "tr": 1456619,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "traffic",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "trafik",
+      "example": "The road was clear of traffic.",
+      "exampleTr": "Yol trafiğe açıktı.",
+      "tatoeba": {
+        "en": 44668,
+        "enBy": "CK",
+        "tr": 1068873,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "cross",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "karşıya geçmek",
+      "example": "He is crossing the street now.",
+      "exampleTr": "O, şimdi caddeyi geçiyor.",
+      "tatoeba": {
+        "en": 296585,
+        "enBy": "CK",
+        "tr": 1223186,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "direction",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "yön",
+      "example": "Gabriel walked in the direction of the woods.",
+      "exampleTr": "Gabriel orman yönünde yürüdü.",
+      "tatoeba": {
+        "en": 11764299,
+        "enBy": "Amastan",
+        "tr": 11764998,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "crowded",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "kalabalık",
+      "example": "It was crowded in the car.",
+      "exampleTr": "Arabada kalabalık vardı.",
+      "tatoeba": {
+        "en": 3389565,
+        "enBy": "nava",
+        "tr": 5287497,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "journey",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "yolculuk",
+      "example": "Her journey was delayed because of the train.",
+      "exampleTr": "Onun yolculuğu tren nedeniyle ertelendi.",
+      "tatoeba": {
+        "en": 1291635,
+        "enBy": "niceguydave",
+        "tr": 5303103,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "platform",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "peron",
+      "example": "Which is the platform for the London train?",
+      "exampleTr": "Londra treni hangi platformdan kalkar?",
+      "tatoeba": {
+        "en": 29256,
+        "enBy": "CK",
+        "tr": 1844388,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "destination",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "varış yeri",
+      "example": "The journey matters more than the destination.",
+      "exampleTr": "Yolculuk bir varış noktasından daha önemlidir.",
+      "tatoeba": {
+        "en": 5211428,
+        "enBy": "Adelpa",
+        "tr": 5213518,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "depart",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "kalkmak",
+      "example": "The train departs in five minutes.",
+      "exampleTr": "Tren beş dakika içinde kalkıyor.",
+      "tatoeba": {
+        "en": 4935721,
+        "enBy": "warrenbisch",
+        "tr": 4937566,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "transfer",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "aktarma yapmak, aktarmak",
+      "example": "She transferred from the bus to the subway.",
+      "exampleTr": "Otobüsten metroya aktarma yaptı.",
+      "tatoeba": {
+        "en": 311962,
+        "enBy": "CK",
+        "tr": 1835184,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "luggage",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "bagaj",
+      "example": "He left his luggage at the station.",
+      "exampleTr": "Bagajını istasyonda bıraktı.",
+      "tatoeba": {
+        "en": 294090,
+        "enBy": "CK",
+        "tr": 1649733,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "avenue",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "cadde, bulvar",
+      "example": "They walked along the avenue.",
+      "exampleTr": "Onlar cadde boyunca yürüdü.",
+      "tatoeba": {
+        "en": 3826457,
+        "enBy": "CK",
+        "tr": 3847700,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "vehicle",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "araç",
+      "example": "Cars, buses, and trucks are all vehicles.",
+      "exampleTr": "Arabalar, otobüsler, kamyonlar; hepsi birer araçtır.",
+      "tatoeba": {
+        "en": 265571,
+        "enBy": "CK",
+        "tr": 475619,
+        "trBy": "soliloquist"
+      }
+    },
+    {
+      "en": "pedestrian",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "yaya",
+      "example": "The bus driver didn't see the pedestrian.",
+      "exampleTr": "Otobüs şoförü yayayı görmedi.",
+      "tatoeba": {
+        "en": 412794,
+        "enBy": "lunatic",
+        "tr": 3316736,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "route",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "güzergâh, rota",
+      "example": "This is the route indicated in the map.",
+      "exampleTr": "Bu, haritada gösterilen yoldur.",
+      "tatoeba": {
+        "en": 1388141,
+        "enBy": "marcelostockle",
+        "tr": 5308687,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "commute",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "işe gidip gelmek",
+      "example": "I commute by train.",
+      "exampleTr": "Ben trenle gidip geliyorum.",
+      "tatoeba": {
+        "en": 5975571,
+        "enBy": "CK",
+        "tr": 5976951,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "punctual",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "dakik",
+      "example": "I'm sure Tom will be punctual.",
+      "exampleTr": "Tom'un dakik olacağından eminim.",
+      "tatoeba": {
+        "en": 6250902,
+        "enBy": "CK",
+        "tr": 7128253,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "motorbike",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "motosiklet",
+      "example": "He's got not only a motorbike but also a car.",
+      "exampleTr": "O sadece bir motosiklete değil fakat aynı zamanda bir arabaya da sahip.",
+      "tatoeba": {
+        "en": 292364,
+        "enBy": "CM",
+        "tr": 4079438,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "tunnel",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "tünel",
+      "example": "The train roared through the tunnel.",
+      "exampleTr": "Tren tünelden uğuldadı.",
+      "tatoeba": {
+        "en": 326136,
+        "enBy": "sundown",
+        "tr": 1067946,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "overtake",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "sollamak, geçmek",
+      "example": "Overtaking is one of the most dangerous maneuvers.",
+      "exampleTr": "Sollama en tehlikeli manevralardan biridir.",
+      "tatoeba": {
+        "en": 5129448,
+        "enBy": "honestlang",
+        "tr": 5129819,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "brake",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "fren yapmak",
+      "example": "This car brakes automatically to avoid collisions.",
+      "exampleTr": "Bu araba çarpışmaları önlemek için otomatik olarak fren yapar.",
+      "tatoeba": {
+        "en": 2438098,
+        "enBy": "Hybrid",
+        "tr": 4623818,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Look out for that car! Brake! Brake!!",
+        "lesson": "Lesson 28: I Passed It!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-28-i-passed-it/3487865.html"
+      }
+    },
+    {
+      "en": "pavement",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "kaldırım",
+      "example": "Children are drawing on the pavement with chalk.",
+      "exampleTr": "Çocuklar tebeşirle kaldırımın üzerini çiziyor.",
+      "tatoeba": {
+        "en": 5472678,
+        "enBy": "CM",
+        "tr": 5514617,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "helicopter",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "helikopter",
+      "example": "There's a helicopter waiting for us on the roof.",
+      "exampleTr": "Çatıda bizi bekleyen bir helikopter var.",
+      "tatoeba": {
+        "en": 4013502,
+        "enBy": "CK",
+        "tr": 4299100,
+        "trBy": "duran"
+      }
+    }
+  ]
+}

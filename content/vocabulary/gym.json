@@ -1,0 +1,625 @@
+{
+  "areaId": "gym",
+  "words": [
+    {
+      "en": "run",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "koşmak",
+      "example": "I tried to run fast.",
+      "exampleTr": "Ben hızlı koşmak için gayret ettim.",
+      "tatoeba": {
+        "en": 259247,
+        "enBy": "CK",
+        "tr": 1031797,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Do not run.",
+        "lesson": "Lesson 29: Where There's Smoke...",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-29/4423736.html"
+      }
+    },
+    {
+      "en": "swim",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "yüzmek",
+      "example": "Swimming should help you lose weight.",
+      "exampleTr": "Yüzme kilo vermenize yardımcı olmalı.",
+      "tatoeba": {
+        "en": 2539398,
+        "enBy": "CK",
+        "tr": 5283243,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "ball",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "top",
+      "example": "Throw the ball back to me.",
+      "exampleTr": "Topu bana geri at.",
+      "tatoeba": {
+        "en": 33627,
+        "enBy": "CK",
+        "tr": 2889210,
+        "trBy": "Gulo_Luscus"
+      },
+      "voa": {
+        "line": "Take Me Out to the Ball Game",
+        "lesson": "Lesson 30: Rolling on the River",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-30-rolling-river/3522798.html"
+      }
+    },
+    {
+      "en": "game",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "oyun, maç",
+      "example": "Who won the game?",
+      "exampleTr": "Oyunu kim kazandı?",
+      "tatoeba": {
+        "en": 3824456,
+        "enBy": "CK",
+        "tr": 3869667,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "What time is the game?",
+        "lesson": "Lesson 31: Take Me Out to the Ball Game",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-31-take-me-out-to-the-ball-game/3535235.html"
+      }
+    },
+    {
+      "en": "play",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "oynamak",
+      "example": "Whatever game he plays, he always wins.",
+      "exampleTr": "O hangi oyunu oynarsa oynasın her zaman kazanır.",
+      "tatoeba": {
+        "en": 36808,
+        "enBy": "Dejo",
+        "tr": 5059080,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "It's a game. We're going to play at lunch.",
+        "lesson": "Lesson 26: Look-alikes",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-26/4350607.html"
+      }
+    },
+    {
+      "en": "strong",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "güçlü",
+      "example": "Exercise makes your body strong.",
+      "exampleTr": "Egzersiz vücudunu kuvvetli yapar.",
+      "tatoeba": {
+        "en": 26551,
+        "enBy": "CK",
+        "tr": 1411804,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "hand",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "el",
+      "example": "The student raised her hand.",
+      "exampleTr": "Öğrenci elini kaldırdı.",
+      "tatoeba": {
+        "en": 1792468,
+        "enBy": "Spamster",
+        "tr": 2629327,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Hands on the wheel, Anna.",
+        "lesson": "Lesson 28: I Passed It!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-28-i-passed-it/3487865.html"
+      }
+    },
+    {
+      "en": "walk",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "yürümek",
+      "example": "Walking is a healthy form of exercise.",
+      "exampleTr": "Yürüyüş egzersizin sağlıklı bir şeklidir.",
+      "tatoeba": {
+        "en": 843054,
+        "enBy": "J_S",
+        "tr": 1068211,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "That's great but what about speed walking?",
+        "lesson": "Lesson 15: Before and After",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-15-before-after/4159057.html"
+      }
+    },
+    {
+      "en": "fast",
+      "pos": "adverb",
+      "level": "A1",
+      "tr": "hızlı",
+      "example": "Mike ran very fast yesterday.",
+      "exampleTr": "Mike dün çok hızlı koştu.",
+      "tatoeba": {
+        "en": 32920,
+        "enBy": "CN",
+        "tr": 1220734,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Good job! That was fast.",
+        "lesson": "Lesson 33: Learning America's Sport",
+        "url": "https://learningenglish.voanews.com/a/lesson-33-learning-americas-sport/3555047.html"
+      }
+    },
+    {
+      "en": "jump",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "zıplamak",
+      "example": "Can you jump rope?",
+      "exampleTr": "İp atlayabilir misin?",
+      "tatoeba": {
+        "en": 5195299,
+        "enBy": "CK",
+        "tr": 5198163,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "exercise",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "egzersiz",
+      "example": "Swimming is a form of exercise.",
+      "exampleTr": "Yüzmek bir egzersiz biçimidir.",
+      "tatoeba": {
+        "en": 2163144,
+        "enBy": "Source_VOA",
+        "tr": 3991964,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Describing exercise; Indicating misinformation​",
+        "lesson": "Review of Level 2 Lessons 11 - 15",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-review-of-lessons-11-15/4181693.html"
+      }
+    },
+    {
+      "en": "lose",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "kaybetmek",
+      "example": "It is necessary to lose weight.",
+      "exampleTr": "Kilo vermek gerek.",
+      "tatoeba": {
+        "en": 792762,
+        "enBy": "hrin",
+        "tr": 4809548,
+        "trBy": "maydoo"
+      },
+      "voa": {
+        "line": "I lost something very important.",
+        "lesson": "Lesson 16: Find Your Joy!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-16/4198066.html"
+      }
+    },
+    {
+      "en": "weight",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "kilo, ağırlık",
+      "example": "I'd like to lose some weight.",
+      "exampleTr": "Biraz kilo kaybetmek isterim.",
+      "tatoeba": {
+        "en": 2047455,
+        "enBy": "halfb1t",
+        "tr": 4818557,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "fit",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "formda",
+      "example": "She's healthy and fit.",
+      "exampleTr": "O, sağlıklı ve fittir.",
+      "tatoeba": {
+        "en": 1801825,
+        "enBy": "Spamster",
+        "tr": 4238031,
+        "trBy": "User20656"
+      },
+      "voa": {
+        "line": "Oh, Anna, that fits you perfectly!",
+        "lesson": "Lesson 40: The Woods Are Alive",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-40-the-woods-are-alive/3630341.html"
+      }
+    },
+    {
+      "en": "sweat",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "terlemek",
+      "example": "My hands began to sweat.",
+      "exampleTr": "Ellerim terlemeye başladı.",
+      "tatoeba": {
+        "en": 2915205,
+        "enBy": "Hybrid",
+        "tr": 2916035,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "ankle",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "ayak bileği",
+      "example": "That's when I injured my ankle.",
+      "exampleTr": "Bu, bileğimi yaraladığım zamandır.",
+      "tatoeba": {
+        "en": 3591725,
+        "enBy": "CK",
+        "tr": 6925357,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "chest",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "göğüs",
+      "example": "I have a chest pain.",
+      "exampleTr": "Göğsüm ağrıyor.",
+      "tatoeba": {
+        "en": 436623,
+        "enBy": "lukaszpp",
+        "tr": 2058017,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "diet",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "diyet",
+      "example": "Wow! You've lost weight. Are you on a diet?",
+      "exampleTr": "Vaov! Sen kilo vermişsin. Sen diyette misin?",
+      "tatoeba": {
+        "en": 4904147,
+        "enBy": "CK",
+        "tr": 4907249,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "strength",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "güç, kuvvet",
+      "example": "Use all your strength.",
+      "exampleTr": "Bütün gücünüzü kullanın.",
+      "tatoeba": {
+        "en": 6154152,
+        "enBy": "CarpeLanam",
+        "tr": 6155324,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "athlete",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "sporcu",
+      "example": "Some athletes sweat more than others.",
+      "exampleTr": "Bazı sporcular diğerlerinden daha fazla terler.",
+      "tatoeba": {
+        "en": 3318836,
+        "enBy": "Hybrid",
+        "tr": 5628281,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "foot",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "ayak",
+      "example": "Ali bounced the ball on his foot.",
+      "exampleTr": "Ali topu ayağında sektirdi.",
+      "tatoeba": {
+        "en": 8804350,
+        "enBy": "moman",
+        "tr": 7012041,
+        "trBy": "cinali"
+      }
+    },
+    {
+      "en": "muscle",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "kas",
+      "example": "Exercise trains the muscles.",
+      "exampleTr": "Egzersiz kasları eğitir.",
+      "tatoeba": {
+        "en": 26568,
+        "enBy": "auxitt",
+        "tr": 5274302,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "injury",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "yaralanma, sakatlık",
+      "example": "Tom will miss the Olympics due to his injury.",
+      "exampleTr": "Tom sakatlığı nedeniyle olimpiyatları kaçıracak.",
+      "tatoeba": {
+        "en": 6669919,
+        "enBy": "Hybrid",
+        "tr": 6836192,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "elbow",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "dirsek",
+      "example": "Nancy put her elbows on her knees.",
+      "exampleTr": "Nancy dirseklerini dizlerinin üstüne koydu.",
+      "tatoeba": {
+        "en": 36160,
+        "enBy": "CN",
+        "tr": 1236992,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "wrist",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "bilek",
+      "example": "My wrists were sore after lifting weights.",
+      "exampleTr": "Ağırlıklar kaldırdıktan sonra bileklerim ağrıdı.",
+      "tatoeba": {
+        "en": 686943,
+        "enBy": "ulyssemc1",
+        "tr": 3792865,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "balance",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "denge",
+      "example": "Tom lost his balance.",
+      "exampleTr": "Tom dengesini kaybetti.",
+      "tatoeba": {
+        "en": 2547565,
+        "enBy": "CK",
+        "tr": 4538953,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "warm",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "ısınmak, ısıtmak",
+      "example": "I am just warming up now.",
+      "exampleTr": "Şimdi sadece ısınıyorum.",
+      "tatoeba": {
+        "en": 242031,
+        "enBy": "CK",
+        "tr": 1284616,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Yes, Anna. It is warm.",
+        "lesson": "Lesson 9: Is It Cold?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-9-is-it-cold/3261789.html"
+      }
+    },
+    {
+      "en": "exhausted",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "bitkin",
+      "example": "I was exhausted after running the race.",
+      "exampleTr": "Yarışta koştuktan sonra bitkindim.",
+      "tatoeba": {
+        "en": 29535,
+        "enBy": "CK",
+        "tr": 1741407,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "motivation",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "motivasyon",
+      "example": "Mary has lost her motivation to work.",
+      "exampleTr": "Mary çalışma motivasyonunu kaybetti.",
+      "tatoeba": {
+        "en": 7375893,
+        "enBy": "CF",
+        "tr": 10347913,
+        "trBy": "tulin"
+      }
+    },
+    {
+      "en": "yoga",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "yoga",
+      "example": "There's a guy in my yoga class.",
+      "exampleTr": "Yoga dersinde bir adam var.",
+      "tatoeba": {
+        "en": 2905563,
+        "enBy": "Hybrid",
+        "tr": 3082999,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "energy",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "enerji",
+      "example": "He conserved his energy for the next game.",
+      "exampleTr": "Bir sonraki oyun için enerjisini korudu.",
+      "tatoeba": {
+        "en": 298432,
+        "enBy": "CK",
+        "tr": 1792740,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "flexible",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "esnek",
+      "example": "He's very flexible.",
+      "exampleTr": "O çok esnek.",
+      "tatoeba": {
+        "en": 1723838,
+        "enBy": "Spamster",
+        "tr": 2040725,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "opponent",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "rakip",
+      "example": "Tom defeated his opponent.",
+      "exampleTr": "Tom rakibini yendi.",
+      "tatoeba": {
+        "en": 7734069,
+        "enBy": "CK",
+        "tr": 7772732,
+        "trBy": "soliloquist"
+      }
+    },
+    {
+      "en": "endurance",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "dayanıklılık",
+      "example": "He had enough endurance to run a marathon.",
+      "exampleTr": "Onun bir maraton koşmak için yeterli dayanıklılığı vardı.",
+      "tatoeba": {
+        "en": 5208355,
+        "enBy": "AlanF_US",
+        "tr": 5213542,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "marathon",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "maraton",
+      "example": "He had enough stamina to run a marathon.",
+      "exampleTr": "Onun bir maraton koşmak için yeterli gücü vardı.",
+      "tatoeba": {
+        "en": 5208350,
+        "enBy": "AlanF_US",
+        "tr": 5208357,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Really? You are running in a marathon?",
+        "lesson": "Lesson 51: A Good Habit",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-51-a-good-habit/3773577.html"
+      }
+    },
+    {
+      "en": "judo",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "judo",
+      "example": "I have a black belt in judo.",
+      "exampleTr": "Judoda siyah kuşak sahibiyim.",
+      "tatoeba": {
+        "en": 6665583,
+        "enBy": "CK",
+        "tr": 6844030,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "skateboard",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "kaykay",
+      "example": "I told Tom that I'd buy him another skateboard.",
+      "exampleTr": "Tom'a, başka bir kaykay alacağımı söyledim.",
+      "tatoeba": {
+        "en": 3150736,
+        "enBy": "CK",
+        "tr": 4416715,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "flexibility",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "esneklik",
+      "example": "We don't have much flexibility.",
+      "exampleTr": "Bizim çok esnekliğimiz yok.",
+      "tatoeba": {
+        "en": 5536715,
+        "enBy": "CK",
+        "tr": 5536726,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "relaxation",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "rahatlama, dinlenme",
+      "example": "What do you do for relaxation?",
+      "exampleTr": "Rahatlamak için ne yapıyorsun?",
+      "tatoeba": {
+        "en": 2642825,
+        "enBy": "CK",
+        "tr": 3593722,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "vigorous",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "enerjik, zinde",
+      "example": "My grandmother is still vigorous at 82 years old.",
+      "exampleTr": "Büyükannem 82 yaşında ve hâlâ dinç.",
+      "tatoeba": {
+        "en": 251367,
+        "enBy": "CM",
+        "tr": 1066313,
+        "trBy": "soliloquist"
+      }
+    }
+  ]
+}

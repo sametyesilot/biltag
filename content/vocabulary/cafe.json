@@ -1,0 +1,569 @@
+{
+  "areaId": "cafe",
+  "words": [
+    {
+      "en": "coffee",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kahve",
+      "example": "Drink your coffee before it gets cold.",
+      "exampleTr": "Kahven soğumadan kahveni iç.",
+      "tatoeba": {
+        "en": 3525910,
+        "enBy": "CK",
+        "tr": 3528449,
+        "trBy": "ConqueRRoR"
+      },
+      "voa": {
+        "line": "Anna, here's your coffee.",
+        "lesson": "Lesson 12: Meet My Family",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-12-meet-my-family/3301733.html"
+      }
+    },
+    {
+      "en": "tea",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "çay",
+      "example": "I've never drank milk with tea.",
+      "exampleTr": "Ben hiç sütü çayla birlikte içmedim.",
+      "tatoeba": {
+        "en": 1580167,
+        "enBy": "fanty",
+        "tr": 4826103,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "cake",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kek, pasta",
+      "example": "This cake is very sweet.",
+      "exampleTr": "Bu kek çok tatlı.",
+      "tatoeba": {
+        "en": 61169,
+        "enBy": "jakov",
+        "tr": 2482607,
+        "trBy": "User20656"
+      }
+    },
+    {
+      "en": "juice",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "meyve suyu",
+      "example": "He didn't drink the juice.",
+      "exampleTr": "Meyve suyunu içmedi.",
+      "tatoeba": {
+        "en": 13645067,
+        "enBy": "mervert1",
+        "tr": 13645898,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Of course, would you like more orange juice?",
+        "lesson": "Lesson 27: Fish out of Water",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-27/4374632.html"
+      }
+    },
+    {
+      "en": "hot",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "sıcak",
+      "example": "What's your favorite hot drink?",
+      "exampleTr": "En sevdiğiniz sıcak içecek nedir?",
+      "tatoeba": {
+        "en": 906779,
+        "enBy": "CK",
+        "tr": 1408427,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "That's too bad. It's really hot today.",
+        "lesson": "Lesson 19: When Do I Start?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-19-when-do-you-start/3357760.html"
+      }
+    },
+    {
+      "en": "cold",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "soğuk",
+      "example": "What's your favorite cold drink?",
+      "exampleTr": "Senin gözde soğuk içeceğin nedir?",
+      "tatoeba": {
+        "en": 906725,
+        "enBy": "CK",
+        "tr": 1427454,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Eighteen degrees! That is cold!",
+        "lesson": "Lesson 9: Is It Cold?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-9-is-it-cold/3261789.html"
+      }
+    },
+    {
+      "en": "drink",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "içmek",
+      "example": "I drink coffee with milk.",
+      "exampleTr": "Sütlü kahve içerim.",
+      "tatoeba": {
+        "en": 6733372,
+        "enBy": "Eccles17",
+        "tr": 6734227,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Anna, do you mind not drinking so loudly?",
+        "lesson": "Lesson 19: Movie Night",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-19/4242927.html"
+      }
+    },
+    {
+      "en": "friend",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "arkadaş",
+      "example": "I'm meeting a friend after school.",
+      "exampleTr": "Okuldan sonra bir arkadaşım ile buluşacağım.",
+      "tatoeba": {
+        "en": 5078446,
+        "enBy": "Lindoula",
+        "tr": 5079149,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Hey, Pete! Who's your friend?",
+        "lesson": "Lesson 2: Hello, I'm Anna!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html"
+      }
+    },
+    {
+      "en": "sit",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "oturmak",
+      "example": "Let's sit down and talk.",
+      "exampleTr": "Oturalım ve konuşalım.",
+      "tatoeba": {
+        "en": 2007573,
+        "enBy": "CK",
+        "tr": 5296842,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Please, sit down. How can I help you?",
+        "lesson": "Lesson 16: Find Your Joy!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-16/4198066.html"
+      }
+    },
+    {
+      "en": "talk",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "konuşmak",
+      "example": "Let's drink coffee while we talk.",
+      "exampleTr": "Konuşurken kahve içelim.",
+      "tatoeba": {
+        "en": 5574851,
+        "enBy": "n1ls",
+        "tr": 5575465,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "What are you talking about?",
+        "lesson": "Lesson 24: I Feel Super!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-24/4307612.html"
+      }
+    },
+    {
+      "en": "thirsty",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "susamış",
+      "example": "I'm thirsty. Please give me a cold drink.",
+      "exampleTr": "Susadım. Bana soğuk bir içecek verin.",
+      "tatoeba": {
+        "en": 1009288,
+        "enBy": "AOCinJAPAN",
+        "tr": 5309590,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "invite",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "davet etmek",
+      "example": "I invited my friends over for coffee.",
+      "exampleTr": "Kahve için arkadaşlarımı davet ettim.",
+      "tatoeba": {
+        "en": 3795239,
+        "enBy": "Hybrid",
+        "tr": 5528277,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "You know, we should get to know her better. Let's invite her to lunch!",
+        "lesson": "Lesson 26: Look-alikes",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-26/4350607.html"
+      }
+    },
+    {
+      "en": "napkin",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "peçete",
+      "example": "May I have a napkin, please?",
+      "exampleTr": "Bir peçete alabilir miyim, lütfen?",
+      "tatoeba": {
+        "en": 36286,
+        "enBy": "CK",
+        "tr": 1504903,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "customer",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "müşteri",
+      "example": "His store is always crowded with customers.",
+      "exampleTr": "Dükkânı sürekli müşteri kaynıyor.",
+      "tatoeba": {
+        "en": 287208,
+        "enBy": "CK",
+        "tr": 1753792,
+        "trBy": "freefighter"
+      }
+    },
+    {
+      "en": "chat",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "sohbet etmek",
+      "example": "She chatted with me while drinking her tea.",
+      "exampleTr": "Çayını içerken benimle sohbet etti.",
+      "tatoeba": {
+        "en": 532445,
+        "enBy": "FeuDRenais",
+        "tr": 5365921,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "relax",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "rahatlamak, dinlenmek",
+      "example": "What's your favorite way to relax?",
+      "exampleTr": "Favori dinlenme tarzın nedir?",
+      "tatoeba": {
+        "en": 906937,
+        "enBy": "CK",
+        "tr": 1645342,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "We relax in the living room.",
+        "lesson": "Lesson 5: Where Are You?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-5-where-are-you/3168971.html"
+      }
+    },
+    {
+      "en": "serve",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "servis etmek",
+      "example": "Please serve the guests some coffee, dear.",
+      "exampleTr": "Lütfen misafirlere biraz kahve servisi yap, canım.",
+      "tatoeba": {
+        "en": 4770642,
+        "enBy": "garborg",
+        "tr": 4776478,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "honey",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "bal",
+      "example": "I drank hot milk with honey.",
+      "exampleTr": "Ballı sıcak süt içtim.",
+      "tatoeba": {
+        "en": 12087339,
+        "enBy": "CK",
+        "tr": 12087691,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "It also tells you how the flowers affect the flavor of the honey.",
+        "lesson": "Lesson 13: Save the Bees!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-13-save-the-bees/4145716.html"
+      }
+    },
+    {
+      "en": "crowd",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "kalabalık",
+      "example": "The crowd filled the hall.",
+      "exampleTr": "Kalabalık salonu doldurdu.",
+      "tatoeba": {
+        "en": 237743,
+        "enBy": "CM",
+        "tr": 2815851,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "appointment",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "randevu",
+      "example": "I have an appointment at 8 o'clock.",
+      "exampleTr": "Saat sekizde bir randevum var.",
+      "tatoeba": {
+        "en": 252629,
+        "enBy": "CN",
+        "tr": 1651334,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "flavor",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "tat, aroma",
+      "example": "Do you like caramel-flavored ice cream?",
+      "exampleTr": "Karamel aromalı dondurmayı sever misin?",
+      "tatoeba": {
+        "en": 4161110,
+        "enBy": "mervert1",
+        "tr": 4241499,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Well, my favorite flavor is ...",
+        "lesson": "Lesson 28: For the Birds",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-28/4396849.html"
+      }
+    },
+    {
+      "en": "atmosphere",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "ortam, atmosfer",
+      "example": "The hotel has a pleasant atmosphere.",
+      "exampleTr": "Otelin hoş bir atmosferi var.",
+      "tatoeba": {
+        "en": 1717439,
+        "enBy": "Lagritta",
+        "tr": 4780714,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "straw",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "pipet",
+      "example": "May I have a straw, please?",
+      "exampleTr": "Bir pipet alabilir miyim, lütfen?",
+      "tatoeba": {
+        "en": 717514,
+        "enBy": "papabear",
+        "tr": 5365764,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "steam",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "buhar",
+      "example": "The engine is driven by steam.",
+      "exampleTr": "Motor buharla hareket ettirilir.",
+      "tatoeba": {
+        "en": 50618,
+        "enBy": "CK",
+        "tr": 5702178,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "gossip",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "dedikodu",
+      "example": "I have no time to engage in gossip.",
+      "exampleTr": "Dedikoduyla meşgul olacak zamanım yok.",
+      "tatoeba": {
+        "en": 26633,
+        "enBy": "CK",
+        "tr": 1087517,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "stir",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "karıştırmak",
+      "example": "She stirred the milk into her coffee.",
+      "exampleTr": "Kahvesine süt karıştırdı.",
+      "tatoeba": {
+        "en": 310796,
+        "enBy": "CK",
+        "tr": 1708984,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "acquaintance",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "tanıdık",
+      "example": "He has many acquaintances but few friends.",
+      "exampleTr": "Onun birçok tanıdıklar ancak birkaç arkadaşı var.",
+      "tatoeba": {
+        "en": 284878,
+        "enBy": "CM",
+        "tr": 5654696,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "tray",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "tepsi",
+      "example": "She set the tray down on the table.",
+      "exampleTr": "Tepsiyi masaya koydu.",
+      "tatoeba": {
+        "en": 311623,
+        "enBy": "CK",
+        "tr": 1655096,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "colleague",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "iş arkadaşı",
+      "example": "This is Tom, my colleague.",
+      "exampleTr": "Bu Tom, iş arkadaşım.",
+      "tatoeba": {
+        "en": 2644491,
+        "enBy": "CK",
+        "tr": 2834127,
+        "trBy": "User20656"
+      }
+    },
+    {
+      "en": "sociable",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "sosyal, girişken",
+      "example": "He is very sociable.",
+      "exampleTr": "O çok sosyaldir.",
+      "tatoeba": {
+        "en": 299005,
+        "enBy": "CK",
+        "tr": 1261305,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "cocoa",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "kakao",
+      "example": "Too much cocoa can mess with your head.",
+      "exampleTr": "Aşırı kakao kafanızı bulandırabilir.",
+      "tatoeba": {
+        "en": 503577,
+        "enBy": "saeb",
+        "tr": 4848958,
+        "trBy": "dursun"
+      }
+    },
+    {
+      "en": "terrace",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "teras",
+      "example": "Could we have a table on the terrace?",
+      "exampleTr": "Terasta bir masa alabilir miyiz?",
+      "tatoeba": {
+        "en": 39282,
+        "enBy": "Dejo",
+        "tr": 5823847,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "overhear",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "kulak misafiri olmak",
+      "example": "I can't talk to you here. Someone might overhear us.",
+      "exampleTr": "Seninle burada konuşamam. Birisi bize kulak misafiri olabilir.",
+      "tatoeba": {
+        "en": 3182166,
+        "enBy": "CK",
+        "tr": 3951699,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "hospitality",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "misafirperverlik",
+      "example": "Captain Cook thanked the natives for their hospitality.",
+      "exampleTr": "Kaptan Cook konukseverliklerinden dolayı yerlilere teşekkür etti.",
+      "tatoeba": {
+        "en": 62998,
+        "enBy": "CK",
+        "tr": 6286379,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "charming",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "çekici, hoş",
+      "example": "Kate is very charming.",
+      "exampleTr": "Kate çok çekici.",
+      "tatoeba": {
+        "en": 62704,
+        "enBy": "CN",
+        "tr": 1234531,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "scent",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "koku",
+      "example": "The flowers give off a very pleasant scent.",
+      "exampleTr": "Çiçekler çok hoş bir koku yayarlar.",
+      "tatoeba": {
+        "en": 23745,
+        "enBy": "speedwell",
+        "tr": 5515436,
+        "trBy": "duran"
+      }
+    }
+  ]
+}

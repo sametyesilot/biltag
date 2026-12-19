@@ -1,0 +1,608 @@
+{
+  "areaId": "school",
+  "words": [
+    {
+      "en": "teacher",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "öğretmen",
+      "example": "The teacher read the book.",
+      "exampleTr": "Öğretmen kitabı okudu.",
+      "tatoeba": {
+        "en": 2489126,
+        "enBy": "Opiejay888",
+        "tr": 3440650,
+        "trBy": "Gulo_Luscus"
+      },
+      "voa": {
+        "line": "And I can't go back to being a teacher! High school kids scare me!",
+        "lesson": "Lesson 1: Budget Cuts",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson1/3960391.html"
+      }
+    },
+    {
+      "en": "student",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "öğrenci",
+      "example": "Any student can answer that question.",
+      "exampleTr": "Herhangi bir öğrenci o soruyu cevaplayabilir.",
+      "tatoeba": {
+        "en": 36592,
+        "enBy": "CK",
+        "tr": 1459114,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "pencil",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kurşun kalem",
+      "example": "Write your answers with a pencil.",
+      "exampleTr": "Cevabını bir kalemle yaz.",
+      "tatoeba": {
+        "en": 280058,
+        "enBy": "CK",
+        "tr": 1624588,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "book",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kitap",
+      "example": "I started reading the book.",
+      "exampleTr": "Kitabı okumaya başladım.",
+      "tatoeba": {
+        "en": 421682,
+        "enBy": "CK",
+        "tr": 4725413,
+        "trBy": "tulin"
+      },
+      "voa": {
+        "line": "Marsha, I can return the books here.",
+        "lesson": "Lesson 11: This Is My Neighborhood",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-11-this-is-my-neighborhood/3293986.html"
+      }
+    },
+    {
+      "en": "question",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "soru",
+      "example": "No students could answer the question.",
+      "exampleTr": "Hiçbir öğrenci soruya cevap veremedi.",
+      "tatoeba": {
+        "en": 271851,
+        "enBy": "CK",
+        "tr": 1726130,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Layla asks us this question.",
+        "lesson": "Lesson 32: Welcome to the Treehouse!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-32-welcome-treehouse/3547306.html"
+      }
+    },
+    {
+      "en": "answer",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "cevap",
+      "example": "The answer to this question is easy.",
+      "exampleTr": "Bu sorunun yanıtı kolaydır.",
+      "tatoeba": {
+        "en": 3946616,
+        "enBy": "felvideki",
+        "tr": 4047188,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Will Anna find the answer?",
+        "lesson": "Lesson 32: Welcome to the Treehouse!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-32-welcome-treehouse/3547306.html"
+      }
+    },
+    {
+      "en": "read",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "okumak",
+      "example": "We learn to read and write.",
+      "exampleTr": "Okumayı yazmayı öğren.",
+      "tatoeba": {
+        "en": 22787,
+        "enBy": "CM",
+        "tr": 1306919,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Are you reading the news? Hi!",
+        "lesson": "Lesson 7: What Are You Doing?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-7-what-are-you-doing/3240468.html"
+      }
+    },
+    {
+      "en": "write",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "yazmak",
+      "example": "Don't write in library books.",
+      "exampleTr": "Kütüphane kitaplarına yazı yazmayın.",
+      "tatoeba": {
+        "en": 982623,
+        "enBy": "CK",
+        "tr": 1367429,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Can you write code?",
+        "lesson": "Lesson 20: What Can You Do?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-20-what-can-you-do/3384429.html"
+      }
+    },
+    {
+      "en": "learn",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "öğrenmek",
+      "example": "I learn by reading books.",
+      "exampleTr": "Kitap okuyarak öğrenirim.",
+      "tatoeba": {
+        "en": 5187090,
+        "enBy": "CarpeLanam",
+        "tr": 5187097,
+        "trBy": "Gulo_Luscus"
+      },
+      "voa": {
+        "line": "I want to learn more about them.",
+        "lesson": "Lesson 25: Watch Out!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-25-watch-out/3431138.html"
+      }
+    },
+    {
+      "en": "test",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "sınav, test",
+      "example": "I passed the test.",
+      "exampleTr": "Ben testi geçtim.",
+      "tatoeba": {
+        "en": 4980063,
+        "enBy": "CK",
+        "tr": 4983732,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Did you pass the test the first time?",
+        "lesson": "Lesson 28: I Passed It!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-28-i-passed-it/3487865.html"
+      }
+    },
+    {
+      "en": "exam",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "sınav",
+      "example": "He failed to take the exam.",
+      "exampleTr": "Sınava giremedi.",
+      "tatoeba": {
+        "en": 263487,
+        "enBy": "CH",
+        "tr": 1315250,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "mistake",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "hata",
+      "example": "This book is full of mistakes.",
+      "exampleTr": "Bu kitap hatalarla dolu.",
+      "tatoeba": {
+        "en": 56975,
+        "enBy": "CK",
+        "tr": 1545980,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "making mistakes; failing and moving on",
+        "lesson": "Review of Level 2 Lessons 21-25",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-review-of-lessons-21-to-25/4340525.html"
+      }
+    },
+    {
+      "en": "pass",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "geçmek",
+      "example": "Some read books just to pass time.",
+      "exampleTr": "Bazıları yalnızca zaman geçsin diye kitap okurlar.",
+      "tatoeba": {
+        "en": 40851,
+        "enBy": "sundown",
+        "tr": 355657,
+        "trBy": "Denizar"
+      },
+      "voa": {
+        "line": "Did you pass the test the first time?",
+        "lesson": "Lesson 28: I Passed It!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-28-i-passed-it/3487865.html"
+      }
+    },
+    {
+      "en": "fail",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "başarısız olmak, kalmak",
+      "example": "I failed the written test.",
+      "exampleTr": "Yazılı sınavda başarısız oldum.",
+      "tatoeba": {
+        "en": 2325889,
+        "enBy": "CK",
+        "tr": 4555503,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "making mistakes; failing and moving on",
+        "lesson": "Review of Level 2 Lessons 21-25",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-review-of-lessons-21-to-25/4340525.html"
+      }
+    },
+    {
+      "en": "explain",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "açıklamak",
+      "example": "Can you explain your answer?",
+      "exampleTr": "Cevabını açıklayabilir misin?",
+      "tatoeba": {
+        "en": 1866430,
+        "enBy": "Spamster",
+        "tr": 4706129,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "spell",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "harflemek, hecelemek",
+      "example": "How do you spell your name?",
+      "exampleTr": "Adını nasıl hecelersin?",
+      "tatoeba": {
+        "en": 63915,
+        "enBy": "CK",
+        "tr": 1310929,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "blackboard",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "kara tahta",
+      "example": "The teacher writes on the blackboard.",
+      "exampleTr": "Öğretmen tahtaya yazıyor.",
+      "tatoeba": {
+        "en": 2182787,
+        "enBy": "Henmesq",
+        "tr": 4788873,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "scissors",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "makas",
+      "example": "I wonder whose these scissors are.",
+      "exampleTr": "Bu makasın kimin olduğunu merak ediyorum.",
+      "tatoeba": {
+        "en": 55524,
+        "enBy": "CM",
+        "tr": 1635059,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Jonathan! Can I borrow your scissors?",
+        "lesson": "Lesson 46: May I Borrow That?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-46-may-i-borrow-that/3723588.html"
+      }
+    },
+    {
+      "en": "knowledge",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "bilgi",
+      "example": "He has a good knowledge of French.",
+      "exampleTr": "İyi bir Fransızca bilgisi var.",
+      "tatoeba": {
+        "en": 292621,
+        "enBy": "CK",
+        "tr": 1629306,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Use Background Knowledge",
+        "lesson": "Review of Level 2 Lessons 6 - 10",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-review-lesson-6-10/4079032.html"
+      }
+    },
+    {
+      "en": "concentrate",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "odaklanmak",
+      "example": "I concentrated my attention on the subject.",
+      "exampleTr": "Ben, dikkatimi konuya yoğunlaştırdım.",
+      "tatoeba": {
+        "en": 43733,
+        "enBy": "CK",
+        "tr": 1070077,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "absent",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "yok, devamsız",
+      "example": "Quite a few students are absent today.",
+      "exampleTr": "Bir hayli öğrenci bugün yok.",
+      "tatoeba": {
+        "en": 63605,
+        "enBy": "CK",
+        "tr": 1461011,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "memorize",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "ezberlemek",
+      "example": "I just can't memorize students' names.",
+      "exampleTr": "Sadece öğrencilerin isimlerini ezberleyemiyorum.",
+      "tatoeba": {
+        "en": 38712,
+        "enBy": "CK",
+        "tr": 1722379,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "attend",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "katılmak, devam etmek",
+      "example": "Not all the students attended the meeting.",
+      "exampleTr": "Bütün öğrenciler toplantıya katılmadı.",
+      "tatoeba": {
+        "en": 51766,
+        "enBy": "CK",
+        "tr": 1635671,
+        "trBy": "freefighter"
+      }
+    },
+    {
+      "en": "experiment",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "deney",
+      "example": "The experiment has to begin.",
+      "exampleTr": "Deney başlamalı.",
+      "tatoeba": {
+        "en": 1510226,
+        "enBy": "CK",
+        "tr": 3571392,
+        "trBy": "maydoo"
+      }
+    },
+    {
+      "en": "assignment",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "ödev, görev",
+      "example": "Only a few students understood the assignment.",
+      "exampleTr": "Sadece birkaç öğrenci ödevi anladı.",
+      "tatoeba": {
+        "en": 2230047,
+        "enBy": "jgauthier",
+        "tr": 5332272,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Haven't you heard? She's gone! She was given another assignment.",
+        "lesson": "Lesson 26: Look-alikes",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-26/4350607.html"
+      }
+    },
+    {
+      "en": "presentation",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "sunum",
+      "example": "The teacher gave a presentation on the history of France.",
+      "exampleTr": "Öğretmen, Fransa tarihi üzerine bir sunum yaptı.",
+      "tatoeba": {
+        "en": 3636625,
+        "enBy": "MTC",
+        "tr": 4178277,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "That's ok. Good luck with your presentation!",
+        "lesson": "Lesson 43: Time for Plan B",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-43-time-for-plan-b/3666458.html"
+      }
+    },
+    {
+      "en": "curriculum",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "müfredat",
+      "example": "The curriculum needs to be updated.",
+      "exampleTr": "Müfredatın geliştirilmeye ihtiyacı var.",
+      "tatoeba": {
+        "en": 10161802,
+        "enBy": "ddnktr",
+        "tr": 12928203,
+        "trBy": "Talhabkaya02"
+      }
+    },
+    {
+      "en": "project",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "proje",
+      "example": "I don't understand the purpose of this project.",
+      "exampleTr": "Bu projenin amacını anlamıyorum.",
+      "tatoeba": {
+        "en": 6759932,
+        "enBy": "CK",
+        "tr": 6879776,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "I'd like to get your advice on my latest project.",
+        "lesson": "Lesson 8: The Best Barbecue",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-8-best-barbecue/4073994.html"
+      }
+    },
+    {
+      "en": "discipline",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "disiplin",
+      "example": "He needs discipline.",
+      "exampleTr": "Onun disipline ihtiyacı var.",
+      "tatoeba": {
+        "en": 284768,
+        "enBy": "CM",
+        "tr": 1482216,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "evaluate",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "değerlendirmek",
+      "example": "The teacher had to evaluate all the students.",
+      "exampleTr": "Öğretmen tüm öğrencileri değerlendirmek zorunda kaldı.",
+      "tatoeba": {
+        "en": 19058,
+        "enBy": "CK",
+        "tr": 1082040,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Agent Nouns, New occupations, Evaluating People's Activities",
+        "lesson": "Review of Level 2 Lessons 1 - 5",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-leve-2-review-of-lessons-1-5/4058114.html"
+      }
+    },
+    {
+      "en": "diploma",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "diploma",
+      "example": "The principal presented each of the graduates with diploma.",
+      "exampleTr": "Okul müdürü mezunların her birine diplomasını sundu.",
+      "tatoeba": {
+        "en": 240903,
+        "enBy": "CK",
+        "tr": 1087184,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "certificate",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "sertifika, belge",
+      "example": "You'll be receiving your certificate in the mail.",
+      "exampleTr": "Posta ile sertifikanı alacaksın.",
+      "tatoeba": {
+        "en": 2954871,
+        "enBy": "CK",
+        "tr": 2993552,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "tutor",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "özel öğretmen",
+      "example": "He is a tutor for the math department.",
+      "exampleTr": "O, matematik bölümü için bir öğretmen.",
+      "tatoeba": {
+        "en": 4261682,
+        "enBy": "orcrist",
+        "tr": 4262412,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "attendance",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "katılım, devam",
+      "example": "Regular attendance is important in a foreign language class.",
+      "exampleTr": "Yabancı dil dersine düzenli katılım önemlidir.",
+      "tatoeba": {
+        "en": 21917,
+        "enBy": "CK",
+        "tr": 5425057,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "compulsory",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "zorunlu",
+      "example": "Attendance is compulsory for all members.",
+      "exampleTr": "Katılmak bütün üyeler için zorunludur.",
+      "tatoeba": {
+        "en": 273751,
+        "enBy": "CM",
+        "tr": 4848766,
+        "trBy": "maydoo"
+      }
+    },
+    {
+      "en": "misunderstand",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "yanlış anlamak",
+      "example": "I just don't want you to misunderstand me.",
+      "exampleTr": "Sadece beni yanlış anlamanı istemiyorum.",
+      "tatoeba": {
+        "en": 2033773,
+        "enBy": "CK",
+        "tr": 4598239,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "principal",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "okul müdürü",
+      "example": "The principal called the teachers into his office.",
+      "exampleTr": "Müdür, öğretmenleri odasına çağırdı.",
+      "tatoeba": {
+        "en": 2890168,
+        "enBy": "sharptoothed",
+        "tr": 8096927,
+        "trBy": "soliloquist"
+      }
+    }
+  ]
+}

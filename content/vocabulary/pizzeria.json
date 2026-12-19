@@ -1,0 +1,574 @@
+{
+  "areaId": "pizzeria",
+  "words": [
+    {
+      "en": "eat",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "yemek",
+      "example": "We ate dinner at a restaurant.",
+      "exampleTr": "Bir restoranda akşam yemeği yedik.",
+      "tatoeba": {
+        "en": 2515303,
+        "enBy": "Hybrid",
+        "tr": 2518375,
+        "trBy": "Gulo_Luscus"
+      },
+      "voa": {
+        "line": "We're not eating at a restaurant.",
+        "lesson": "Lesson 23: What Do You Want?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-23-what-do-you-want/3413753.html"
+      }
+    },
+    {
+      "en": "restaurant",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "restoran",
+      "example": "They ate in the restaurant.",
+      "exampleTr": "Onlar restoranda yemek yediler.",
+      "tatoeba": {
+        "en": 5254824,
+        "enBy": "Airvian",
+        "tr": 5255141,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "We're not eating at a restaurant.",
+        "lesson": "Lesson 23: What Do You Want?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-23-what-do-you-want/3413753.html"
+      }
+    },
+    {
+      "en": "tomato",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "domates",
+      "example": "Did you water the tomatoes?",
+      "exampleTr": "Domatesleri suladın mı?",
+      "tatoeba": {
+        "en": 5190597,
+        "enBy": "CK",
+        "tr": 5191165,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "salad",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "salata",
+      "example": "I ate a salad for dinner.",
+      "exampleTr": "Akşam yemeği niyetine salata yedim.",
+      "tatoeba": {
+        "en": 7822774,
+        "enBy": "eggershead",
+        "tr": 4659085,
+        "trBy": "tulin"
+      }
+    },
+    {
+      "en": "meat",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "et",
+      "example": "I am cutting the meat.",
+      "exampleTr": "Ben eti kesiyorum.",
+      "tatoeba": {
+        "en": 1666021,
+        "enBy": "Amastan",
+        "tr": 4153763,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "You should get the larger crabs. They have the most meat.",
+        "lesson": "Lesson 30: Rolling on the River",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-30-rolling-river/3522798.html"
+      }
+    },
+    {
+      "en": "waitress",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kadın garson",
+      "example": "This is your waitress uniform.",
+      "exampleTr": "Bu senin garson üniforman.",
+      "tatoeba": {
+        "en": 705284,
+        "enBy": "Zifre",
+        "tr": 3496328,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "dish",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "yemek, tabak",
+      "example": "After eating dinner, I washed the dishes.",
+      "exampleTr": "Yemeği yedikten sonra bulaşıkları yıkadım.",
+      "tatoeba": {
+        "en": 5119437,
+        "enBy": "jhomel",
+        "tr": 5121475,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Hello. I want the chicken dish.",
+        "lesson": "Lesson 23: What Do You Want?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-23-what-do-you-want/3413753.html"
+      }
+    },
+    {
+      "en": "soup",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "çorba",
+      "example": "Add water to the soup.",
+      "exampleTr": "Çorbaya su ekle.",
+      "tatoeba": {
+        "en": 2264141,
+        "enBy": "sharptoothed",
+        "tr": 5342612,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "pay",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "ödemek",
+      "example": "Can you pay half the bill?",
+      "exampleTr": "Faturanın yarısını ödeyebilir misin?",
+      "tatoeba": {
+        "en": 3185836,
+        "enBy": "CK",
+        "tr": 4335791,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Here's Piper, Pete. Please pay attention, Pete.",
+        "lesson": "Lesson 4: Run Away With the Circus!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-4-run-away-with-the-circus/4034187.html"
+      }
+    },
+    {
+      "en": "choose",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "seçmek",
+      "example": "You have to choose one.",
+      "exampleTr": "Birini seçmek zorundasın.",
+      "tatoeba": {
+        "en": 3168053,
+        "enBy": "CK",
+        "tr": 4173527,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Okay. If I had to choose, I'",
+        "lesson": "Lesson 24: I Feel Super!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-24/4307612.html"
+      }
+    },
+    {
+      "en": "dessert",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "tatlı",
+      "example": "Are you going to eat your dessert?",
+      "exampleTr": "Tatlını yiyecek misin?",
+      "tatoeba": {
+        "en": 7723279,
+        "enBy": "deniko",
+        "tr": 7724527,
+        "trBy": "soliloquist"
+      },
+      "voa": {
+        "line": "We can buy dessert!",
+        "lesson": "Lesson 23: What Do You Want?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-23-what-do-you-want/3413753.html"
+      }
+    },
+    {
+      "en": "mushroom",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "mantar",
+      "example": "These are edible mushrooms.",
+      "exampleTr": "Bunlar yenilebilir mantarlardır.",
+      "tatoeba": {
+        "en": 11842310,
+        "enBy": "CM",
+        "tr": 12152996,
+        "trBy": "vvv123"
+      }
+    },
+    {
+      "en": "sausage",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "sosis",
+      "example": "I am eating bread and sausages.",
+      "exampleTr": "Ekmek ve sosis yiyorum.",
+      "tatoeba": {
+        "en": 10284699,
+        "enBy": "HorseOfCourse",
+        "tr": 11579312,
+        "trBy": "omerfarukckmk"
+      }
+    },
+    {
+      "en": "sauce",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "sos",
+      "example": "It takes literally a minute to make the sauce.",
+      "exampleTr": "Sos yapmak tam olarak bir dakika sürer.",
+      "tatoeba": {
+        "en": 2096074,
+        "enBy": "gleki",
+        "tr": 5538143,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "So, tell us, what is the secret ingredient in your barbecue sauce?",
+        "lesson": "Lesson 8: The Best Barbecue",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-8-best-barbecue/4073994.html"
+      }
+    },
+    {
+      "en": "garlic",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "sarımsak",
+      "example": "The soup needs more garlic.",
+      "exampleTr": "Çorbanın daha fazla sarımsağa ihtiyacı var.",
+      "tatoeba": {
+        "en": 2961482,
+        "enBy": "meerkat",
+        "tr": 5040953,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "chef",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "şef, aşçı",
+      "example": "Our chef is very busy today.",
+      "exampleTr": "Şefimiz bugün çok meşgul.",
+      "tatoeba": {
+        "en": 423656,
+        "enBy": "CM",
+        "tr": 2938960,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Can you cook? You can be a chef in a restaurant.",
+        "lesson": "Lesson 20: What Can You Do?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-20-what-can-you-do/3384429.html"
+      }
+    },
+    {
+      "en": "main course",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "ana yemek",
+      "example": "We're waiting for the main course.",
+      "exampleTr": "Ana yemeği bekliyoruz.",
+      "tatoeba": {
+        "en": 7733071,
+        "enBy": "CK",
+        "tr": 7887412,
+        "trBy": "soliloquist"
+      }
+    },
+    {
+      "en": "complain",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "şikâyet etmek",
+      "example": "She complained to him about the food.",
+      "exampleTr": "O, yiyecek hakkında ona şikâyette bulundu.",
+      "tatoeba": {
+        "en": 887038,
+        "enBy": "CK",
+        "tr": 1460357,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "ham",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "jambon",
+      "example": "I ate a slice of ham.",
+      "exampleTr": "Bir dilim jambon yedim.",
+      "tatoeba": {
+        "en": 6698238,
+        "enBy": "Eccles17",
+        "tr": 6789819,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "reservation",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "rezervasyon",
+      "example": "I made a reservation at our favorite restaurant.",
+      "exampleTr": "Bizim favori restoranda bir rezervasyon yaptırdım.",
+      "tatoeba": {
+        "en": 2380396,
+        "enBy": "CK",
+        "tr": 2898521,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "tasty",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "lezzetli",
+      "example": "Can you make a tasty salad?",
+      "exampleTr": "Lezzetli bir salata yapabilir misin?",
+      "tatoeba": {
+        "en": 1573014,
+        "enBy": "fanty",
+        "tr": 4826611,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "appetite",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "iştah",
+      "example": "Save your appetite for the big dinner.",
+      "exampleTr": "İştahınızı büyük bir akşam yemeği için saklayın.",
+      "tatoeba": {
+        "en": 54379,
+        "enBy": "CK",
+        "tr": 1035376,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "satisfied",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "memnun",
+      "example": "Are you satisfied with the result?",
+      "exampleTr": "Sonuçtan memnun musunuz?",
+      "tatoeba": {
+        "en": 69975,
+        "enBy": "CK",
+        "tr": 1048806,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "ingredient",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "malzeme",
+      "example": "I have all the ingredients I need.",
+      "exampleTr": "İhtiyacım olan bütün malzemeler var.",
+      "tatoeba": {
+        "en": 8674947,
+        "enBy": "ajje",
+        "tr": 10251891,
+        "trBy": "tulin"
+      },
+      "voa": {
+        "line": "What are you going to make with these ingredients?",
+        "lesson": "Lesson 36: I Can Fix This!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-36-i-can-fix-this/3568962.html"
+      }
+    },
+    {
+      "en": "candle",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "mum",
+      "example": "Tom lit the candle with a match.",
+      "exampleTr": "Tom bir kibritle mumu yaktı.",
+      "tatoeba": {
+        "en": 2906769,
+        "enBy": "CK",
+        "tr": 3010411,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "delivery",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "teslimat",
+      "example": "Do you charge for delivery?",
+      "exampleTr": "Teslimat için bir ücret alıyor musunuz?",
+      "tatoeba": {
+        "en": 282476,
+        "enBy": "CK",
+        "tr": 1316464,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "vinegar",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "sirke",
+      "example": "You catch more flies with honey than with vinegar.",
+      "exampleTr": "Balla sirkeyle yakaladığından daha çok sinek yakalarsın.",
+      "tatoeba": {
+        "en": 3123766,
+        "enBy": "Theocracy",
+        "tr": 1204424,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "olive",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "zeytin",
+      "example": "There is some olive oil on the table.",
+      "exampleTr": "Masada biraz zeytinyağı var.",
+      "tatoeba": {
+        "en": 8316588,
+        "enBy": "Amastan",
+        "tr": 13499039,
+        "trBy": "vowelharmony"
+      }
+    },
+    {
+      "en": "split",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "bölüşmek",
+      "example": "Tom and Mary split the bill.",
+      "exampleTr": "Tom ve Mary faturayı böldü.",
+      "tatoeba": {
+        "en": 2643653,
+        "enBy": "CK",
+        "tr": 5464787,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Well, I have a roommate. So, we split the rent.",
+        "lesson": "Lesson 38: She's My Best Friend!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-38-shes-my-best-friend/3591967.html"
+      }
+    },
+    {
+      "en": "roast",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "kızarmış, fırınlanmış",
+      "example": "I like roast chicken.",
+      "exampleTr": "Fırında kızartılmış tavuğu severim.",
+      "tatoeba": {
+        "en": 2196678,
+        "enBy": "bonvasilisa",
+        "tr": 4542292,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "chew",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "çiğnemek",
+      "example": "He bit off more than he could chew.",
+      "exampleTr": "O, çiğneyebileceğinden daha fazlasını ısırdı.",
+      "tatoeba": {
+        "en": 302423,
+        "enBy": "CK",
+        "tr": 1456742,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "pudding",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "puding",
+      "example": "Would you like to eat some pudding?",
+      "exampleTr": "Biraz puding yemek ister misiniz?",
+      "tatoeba": {
+        "en": 1830480,
+        "enBy": "CK",
+        "tr": 3874799,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "prawn",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "karides",
+      "example": "Do you want to eat prawns?",
+      "exampleTr": "Karides yemek istiyor musun?",
+      "tatoeba": {
+        "en": 941437,
+        "enBy": "pllim",
+        "tr": 4797261,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "payment",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "ödeme",
+      "example": "We only accept cash payment.",
+      "exampleTr": "Sadece nakit ödeme kabul ediyoruz.",
+      "tatoeba": {
+        "en": 5736248,
+        "enBy": "CM",
+        "tr": 6017979,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "recommendation",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "tavsiye, öneri",
+      "example": "My recommendation is that you invest in government bonds.",
+      "exampleTr": "Benim tavsiyem devlet tahvillerine yatırım yapmandır.",
+      "tatoeba": {
+        "en": 252686,
+        "enBy": "CM",
+        "tr": 5127231,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Describing a place; Asking for & giving recommendations",
+        "lesson": "Review of Level 2 Lessons 6 - 10",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-review-lesson-6-10/4079032.html"
+      }
+    },
+    {
+      "en": "yummy",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "nefis, leziz",
+      "example": "Would you like to taste this yummy cake?",
+      "exampleTr": "Bu lezzetli keki tatmak ister misin?",
+      "tatoeba": {
+        "en": 1560854,
+        "enBy": "dilek",
+        "tr": 1560846,
+        "trBy": "dilek"
+      },
+      "voa": {
+        "line": "Yummy! You brought my lunch! Thanks, Agent Flamingo!",
+        "lesson": "Lesson 49: Operation Spy!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-49-operation-spy/3763537.html"
+      }
+    }
+  ]
+}

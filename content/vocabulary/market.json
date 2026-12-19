@@ -1,0 +1,611 @@
+{
+  "areaId": "market",
+  "words": [
+    {
+      "en": "apple",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "elma",
+      "example": "I bought all the apples.",
+      "exampleTr": "Tüm elmaları satın aldım.",
+      "tatoeba": {
+        "en": 1580146,
+        "enBy": "fanty",
+        "tr": 4826108,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Here, have an apple. It's organic!",
+        "lesson": "Lesson 45: This Land is Your  Land",
+        "url": "https://learningenglish.voanews.com/a/lesson-45-this-land-is-your-land/3710209.html"
+      }
+    },
+    {
+      "en": "banana",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "muz",
+      "example": "He has bought a banana case.",
+      "exampleTr": "O bir muz kutusu satın aldı.",
+      "tatoeba": {
+        "en": 2197639,
+        "enBy": "Tximist",
+        "tr": 4788682,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "I made my favorite recipe: peanut-butter-banana pancakes!",
+        "lesson": "Lesson 36: I Can Fix This!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-36-i-can-fix-this/3568962.html"
+      }
+    },
+    {
+      "en": "orange",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "portakal",
+      "example": "Oranges are sweeter than lemons.",
+      "exampleTr": "Portakallar limonlardan daha tatlıdır.",
+      "tatoeba": {
+        "en": 64778,
+        "enBy": "CK",
+        "tr": 1414850,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Of course, would you like more orange juice?",
+        "lesson": "Lesson 27: Fish out of Water",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-27/4374632.html"
+      }
+    },
+    {
+      "en": "fruit",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "meyve",
+      "example": "He bought vegetables and some fruit.",
+      "exampleTr": "O sebze ve biraz meyve satın aldı.",
+      "tatoeba": {
+        "en": 1176031,
+        "enBy": "CM",
+        "tr": 4837992,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "No wait, go back! Go back! We forgot fruit. Go back!!",
+        "lesson": "Lesson 44: Making Healthy Choices",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-44-making-healthy-choices/3688552.html"
+      }
+    },
+    {
+      "en": "vegetable",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "sebze",
+      "example": "She bought some vegetables yesterday.",
+      "exampleTr": "Dün birkaç sebze aldı.",
+      "tatoeba": {
+        "en": 313836,
+        "enBy": "adjusting",
+        "tr": 4778493,
+        "trBy": "maydoo"
+      },
+      "voa": {
+        "line": "… that you should eat more vegetables.",
+        "lesson": "Lesson 24: I Feel Super!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-24/4307612.html"
+      }
+    },
+    {
+      "en": "rice",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "pirinç, pilav",
+      "example": "He bought some rice.",
+      "exampleTr": "O biraz pirinç aldı.",
+      "tatoeba": {
+        "en": 4042336,
+        "enBy": "falekseev",
+        "tr": 4044805,
+        "trBy": "maydoo"
+      }
+    },
+    {
+      "en": "buy",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "satın almak",
+      "example": "I bought this from the supermarket.",
+      "exampleTr": "Bunu süpermarketten satın aldım.",
+      "tatoeba": {
+        "en": 2895432,
+        "enBy": "mervert1",
+        "tr": 3607725,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "We can buy dessert!",
+        "lesson": "Lesson 23: What Do You Want?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-23-what-do-you-want/3413753.html"
+      }
+    },
+    {
+      "en": "money",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "para",
+      "example": "Was the money actually paid?",
+      "exampleTr": "Para gerçekten ödenildi mi?",
+      "tatoeba": {
+        "en": 18589,
+        "enBy": "piksea",
+        "tr": 1060756,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "I'll pay you back the money. I promise.",
+        "lesson": "Lesson 43: Time for Plan B",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-43-time-for-plan-b/3666458.html"
+      }
+    },
+    {
+      "en": "shop",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "dükkân",
+      "example": "The shop sells vegetables.",
+      "exampleTr": "Dükkan sebzeler satıyor.",
+      "tatoeba": {
+        "en": 5018946,
+        "enBy": "paulstiles91",
+        "tr": 5021871,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Hi, Anna. Do you have the shopping list?",
+        "lesson": "Lesson 35: Let’s Make Dinner!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-35-lets-make-dinner/3571922.html"
+      }
+    },
+    {
+      "en": "big",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "büyük",
+      "example": "Buy four big potatoes for me.",
+      "exampleTr": "Benim için dört tane büyük patates satın al.",
+      "tatoeba": {
+        "en": 1580201,
+        "enBy": "fanty",
+        "tr": 4826096,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "But not big enough.",
+        "lesson": "Lesson 41: Teamwork Works Best With a Team",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-41-teamwork/3635015.html"
+      }
+    },
+    {
+      "en": "cheap",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "ucuz",
+      "example": "Oranges aren't as cheap as bananas.",
+      "exampleTr": "Portakal muz kadar ucuz değildir.",
+      "tatoeba": {
+        "en": 6346996,
+        "enBy": "CK",
+        "tr": 6401682,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "carrot",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "havuç",
+      "example": "Please buy some carrots for me.",
+      "exampleTr": "Lütfen benim için biraz havuç satın al.",
+      "tatoeba": {
+        "en": 12086659,
+        "enBy": "sundown",
+        "tr": 12087794,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "coin",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "madeni para",
+      "example": "You gave me an extra coin.",
+      "exampleTr": "Bana fazladan bir madeni para verdin.",
+      "tatoeba": {
+        "en": 5844262,
+        "enBy": "mailohilohi",
+        "tr": 5844348,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "lemon",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "limon",
+      "example": "I squeezed the lemon.",
+      "exampleTr": "Ben limonu sıktım.",
+      "tatoeba": {
+        "en": 5938428,
+        "enBy": "CK",
+        "tr": 5940230,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "weigh",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "tartmak",
+      "example": "The butcher is weighing the meat.",
+      "exampleTr": "Kasap eti tartıyor.",
+      "tatoeba": {
+        "en": 2961479,
+        "enBy": "meerkat",
+        "tr": 5040955,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "wallet",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "cüzdan",
+      "example": "Has anybody seen my wallet?",
+      "exampleTr": "Cüzdanımı gören var mı?",
+      "tatoeba": {
+        "en": 1820719,
+        "enBy": "CM",
+        "tr": 5196100,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "See, I lost my wallet and I'm stuck downtown and I --",
+        "lesson": "Lesson 43: Time for Plan B",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-43-time-for-plan-b/3666458.html"
+      }
+    },
+    {
+      "en": "bargain",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "kelepir, pazarlık",
+      "example": "This carpet was a real bargain.",
+      "exampleTr": "Bu halı gerçek bir kelepirdir.",
+      "tatoeba": {
+        "en": 61252,
+        "enBy": "CK",
+        "tr": 1383581,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "brand",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "marka",
+      "example": "There's a difference in the brands.",
+      "exampleTr": "Markalarda bir farklılık var.",
+      "tatoeba": {
+        "en": 6710515,
+        "enBy": "Eccles17",
+        "tr": 6741694,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "quality",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "kalite",
+      "example": "The quality of rice is going down.",
+      "exampleTr": "Pirinç kalitesi düşüyor.",
+      "tatoeba": {
+        "en": 64020,
+        "enBy": "CM",
+        "tr": 4860931,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "discount",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "indirim",
+      "example": "I have a discount coupon.",
+      "exampleTr": "Bir indirim kuponum var.",
+      "tatoeba": {
+        "en": 6710751,
+        "enBy": "CK",
+        "tr": 6741487,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "queue",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "kuyruk, sıra",
+      "example": "British people are used to standing in queues.",
+      "exampleTr": "İngilizler kuyruklarda durmaya alışkın.",
+      "tatoeba": {
+        "en": 26130,
+        "enBy": "Dejo",
+        "tr": 2416992,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "frozen",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "donmuş",
+      "example": "Ice is frozen water.",
+      "exampleTr": "Buz donmuş sudur.",
+      "tatoeba": {
+        "en": 13102685,
+        "enBy": "rul",
+        "tr": 13103174,
+        "trBy": "vowelharmony"
+      },
+      "voa": {
+        "line": "Take this cart to the frozen food aisle!",
+        "lesson": "Lesson 44: Making Healthy Choices",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-44-making-healthy-choices/3688552.html"
+      }
+    },
+    {
+      "en": "ripe",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "olgun",
+      "example": "The apple is not quite ripe yet.",
+      "exampleTr": "Elma henüz oldukça olgun değildir.",
+      "tatoeba": {
+        "en": 49729,
+        "enBy": "CK",
+        "tr": 1414152,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "quantity",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "miktar",
+      "example": "I prefer quality to quantity.",
+      "exampleTr": "Kaliteyi miktara tercih ederim.",
+      "tatoeba": {
+        "en": 262238,
+        "enBy": "CK",
+        "tr": 671233,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "refund",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "para iadesi",
+      "example": "Can you help me get a refund?",
+      "exampleTr": "Para iadesi almama yardım edebilir misin?",
+      "tatoeba": {
+        "en": 5203260,
+        "enBy": "CK",
+        "tr": 5203370,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "organic",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "organik",
+      "example": "Is eating organic food worth the money?",
+      "exampleTr": "Organik gıda yemek paraya değer mi?",
+      "tatoeba": {
+        "en": 953996,
+        "enBy": "CK",
+        "tr": 1742107,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Here, have an apple. It's organic!",
+        "lesson": "Lesson 45: This Land is Your  Land",
+        "url": "https://learningenglish.voanews.com/a/lesson-45-this-land-is-your-land/3710209.html"
+      }
+    },
+    {
+      "en": "consumer",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "tüketici",
+      "example": "Regulations protect consumers.",
+      "exampleTr": "Tüzükler tüketicileri korur.",
+      "tatoeba": {
+        "en": 5975298,
+        "enBy": "mailohilohi",
+        "tr": 5978896,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "guarantee",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "garanti",
+      "example": "I can't make a guarantee like that.",
+      "exampleTr": "Böyle bir garanti veremem.",
+      "tatoeba": {
+        "en": 3727879,
+        "enBy": "CM",
+        "tr": 5901778,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "afford",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "parası yetmek",
+      "example": "I can't afford to pay so much.",
+      "exampleTr": "O kadar çok ödemeyi göze alamam.",
+      "tatoeba": {
+        "en": 33570,
+        "enBy": "CK",
+        "tr": 1523280,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "packet",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "paket",
+      "example": "Emily bought a packet of crisps.",
+      "exampleTr": "Emily bir paket cips satın aldı.",
+      "tatoeba": {
+        "en": 2854658,
+        "enBy": "sundown",
+        "tr": 3714487,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "label",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "etiket",
+      "example": "You must attach this label to your suitcase.",
+      "exampleTr": "Bu etiketi bavuluna eklemelisin.",
+      "tatoeba": {
+        "en": 60966,
+        "enBy": "CS",
+        "tr": 4328729,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "purchase",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "satın almak",
+      "example": "Sami purchased a big house.",
+      "exampleTr": "Sami büyük bir ev satın aldı.",
+      "tatoeba": {
+        "en": 6715285,
+        "enBy": "OsoHombre",
+        "tr": 6730100,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "affordable",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "uygun fiyatlı",
+      "example": "We're providing an affordable service.",
+      "exampleTr": "Uygun fiyatlı bir hizmet sağlıyoruz.",
+      "tatoeba": {
+        "en": 5725427,
+        "enBy": "CM",
+        "tr": 6060770,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "profit",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "kâr",
+      "example": "He thinks of everything in terms of profit.",
+      "exampleTr": "O kâr açısından her şeyi düşünür.",
+      "tatoeba": {
+        "en": 288887,
+        "enBy": "CK",
+        "tr": 6197499,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "cherry",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "kiraz",
+      "example": "There's an old cherry tree in the garden.",
+      "exampleTr": "Bahçede yaşlı bir kiraz ağacı var.",
+      "tatoeba": {
+        "en": 278478,
+        "enBy": "CK",
+        "tr": 3520684,
+        "trBy": "maydoo"
+      }
+    },
+    {
+      "en": "mango",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "mango",
+      "example": "The mango is the national fruit of several countries.",
+      "exampleTr": "Mango farklı ülkelerin ulusal meyvesidir.",
+      "tatoeba": {
+        "en": 4729018,
+        "enBy": "Vanilla",
+        "tr": 5071984,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "salesperson",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "satış elemanı",
+      "example": "I'm a salesperson.",
+      "exampleTr": "Bir satış elemanıyım.",
+      "tatoeba": {
+        "en": 259934,
+        "enBy": "CK",
+        "tr": 1255999,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "costly",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "pahalı, masraflı",
+      "example": "It was a costly mistake.",
+      "exampleTr": "Pahalıya mal olan bir hataydı.",
+      "tatoeba": {
+        "en": 4666643,
+        "enBy": "CK",
+        "tr": 4930300,
+        "trBy": "dursun"
+      }
+    },
+    {
+      "en": "economical",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "ekonomik, tutumlu",
+      "example": "This car is very economical on gas.",
+      "exampleTr": "Bu araba yakıt olarak çok ekonomiktir.",
+      "tatoeba": {
+        "en": 58738,
+        "enBy": "U2FS",
+        "tr": 5297198,
+        "trBy": "deyta"
+      }
+    }
+  ]
+}

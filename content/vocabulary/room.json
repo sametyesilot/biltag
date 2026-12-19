@@ -1,0 +1,607 @@
+{
+  "areaId": "room",
+  "words": [
+    {
+      "en": "bed",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "yatak",
+      "example": "That bed is very comfortable.",
+      "exampleTr": "O yatak çok rahat.",
+      "tatoeba": {
+        "en": 2523846,
+        "enBy": "CK",
+        "tr": 4030091,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "door",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kapı",
+      "example": "The door is opened every morning.",
+      "exampleTr": "Kapı her sabah açılır.",
+      "tatoeba": {
+        "en": 39041,
+        "enBy": "CM",
+        "tr": 1619277,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "I'll answer the door.",
+        "lesson": "Lesson 36: I Can Fix This!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-36-i-can-fix-this/3568962.html"
+      }
+    },
+    {
+      "en": "window",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "pencere",
+      "example": "Can I open the window?",
+      "exampleTr": "Ben pencereyi açabilir miyim?",
+      "tatoeba": {
+        "en": 274195,
+        "enBy": "CK",
+        "tr": 1270303,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Let me open a window for you.",
+        "lesson": "Lesson 27: Fish out of Water",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-27/4374632.html"
+      }
+    },
+    {
+      "en": "sleep",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "uyumak",
+      "example": "Melanie is sleeping in a comfortable bed.",
+      "exampleTr": "Melanie rahat bir yatakta uyuyor.",
+      "tatoeba": {
+        "en": 3093266,
+        "enBy": "shekitten",
+        "tr": 3868501,
+        "trBy": "maydoo"
+      },
+      "voa": {
+        "line": "I sleep in the bedroom!",
+        "lesson": "Lesson 5: Where Are You?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-5-where-are-you/3168971.html"
+      }
+    },
+    {
+      "en": "wash",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "yıkamak",
+      "example": "I wash clothes every day.",
+      "exampleTr": "Her gün çamaşır yıkarım.",
+      "tatoeba": {
+        "en": 261847,
+        "enBy": "CK",
+        "tr": 1285598,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Marsha, I am in the bathroom! I wash in the bathroom.",
+        "lesson": "Lesson 5: Where Are You?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-5-where-are-you/3168971.html"
+      }
+    },
+    {
+      "en": "morning",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "sabah",
+      "example": "I watched TV this morning.",
+      "exampleTr": "Bu sabah TV izledim.",
+      "tatoeba": {
+        "en": 1880,
+        "enBy": "Swift",
+        "tr": 1096911,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "I lost my key! I just had it this morning.",
+        "lesson": "Lesson 16: Find Your Joy!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-16/4198066.html"
+      }
+    },
+    {
+      "en": "computer",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "bilgisayar",
+      "example": "Aaah!! My computer is broken!",
+      "exampleTr": "Eyvah!! Bilgisayarım bozuldu!",
+      "tatoeba": {
+        "en": 1910,
+        "enBy": "AlanF_US",
+        "tr": 1060069,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "clothes",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kıyafetler",
+      "example": "He washed all the clothes.",
+      "exampleTr": "Bütün kıyafetleri yıkadı.",
+      "tatoeba": {
+        "en": 12905084,
+        "enBy": "Conjuice",
+        "tr": 12905347,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "My clothes are usual. His clothes are unusual.",
+        "lesson": "Lesson 13: Happy Birthday, William Shakespeare!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-13-happy-birthday-william-shakespeare/3312239.html"
+      }
+    },
+    {
+      "en": "light",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "ışık",
+      "example": "I slept with the light off.",
+      "exampleTr": "Işık kapalı iken uyudum.",
+      "tatoeba": {
+        "en": 261910,
+        "enBy": "CK",
+        "tr": 1315202,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "She is short. She has straight, light hair.",
+        "lesson": "Lesson 15: I Love People-Watching!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-15-i-love-people-watching/3343720.html"
+      }
+    },
+    {
+      "en": "brush",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "fırçalamak",
+      "example": "I brush my teeth every morning.",
+      "exampleTr": "Her sabah dişlerimi fırçalarım.",
+      "tatoeba": {
+        "en": 1648242,
+        "enBy": "Spamster",
+        "tr": 4096682,
+        "trBy": "Miremir"
+      }
+    },
+    {
+      "en": "blanket",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "battaniye",
+      "example": "Put two blankets on the bed.",
+      "exampleTr": "Yatağa iki battaniye koyun.",
+      "tatoeba": {
+        "en": 2267689,
+        "enBy": "_undertoad",
+        "tr": 5655629,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "drawer",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "çekmece",
+      "example": "I forgot to lock the drawer.",
+      "exampleTr": "Çekmeceyi kilitlemeyi unuttum.",
+      "tatoeba": {
+        "en": 27151,
+        "enBy": "CK",
+        "tr": 1325034,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "screen",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "ekran",
+      "example": "The screen is cracked.",
+      "exampleTr": "Ekran kırık.",
+      "tatoeba": {
+        "en": 6689423,
+        "enBy": "Hybrid",
+        "tr": 6805048,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "diary",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "günlük",
+      "example": "Keeping a diary is a good habit.",
+      "exampleTr": "Bir günlük tutmak iyi bir alışkanlıktır.",
+      "tatoeba": {
+        "en": 281110,
+        "enBy": "CK",
+        "tr": 1421305,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "download",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "indirmek",
+      "example": "Thanks, I downloaded all six files.",
+      "exampleTr": "Sağ ol, altı dosyanın tamamını indirdim.",
+      "tatoeba": {
+        "en": 1489479,
+        "enBy": "Eldad",
+        "tr": 1600851,
+        "trBy": "freefighter"
+      }
+    },
+    {
+      "en": "comfortable",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "rahat",
+      "example": "Mary sleeps in a comfortable bed.",
+      "exampleTr": "Mary rahat bir yatakta uyuyor.",
+      "tatoeba": {
+        "en": 3093396,
+        "enBy": "patgfisher",
+        "tr": 4797141,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "upset",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "üzgün",
+      "example": "It's nothing to get upset about.",
+      "exampleTr": "O üzülecek bir şey değildir.",
+      "tatoeba": {
+        "en": 275734,
+        "enBy": "CK",
+        "tr": 1421248,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "lamp",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "lamba",
+      "example": "We should get a new lamp.",
+      "exampleTr": "Yeni bir lamba almamız gerekir.",
+      "tatoeba": {
+        "en": 6046897,
+        "enBy": "mailohilohi",
+        "tr": 6047887,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "And now you have a lamp.",
+        "lesson": "Lesson 4: What Is It?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html"
+      }
+    },
+    {
+      "en": "wake",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "uyanmak, uyandırmak",
+      "example": "I woke up at five this morning.",
+      "exampleTr": "Bu sabah saat beşte uyandım.",
+      "tatoeba": {
+        "en": 242177,
+        "enBy": "CK",
+        "tr": 1384334,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Anna. Anna, you're next. Anna? Anna wake up!",
+        "lesson": "Lesson 18: Flour Baby, Part 2",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-18/4231290.html"
+      }
+    },
+    {
+      "en": "pillow",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "yastık",
+      "example": "Could I have a pillow and blanket?",
+      "exampleTr": "Bir yastık ve battaniye alabilir miyim?",
+      "tatoeba": {
+        "en": 322497,
+        "enBy": "CK",
+        "tr": 1626513,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "And it is a pillow!",
+        "lesson": "Lesson 4: What Is It?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html"
+      }
+    },
+    {
+      "en": "password",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "şifre",
+      "example": "What is the password to your computer?",
+      "exampleTr": "Bilgisayarının parolası nedir?",
+      "tatoeba": {
+        "en": 3378150,
+        "enBy": "Jesse",
+        "tr": 3425600,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "wardrobe",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "gardırop",
+      "example": "The wardrobe stood to the left of the door.",
+      "exampleTr": "Gardırop kapının solunda duruyordu.",
+      "tatoeba": {
+        "en": 6160514,
+        "enBy": "sundown",
+        "tr": 6161491,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "carpet",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "halı",
+      "example": "This carpet does not match the curtain.",
+      "exampleTr": "Bu halı perdeye uymuyor.",
+      "tatoeba": {
+        "en": 57388,
+        "enBy": "CK",
+        "tr": 1751473,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "curtain",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "perde",
+      "example": "She hung a curtain over the window.",
+      "exampleTr": "Pencerenin üzerine bir perde astı.",
+      "tatoeba": {
+        "en": 315533,
+        "enBy": "CK",
+        "tr": 1655027,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "install",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "kurmak, yüklemek",
+      "example": "I installed some new software yesterday on my computer.",
+      "exampleTr": "Dün bilgisayarıma yeni bir yazılım yükledim.",
+      "tatoeba": {
+        "en": 2336593,
+        "enBy": "erikspen",
+        "tr": 4439245,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "privacy",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "mahremiyet, gizlilik",
+      "example": "Your privacy is important to our company.",
+      "exampleTr": "Senin mahremiyetin şirketimiz için önemli.",
+      "tatoeba": {
+        "en": 1883363,
+        "enBy": "Amastan",
+        "tr": 4628079,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "device",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "cihaz",
+      "example": "This is an old device.",
+      "exampleTr": "Bu eski bir cihaz.",
+      "tatoeba": {
+        "en": 4756241,
+        "enBy": "cairnhead",
+        "tr": 4763891,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "My name means Massive Information Navigation Device, for You!",
+        "lesson": "Lesson 32: Welcome to the Treehouse!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-32-welcome-treehouse/3547306.html"
+      }
+    },
+    {
+      "en": "access",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "erişim",
+      "example": "News can be accessed on your computer.",
+      "exampleTr": "Bilgisayarınızda habere erişilebilir.",
+      "tatoeba": {
+        "en": 681562,
+        "enBy": "Source_VOA",
+        "tr": 1726115,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Access Information Sources",
+        "lesson": "Review of Level 2 Lessons 6 - 10",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-review-lesson-6-10/4079032.html"
+      }
+    },
+    {
+      "en": "roommate",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "oda arkadaşı",
+      "example": "Is that your roommate?",
+      "exampleTr": "O senin oda arkadaşın mı?",
+      "tatoeba": {
+        "en": 5638459,
+        "enBy": "Hybrid",
+        "tr": 5638504,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "I am in apartment C2. Marsha is my roommate.",
+        "lesson": "Lesson 2: Hello, I'm Anna!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html"
+      }
+    },
+    {
+      "en": "decorate",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "süslemek, dekore etmek",
+      "example": "They decorated the room.",
+      "exampleTr": "Odayı dekore ettiler.",
+      "tatoeba": {
+        "en": 5068287,
+        "enBy": "jhomel",
+        "tr": 5068402,
+        "trBy": "maydoo"
+      }
+    },
+    {
+      "en": "ceiling",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "tavan",
+      "example": "I can almost touch the ceiling.",
+      "exampleTr": "Neredeyse tavana dokunabilirim.",
+      "tatoeba": {
+        "en": 2542093,
+        "enBy": "CK",
+        "tr": 4852843,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "cozy",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "rahat, sıcacık",
+      "example": "Tom's apartment is small, but it's very cozy.",
+      "exampleTr": "Tom'un dairesi küçük ama çok rahattır.",
+      "tatoeba": {
+        "en": 5485340,
+        "enBy": "Hybrid",
+        "tr": 5489967,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Well, I like travel that is cozy and romantic but still exciting.",
+        "lesson": "Lesson 5: Greatest Vacation of All Time",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-5-greatest-vacation/4035571.html"
+      }
+    },
+    {
+      "en": "laundry",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "çamaşır",
+      "example": "Have you done the laundry?",
+      "exampleTr": "Çamaşırları yıkadın mı?",
+      "tatoeba": {
+        "en": 4772241,
+        "enBy": "CK",
+        "tr": 4773820,
+        "trBy": "tornado"
+      }
+    },
+    {
+      "en": "snore",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "horlamak",
+      "example": "He snored all night and his wife couldn't sleep.",
+      "exampleTr": "O bütün gece horladı ve onun karısı uyuyamadı.",
+      "tatoeba": {
+        "en": 2797248,
+        "enBy": "Dejo",
+        "tr": 5900497,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "yawn",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "esnemek",
+      "example": "We yawn when we are short of oxygen.",
+      "exampleTr": "Oksijenimiz azaldığında esneriz.",
+      "tatoeba": {
+        "en": 22954,
+        "enBy": "CK",
+        "tr": 1688582,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "belongings",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "eşyalar",
+      "example": "May I leave my belongings on the bus?",
+      "exampleTr": "Kişisel eşyalarımı otobüste bırakabilir miyim?",
+      "tatoeba": {
+        "en": 23673,
+        "enBy": "CK",
+        "tr": 5246928,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "fireplace",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "şömine",
+      "example": "Do you have a fireplace in your home?",
+      "exampleTr": "Evinde bir şömine var mı?",
+      "tatoeba": {
+        "en": 2265765,
+        "enBy": "_undertoad",
+        "tr": 5342465,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "comb",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "taramak",
+      "example": "I brush my teeth; I comb my hair.",
+      "exampleTr": "Dişlerimi fırçalarım; Saçımı tararım.",
+      "tatoeba": {
+        "en": 436493,
+        "enBy": "lukaszpp",
+        "tr": 1085181,
+        "trBy": "duran"
+      }
+    }
+  ]
+}

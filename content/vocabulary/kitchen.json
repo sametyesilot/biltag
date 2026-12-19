@@ -1,0 +1,635 @@
+{
+  "areaId": "kitchen",
+  "words": [
+    {
+      "en": "egg",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "yumurta",
+      "example": "The egg won't cook in warm water.",
+      "exampleTr": "Yumurta sıcak suda pişmeyecek.",
+      "tatoeba": {
+        "en": 2844695,
+        "enBy": "mervert1",
+        "tr": 5602723,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Anna, where are the eggs?",
+        "lesson": "Lesson 36: I Can Fix This!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-36-i-can-fix-this/3568962.html"
+      }
+    },
+    {
+      "en": "milk",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "süt",
+      "example": "She poured the milk into a bowl.",
+      "exampleTr": "O, sütü bir kaseye döktü.",
+      "tatoeba": {
+        "en": 312165,
+        "enBy": "adjusting",
+        "tr": 5242446,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "bread",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "ekmek",
+      "example": "The bread is baking in the oven.",
+      "exampleTr": "Ekmek fırında pişiyor.",
+      "tatoeba": {
+        "en": 2678270,
+        "enBy": "Joseph",
+        "tr": 3718321,
+        "trBy": "vvv123"
+      },
+      "voa": {
+        "line": "You don't have to buy bread. Buy some donuts, Anna!",
+        "lesson": "Lesson 44: Making Healthy Choices",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-44-making-healthy-choices/3688552.html"
+      }
+    },
+    {
+      "en": "butter",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "tereyağı",
+      "example": "He ate bread with butter.",
+      "exampleTr": "Ekmeği tereyağıyla yedi.",
+      "tatoeba": {
+        "en": 868767,
+        "enBy": "CM",
+        "tr": 876234,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "I made my favorite recipe: peanut-butter-banana pancakes!",
+        "lesson": "Lesson 36: I Can Fix This!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-36-i-can-fix-this/3568962.html"
+      }
+    },
+    {
+      "en": "water",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "su",
+      "example": "Fill the bottle with water.",
+      "exampleTr": "Şişeyi suyla doldur.",
+      "tatoeba": {
+        "en": 44290,
+        "enBy": "CK",
+        "tr": 1309543,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "No, not really. They don't live in these waters.",
+        "lesson": "Lesson 27: Fish out of Water",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-27/4374632.html"
+      }
+    },
+    {
+      "en": "cook",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "yemek pişirmek",
+      "example": "You boil water to cook eggs.",
+      "exampleTr": "Yumurtaları pişirmek için suyu kaynatırsın.",
+      "tatoeba": {
+        "en": 1710429,
+        "enBy": "Amastan",
+        "tr": 4774320,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Yes, Marsha. I want to cook dinner.",
+        "lesson": "Lesson 3: I'm Here!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html"
+      }
+    },
+    {
+      "en": "breakfast",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kahvaltı",
+      "example": "I ate three eggs for breakfast.",
+      "exampleTr": "Kahvaltıda üç yumurta yedim.",
+      "tatoeba": {
+        "en": 7120652,
+        "enBy": "CK",
+        "tr": 7124648,
+        "trBy": "tulin"
+      },
+      "voa": {
+        "line": "You made breakfast.",
+        "lesson": "Lesson 36: I Can Fix This!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-36-i-can-fix-this/3568962.html"
+      }
+    },
+    {
+      "en": "dinner",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "akşam yemeği",
+      "example": "She cooked the dinner herself.",
+      "exampleTr": "O, akşam yemeğini kendisi pişirdi.",
+      "tatoeba": {
+        "en": 324633,
+        "enBy": "CK",
+        "tr": 1220008,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Yes, Marsha. I want to cook dinner.",
+        "lesson": "Lesson 3: I'm Here!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html"
+      }
+    },
+    {
+      "en": "bowl",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kâse",
+      "example": "Tom poured some milk into a bowl.",
+      "exampleTr": "Tom kaseye biraz süt döktü.",
+      "tatoeba": {
+        "en": 3480680,
+        "enBy": "CK",
+        "tr": 3718271,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "bottle",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "şişe",
+      "example": "She poured some milk from the bottle.",
+      "exampleTr": "O, şişeden biraz süt döktü.",
+      "tatoeba": {
+        "en": 316719,
+        "enBy": "CK",
+        "tr": 1428581,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "I'm here, Baby! I'm here! I'm here! Here's your bottle.",
+        "lesson": "Lesson 18: Flour Baby, Part 2",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-18/4231290.html"
+      }
+    },
+    {
+      "en": "salt",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "tuz",
+      "example": "Please pass the salt and pepper.",
+      "exampleTr": "Lütfen tuzu ve biberi uzatın.",
+      "tatoeba": {
+        "en": 6024760,
+        "enBy": "CK",
+        "tr": 6025435,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "spoon",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "kaşık",
+      "example": "I'm using a bowl and a spoon.",
+      "exampleTr": "Ben bir kase ve bir kaşık kullanıyorum.",
+      "tatoeba": {
+        "en": 1148058,
+        "enBy": "cntrational",
+        "tr": 4794954,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "She makes spoons?",
+        "lesson": "Lesson 12: Meet My Family",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-12-meet-my-family/3301733.html"
+      }
+    },
+    {
+      "en": "fork",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "çatal",
+      "example": "Place the bread and butter plate above the fork.",
+      "exampleTr": "Çatalı ekmek ve tereyağı tabağı üzerine koy.",
+      "tatoeba": {
+        "en": 5335442,
+        "enBy": "Hybrid",
+        "tr": 5342804,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "onion",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "soğan",
+      "example": "Onions can be eaten raw or cooked.",
+      "exampleTr": "Soğan çiğ ya da pişmiş yenilebilir.",
+      "tatoeba": {
+        "en": 954225,
+        "enBy": "CK",
+        "tr": 1638412,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "pepper",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "biber",
+      "example": "You put in too much pepper.",
+      "exampleTr": "Çok fazla biber koydun.",
+      "tatoeba": {
+        "en": 986432,
+        "enBy": "CK",
+        "tr": 1323643,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "bake",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "fırında pişirmek",
+      "example": "Bread is baked in an oven.",
+      "exampleTr": "Ekmek bir fırında pişirilir.",
+      "tatoeba": {
+        "en": 34929,
+        "enBy": "CK",
+        "tr": 1294349,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "You baked your baby?",
+        "lesson": "Lesson 18: Flour Baby, Part 2",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-18/4231290.html"
+      }
+    },
+    {
+      "en": "oven",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "fırın",
+      "example": "She baked bread and cakes in the oven.",
+      "exampleTr": "O, ekmeği ve pastaları fırında pişirdi.",
+      "tatoeba": {
+        "en": 310566,
+        "enBy": "CK",
+        "tr": 1461028,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "pan",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "tava",
+      "example": "Place the pan in the oven.",
+      "exampleTr": "Tavayı fırına yerleştir.",
+      "tatoeba": {
+        "en": 591270,
+        "enBy": "fliegster",
+        "tr": 858454,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "sink",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "lavabo, evye",
+      "example": "She's washing her hands in the sink.",
+      "exampleTr": "O, lavaboda ellerini yıkıyor.",
+      "tatoeba": {
+        "en": 2526191,
+        "enBy": "CH",
+        "tr": 4148854,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "The eggs are inside the cabinet under the sink.",
+        "lesson": "Lesson 36: I Can Fix This!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-36-i-can-fix-this/3568962.html"
+      }
+    },
+    {
+      "en": "flour",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "un",
+      "example": "Bread is made with flour, water and yeast.",
+      "exampleTr": "Ekmek, un, su ve maya ile yapılır.",
+      "tatoeba": {
+        "en": 9814179,
+        "enBy": "helloroto",
+        "tr": 10000365,
+        "trBy": "SSibelty"
+      },
+      "voa": {
+        "line": "I put the flour inside the refrigerator.",
+        "lesson": "Lesson 36: I Can Fix This!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-36-i-can-fix-this/3568962.html"
+      }
+    },
+    {
+      "en": "kettle",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "çaydanlık",
+      "example": "The kettle is boiling.",
+      "exampleTr": "Çaydanlık kaynıyor.",
+      "tatoeba": {
+        "en": 324248,
+        "enBy": "CK",
+        "tr": 1271249,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "melt",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "erimek, eritmek",
+      "example": "Ice salt is used to melt snow.",
+      "exampleTr": "Buz tuzu karı eritmek için kullanılır.",
+      "tatoeba": {
+        "en": 3602909,
+        "enBy": "Hybrid",
+        "tr": 3799785,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "burn",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "yanmak, yakmak",
+      "example": "I burnt my hand while pouring hot water.",
+      "exampleTr": "Sıcak su dökerken elimi yaktım.",
+      "tatoeba": {
+        "en": 1926244,
+        "enBy": "Shadd",
+        "tr": 5560653,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Hey kids, that wood will never burn. It'is too wet.",
+        "lesson": "Lesson 25: Only Human",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-25/4322773.html"
+      }
+    },
+    {
+      "en": "taste",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "tadına bakmak, tadı olmak",
+      "example": "Add salt and pepper to taste.",
+      "exampleTr": "Tat vermek için tuz ve biber ilave et.",
+      "tatoeba": {
+        "en": 64499,
+        "enBy": "CK",
+        "tr": 5485975,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Anna! Mmm! Hey, this tastes good! Anna, you made it work!",
+        "lesson": "Lesson 36: I Can Fix This!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-36-i-can-fix-this/3568962.html"
+      }
+    },
+    {
+      "en": "sour",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "ekşi",
+      "example": "The milk tastes a little sour.",
+      "exampleTr": "Sütün tadı biraz ekşi.",
+      "tatoeba": {
+        "en": 10849939,
+        "enBy": "CK",
+        "tr": 10849951,
+        "trBy": "janTuki"
+      }
+    },
+    {
+      "en": "bitter",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "acı",
+      "example": "The taste of love is bitter.",
+      "exampleTr": "Aşkın tadı acıdır.",
+      "tatoeba": {
+        "en": 326271,
+        "enBy": "CM",
+        "tr": 3692410,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "rotten",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "çürük, bozuk",
+      "example": "Last one in is a rotten egg.",
+      "exampleTr": "Sona kalan çürük yumurta.",
+      "tatoeba": {
+        "en": 3723738,
+        "enBy": "CM",
+        "tr": 4053014,
+        "trBy": "User20656"
+      }
+    },
+    {
+      "en": "blend",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "karıştırmak",
+      "example": "Blend milk and eggs together.",
+      "exampleTr": "Süt ve yumurtayı birlikte karıştır.",
+      "tatoeba": {
+        "en": 19477,
+        "enBy": "shekitten",
+        "tr": 1065493,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "vegetarian",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "vejetaryen",
+      "example": "As a vegetarian, she doesn't eat meat.",
+      "exampleTr": "Bir vejetaryen olarak, et yemez.",
+      "tatoeba": {
+        "en": 884430,
+        "enBy": "CM",
+        "tr": 5708662,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "nutritious",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "besleyici",
+      "example": "I had a nutritious breakfast.",
+      "exampleTr": "Besleyici bir kahvaltı yedim.",
+      "tatoeba": {
+        "en": 26429,
+        "enBy": "carlosalberto",
+        "tr": 5135773,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "lid",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "kapak",
+      "example": "Tom removed the lid from the medicine bottle.",
+      "exampleTr": "Tom ilaç şişesinden kapağı çıkardı.",
+      "tatoeba": {
+        "en": 1093072,
+        "enBy": "CK",
+        "tr": 1176859,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "microwave",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "mikrodalga",
+      "example": "Please put this in the microwave oven.",
+      "exampleTr": "Lütfen bunu mikrodalga fırına koy.",
+      "tatoeba": {
+        "en": 632466,
+        "enBy": "CK",
+        "tr": 1461010,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "portion",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "porsiyon",
+      "example": "The portions are huge at this restaurant.",
+      "exampleTr": "Bu restoranda porsiyonlar çok büyük.",
+      "tatoeba": {
+        "en": 2300579,
+        "enBy": "Hybrid",
+        "tr": 5401396,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "squeeze",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "sıkmak",
+      "example": "I squeezed the juice out of the oranges.",
+      "exampleTr": "Portakalların suyunu sıktım.",
+      "tatoeba": {
+        "en": 253255,
+        "enBy": "CK",
+        "tr": 1758036,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "teaspoon",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "çay kaşığı",
+      "example": "I take two teaspoons of sugar with my coffee.",
+      "exampleTr": "Benim kahvemle, iki çay kaşığı şeker alırım.",
+      "tatoeba": {
+        "en": 436975,
+        "enBy": "lukaszpp",
+        "tr": 1087463,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "pumpkin",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "bal kabağı",
+      "example": "Tom baked his wife a pumpkin pie.",
+      "exampleTr": "Tom karısına bir kabak böreği pişirdi.",
+      "tatoeba": {
+        "en": 1027042,
+        "enBy": "CK",
+        "tr": 1621556,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "mixture",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "karışım",
+      "example": "Add 100 grams of sugar to the mixture.",
+      "exampleTr": "Karışıma 100 gram şeker ekle.",
+      "tatoeba": {
+        "en": 2764465,
+        "enBy": "verdulo",
+        "tr": 2764470,
+        "trBy": "Gulo_Luscus"
+      }
+    },
+    {
+      "en": "salty",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "tuzlu",
+      "example": "This soup is salty.",
+      "exampleTr": "Bu çorba tuzlu.",
+      "tatoeba": {
+        "en": 9191829,
+        "enBy": "CK",
+        "tr": 9192263,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "stew",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "güveç, yahni",
+      "example": "Tom made stew for dinner.",
+      "exampleTr": "Tom akşam yemeği için güveç yaptı.",
+      "tatoeba": {
+        "en": 1164429,
+        "enBy": "CK",
+        "tr": 1165499,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "leek",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "pırasa",
+      "example": "How much is the kilo of leek?",
+      "exampleTr": "Pırasanın kilosu ne kadar?",
+      "tatoeba": {
+        "en": 436219,
+        "enBy": "lukaszpp",
+        "tr": 4263492,
+        "trBy": "duran"
+      }
+    }
+  ]
+}
