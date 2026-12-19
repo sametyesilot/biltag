@@ -6,7 +6,7 @@ import { collectTexts } from './collect.mjs'
 import { spokenForm } from './spoken.mjs'
 
 const MODEL = process.env.ELEVENLABS_MODEL || 'eleven_flash_v2_5'
-const VOICE = process.env.ELEVENLABS_VOICE_ID || 'EXAVITQu4vr4xnSDxMaL'
+const VOICE = process.env.ELEVENLABS_VOICE_ID || 'XrExE9yKIg1WjnnlVkGX' // Matilda (Amerikan, kadın)
 const FORMAT = 'mp3_22050_32'
 const CREDITS_PER_CHAR = 0.5
 const PARALLEL = 3
