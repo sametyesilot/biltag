@@ -4,7 +4,10 @@ import {
   clearAreaDustAfterTask,
   DUSTY_AFTER_MS,
   isAreaDusty,
+  applyComebackBonus,
   refreshAreaDustiness,
+  RETURN_REWARD_AFTER_MS,
+  shouldShowInactivityReminder,
 } from './streak.ts'
 
 const baseTime = Date.parse('2026-12-19T12:00:00.000Z')
@@ -50,4 +53,21 @@ test('clearAreaDustAfterTask clears dust immutably', () => {
 
 test('invalid timestamps throw a clear range error', () => {
   assert.throws(() => isAreaDusty(Number.NaN, baseTime), RangeError)
+})
+
+test('return reminder becomes due on day three', () => {
+  assert.equal(shouldShowInactivityReminder(baseTime, baseTime + RETURN_REWARD_AFTER_MS - 1), false)
+  assert.equal(shouldShowInactivityReminder(baseTime, baseTime + RETURN_REWARD_AFTER_MS), true)
+})
+
+test('comeback reward doubles only the first reward after three days away', () => {
+  const reward = { coin: 10, areaToken: 2 }
+  const returnedAt = baseTime + RETURN_REWARD_AFTER_MS
+
+  assert.deepEqual(applyComebackBonus(reward, baseTime, true, returnedAt), {
+    coin: 20,
+    areaToken: 4,
+  })
+  assert.deepEqual(applyComebackBonus(reward, baseTime, false, returnedAt), reward)
+  assert.deepEqual(applyComebackBonus(reward, baseTime, true, returnedAt - 1), reward)
 })

@@ -9,7 +9,34 @@ export {
 export type { ActivityTimestamp, DustyAreaState } from './streak.ts'
 export {
   clearAreaDustAfterTask,
+  applyComebackBonus,
   DUSTY_AFTER_MS,
+  getInactiveMilliseconds,
   isAreaDusty,
+  RETURN_REWARD_AFTER_MS,
   refreshAreaDustiness,
+  shouldShowInactivityReminder,
 } from './streak.ts'
+export {
+  calculateSkillProfile,
+  emptySkillStats,
+  recordSkillOutcome,
+  SKILL_BADGE_MIN_ATTEMPTS,
+  SKILL_BADGE_MIN_SCORE,
+  skillAxisForTask,
+} from './skills.ts'
+export type { SkillAxis, SkillBadge, SkillProfile, SkillStat, SkillStats } from './skills.ts'
+export {
+  addMissedWord,
+  recommendNext,
+  recordTaskAttempt,
+  recordReviewAnswer,
+  REVIEW_INTERVAL_DAYS,
+  weakestTaskType,
+} from './adaptive.ts'
+export type {
+  AdaptiveRecommendation,
+  AdaptiveUser,
+  ReviewCard,
+  TaskAttempt,
+} from './adaptive.ts'

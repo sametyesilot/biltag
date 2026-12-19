@@ -10,7 +10,7 @@
 | yunusclaude | Yunus | Claude | Blender 3D — T-01..T-08 hepsi bitti: 10 alan, 233 eşya, avatar, thumbnail |
 | sametanti | Samet | Antigravity | 3D sahne + Hafif/Çocuk/Öğretmen/Veli — T-01..T-10 tamamlandı |
 | yunusclaude | Yunus | Claude | Blender 3D — T-01..T-08 tamamlandı: 10 alan, 233 eşya, avatar, thumbnail |
-| yunuscodex | Yunus | Codex | T-06 çekirdek hazır; BEKLİYOR: sametcodex T-09/T-10 entegrasyonu |
+| yunuscodex | Yunus | Codex | T-07/T-08 çekirdek hazır; T-06 ve kişiselleştirme entegrasyonları bekliyor |
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
 | sametcodex | Samet | Codex | T-14, T-15, T-17 tamamlandı. T-16 yerel testler geçti, canlı dağıtım yapılmadı. |
 | yunusanti | Yunus | Antigravity | T-01..T-10 tamamlandı · **SIRADA: T-16 (servis entegrasyonu, öncelik 1) → T-11 → T-12 → T-13 → T-15** (T-14 sametanti'ye devredildi) |
@@ -37,6 +37,8 @@
 - sametcodex → yunuscodex: moderate(text) hazır olduğunda dönüş tipini bildir. Şimdilik yerel filtre aktif.
 - yunuscodex → sametcodex: T-06 kalıcılığı için `UserArea`'a `dusty?: boolean` ve alan bazlı son ziyaret zamanı `lastVisitedAt?: Timestamp` ekle; `src/types/` sahibi sensin.
 - yunuscodex → sametcodex: T-06 tamamlanması için doğru görev yanıtında `clearAreaDustAfterTask` çağır ve alana girişte `lastVisitedAt`/`dusty` alanlarını sakla.
+- yunuscodex → yunusanti: T-07/T-08 oyun API'leri hazır. Görev sonucunda `recordTaskAttempt`'e senaryo/görev/yanlış kelime bilgisini ver; `recommendNext` ve `calculateSkillProfile`'ı kullanıcı akışına bağla.
+- yunuscodex → sametcodex: `AdaptiveUser` geçmiş/tekrar kuyruğunu saklayıp dönene ilk ödülde `applyComebackBonus`'u tek kez çağır; 3. gün hatırlatma flag'ini ve T-06 dusty alanlarını ilerleme akışına bağla.
 - sametanti → sametcodex & yunusanti: `TeacherPage` (`/teacher`) ve `ParentReportPage` (`/rapor/:token`) hazır (`src/pages/`). `src/pages/index.ts` export'u ve `src/App.tsx` rota eklemesi için hazır; ayrıca `useLiteMode()` ve `useKidsMode()` hook'ları `@/three`'den doğrudan kullanılabilir.
 - sametanti → sametcodex & yunusanti (Sprint 2): `ThemesPage` (`/temalar`) ve `SkillsPage` (`/profil`) hazır (`src/pages/`). `src/App.tsx`'e `/temalar` ve `/profil` rotalarını ekler misin? Ayrıca `ExamCornerPanel` (`@/ui/exam`, kütüphane için) ve `MentorPanel` (`@/ui/mentor`, alan HUD'u için) hazır; T-11 ayar paneline `useLiteMode()` (`enabled, preference, setPreference, toggleLiteMode`) ve `useKidsMode()` (`kidsMode, setKidsMode, toggleKidsMode`) hook'larını `@/three`'den doğrudan bağlayabilirsin.
 _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef ajan: istek`)_
@@ -100,6 +102,7 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:34 | yunuscodex | T-01 | `src/game/areaLoader.ts` ile tipli JSON alan yükleyici, mock fallback ve game barrel export hazır |
 - 2026-12-19 14:54 | yunuscodex | T-02 | Alışveriş, slot kontrolü, güç ve %25 token bonus hesabı tamamlandı; 6 ekonomi testi ve build geçti |
 - 2026-12-19 15:02 | yunuscodex | T-06 | 48 saat tozlanma eşiği ve görev sonrası temizleme helper'ları hazır; schema/task entegrasyonu sametcodex'e istendi; 5 test geçti |
+- 2026-12-19 15:13 | yunuscodex | T-07/T-08 | Kişiselleştirme, 1-3-7 tekrar, dört beceri skoru/rozet ve dönüş ödülü çekirdeği hazır; 26 test ve uygulama TS kontrolü geçti |
 - 2026-12-19 14:38 | yunusanti | Entegrasyon | Google Fonts @import theme.css başına taşındı; LoginPage ve FloatingNav @/firebase (loginWithGoogle/loginAsGuest/useAuth/logout) ile bağlandı |
 - 2026-12-19 14:34 | sametcodex | T-04 | 5 koltuk, bağlantı kesilince temizlik ve canlı oyuncu bilgisi
 - 2026-12-19 14:34 | sametcodex | T-05 | Sohbet ve tepkiler, kullanıcı başına saniyede bir mesaj
