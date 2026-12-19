@@ -116,7 +116,8 @@ export function TaskPanel({
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null)
   // Wrong answers of this task that were already paid for: tapping the same one again is free.
   const paidFor = useRef(new Set<string>())
-  const [lost, setLost] = useState<number | null>(null)
+  // 'waiting': the account could not be charged now; the entry stays in the queue.
+  const [lost, setLost] = useState<number | 'waiting' | null>(null)
   const [showTranscript, setShowTranscript] = useState(false)
   const [isSpeaking, setIsSpeaking] = useState(false)
 
@@ -301,12 +302,12 @@ export function TaskPanel({
     if (paidFor.current.has(answer)) return
     paidFor.current.add(answer)
     setLost(coinsLost(state.user.coin))
-    void Promise.resolve(onRecordError?.(taskType, word)).catch(() => {})
+    void Promise.resolve(onRecordError?.(taskType, word)).catch(() => setLost('waiting'))
   }
 
   function payForHint() {
     setLost(coinsLost(state.user.coin, HINT_COST))
-    void Promise.resolve(onHint?.()).catch(() => {})
+    void Promise.resolve(onHint?.()).catch(() => setLost('waiting'))
   }
 
   function grantReward(reward: Reward) {
@@ -817,7 +818,7 @@ export function TaskPanel({
               {/* Feedback Banner */}
               {lost !== null && (
                 <p role="status" className="text-sm font-semibold tabular-nums text-rose-300">
-                  {lost > 0 ? `−${lost} coin` : t('task.noCoinLost')}
+                  {lost === 'waiting' ? t('task.coinWaiting') : lost > 0 ? `−${lost} coin` : t('task.noCoinLost')}
                 </p>
               )}
               {feedback && (

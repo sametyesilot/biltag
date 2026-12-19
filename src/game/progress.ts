@@ -16,7 +16,7 @@ import { awaitVerdict, opponentOf, serverNow } from '../multiplayer/duel.ts'
 import { calculateDuelReward, type DuelOutcome } from './duelRewards.ts'
 import { applyDuelResult, duelDay, duelStatsToday, emptyDuelStats } from './duelStats.ts'
 import { DRILL_REWARDS, HINT_COST, WRONG_ANSWER_COST, earn, nextStreak, shownStreak } from './earnings.ts'
-import { outbox } from '../offline/index.ts'
+import { isRefused, outbox } from '../offline/index.ts'
 import { taskReward } from './tasks.ts'
 import type {
   AreaDef,
@@ -336,21 +336,39 @@ export async function settleDuel(
   return result
 }
 
-/** Sends the waiting work. Returns the ids that can never be saved; they must not hold up the rest. */
+/** Entries the server refused since the page was opened. They are tried again after a reload, not on every save. */
+const refusedBefore = new Map<string, unknown>()
+
+/**
+ * Sends the waiting work. `stale` entries can never be saved and are dropped;
+ * `refused` entries wait for the next visit. Neither holds up the rest.
+ */
 export async function syncProgress(uid: string, storage?: Storage) {
   const stale: string[] = []
-  await outbox<Pending | PendingResult | PendingCost>(uid, storage).flush(async (id, pending) => {
-    if ('result' in pending) return commitResult(uid, id, pending)
-    if ('cost' in pending) return commitCost(uid, id, pending)
-    const { loadArea } = await import('./areaLoader.ts')
+  // A story goes task by task: after a refused one, its next tasks have to wait too.
+  const blocked = new Map<string, unknown>()
+  const refused = await outbox<Pending | PendingResult | PendingCost>(uid, storage).flush(async (id, pending) => {
+    const story = 'action' in pending && pending.action.type === 'solve' ? pending.areaId + ':' + pending.action.scenario : null
+    const earlier = refusedBefore.get(id) ?? (story && blocked.get(story))
     try {
+      if (earlier) throw earlier
+      if ('result' in pending) return await commitResult(uid, id, pending)
+      if ('cost' in pending) return await commitCost(uid, id, pending)
+      const { loadArea } = await import('./areaLoader.ts')
       await commitProgress(uid, loadArea(pending.areaId), pending.action, id)
     } catch (error) {
-      if (!(error instanceof StaleTaskError)) throw error
-      stale.push(id)
+      if (error instanceof StaleTaskError) {
+        stale.push(id)
+        return
+      }
+      if (isRefused(error)) {
+        refusedBefore.set(id, error)
+        if (story) blocked.set(story, error)
+      }
+      throw error
     }
   })
-  return stale
+  return { stale, refused }
 }
 
 /** The next task of every scenario in the area: the saved position plus work still waiting to be sent. */
@@ -449,7 +467,8 @@ export function useAreaProgress(areaId: AreaId) {
     if (action.type === 'solve') {
       outbox<Pending>(uid).add(id, { areaId, action })
       if (!navigator.onLine) return
-      const stale = await syncProgress(uid)
+      const { stale, refused } = await syncProgress(uid)
+      if (refused.has(id)) throw refused.get(id)
       if (stale.includes(id)) throw new StaleTaskError('Bu görev başka bir sekmede ya da cihazda ilerlemiş. Sayfayı yenile.')
       return
     }
@@ -472,8 +491,11 @@ export function useAreaProgress(areaId: AreaId) {
     payForHint: async () => {
       if (!uid) throw new Error('Giriş gerekli.')
       const at = Date.now()
-      outbox<PendingCost>(uid).add(`${at}-${crypto.randomUUID()}`, { cost: HINT_COST, areaId, at })
-      if (navigator.onLine) await syncProgress(uid)
+      const id = `${at}-${crypto.randomUUID()}`
+      outbox<PendingCost>(uid).add(id, { cost: HINT_COST, areaId, at })
+      if (!navigator.onLine) return
+      const { refused } = await syncProgress(uid)
+      if (refused.has(id)) throw refused.get(id)
     },
     completeTask: (scenario: string, index: number) => submit({ type: 'solve', scenario, index }),
     buyItem: (item: string) => submit({ type: 'buy', item }),

@@ -27,3 +27,25 @@ test('offline queue survives a failed request and isolates accounts', async () =
   await outbox('b', storage).flush(async (id, v) => seen.push([id, v.score]))
   assert.equal(seen.length, 2)
 })
+
+test('a refused entry stays but does not hold up the ones behind it', async () => {
+  const storage = {
+    getItem(k) {
+      return this[k]
+    },
+    setItem(k, v) {
+      this[k] = v
+    },
+    removeItem(k) {
+      delete this[k]
+    },
+  }
+  const box = outbox('a', storage)
+  for (const id of ['1', '2', '3']) box.add(id, { id })
+  const sent = []
+  const refused = await box.flush(async (id) => {
+    if (id === '1') throw Object.assign(Error('no'), { code: 'permission-denied' })
+    sent.push(id)
+  })
+  assert.deepEqual([sent, [...refused.keys()], box.list()], [['2', '3'], ['1'], [{ id: '1' }]])
+})

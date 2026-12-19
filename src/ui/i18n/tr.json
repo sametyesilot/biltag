@@ -84,6 +84,7 @@
   "task.tryAgain": "Tekrar dene — en doğal ifadeyi seç.",
   "task.wrongCost": "yanlışta",
   "task.noCoinLost": "Coinin bittiği için kayıp yok.",
+  "task.coinWaiting": "Coin şu an kaydedilemedi, sonra yeniden denenecek.",
   "task.next": "Sonraki Görev",
   "task.finish": "Senaryoyu Bitir",
   "task.whyScore": "Neden bu puan?",

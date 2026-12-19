@@ -149,7 +149,8 @@ export async function recordTaskResult(result: TaskResult) {
   outbox<PendingResult>(uid).add(id, { result, at })
   if (navigator.onLine) {
     const { syncProgress } = await import('../game/progress.ts')
-    await syncProgress(uid)
+    const { refused } = await syncProgress(uid)
+    if (refused.has(id)) throw refused.get(id)
   }
 }
 

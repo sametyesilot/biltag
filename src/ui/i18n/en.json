@@ -84,6 +84,7 @@
   "task.tryAgain": "Try again — pick the most natural expression.",
   "task.wrongCost": "if wrong",
   "task.noCoinLost": "You have no coins left to lose.",
+  "task.coinWaiting": "Your coins could not be saved now. We will try again later.",
   "task.next": "Next Task",
   "task.finish": "Finish Scenario",
   "task.whyScore": "Why this score?",
