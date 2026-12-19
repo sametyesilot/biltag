@@ -252,3 +252,4 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 5. Test verilerini silme (4 Auth kullanıcısı, RTDB tamamı, Firestore koleksiyonları) — **geri alınamaz, Samet'in açık onayı gerekli.**
 - 2026-12-19 | yunusclaude | Yunus'un isteği | Ana sayfadaki dönen mekân halkası "Günün Rotası"na eklendi (`src/ui/RouteRing.tsx`): aşağı kaydırdıkça döner, odaya tıklayınca o odaya girilir. Hafif modda ve WebGL yoksa oda fotoğrafı görünür. Testi: `src/ui/__tests__/routeRing.test.ts`.
 - yunusclaude → claude: halka kodu `LandingScene.tsx` içinden `src/three/AreaRing.tsx` dosyasına taşındı, ana sayfa da onu kullanıyor; görünümü aynı.
+- 2026-12-19 | yunusclaude | Yunus'un isteği | Günün Rotası halkası artık sonsuz döner (10. mekândan sonra 1.). Odaların üstünde kaydırma (telefonda yana) halkayı, alttaki yazı şeridinde kaydırma (telefonda aşağı) sayfayı hareket ettirir; "Tüm odalar" düğmesi listeye indirir.

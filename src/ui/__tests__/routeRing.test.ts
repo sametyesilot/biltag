@@ -1,19 +1,18 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ringPosition } from '../routeRingMath.ts'
+import { ringSettle, ringStop } from '../routeRingMath.ts'
 
-test('halka: uçlarda durur, her durakta bekler, geri dönmez', () => {
-  assert.equal(ringPosition(-1, 10), 0)
-  assert.equal(ringPosition(2, 10), 9)
-  assert.equal(ringPosition(Number.NaN, 10), 0)
-  for (let i = 0; i < 10; i++) {
-    assert.equal(ringPosition(i / 9, 10), i)
-    if (i < 9) assert.ok(Math.abs(ringPosition((i + 0.15) / 9, 10) - i) < 1e-9)
-  }
-  let last = 0
-  for (let p = 0; p <= 1; p += 0.001) {
-    const v = ringPosition(p, 10)
-    assert.ok(v >= last)
-    last = v
-  }
+test('halka: 10. mekândan sonra 1., 1. mekândan önce 10. gelir', () => {
+  assert.equal(ringStop(9, 10), 9)
+  assert.equal(ringStop(10, 10), 0)
+  assert.equal(ringStop(-1, 10), 9)
+  assert.equal(ringStop(-21, 10), 9)
+})
+
+test('halka: hareket bitince hep tam bir mekânda durur', () => {
+  assert.equal(ringSettle(0.29, 0), 1) // tek fare tıkı sıradakine geçirir
+  assert.equal(ringSettle(-0.29, 0), -1)
+  assert.equal(ringSettle(3.1, 3), 3) // küçük dokunuş yerine döner
+  assert.equal(ringSettle(4.05, 3), 4) // durağı azıcık aşınca bir sonrakine atlamaz
+  assert.equal(ringSettle(9.6, 8), 10)
 })
