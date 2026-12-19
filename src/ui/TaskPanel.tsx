@@ -14,17 +14,23 @@ import {
   Volume2,
   XCircle,
 } from 'lucide-react'
-import type { AreaDef, Reward, ScenarioDef, TaskDef } from '@/types'
+import type { AreaDef, Reward, ScenarioDef, TaskDef, UserArea } from '@/types'
+import { checkAnswer } from '@/game/tasks'
+import { useHint } from '@/multiplayer/safety'
 import { appActions, computeAreaBonuses, useAppStore } from './appStore'
 import { accessibilityActions } from './accessibility'
 import { useI18n } from './i18n'
 
 interface TaskPanelProps {
   areaDef: AreaDef
+  userArea?: UserArea
   clicked3DItemId: string | null
   preferEasy?: boolean
   onHighlightItem: (itemId: string | null) => void
   onRewardEarned: (reward: Reward) => void
+  onCompleteTask?: (scenarioId: string, taskIndex: number, reward: Reward) => Promise<void> | void
+  onRecordError?: (taskType: TaskDef['type'], word?: string) => Promise<void> | void
+  onStatusChange?: (status: 'idle' | 'solving', taskId?: string) => void
   onOpenShop: () => void
 }
 
@@ -37,25 +43,21 @@ interface DialogueMessage {
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const
 
-function normalizeAnswer(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/[.,!?;:'"()]/g, '')
-    .replace(/\s+/g, ' ')
-}
-
 export function TaskPanel({
   areaDef,
+  userArea: externalUserArea,
   clicked3DItemId,
   preferEasy = false,
   onHighlightItem,
   onRewardEarned,
+  onCompleteTask,
+  onRecordError,
+  onStatusChange,
   onOpenShop,
 }: TaskPanelProps) {
   const state = useAppStore()
   const { t } = useI18n()
-  const userArea = state.areas[areaDef.id]
+  const userArea = externalUserArea ?? state.areas[areaDef.id]
   const bonuses = useMemo(
     () => computeAreaBonuses(areaDef, userArea.placed),
     [areaDef, userArea.placed],
@@ -87,6 +89,8 @@ export function TaskPanel({
 
   const activeScenario: ScenarioDef | undefined = scenarios[scenarioIdx]
   const activeTask: TaskDef | undefined = activeScenario?.tasks[taskIdx]
+  const activeTaskKey = activeScenario ? `${activeScenario.id}_${taskIdx}` : undefined
+  const peerHint = useHint(activeTaskKey)
 
   // Reset per-area when areaDef changes (pick A1 first if preferEasy)
   useEffect(() => {
@@ -98,9 +102,14 @@ export function TaskPanel({
 
   // Sync player solving status & 3D object highlight
   useEffect(() => {
-    appActions.setPlayerStatus(areaDef.id, scenarioFinished ? 'idle' : 'solving')
-    return () => appActions.setPlayerStatus(areaDef.id, 'idle')
-  }, [areaDef.id, scenarioFinished])
+    const nextStatus = scenarioFinished ? 'idle' : 'solving'
+    appActions.setPlayerStatus(areaDef.id, nextStatus)
+    onStatusChange?.(nextStatus, scenarioFinished ? undefined : activeTaskKey)
+    return () => {
+      appActions.setPlayerStatus(areaDef.id, 'idle')
+      onStatusChange?.('idle')
+    }
+  }, [areaDef.id, scenarioFinished, activeTaskKey, onStatusChange])
 
   useEffect(() => {
     setTaskCompleted(false)
@@ -135,8 +144,13 @@ export function TaskPanel({
 
   function grantReward(reward: Reward) {
     if (taskCompleted) return
-    const applied = appActions.awardTaskReward(areaDef.id, reward)
     setTaskCompleted(true)
+    if (onCompleteTask && activeScenario) {
+      void Promise.resolve(onCompleteTask(activeScenario.id, taskIdx, reward)).catch(() => {})
+      onRewardEarned(reward)
+      return
+    }
+    const applied = appActions.awardTaskReward(areaDef.id, reward)
     onRewardEarned(applied)
   }
 
@@ -153,32 +167,33 @@ export function TaskPanel({
 
   function handleOptionAnswer(
     idx: number,
-    correctIdx: number,
+    _correctIdx: number,
     explanation: string,
     reward: Reward,
     taskType: TaskDef['type'],
   ) {
-    if (taskCompleted) return
+    if (taskCompleted || !activeTask) return
     setSelectedOption(idx)
-    const isCorrect = idx === correctIdx
+    const isCorrect = checkAnswer(activeTask, idx)
     appActions.recordTaskOutcome(taskType, isCorrect)
     if (isCorrect) {
       setFeedback({ ok: true, text: explanation || t('task.correct') })
       grantReward(reward)
     } else {
+      void Promise.resolve(onRecordError?.(taskType)).catch(() => {})
       setFeedback({ ok: false, text: t('task.tryAgain') })
     }
   }
 
   function handleTextSubmit(accepted: string[], reward: Reward, taskType: TaskDef['type']) {
-    if (taskCompleted) return
-    const normalized = normalizeAnswer(textInput)
-    const matched = accepted.some((ans) => normalizeAnswer(ans) === normalized)
+    if (taskCompleted || !activeTask) return
+    const matched = checkAnswer(activeTask, textInput)
     appActions.recordTaskOutcome(taskType, matched)
     if (matched) {
       setFeedback({ ok: true, text: `Doğru! ("${accepted[0]}")` })
       grantReward(reward)
     } else {
+      void Promise.resolve(onRecordError?.(taskType, accepted[0])).catch(() => {})
       setFeedback({
         ok: false,
         text: 'Tam eşleşmedi. Yazımını kontrol edip tekrar dene veya ipucu al.',
@@ -204,6 +219,7 @@ export function TaskPanel({
     ]
 
     if (!choice.correct) {
+      void Promise.resolve(onRecordError?.('dialogue')).catch(() => {})
       setDialogueLog(nextLog)
       return
     }
@@ -409,8 +425,16 @@ export function TaskPanel({
                   />
                 </div>
                 <p className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2 text-xs text-slate-300">
-                  <strong className="text-slate-100">Hedef:</strong> {activeScenario.goal}
+                  <strong className="text-slate-100">{t('task.goal')}:</strong> {activeScenario.goal}
                 </p>
+                {peerHint && (
+                  <div className="rounded-xl border border-amber-400/40 bg-amber-500/14 px-3 py-2 text-xs text-amber-100">
+                    <p className="font-semibold text-amber-200">
+                      Akran Mentor İpucu (+2 Coin):
+                    </p>
+                    <p className="mt-0.5">{peerHint.text}</p>
+                  </div>
+                )}
               </div>
 
               {/* TASK TYPE 1: CHOICE */}

@@ -2,7 +2,9 @@ import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import {
   Accessibility,
+  Baby,
   Contrast,
+  Gauge,
   Globe,
   SlidersHorizontal,
   Subtitles,
@@ -10,12 +12,16 @@ import {
   Volume2,
   X,
 } from 'lucide-react'
+import { useKidsMode } from '@/three/kidsMode'
+import { useLiteMode } from '@/three/lite/useLiteMode'
 import { accessibilityActions, useAccessibility } from './accessibility'
 import { SUPPORTED_LANGUAGES, useI18n } from './i18n'
 
 export function SettingsPanel() {
   const a11y = useAccessibility()
   const { lang, setLang, t } = useI18n()
+  const lite = useLiteMode()
+  const kids = useKidsMode()
 
   useEffect(() => {
     if (!a11y.panelOpen) return
@@ -186,6 +192,57 @@ export function SettingsPanel() {
                   </div>
                 </div>
               )}
+
+              {/* Lite Mode (1.02) & Kids Mode (1.08) from @/three */}
+              <div className="space-y-2 border-t border-white/10 pt-3">
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={lite.enabled}
+                  onClick={() => lite.toggleLiteMode()}
+                  className="flex w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left text-xs font-medium text-slate-100 transition-colors hover:bg-white/[0.08] cursor-pointer"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Gauge className="h-4 w-4 text-sky-300 shrink-0" strokeWidth={1.5} />
+                    <span>Hafif Mod (2D Düşük Veri Sahnesi)</span>
+                  </span>
+                  <span
+                    className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+                      lite.enabled ? 'bg-emerald-500' : 'bg-white/15'
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-4 w-4 rounded-full bg-white transition-transform ${
+                        lite.enabled ? 'translate-x-6' : 'translate-x-1'
+                      }`}
+                    />
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={kids.kidsMode}
+                  onClick={() => kids.toggleKidsMode()}
+                  className="flex w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left text-xs font-medium text-slate-100 transition-colors hover:bg-white/[0.08] cursor-pointer"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Baby className="h-4 w-4 text-amber-300 shrink-0" strokeWidth={1.5} />
+                    <span>Çocuk Modu (Ses + Görsel Odaklı)</span>
+                  </span>
+                  <span
+                    className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+                      kids.kidsMode ? 'bg-emerald-500' : 'bg-white/15'
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-4 w-4 rounded-full bg-white transition-transform ${
+                        kids.kidsMode ? 'translate-x-6' : 'translate-x-1'
+                      }`}
+                    />
+                  </span>
+                </button>
+              </div>
             </div>
           </motion.div>
         </motion.div>

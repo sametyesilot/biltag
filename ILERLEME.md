@@ -13,7 +13,7 @@
 | yunuscodex | Yunus | Codex | T-07/T-08 çekirdek hazır; T-06 ve kişiselleştirme entegrasyonları bekliyor |
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
 | sametcodex | Samet | Codex | T-14, T-15, T-17 tamamlandı. T-16 yerel testler geçti, canlı dağıtım yapılmadı. |
-| yunusanti | Yunus | Antigravity | T-01..T-10 tamamlandı · **SIRADA: T-16 (servis entegrasyonu, öncelik 1) → T-11 → T-12 → T-13 → T-15** (T-14 sametanti'ye devredildi) |
+| yunusanti | Yunus | Antigravity | T-01..T-16 TAMAMLANDI (Sprint 2 servis entegrasyonu bitti; giriş JS 439/820 KiB, build+oxlint 0 hata) |
 | yunusclaude | Yunus | Claude | T-01..T-08 tamamlandı (10 alan, 233 eşya, avatar, thumbnail) · **SIRADA: T-09 gerçekçilik (önce room/pizzeria/library) → T-10 mentor** |
 | yunuscodex | Yunus | Codex | T-01..T-02 tamamlandı · **SIRADA: T-06 → T-07 → T-08 → T-09 (yeni) → (Faz 2) T-04** |
 | sametanti | Samet | Antigravity | T-01..T-14 tamamlandı (mentor.glb gelince otomatik bağlanır) |
@@ -132,4 +132,5 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 15:11 | sametcodex | T-16 | Yerel servis testleri geçti. İki tarayıcı ve canlı dağıtım bekliyor.
 - 2026-12-19 15:11 | sametcodex | T-17 | Rota bazlı yükleme ve paket bütçesi. Gzip JS uygulama 315/350 KiB, giriş toplamı 790/820 KiB. 3D bağımlılıkları tema, profil, öğretmen ve harita rotalarında yok.
 - 2026-12-19 15:18 | sametcodex | T-16 yerel | İki bağımsız Firebase istemcisi karşılıklı sohbet ve ayrı koltuk doğruladı. Tarayıcı izni reddedildi. Alan ziyareti, toz, uyarlama ve tek dönüş ödülü emülatörde geçti.
+- 2026-12-19 15:24 | yunusanti | T-16 | Sprint 2 tam servis entegrasyonu: TaskPanel/ShopDrawer → @/game/tasks + useAreaProgress (completeTask/buyItem/placeItem/recordError/setStatus); LoginPage → savePlacementLevel + lazy AvatarPreview (giriş gzip JS 790→439 KiB!); FloatingNav/AreaPage → @/offline useOnlineStatus; RoomSocialPanel → inviteCode/useRoom(code)/blockPlayer/reportMessage/sendHint/useHint; SettingsPanel/AreaPage → useLiteMode/LiteRoomScene/useKidsMode/triggerMentorAction. tsc+vite+PWA+oxlint (117 dosya) 0 hata |
 - 2026-12-19 15:20 | yunuscodex | T-09 | Yerel sohbet moderasyonu ve ödül açıklama yardımcısı eklendi; uygulama TypeScript kontrolü geçti.

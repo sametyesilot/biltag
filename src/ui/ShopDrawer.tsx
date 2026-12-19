@@ -13,7 +13,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react'
-import type { AreaDef, ItemDef, Rarity } from '@/types'
+import type { AreaDef, ItemDef, Rarity, UserArea } from '@/types'
 import { RARITY_META } from '@/styles/tailwind-theme'
 import { appActions, useAppStore } from './appStore'
 import { ShopItemPreview } from './ShopItemPreview'
@@ -21,6 +21,10 @@ import { ShopItemPreview } from './ShopItemPreview'
 interface ShopDrawerProps {
   open: boolean
   areaDef: AreaDef
+  userArea?: UserArea
+  userCoin?: number
+  onBuyItem?: (item: ItemDef) => Promise<{ ok: boolean; error?: string }>
+  onPlaceItem?: (slotId: string, item: ItemDef) => Promise<{ ok: boolean; error?: string }>
   onClose: () => void
   onItemPlaced: (itemId: string) => void
   onTryInRoom: (item: ItemDef, slotId: string) => void
@@ -50,12 +54,17 @@ function formatEffectBadge(effect: NonNullable<ItemDef['effect']>): string {
 export function ShopDrawer({
   open,
   areaDef,
+  userArea: externalArea,
+  userCoin: externalCoin,
+  onBuyItem,
+  onPlaceItem,
   onClose,
   onItemPlaced,
   onTryInRoom,
 }: ShopDrawerProps) {
   const state = useAppStore()
-  const userArea = state.areas[areaDef.id]
+  const userArea = externalArea ?? state.areas[areaDef.id]
+  const coinBalance = externalCoin ?? state.user.coin
   const [rarityFilter, setRarityFilter] = useState<'all' | Rarity>('all')
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
   const [placingItem, setPlacingItem] = useState<ItemDef | null>(null)
@@ -130,8 +139,10 @@ export function ShopDrawer({
     return matching.length > 0 ? matching : areaDef.slots.slice(0, 4)
   }
 
-  function handleBuy(item: ItemDef) {
-    const result = appActions.buyAreaItem(areaDef.id, item)
+  async function handleBuy(item: ItemDef) {
+    const result = onBuyItem
+      ? await onBuyItem(item)
+      : appActions.buyAreaItem(areaDef.id, item)
     if (!result.ok) {
       setNotice({ ok: false, text: result.error ?? 'Satın alma başarısız.' })
       return
@@ -140,8 +151,16 @@ export function ShopDrawer({
     setPlacingItem(item)
   }
 
-  function handlePlaceInSlot(item: ItemDef, slotId: string) {
-    appActions.placeAreaItem(areaDef.id, slotId, item.id)
+  async function handlePlaceInSlot(item: ItemDef, slotId: string) {
+    if (onPlaceItem) {
+      const res = await onPlaceItem(slotId, item)
+      if (!res.ok) {
+        setNotice({ ok: false, text: res.error ?? 'Yerleştirme başarısız.' })
+        return
+      }
+    } else {
+      appActions.placeAreaItem(areaDef.id, slotId, item.id)
+    }
     onItemPlaced(item.id)
     setPlacingItem(null)
     setNotice({ ok: true, text: `${item.nameTr} yerleştirildi (+${item.power} Güç)!` })
@@ -165,7 +184,7 @@ export function ShopDrawer({
   const selectedPlaced = selectedItem ? placedItemIds.has(selectedItem.id) : false
   const selectedUpgrade = selectedItem ? getUpgradeBadge(selectedItem) : null
   const selectedCanAfford = selectedItem
-    ? state.user.coin >= selectedItem.price.coin &&
+    ? coinBalance >= selectedItem.price.coin &&
       userArea.tokens >= selectedItem.price.areaToken
     : false
 
@@ -208,7 +227,7 @@ export function ShopDrawer({
               <div className="flex items-center gap-2.5 sm:gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/12 px-3 py-1 text-xs font-bold text-amber-200 font-[var(--font-mono)] tabular-nums">
                   <Coins className="h-3.5 w-3.5 text-amber-400" strokeWidth={1.5} />
-                  {state.user.coin} Coin
+                  {coinBalance} Coin
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-500/12 px-3 py-1 text-xs font-bold text-cyan-200 font-[var(--font-mono)] tabular-nums">
                   <Sparkles className="h-3.5 w-3.5 text-cyan-300" strokeWidth={1.5} />
@@ -280,7 +299,7 @@ export function ShopDrawer({
                       <button
                         key={slot.id}
                         type="button"
-                        onClick={() => handlePlaceInSlot(placingItem, slot.id)}
+                        onClick={() => void handlePlaceInSlot(placingItem, slot.id)}
                         className="rounded-xl border border-indigo-300/40 bg-[#0f1626] px-3.5 py-2 text-xs text-white transition-colors hover:bg-indigo-600 cursor-pointer"
                       >
                         <span className="font-[var(--font-mono)] font-semibold">{slot.id}</span>
@@ -499,7 +518,7 @@ export function ShopDrawer({
                           <button
                             type="button"
                             disabled={!selectedLock?.unlocked || !selectedCanAfford}
-                            onClick={() => handleBuy(selectedItem)}
+                            onClick={() => void handleBuy(selectedItem)}
                             className="inline-flex flex-1 items-center justify-center rounded-full bg-white px-4 py-2.5 text-xs font-bold text-[#0b101b] hover:bg-slate-200 disabled:opacity-35 cursor-pointer"
                           >
                             {!selectedLock?.unlocked

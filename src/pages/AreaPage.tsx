@@ -19,12 +19,22 @@ import {
   Sparkles,
   Trophy,
   Users,
+  WifiOff,
   X,
 } from 'lucide-react'
-import type { AreaId, ItemDef, Reward, RoomPlayer } from '@/types'
-import { RoomScene, useCameraMode } from '@/three'
+import type { AreaId, ItemDef, Reward, RoomPlayer, TaskDef } from '@/types'
+import {
+  LiteRoomScene,
+  RoomScene,
+  triggerMentorAction,
+  useCameraMode,
+  useKidsMode,
+  useLiteMode,
+} from '@/three'
 import type { CameraMode } from '@/three'
-import { firebaseConfigured, updateLeaderboard, useAuth } from '@/firebase'
+import { firebaseConfigured, useAuth } from '@/firebase'
+import { useAreaProgress } from '@/game/progress'
+import { useOnlineStatus } from '@/offline'
 import {
   sendChat,
   sendReaction,
@@ -64,18 +74,29 @@ export function AreaPage() {
   const { t } = useI18n()
 
   const state = useAppStore()
-  const userArea = state.areas[areaId]
+  const localArea = state.areas[areaId]
   const localRoom = state.rooms[areaId]
-  const areaEarned = state.areaEarned[areaId] ?? 0
+  const preferEasy = searchParams.get('easy') === '1'
+  const [inviteRoomCode, setInviteRoomCode] = useState<string | undefined>(
+    searchParams.get('code')?.trim().toUpperCase() || undefined,
+  )
+
+  // Live Firebase / RTDB / Offline / Lite & Kids hooks
+  const { user: authUser } = useAuth()
+  const isOnline = useOnlineStatus()
+  const lite = useLiteMode()
+  const kids = useKidsMode()
+  const progress = useAreaProgress(areaId)
+  const useLiveProgress = Boolean(firebaseConfigured && authUser && !progress.loading)
+  const userArea = useLiveProgress ? progress.area : localArea
+  const coinBalance = useLiveProgress ? progress.coin : state.user.coin
+
   const areaBonuses = useMemo(
     () => computeAreaBonuses(areaDef, userArea.placed),
     [areaDef, userArea.placed],
   )
-  const preferEasy = searchParams.get('easy') === '1'
 
-  // Live Firebase / RTDB hooks (gracefully inactive when unauthenticated or unconfigured)
-  const { user: authUser } = useAuth()
-  const liveRoom = useRoom(areaId)
+  const liveRoom = useRoom(areaId, inviteRoomCode)
   const liveChat = useChat()
   const liveReactions = useReactions()
   const isLiveConnected = Boolean(firebaseConfigured && authUser && liveRoom.roomId)
@@ -116,9 +137,9 @@ export function AreaPage() {
     }
   }, [isLiveConnected, liveRoom.seat, focusSeat])
 
-  // Sync confirmed user placed/power/avatar/status to RTDB presence (never tryOnPreview)
+  // Sync confirmed user displayName/avatar when live room connects (progress hook syncs placed/power/level)
   useEffect(() => {
-    if (!isLiveConnected) return
+    if (!isLiveConnected || useLiveProgress) return
     const localSelf = localRoom.players.find((p) => p.seat === 0)
     void updateMyPresence({
       displayName: state.user.displayName,
@@ -129,21 +150,13 @@ export function AreaPage() {
     }).catch(() => {})
   }, [
     isLiveConnected,
+    useLiveProgress,
     state.user.displayName,
     state.user.avatar,
     userArea.placed,
     userArea.power,
     localRoom.players,
   ])
-
-  // Sync cumulative area power & earned to Firestore leaderboard
-  useEffect(() => {
-    if (!firebaseConfigured || !authUser) return
-    void updateLeaderboard(areaId, {
-      power: userArea.power,
-      earned: areaEarned,
-    }).catch(() => {})
-  }, [areaId, authUser, userArea.power, areaEarned])
 
   // Keyboard ← / → seat stepping in Room mode (when not typing in inputs)
   useEffect(() => {
@@ -198,19 +211,89 @@ export function AreaPage() {
     [focusSeat, mySeat, setCameraMode],
   )
 
-  const handleBuyFromTryOn = useCallback(() => {
+  const handleBuyFromTryOn = useCallback(async () => {
     if (!tryOnPreview) return
     const { item, slotId } = tryOnPreview
-    const res = appActions.buyAreaItem(areaId, item)
-    if (!res.ok) {
-      setTryOnError(res.error ?? 'Satın alınamadı.')
-      return
+    if (useLiveProgress) {
+      try {
+        await progress.buyItem(item.id)
+        await progress.placeItem(slotId, item.id)
+      } catch (err) {
+        setTryOnError(err instanceof Error ? err.message : 'Satın alınamadı.')
+        return
+      }
+    } else {
+      const res = appActions.buyAreaItem(areaId, item)
+      if (!res.ok) {
+        setTryOnError(res.error ?? 'Satın alınamadı.')
+        return
+      }
+      appActions.placeAreaItem(areaId, slotId, item.id)
     }
-    appActions.placeAreaItem(areaId, slotId, item.id)
     setTryOnPreview(null)
     setTryOnError(null)
     handleItemPlaced(item.id)
-  }, [areaId, handleItemPlaced, tryOnPreview])
+  }, [areaId, handleItemPlaced, progress, tryOnPreview, useLiveProgress])
+
+  const handleCompleteTask = useCallback(
+    async (scenarioId: string, taskIndex: number, reward: Reward) => {
+      if (useLiveProgress) {
+        await progress.completeTask(scenarioId, taskIndex)
+        return
+      }
+      appActions.awardTaskReward(areaId, reward)
+    },
+    [areaId, progress, useLiveProgress],
+  )
+
+  const handleRecordError = useCallback(
+    async (taskType: TaskDef['type'], word?: string) => {
+      if (useLiveProgress) {
+        await progress.recordError(taskType, word)
+      }
+    },
+    [progress, useLiveProgress],
+  )
+
+  const handleTaskStatusChange = useCallback(
+    (status: 'idle' | 'solving', taskId?: string) => {
+      if (useLiveProgress) {
+        void progress.setStatus(status, taskId).catch(() => {})
+      }
+    },
+    [progress, useLiveProgress],
+  )
+
+  const handleShopBuy = useCallback(
+    async (item: ItemDef): Promise<{ ok: boolean; error?: string }> => {
+      if (useLiveProgress) {
+        try {
+          await progress.buyItem(item.id)
+          return { ok: true }
+        } catch (err) {
+          return { ok: false, error: err instanceof Error ? err.message : 'Satın alınamadı.' }
+        }
+      }
+      return appActions.buyAreaItem(areaId, item)
+    },
+    [areaId, progress, useLiveProgress],
+  )
+
+  const handleShopPlace = useCallback(
+    async (slotId: string, item: ItemDef): Promise<{ ok: boolean; error?: string }> => {
+      if (useLiveProgress) {
+        try {
+          await progress.placeItem(slotId, item.id)
+          return { ok: true }
+        } catch (err) {
+          return { ok: false, error: err instanceof Error ? err.message : 'Yerleştirilemedi.' }
+        }
+      }
+      appActions.placeAreaItem(areaId, slotId, item.id)
+      return { ok: true }
+    },
+    [areaId, progress, useLiveProgress],
+  )
 
   const activePlayers: RoomMemberView[] = useMemo(() => {
     if (isLiveConnected && liveRoom.players.length > 0) {
@@ -289,19 +372,34 @@ export function AreaPage() {
 
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-[#0b101b] text-slate-50">
-      {/* Live 3D Multi-Seat Room Canvas */}
+      {/* Live 3D or Lite 2D Multi-Seat Room Canvas */}
       <div className="absolute inset-0" style={{ zIndex: 'var(--z-canvas)' }}>
-        <RoomScene
-          areaId={areaId}
-          areaDef={areaDef}
-          seats={5}
-          players={scenePlayers}
-          activeSeat={mySeat}
-          highlightedItemId={highlightedItemId}
-          recentlyPlacedItemId={recentlyPlacedItemId}
-          onItemClick={(itemId) => setClicked3DItemId(itemId)}
-          className="h-full w-full"
-        />
+        {lite.enabled ? (
+          <LiteRoomScene
+            areaId={areaId}
+            areaDef={areaDef}
+            seats={5}
+            players={scenePlayers}
+            activeSeat={mySeat}
+            kidsMode={kids.kidsMode}
+            highlightedItemId={highlightedItemId}
+            recentlyPlacedItemId={recentlyPlacedItemId}
+            onItemClick={(itemId) => setClicked3DItemId(itemId)}
+            className="h-full w-full"
+          />
+        ) : (
+          <RoomScene
+            areaId={areaId}
+            areaDef={areaDef}
+            seats={5}
+            players={scenePlayers}
+            activeSeat={mySeat}
+            highlightedItemId={highlightedItemId}
+            recentlyPlacedItemId={recentlyPlacedItemId}
+            onItemClick={(itemId) => setClicked3DItemId(itemId)}
+            className="h-full w-full"
+          />
+        )}
       </div>
 
       {/* TOP HUD BAR */}
@@ -332,9 +430,18 @@ export function AreaPage() {
 
         {/* Center: Economy & Power HUD Pills */}
         <div className="pointer-events-auto hud-glass flex items-center gap-3 rounded-full px-4 py-2 text-xs font-bold font-[var(--font-mono)] tabular-nums">
+          {!isOnline && (
+            <>
+              <span className="inline-flex items-center gap-1 text-amber-300 font-[var(--font-body)] text-[11px]">
+                <WifiOff className="h-3.5 w-3.5" strokeWidth={1.5} />
+                Çevrimdışı
+              </span>
+              <span className="h-3.5 w-px bg-white/15" />
+            </>
+          )}
           <span className="flex items-center gap-1.5 text-amber-300" title="Coin">
             <Coins className="h-3.5 w-3.5 text-amber-400" strokeWidth={1.5} />
-            {state.user.coin}
+            {coinBalance}
           </span>
           <span className="h-3.5 w-px bg-white/15" />
           <span className="flex items-center gap-1.5 text-cyan-200" title={areaDef.tokenName}>
@@ -371,7 +478,10 @@ export function AreaPage() {
 
           <button
             type="button"
-            onClick={() => setMentorOpen(true)}
+            onClick={() => {
+              triggerMentorAction('talk')
+              setMentorOpen(true)
+            }}
             className="hud-glass inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-amber-200 hover:bg-white/15 cursor-pointer"
           >
             <Lightbulb className="h-3.5 w-3.5 text-amber-300" strokeWidth={1.5} />
@@ -473,7 +583,7 @@ export function AreaPage() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={handleBuyFromTryOn}
+                onClick={() => void handleBuyFromTryOn()}
                 className="rounded-full bg-emerald-500 px-3.5 py-1.5 text-[11px] font-bold text-[#06281e] hover:bg-emerald-400 cursor-pointer"
               >
                 Satın Al &amp; Yerleştir
@@ -502,10 +612,14 @@ export function AreaPage() {
         >
           <TaskPanel
             areaDef={areaDef}
+            userArea={userArea}
             clicked3DItemId={clicked3DItemId}
             preferEasy={preferEasy}
             onHighlightItem={setHighlightedItemId}
             onRewardEarned={handleRewardEarned}
+            onCompleteTask={useLiveProgress ? handleCompleteTask : undefined}
+            onRecordError={handleRecordError}
+            onStatusChange={handleTaskStatusChange}
             onOpenShop={() => setShopOpen(true)}
           />
         </div>
@@ -522,6 +636,8 @@ export function AreaPage() {
           mySeat={mySeat}
           players={activePlayers}
           liveRoomId={isLiveConnected ? liveRoom.roomId : undefined}
+          inviteRoomCode={inviteRoomCode}
+          onChangeInviteCode={setInviteRoomCode}
           liveChat={liveChat}
           liveReactions={liveReactions}
           onSendChat={handleLiveChatSend}
@@ -588,10 +704,14 @@ export function AreaPage() {
         </div>
       </div>
 
-      {/* SHOP MODAL (T-06 + T-10) */}
+      {/* SHOP MODAL (T-06 + T-10 + T-16) */}
       <ShopDrawer
         open={shopOpen}
         areaDef={areaDef}
+        userArea={userArea}
+        userCoin={coinBalance}
+        onBuyItem={handleShopBuy}
+        onPlaceItem={handleShopPlace}
         onClose={() => setShopOpen(false)}
         onItemPlaced={handleItemPlaced}
         onTryInRoom={handleTryInRoom}

@@ -1,5 +1,5 @@
 import type { AreaDef, AreaId, PlacementQuestion, WardrobeItem } from '@/types'
-import { resolveAreaDef } from '@/three'
+import { resolveAreaDef } from '@/three/areaContent'
 import placementData from '../../content/placement.json'
 import wardrobeData from '../../content/wardrobe.json'
 

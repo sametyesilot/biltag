@@ -11,8 +11,10 @@ import {
   LogOut,
   Shirt,
   Trophy,
+  WifiOff,
 } from 'lucide-react'
 import { logout, useAuth } from '@/firebase'
+import { useOnlineStatus } from '@/offline'
 import { useAppStore } from './appStore'
 import { accessibilityActions, useAccessibility } from './accessibility'
 import { useI18n } from './i18n'
@@ -23,7 +25,7 @@ const NAV_ITEMS = [
   { to: '/map', key: 'nav.map' as const, icon: Compass },
   { to: '/wardrobe', key: 'nav.wardrobe' as const, icon: Shirt },
   { to: '/leaderboard', key: 'nav.leaderboard' as const, icon: Trophy },
-  { to: '/profile', key: 'nav.profile' as const, icon: Award },
+  { to: '/profil', key: 'nav.profile' as const, icon: Award },
   { to: '/temalar', key: 'nav.themes' as const, icon: Layers },
 ] as const
 
@@ -32,6 +34,7 @@ export function FloatingNav() {
   const navigate = useNavigate()
   const { user } = useAppStore()
   const { user: firebaseUser } = useAuth()
+  const isOnline = useOnlineStatus()
   const { reducedMotion } = useAccessibility()
   const { lang, t } = useI18n()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -95,6 +98,15 @@ export function FloatingNav() {
 
           {/* Economy & Controls */}
           <div className="flex items-center gap-2 border-l border-white/10 pl-2.5 pr-1">
+            {!isOnline && (
+              <span
+                role="status"
+                className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200"
+              >
+                <WifiOff className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
+                <span>Çevrimdışı</span>
+              </span>
+            )}
             {user.level && (
               <span className="hidden sm:inline-block rounded-full border border-indigo-400/35 bg-indigo-500/20 px-2 py-0.5 text-[11px] font-semibold text-indigo-200 font-[var(--font-mono)]">
                 {user.level}

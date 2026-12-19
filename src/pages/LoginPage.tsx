@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import {
   Accessibility,
   ArrowUpRight,
+  Box,
   CheckCircle2,
   Compass,
   Globe,
@@ -11,8 +12,8 @@ import {
   Users,
   Zap,
 } from 'lucide-react'
-import { AvatarPreview } from '@/three'
 import { firebaseConfigured, loginAsGuest, loginWithGoogle, useAuth } from '@/firebase'
+import { savePlacementLevel } from '@/game/progress'
 import { getPlacementQuestions, scorePlacement } from '@/ui/contentLoader'
 import { appActions, useAppStore } from '@/ui/appStore'
 import { accessibilityActions } from '@/ui/accessibility'
@@ -21,6 +22,10 @@ import { MoodCheckIn } from '@/ui/MoodCheckIn'
 import { SettingsPanel } from '@/ui/SettingsPanel'
 import { SubtitleBar } from '@/ui/SubtitleBar'
 import { OpenLicenseFooter } from '@/ui/OpenLicenseFooter'
+
+const LazyAvatarPreview = lazy(() =>
+  import('@/three/Avatar').then((m) => ({ default: m.AvatarPreview })),
+)
 
 type FlowStep = 'landing' | 'placement' | 'result'
 
@@ -41,6 +46,7 @@ export function LoginPage() {
   const allQuestions = useMemo(() => getPlacementQuestions(), [])
 
   const [step, setStep] = useState<FlowStep>('landing')
+  const [show3DAvatar, setShow3DAvatar] = useState(false)
   const [nameInput, setNameInput] = useState(firebaseUser?.displayName || user.displayName)
   const [authBusy, setAuthBusy] = useState<'google' | 'guest' | null>(null)
   const [authError, setAuthError] = useState<string | null>(null)
@@ -99,6 +105,9 @@ export function LoginPage() {
       const level = scorePlacement(activeQuestions, nextAnswers)
       setAssignedLevel(level)
       appActions.completePlacement(level)
+      if (firebaseConfigured) {
+        void savePlacementLevel(level).catch(() => {})
+      }
       setStep('result')
     }
   }
@@ -107,6 +116,9 @@ export function LoginPage() {
     const fallback = user.level ?? 'A2'
     setAssignedLevel(fallback)
     appActions.completePlacement(fallback)
+    if (firebaseConfigured) {
+      void savePlacementLevel(fallback).catch(() => {})
+    }
     navigate('/map')
   }
 
@@ -324,9 +336,43 @@ export function LoginPage() {
                     </div>
 
                     <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b]">
-                      <AvatarPreview avatar={user.avatar} status="idle" className="h-72 w-full" />
+                      {show3DAvatar ? (
+                        <Suspense
+                          fallback={
+                            <div className="flex h-72 w-full items-center justify-center text-xs text-slate-400">
+                              3D Avatar yükleniyor...
+                            </div>
+                          }
+                        >
+                          <LazyAvatarPreview avatar={user.avatar} status="idle" className="h-72 w-full" />
+                        </Suspense>
+                      ) : (
+                        <div className="relative flex h-72 w-full flex-col items-center justify-center gap-4 bg-[radial-gradient(circle_at_50%_40%,rgba(99,102,241,0.22),transparent_68%)] p-6">
+                          <div className="flex items-center gap-3">
+                            {['hair-short', 'top-hoodie', 'shoes-gold-sneakers'].map((id) => (
+                              <img
+                                key={id}
+                                src={`/models/thumbs/wardrobe/${id}.png`}
+                                alt={id}
+                                loading="lazy"
+                                className="h-20 w-20 rounded-2xl border border-white/10 bg-[#101727]/85 object-contain p-2 shadow-lg"
+                              />
+                            ))}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setShow3DAvatar(true)}
+                            className="inline-flex items-center gap-2 rounded-full border border-indigo-400/45 bg-indigo-500/20 px-4 py-2 text-xs font-semibold text-indigo-100 transition-colors hover:bg-indigo-500/35 cursor-pointer"
+                          >
+                            <Box className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                            <span>3D Avatarı Canlı İncele</span>
+                          </button>
+                        </div>
+                      )}
                       <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/10 bg-[rgba(11,16,27,0.78)] px-3.5 py-2 backdrop-blur-md">
-                        <span className="text-xs text-slate-300">Sürükleyerek 360° incele</span>
+                        <span className="text-xs text-slate-300">
+                          {show3DAvatar ? 'Sürükleyerek 360° incele' : 'Hızlı yükleme · İsteğe bağlı 3D'}
+                        </span>
                         <span className="text-xs font-semibold text-amber-300 font-[var(--font-mono)]">
                           +30 Coin Başlangıç
                         </span>
