@@ -51,7 +51,7 @@ export function SideDoor({ dimmed = false, onKnock }: { dimmed?: boolean; onKnoc
     >
       {onKnock && hovered && (
         <Html position={[0, HEIGHT + 0.2, 0]} center style={{ pointerEvents: 'none' }}>
-          <div className="whitespace-nowrap rounded-lg bg-[#1d1730] px-2.5 py-1 text-sm font-medium text-white">Düelloya çağır</div>
+          <div className="whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-sm font-medium text-white">Düelloya çağır</div>
         </Html>
       )}
       {/* Kasa: duvarın iki yüzünden de görünür (komşu odadan da) */}

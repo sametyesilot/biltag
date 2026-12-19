@@ -164,7 +164,7 @@ export function SeatDoor({
 
       {showSign && !dimmed && (hovered || doorState.status === 'knocking') && (
         <Html position={[0, 2.3, 0]} center style={{ pointerEvents: 'none' }}>
-          <div className="whitespace-nowrap rounded-lg bg-[#1d1730] px-2.5 py-1 text-sm font-medium text-white">
+          <div className="whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-sm font-medium text-white">
             {doorState.status === 'knocking' ? 'Kapı çalınıyor' : 'Düelloya çağır'}
           </div>
         </Html>

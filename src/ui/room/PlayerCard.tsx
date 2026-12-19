@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Ban, Heart, Lightbulb, Scale, Swords, X } from 'lucide-react'
+import { Ban, Heart, Scale, Swords, X } from 'lucide-react'
+import { FIELD, ICON, PRIMARY, SECONDARY } from './kit'
 import { STATUS_TR, initials, seatColor } from './seat'
 import type { RoomMember } from './seat'
 
@@ -29,17 +30,17 @@ export function PlayerCard(props: Props) {
   return (
     <section
       aria-label={player.displayName}
-      className="room-surface pointer-events-auto w-full max-w-[25rem] rounded-[1.25rem] p-4"
+      className="room-surface pointer-events-auto w-full max-w-[25rem] rounded-2xl p-4"
     >
       <div className="flex items-center gap-3">
         <span
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-bold text-[#1d1730]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-bold text-ink"
           style={{ backgroundColor: seatColor(player.seat) }}
         >
           {initials(player.displayName)}
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-lg font-semibold leading-tight tracking-tight">{player.displayName}</h2>
+          <h2 className="truncate text-lg font-semibold leading-tight">{player.displayName}</h2>
           <p className="text-sm text-white/70">
             {STATUS_TR[player.status]}, {player.power} güç
           </p>
@@ -48,7 +49,7 @@ export function PlayerCard(props: Props) {
           type="button"
           onClick={props.onClose}
           aria-label="Kartı kapat"
-          className="-mr-1 flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white"
+          className={`${ICON} -mr-2`}
         >
           <X className="h-5 w-5" strokeWidth={1.75} />
         </button>
@@ -60,7 +61,7 @@ export function PlayerCard(props: Props) {
             type="button"
             disabled={Boolean(duelBlockedBy)}
             onClick={props.onDuel}
-            className="mt-4 flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white font-semibold text-[#1d1730] hover:bg-white/85 disabled:cursor-default disabled:opacity-45"
+            className={`${PRIMARY} mt-4 w-full`}
           >
             <Swords className="h-5 w-5" strokeWidth={1.75} />
             Düelloya çağır
@@ -73,7 +74,7 @@ export function PlayerCard(props: Props) {
         <button
           type="button"
           onClick={props.onCompare}
-          className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white/10 text-sm font-medium hover:bg-white/20"
+          className={`${SECONDARY} px-2 tabular-nums`}
         >
           <Scale className="h-4 w-4" strokeWidth={1.75} />
           Odaları kıyasla
@@ -82,7 +83,7 @@ export function PlayerCard(props: Props) {
           type="button"
           onClick={props.onLike}
           aria-pressed={liked}
-          className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white/10 text-sm font-medium tabular-nums hover:bg-white/20"
+          className={`${SECONDARY} px-2 tabular-nums`}
         >
           <Heart className={`h-4 w-4 ${liked ? 'fill-[#ff9bb0] text-[#ff9bb0]' : ''}`} strokeWidth={1.75} />
           {liked ? 'Beğendin' : 'Odasını beğen'}
@@ -98,7 +99,7 @@ export function PlayerCard(props: Props) {
               type="button"
               onClick={() => props.onReact(emoji)}
               aria-label={`${emoji} gönder`}
-              className="flex h-11 w-10 cursor-pointer items-center justify-center rounded-xl text-xl hover:bg-white/10 active:scale-110"
+              className="flex h-11 w-10 cursor-pointer items-center justify-center rounded-lg text-xl transition-colors hover:bg-white/10"
             >
               {emoji}
             </button>
@@ -108,7 +109,7 @@ export function PlayerCard(props: Props) {
           <button
             type="button"
             onClick={props.onBlock}
-            className="flex h-11 cursor-pointer items-center gap-1.5 rounded-xl px-2 text-sm text-white/70 hover:bg-white/10 hover:text-white"
+            className="flex h-11 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-sm text-white/70 hover:bg-white/10 hover:text-white"
           >
             <Ban className="h-4 w-4" strokeWidth={1.75} />
             {blocked ? 'Engeli kaldır' : 'Engelle'}
@@ -124,21 +125,18 @@ export function PlayerCard(props: Props) {
             void props.onHint(hint).then((ok) => ok && setHint(''))
           }}
         >
-          <label className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-xl bg-black/25 px-3">
-            <Lightbulb className="h-4 w-4 shrink-0 text-[#ffd479]" strokeWidth={1.75} />
-            <input
-              value={hint}
-              maxLength={200}
-              onChange={(e) => setHint(e.target.value)}
-              aria-label="İpucu"
-              placeholder="İpucu yaz, 2 coin kazan"
-              className="w-full bg-transparent text-sm placeholder:text-white/60 focus:outline-none"
-            />
-          </label>
+          <input
+            value={hint}
+            maxLength={200}
+            onChange={(e) => setHint(e.target.value)}
+            aria-label="İpucu"
+            placeholder="İpucu yaz, 2 coin kazan"
+            className={FIELD}
+          />
           <button
             type="submit"
             disabled={!hint.trim()}
-            className="h-11 cursor-pointer rounded-xl bg-white/15 px-3 text-sm font-semibold hover:bg-white/25 disabled:opacity-45"
+            className={SECONDARY}
           >
             Gönder
           </button>

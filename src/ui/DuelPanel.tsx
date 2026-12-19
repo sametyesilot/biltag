@@ -8,10 +8,10 @@ import {
   RefreshCw,
   Swords,
   Trophy,
-  Volume2,
   WifiOff,
   X,
 } from 'lucide-react'
+import { Listen, PRIMARY, SECONDARY } from './room/kit'
 import type { AreaDef, AreaId, Reward, RoomPlayer, UserArea } from '@/types'
 import type { DuelDef, DuelMode, DuelRound, RoleCard } from '@/types/duel'
 import {
@@ -719,12 +719,12 @@ export function DuelPanel({
     if (!isLiveSession) {
       if (!onPracticeFinish) return null
       if (practice.saving) return <p className="text-white/75">Ödülün kaydediliyor…</p>
-      if (practice.error) return <p role="alert" className="text-rose-200">{practice.error}</p>
+      if (practice.error) return <p role="alert" className="text-bad">{practice.error}</p>
       if (!practice.reward) {
         return <p className="text-white/75">Bugünkü 3 pratik ödülünü aldın. Yarın yeniden kazanabilirsin.</p>
       }
       return (
-        <p className="font-semibold text-emerald-200">
+        <p className="font-semibold text-good">
           Ödül: +{practice.reward.coin} coin, +{practice.reward.areaToken} {areaDef.tokenName}
         </p>
       )
@@ -749,7 +749,7 @@ export function DuelPanel({
     const { awarded, reward, limit, rating, ratingChange } = liveSettlement
     return (
       <div>
-        <p className={awarded ? 'font-semibold text-emerald-200' : 'text-white/75'}>
+        <p className={awarded ? 'font-semibold text-good' : 'text-white/75'}>
           {awarded
             ? `Ödül: +${reward.coin} coin, +${reward.areaToken} ${getAreaById(contentAreaId).tokenName}${limit === 'daily' ? ' (günlük sınırdan sonra yarım)' : ''}`
             : limit === 'pair'
@@ -775,12 +775,12 @@ export function DuelPanel({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 12 }}
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-      className="room-surface pointer-events-auto flex max-h-[min(40rem,calc(100dvh-8rem))] w-[min(35rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-[1.25rem] text-sm"
+      className="room-surface pointer-events-auto flex max-h-[min(40rem,calc(100dvh-8rem))] w-[min(35rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl text-sm"
     >
       <div className="flex items-center justify-between gap-3 px-5 pt-4 pb-3">
         <div className="min-w-0">
           <h2 className="truncate text-lg font-semibold leading-tight">
-            {waiting || inviting ? `${oppDisplayName} ile düello` : `${myDisplayName} ve ${oppDisplayName}`}
+            {oppDisplayName} ile düello
           </h2>
           <p className="text-sm text-white/70">{subtitle}</p>
         </div>
@@ -789,14 +789,14 @@ export function DuelPanel({
           onClick={() => void handleExit()}
           aria-label={running ? 'Düellodan çekil' : 'Düelloyu kapat'}
           title={running ? 'Düellodan çekil' : undefined}
-          className="-mr-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white"
+          className="-mr-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-white/70 hover:bg-white/10 hover:text-white"
         >
           {running ? <Flag className="size-5" strokeWidth={1.75} /> : <X className="size-5" strokeWidth={1.75} />}
         </button>
       </div>
 
       {liveInviteError && (
-        <p role="alert" className="mx-5 mb-3 rounded-xl bg-rose-500/20 px-4 py-2.5 text-rose-100">
+        <p role="alert" className="mx-5 mb-3 text-bad">
           {liveInviteError}
         </p>
       )}
@@ -817,7 +817,7 @@ export function DuelPanel({
                   aria-pressed={mode === id}
                   disabled={id === 'chat' && roleCards.length === 0 && !canUseLiveDuel}
                   onClick={() => setMode(id)}
-                  className={`flex cursor-pointer items-center gap-3 rounded-xl px-4 py-3 text-left disabled:opacity-45 ${choice(mode === id)}`}
+                  className={`flex cursor-pointer items-center gap-3 rounded-lg px-4 py-3 text-left disabled:opacity-45 ${choice(mode === id)}`}
                 >
                   <Icon className="size-5 shrink-0" strokeWidth={1.75} aria-hidden />
                   <span>
@@ -834,7 +834,7 @@ export function DuelPanel({
                   type="button"
                   aria-pressed={selectedInvite === i}
                   onClick={() => setSelectedInvite(i)}
-                  className={`w-full cursor-pointer rounded-xl px-4 py-2.5 text-left ${
+                  className={`w-full cursor-pointer rounded-lg px-4 py-2.5 text-left ${
                     selectedInvite === i ? 'bg-white/20' : 'bg-white/5 hover:bg-white/10'
                   }`}
                 >
@@ -843,14 +843,16 @@ export function DuelPanel({
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              disabled={sendingInvite}
-              onClick={() => void handleKnockAndInvite()}
-              className={`${PRIMARY} w-full`}
-            >
-              {sendingInvite ? 'Davet gönderiliyor…' : opponent.uid ? 'Düelloya çağır' : 'Pratiğe başla'}
-            </button>
+            <div className="sticky bottom-0 -mb-5 bg-ink pb-5 pt-1">
+              <button
+                type="button"
+                disabled={sendingInvite}
+                onClick={() => void handleKnockAndInvite()}
+                className={`${PRIMARY} w-full`}
+              >
+                {sendingInvite ? 'Davet gönderiliyor…' : opponent.uid ? 'Düelloya çağır' : 'Pratiğe başla'}
+              </button>
+            </div>
           </div>
         )}
 
@@ -905,7 +907,7 @@ export function DuelPanel({
         )}
 
         {(chatting || quizzing) && isLiveSession && live.opponent && !live.opponent.connected && (
-          <p role="status" className="mb-3 flex items-center gap-2 rounded-xl bg-amber-500/20 px-4 py-2.5 text-amber-100">
+          <p role="status" className="mb-3 flex items-center gap-2 text-gold">
             <WifiOff className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
             {genitive(oppDisplayName)} bağlantısı koptu. 10 saniye içinde dönmezse kazanırsın.
           </p>
@@ -927,16 +929,16 @@ export function DuelPanel({
                       type="button"
                       aria-pressed={idx === selectedRoleIdx}
                       onClick={() => setSelectedRoleIdx(idx)}
-                      className={`h-11 cursor-pointer rounded-xl px-4 font-semibold ${choice(idx === selectedRoleIdx)}`}
+                      className={`h-11 cursor-pointer rounded-lg px-4 font-semibold ${choice(idx === selectedRoleIdx)}`}
                     >
                       Kart {idx + 1}, {card.level}
                     </button>
                   ))}
                 </div>
               )}
-              <ListenButton text={activeRoleCard.openingLine} label="Açılış cümlesini dinle" />
+              <Listen text={activeRoleCard.openingLine} label="Açılış cümlesini dinle" />
             </div>
-            <div className="rounded-xl bg-white/10 px-4 py-3">
+            <div className="border-l-2 border-white/30 pl-4">
               <p className="font-semibold">Rolün: {myRole.role}</p>
               <p className="mt-0.5 text-white/80">{myRole.goal}</p>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -946,7 +948,7 @@ export function DuelPanel({
                     type="button"
                     title="Dinle"
                     onClick={() => accessibilityActions.speak(phrase, { force: true })}
-                    className="cursor-pointer rounded-xl bg-white/10 px-3 py-1.5 text-left hover:bg-white/20"
+                    className="cursor-pointer rounded-lg bg-white/10 px-3 py-1.5 text-left hover:bg-white/20"
                   >
                     {phrase}
                   </button>
@@ -984,11 +986,11 @@ export function DuelPanel({
 
         {quizzing && activeRound && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-2.5 font-semibold tabular-nums">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3 text-base font-semibold tabular-nums">
               <span>
                 {myDisplayName} {myScore}
               </span>
-              <span className={shownTimeLeft <= 5 ? 'text-rose-200' : 'text-white/75'}>{shownTimeLeft} sn</span>
+              <span className={shownTimeLeft <= 5 ? 'text-bad' : 'text-white/75'}>{shownTimeLeft} sn</span>
               <span>
                 {oppScore} {oppDisplayName}
               </span>
@@ -996,9 +998,9 @@ export function DuelPanel({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-white/70">{activeRound.situation.tr}</p>
-                <p className="mt-0.5 text-base font-semibold">{activeRound.npc}</p>
+                <p className="mt-0.5 text-lg font-medium leading-snug">{activeRound.npc}</p>
               </div>
-              <ListenButton text={activeRound.npc} label="Soruyu dinle" />
+              <Listen text={activeRound.npc} label="Soruyu dinle" />
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="group" aria-label="Cevaplar">
               {displayedOptions.map((opt) => (
@@ -1007,14 +1009,14 @@ export function DuelPanel({
                   type="button"
                   disabled={isLiveSession ? Boolean(live.me?.answered) : demoLocked}
                   onClick={() => void handlePickOption(opt)}
-                  className="min-h-11 cursor-pointer rounded-xl bg-white/10 px-4 py-2.5 text-left hover:bg-white/20 disabled:opacity-55"
+                  className="min-h-12 cursor-pointer rounded-lg border border-white/15 px-4 py-2.5 text-left text-base hover:border-white/35 hover:bg-white/8 disabled:opacity-55"
                 >
                   {opt.text}
                 </button>
               ))}
             </div>
             {(isLiveSession ? liveRoundFeedback : demoFeedback) ? (
-              <p role="status" className="rounded-xl bg-emerald-500/15 px-4 py-2.5 text-emerald-100">
+              <p role="status" className="text-good">
                 {isLiveSession ? liveRoundFeedback : demoFeedback}
               </p>
             ) : (
@@ -1030,7 +1032,7 @@ export function DuelPanel({
 
         {isFinished && (
           <div className="flex flex-col items-center gap-4 py-4 text-center">
-            <Trophy className="size-9 text-amber-300" strokeWidth={1.5} aria-hidden />
+            <Trophy className="size-9 text-gold" strokeWidth={1.5} aria-hidden />
             <div>
               <h3 className="text-xl font-semibold">{resultTitle()}</h3>
               <p className="mt-1 tabular-nums text-white/75">
@@ -1063,20 +1065,4 @@ export function DuelPanel({
   )
 }
 
-const PRIMARY =
-  'h-11 cursor-pointer rounded-xl bg-white px-5 font-semibold text-[#1d1730] hover:bg-white/85 disabled:opacity-60'
-const SECONDARY = 'h-11 cursor-pointer rounded-xl bg-white/10 px-5 font-semibold text-white hover:bg-white/20'
-const choice = (selected: boolean) => (selected ? 'bg-white text-[#1d1730]' : 'bg-white/10 text-white hover:bg-white/20')
-
-function ListenButton({ text, label }: { text: string; label: string }) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={() => accessibilityActions.speak(text, { force: true })}
-      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl bg-white/10 hover:bg-white/20"
-    >
-      <Volume2 className="size-5" strokeWidth={1.75} />
-    </button>
-  )
-}
+const choice = (selected: boolean) => (selected ? 'bg-white text-ink' : 'bg-white/10 text-white hover:bg-white/20')

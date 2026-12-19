@@ -1,14 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { motion } from 'motion/react'
-import {
-  Award,
-  BarChart3,
-  BookOpenCheck,
-  CheckCircle2,
-  Clock,
-  RotateCcw,
-  XCircle,
-} from 'lucide-react'
+import { Check, X } from 'lucide-react'
+import { CHOICE, CHOICE_IDLE, PRIMARY, Panel, Progress, SECONDARY } from '../room/kit.tsx'
 import {
   MOCK_EXAM_QUESTIONS,
   analyzeExamByTopic,
@@ -38,7 +30,7 @@ function loadExamQuestions(): ExamQuestion[] {
 export interface ExamCornerPanelProps {
   /** Resolves to the paid reward, or undefined when today's exam reward was already taken. */
   onComplete?: (scorePct: number) => Promise<Reward | undefined>
-  onClose?: () => void
+  onClose: () => void
 }
 
 export function ExamCornerPanel({ onComplete, onClose }: ExamCornerPanelProps) {
@@ -92,156 +84,90 @@ export function ExamCornerPanel({ onComplete, onClose }: ExamCornerPanelProps) {
     setRewardNote(null)
   }
 
+  const footer = finished && (
+    <div className="flex gap-2">
+      <button type="button" onClick={handleRestart} className={`${SECONDARY} flex-1`}>
+        Yeniden çöz
+      </button>
+      <button type="button" onClick={onClose} className={`${PRIMARY} flex-1`}>
+        Odaya dön
+      </button>
+    </div>
+  )
+
   return (
-    <div className="hud-glass-strong rounded-2xl p-5 text-slate-50">
-      <div className="mb-4 flex items-center justify-between gap-2 border-b border-white/10 pb-3">
-        <div className="flex items-center gap-2">
-          <BookOpenCheck className="h-4 w-4 text-sky-400" />
-          <div>
-            <h3 className="text-sm font-bold text-white">
-              Sınav Köşesi (YDS / YKS-Dil)
-            </h3>
-            <p className="text-xs text-slate-400">
-              Ücretsiz deneme · konu bazlı analiz
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/35 bg-sky-500/15 px-2.5 py-1 text-xs tabular-nums text-sky-200">
-            <Clock className="h-3.5 w-3.5" />
-            {formatExamDuration(elapsedSec)}
-          </span>
-          {onClose && (
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs text-slate-300 hover:bg-white/10 cursor-pointer"
-            >
-              Kapat
-            </button>
-          )}
-        </div>
-      </div>
-
+    <Panel
+      title="Sınav Köşesi"
+      subtitle={`YDS ve YKS-Dil denemesi, ${formatExamDuration(elapsedSec)}`}
+      onClose={onClose}
+      footer={footer || undefined}
+    >
       {!finished && current ? (
-        <motion.div
-          key={current.id}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.2 }}
-          className="space-y-4"
-        >
-          <div className="flex items-center justify-between text-xs text-slate-400">
-            <span className="rounded-full bg-white/10 border border-white/20 px-2.5 py-0.5 text-xs font-medium text-white/80">
-              Konu: {current.topic}
-            </span>
-            <span className="tabular-nums">
-              Soru {index + 1} / {questions.length}
-            </span>
+        <div key={current.id}>
+          <div className="flex items-center gap-3 text-sm tabular-nums text-white/65">
+            <Progress done={index} total={questions.length} label={`Soru ${index + 1} / ${questions.length}`} />
+            {index + 1} / {questions.length}
           </div>
-
-          <p className="text-sm font-medium leading-relaxed text-white">
-            {current.question}
-          </p>
-
-          <div className="space-y-2">
+          <p className="mt-4 text-sm text-white/65">{current.topic}</p>
+          <p lang="en" className="mt-1 text-lg font-medium leading-snug">{current.question}</p>
+          <div className="mt-4 space-y-2">
             {current.options.map((opt, optIdx) => (
               <button
                 key={opt}
                 type="button"
                 onClick={() => handleAnswer(optIdx)}
-                className="w-full rounded-xl border border-white/12 bg-black/25 px-3.5 py-2.5 text-left text-xs font-medium text-slate-100 transition hover:border-sky-400/60 hover:bg-sky-500/15 cursor-pointer"
+                className={`${CHOICE} ${CHOICE_IDLE} flex gap-3`}
               >
-                <span className="mr-2 tabular-nums text-sky-300">
-                  {String.fromCharCode(65 + optIdx)}.
-                </span>
+                <span className="text-white/60">{String.fromCharCode(65 + optIdx)}</span>
                 {opt}
               </button>
             ))}
           </div>
-        </motion.div>
+        </div>
       ) : (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between rounded-xl border border-emerald-400/35 bg-emerald-500/12 p-3.5">
-            <div className="flex items-center gap-2.5">
-              <Award className="h-5 w-5 text-emerald-300" />
-              <div>
-                <p className="text-sm font-bold text-white">
-                  Sonuç: {analysis.totalCorrect} / {analysis.totalQuestions} (%{analysis.overallPct})
-                </p>
-                <p className="text-xs text-emerald-200/80">
-                  Süre: {formatExamDuration(elapsedSec)}
-                </p>
-                {rewardNote && (
-                  <p role="status" className="text-xs text-white">
-                    {rewardNote}
-                  </p>
-                )}
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={handleRestart}
-              className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/8 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-white/15 cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Tekrar
-            </button>
-          </div>
+        <>
+          <p className="text-2xl font-semibold tabular-nums">
+            {analysis.totalCorrect} / {analysis.totalQuestions} doğru
+          </p>
+          <p className="mt-1 text-sm text-white/75">Yüzde {analysis.overallPct}, süre {formatExamDuration(elapsedSec)}</p>
+          {rewardNote && <p role="status" className="mt-2 text-sm font-medium text-gold">{rewardNote}</p>}
 
-          <div>
-            <h4 className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-200">
-              <BarChart3 className="h-3.5 w-3.5 text-sky-400" />
-              Konu Etiketine Göre Analiz
-            </h4>
-            <div className="space-y-2">
-              {analysis.byTopic.map((row) => (
-                <div
-                  key={row.topic}
-                  className="rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-xs"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-medium text-white">{row.topic}</span>
-                    <span className="tabular-nums text-slate-300">
-                      {row.correct}/{row.total} (%{row.pct})
-                    </span>
-                  </div>
-                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-                    <div
-                      className={`h-full rounded-full ${
-                        row.pct >= 70 ? 'bg-emerald-400' : 'bg-amber-400'
-                      }`}
-                      style={{ width: `${row.pct}%` }}
-                    />
-                  </div>
+          <h3 className="mt-6 font-semibold">Konulara göre</h3>
+          <ul className="mt-2 space-y-3 text-sm">
+            {analysis.byTopic.map((row) => (
+              <li key={row.topic}>
+                <div className="flex justify-between">
+                  <span>{row.topic}</span>
+                  <span className="tabular-nums text-white/75">{row.correct} / {row.total}</span>
                 </div>
-              ))}
-            </div>
-          </div>
+                <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/15">
+                  <div className={`h-full rounded-full ${row.pct >= 70 ? 'bg-good' : 'bg-gold'}`} style={{ width: `${row.pct}%` }} />
+                </div>
+              </li>
+            ))}
+          </ul>
 
-          <div className="max-h-40 space-y-1.5 overflow-y-auto pr-1">
+          <h3 className="mt-6 font-semibold">Cevaplar</h3>
+          <ul className="mt-1 divide-y divide-white/10 text-sm">
             {questions.map((q) => {
               const ok = selected[q.id] === q.answer
               return (
-                <div
-                  key={q.id}
-                  className="flex items-start gap-2 rounded-lg border border-white/8 bg-black/25 p-2 text-xs"
-                >
+                <li key={q.id} className="flex gap-2.5 py-3">
                   {ok ? (
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                    <Check aria-label="Doğru" className="mt-0.5 size-4 shrink-0 text-good" strokeWidth={2} />
                   ) : (
-                    <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" />
+                    <X aria-label="Yanlış" className="mt-0.5 size-4 shrink-0 text-bad" strokeWidth={2} />
                   )}
                   <div>
-                    <p className="font-medium text-slate-200">{q.topic}: {q.options[q.answer]}</p>
-                    <p className="text-slate-400">{q.explanation}</p>
+                    <p className="font-medium">{q.options[q.answer]}</p>
+                    <p className="mt-0.5 text-white/65">{q.explanation}</p>
                   </div>
-                </div>
+                </li>
               )
             })}
-          </div>
-        </div>
+          </ul>
+        </>
       )}
-    </div>
+    </Panel>
   )
 }

@@ -71,16 +71,16 @@ export function LiveChatDuel({
     }
   }
 
-  const tone = (points: number) => (points >= 14 ? 'text-emerald-200' : points >= 8 ? 'text-amber-200' : 'text-rose-200')
+  const tone = (points: number) => (points >= 14 ? 'text-good' : points >= 8 ? 'text-gold' : 'text-bad')
   return (
     <div className="space-y-3 text-sm">
-      <div className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-2.5 font-semibold tabular-nums">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3 text-base font-semibold tabular-nums">
         <span>{myName} {scores[myUid] ?? 0}</span>
         <span className="font-normal text-white/75">{Math.min(n, CHAT_TURNS)} / {CHAT_TURNS} mesaj</span>
         <span>{scores[isHost ? duel.guestUid : duel.hostUid] ?? 0} {oppName}</span>
       </div>
 
-      <div ref={listRef} className="max-h-60 space-y-2.5 overflow-y-auto rounded-xl bg-black/20 p-3" aria-live="polite">
+      <div ref={listRef} className="max-h-60 space-y-2.5 overflow-y-auto " aria-live="polite">
         {n === 0 && (
           <p className="text-center text-white/75">
             {isHost ? 'Sen çağırdın, ilk cümleyi sen yaz.' : `${oppName} sohbeti başlatıyor…`}
@@ -90,7 +90,7 @@ export function LiveChatDuel({
           const mine = l.uid === myUid
           return (
             <div key={l.n} className={`flex flex-col ${mine ? 'items-end' : 'items-start'}`}>
-              <p className={`max-w-[85%] rounded-xl px-4 py-2 ${mine ? 'bg-white text-[#1d1730]' : 'bg-white/15'}`}>{l.text}</p>
+              <p className={`max-w-[85%] rounded-lg px-4 py-2 ${mine ? 'bg-white text-ink' : 'bg-white/15'}`}>{l.text}</p>
               <p className={`mt-1 max-w-[85%] text-white/70 ${mine ? 'text-right' : ''}`}>
                 <span className={`font-semibold ${tone(l.points)}`}>+{l.points}</span> (uygunluk {l.relevance}/12, İngilizce {l.english}/8) {l.note}
               </p>
@@ -117,17 +117,17 @@ export function LiveChatDuel({
               onChange={(e) => setText(e.target.value.slice(0, CHAT_MAX_LEN))}
               disabled={!myTurn || busy}
               placeholder={myTurn ? (n === 0 ? 'İlk cümleni İngilizce yaz…' : 'İngilizce cevap ver…') : `${oppName} yazıyor…`}
-              className="h-11 min-w-0 flex-1 rounded-xl bg-white/10 px-4 text-white placeholder:text-white/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60"
+              className="h-11 min-w-0 flex-1 rounded-lg bg-white/10 px-4 text-white placeholder:text-white/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60"
             />
             <button
               type="submit"
               disabled={!myTurn || busy || !text.trim()}
-              className="h-11 cursor-pointer rounded-xl bg-white px-5 font-semibold text-[#1d1730] hover:bg-white/85 disabled:opacity-50"
+              className="h-11 cursor-pointer rounded-lg bg-white px-5 font-semibold text-ink hover:bg-white/85 disabled:opacity-50"
             >
               {busy ? 'Puanlanıyor…' : 'Gönder'}
             </button>
           </div>
-          {error && <p role="alert" className="text-rose-200">{error}</p>}
+          {error && <p role="alert" className="text-bad">{error}</p>}
         </form>
       )}
     </div>

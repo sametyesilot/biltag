@@ -24,7 +24,7 @@ interface Props {
 }
 
 const side = (active: boolean) =>
-  `relative flex h-12 cursor-pointer items-center gap-2 rounded-xl px-3 text-sm font-medium ${
+  `relative flex h-12 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-medium ${
     active ? 'bg-white/15 text-white' : 'text-white/80 hover:bg-white/10 hover:text-white'
   }`
 
@@ -48,7 +48,7 @@ export function RoomDock({
       className="pointer-events-none fixed inset-x-0 bottom-0 flex justify-center p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:p-4"
       style={{ zIndex: 'var(--z-hud)' }}
     >
-      <div className="room-surface pointer-events-auto flex max-w-full items-center gap-1 rounded-[1.25rem] p-1.5 sm:gap-2">
+      <div className="room-surface pointer-events-auto flex max-w-full items-center gap-1 rounded-2xl p-1.5 sm:gap-2">
         <button
           type="button"
           onClick={onToggleChat}
@@ -59,7 +59,7 @@ export function RoomDock({
           <MessageCircle className="h-5 w-5" strokeWidth={1.75} />
           <span className="hidden md:inline">Sohbet</span>
           {unread > 0 && (
-            <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-[#ffd479] px-1 text-center text-xs font-bold leading-5 text-[#1d1730]">
+            <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-gold px-1 text-center text-xs font-bold leading-5 text-ink">
               {unread > 9 ? '9+' : unread}
             </span>
           )}
@@ -70,9 +70,9 @@ export function RoomDock({
             const player = players.find((p) => p.seat === seat)
             if (!player) {
               return (
-                <li key={seat} className="flex w-12 flex-col items-center gap-1 py-1 text-xs text-white/55 sm:w-16">
-                  <span className="h-9 w-9 rounded-full border-2 border-dashed border-white/25" />
-                  Boş
+                <li key={seat} className="flex w-8 justify-center sm:w-10">
+                  <span className="size-7 rounded-full border border-dashed border-white/30" />
+                  <span className="sr-only">Boş yer</span>
                 </li>
               )
             }
@@ -85,12 +85,12 @@ export function RoomDock({
                   onClick={() => onSeat(seat)}
                   aria-pressed={selected}
                   aria-label={me ? 'Sen' : `${player.displayName}, ${STATUS_TR[player.status]}`}
-                  className={`flex w-12 cursor-pointer flex-col items-center gap-1 rounded-xl py-1 text-xs sm:w-16 ${
+                  className={`flex w-12 cursor-pointer flex-col items-center gap-0.5 rounded-lg py-1 text-xs transition-colors sm:w-16 ${
                     selected ? 'bg-white/15' : 'hover:bg-white/10'
                   }`}
                 >
                   <span
-                    className="flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-[#1d1730]"
+                    className="flex size-8 items-center justify-center rounded-full text-sm font-semibold text-ink"
                     style={{ backgroundColor: seatColor(seat) }}
                   >
                     {initials(player.displayName)}
@@ -102,15 +102,15 @@ export function RoomDock({
           })}
         </ul>
 
-        <div role="group" aria-label="Bakış" className="hidden rounded-xl bg-black/25 p-1 sm:flex">
+        <div role="group" aria-label="Bakış" className="hidden rounded-lg bg-white/8 p-1 sm:flex">
           {VIEWS.map(({ id, label }) => (
             <button
               key={id}
               type="button"
               aria-pressed={mode === id}
               onClick={() => onView(id)}
-              className={`h-10 cursor-pointer rounded-lg px-3 text-sm ${
-                mode === id ? 'bg-white font-semibold text-[#1d1730]' : 'text-white/80 hover:text-white'
+              className={`h-9 cursor-pointer rounded-md px-3 text-sm transition-colors ${
+                mode === id ? 'bg-white font-semibold text-ink' : 'text-white/80 hover:text-white'
               }`}
             >
               {label}

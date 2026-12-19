@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Volume2 } from 'lucide-react'
 import type { AreaDef } from '@/types'
-import { accessibilityActions } from '../accessibility'
 import { useAppStore } from '../appStore'
+import { Listen, Segmented } from '../room/kit'
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const
 type WordLevel = (typeof LEVELS)[number]
@@ -47,42 +46,31 @@ export function LevelWords({ areaDef }: { areaDef: AreaDef }) {
   const levelWords = current?.words?.filter((word) => word.level === tab) ?? []
 
   return (
-    <div className="space-y-2.5">
-      <div role="group" aria-label="Kelime seviyesi" className="flex flex-wrap gap-2">
-        {([...LEVELS, 'area'] as const).map((id) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={tab === id}
-            onClick={() => setPicked(id)}
-            className={`min-h-9 rounded-full px-3.5 text-xs font-semibold cursor-pointer ${
-              tab === id
-                ? 'bg-white text-[#14102a]'
-                : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
-            }`}
-          >
-            {id === 'area' ? 'Odanın kelimeleri' : id}
-            {id === userLevel && ' · senin seviyen'}
-          </button>
-        ))}
-      </div>
+    <div className="space-y-1">
+      <Segmented
+        label="Kelime seviyesi"
+        options={([...LEVELS, 'area'] as const).map((id) => ({ id, label: id === 'area' ? 'Oda' : id }))}
+        value={tab}
+        onChange={setPicked}
+      />
+      {tab === userLevel && <p className="text-sm text-white/65">Senin seviyen</p>}
 
       {tab === 'area' ? (
         areaDef.vocabulary.map((word, i) => <WordCard key={`${word.en}-${i}`} {...word} />)
       ) : !current ? (
-        <p role="status" className="py-6 text-center text-sm text-slate-300">
+        <p role="status" className="py-6 text-center text-sm text-white/75">
           Kelimeler yükleniyor…
         </p>
       ) : !current.words ? (
-        <p role="alert" className="py-6 text-center text-sm text-slate-300">
-          Bu seviyenin kelimeleri yüklenemedi. “Odanın kelimeleri” ile devam edebilirsin.
+        <p role="alert" className="py-6 text-center text-sm text-white/75">
+          Bu seviyenin kelimeleri yüklenemedi. “Oda” kelimeleriyle devam edebilirsin.
         </p>
       ) : (
         <>
           {levelWords.map((word) => (
             <WordCard key={word.en} {...word} />
           ))}
-          <p className="pt-2 text-xs leading-relaxed text-slate-400">
+          <p className="pt-2 text-xs leading-relaxed text-white/60">
             Seviyeler: The CEFR-J Wordlist Version 1.5, Yukio Tono, Tokyo University of Foreign
             Studies. Örnek cümleler:{' '}
             <a className={LINK} href="https://tatoeba.org" target="_blank" rel="noreferrer">
@@ -123,23 +111,16 @@ function WordCard({
   voa,
 }: Pick<LevelWord, 'en' | 'tr' | 'example'> & Partial<LevelWord>) {
   return (
-    <div className="flex items-start justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
-      <div className="min-w-0 space-y-1">
-        <p className="text-sm font-bold text-white">
-          <span lang="en">{en}</span> <span className="font-normal text-slate-300">— {tr}</span>
+    <div className="flex items-start gap-2 border-b border-white/10 py-3">
+      <div className="min-w-0 flex-1">
+        <p className="text-base leading-snug">
+          <span lang="en" className="font-semibold">{en}</span> <span className="text-white/75">{tr}</span>
         </p>
-        <p lang="en" className="text-xs italic text-slate-300">
-          &ldquo;{example}&rdquo;
-        </p>
-        {exampleTr && <p className="text-xs text-slate-400">{exampleTr}</p>}
+        <p lang="en" className="mt-1 text-sm">{example}</p>
+        {exampleTr && <p className="text-sm text-white/65">{exampleTr}</p>}
         {tatoeba && (
-          <p className="flex flex-wrap gap-x-3 text-xs text-slate-400">
-            <a
-              className={LINK}
-              href={`https://tatoeba.org/sentences/show/${tatoeba.en}`}
-              target="_blank"
-              rel="noreferrer"
-            >
+          <p className="mt-1 flex flex-wrap gap-x-3 text-xs text-white/60">
+            <a className={LINK} href={`https://tatoeba.org/sentences/show/${tatoeba.en}`} target="_blank" rel="noreferrer">
               Tatoeba: {[...new Set([tatoeba.enBy, tatoeba.trBy])].join(', ')}
             </a>
             {voa && (
@@ -157,14 +138,7 @@ function WordCard({
           </p>
         )}
       </div>
-      <button
-        type="button"
-        onClick={() => accessibilityActions.speak([en, example], { force: true })}
-        aria-label={`${en} kelimesini dinle`}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
-      >
-        <Volume2 className="h-4 w-4" strokeWidth={1.5} />
-      </button>
+      <Listen text={[en, example]} label={`${en} kelimesini dinle`} />
     </div>
   )
 }

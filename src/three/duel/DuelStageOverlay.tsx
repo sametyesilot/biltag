@@ -54,7 +54,7 @@ export function DuelStageOverlay({ duel }: { duel: DuelStageState }) {
 
       {/* Floating VS + Live Score Banner */}
       <Html position={[midX, 2.55, 0.2]} center style={{ pointerEvents: 'none' }}>
-        <div className="flex items-center gap-4 whitespace-nowrap rounded-xl bg-[#1d1730] px-4 py-2 text-sm text-white">
+        <div className="flex items-center gap-4 whitespace-nowrap rounded-xl bg-ink px-4 py-2 text-sm text-white">
           <p className="text-right">
             <span className="block font-medium">{duel.hostName}</span>
             <span className="text-base font-semibold tabular-nums">{duel.hostScore}</span>

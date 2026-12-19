@@ -1,6 +1,6 @@
 import { Component } from 'react'
 import type { ErrorInfo, ReactNode } from 'react'
-import { AlertTriangle, RotateCcw } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
 
 export interface AreaErrorBoundaryProps {
   label: string
@@ -47,16 +47,13 @@ export class AreaErrorBoundary extends Component<
       return (
         <div
           role="alert"
-          className={`${this.props.centered ? 'absolute left-1/2 top-1/2 w-[min(90vw,28rem)] -translate-x-1/2 -translate-y-1/2 ' : ''}pointer-events-auto hud-glass-strong flex max-w-md flex-col items-center gap-3 rounded-2xl border border-amber-400/35 p-5 text-center text-slate-100`}
+          className={`${this.props.centered ? 'absolute left-1/2 top-1/2 w-[min(90vw,28rem)] -translate-x-1/2 -translate-y-1/2 ' : ''}pointer-events-auto room-surface flex max-w-md flex-col items-center gap-3 rounded-2xl p-5 text-center`}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-amber-400/40 bg-amber-500/15 text-amber-300">
-            <AlertTriangle className="h-5 w-5" strokeWidth={1.5} />
-          </span>
           <div>
-            <p className="text-sm font-bold text-white">
+            <p className="text-base font-semibold">
               {this.props.label} geçici olarak yüklenemedi
             </p>
-            <p className="mt-1 text-xs text-slate-300">
+            <p className="mt-1 text-sm text-white/75">
               {/webgl/i.test(this.state.message)
                 ? 'Tarayıcında 3D kapalı. Tarayıcı ayarlarından donanım hızlandırmayı açıp sayfayı yenile.'
                 : this.state.message}
@@ -66,10 +63,10 @@ export class AreaErrorBoundary extends Component<
             <button
               type="button"
               onClick={this.handleReset}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#14102a] hover:bg-white/85 cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-ink hover:bg-white/85 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Yeniden Dene</span>
+              <span>Yeniden dene</span>
             </button>
           </div>
         </div>

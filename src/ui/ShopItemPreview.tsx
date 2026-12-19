@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import type { CSSProperties } from 'react'
 import { Box } from 'lucide-react'
 import type { ItemDef } from '@/types'
-import { RARITY_META } from '@/styles/tailwind-theme'
 
 export interface ShopItemPreviewProps {
   item: ItemDef
@@ -18,17 +16,15 @@ export interface ShopItemPreviewProps {
  */
 export function ShopItemPreview({ item, size, className = '' }: ShopItemPreviewProps) {
   const [imgError, setImgError] = useState(false)
-  const rarity = RARITY_META[item.rarity]
   const thumbUrl = `/models/thumbs/${item.areaId}/${item.id}.png`
 
   const detail = size === 'detail'
 
   return (
     <div
-      className={`item-stage relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 ${
-        detail ? 'h-44 sm:h-56' : 'h-28'
+      className={`relative flex w-full items-center justify-center overflow-hidden rounded-lg bg-white/8 transition-colors group-hover:bg-white/15 ${
+        detail ? 'h-44' : 'h-28'
       } ${className}`}
-      style={{ '--stage': rarity.color } as CSSProperties}
     >
       {!imgError ? (
         <img
@@ -37,7 +33,7 @@ export function ShopItemPreview({ item, size, className = '' }: ShopItemPreviewP
           loading={detail ? 'eager' : 'lazy'}
           onError={() => setImgError(true)}
           className={`object-contain transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-            detail ? 'h-40 w-40 sm:h-52 sm:w-52' : 'h-24 w-24 group-hover:scale-105'
+            detail ? 'h-40 w-40' : 'h-24 w-24 group-hover:scale-105'
           }`}
         />
       ) : (

@@ -80,7 +80,7 @@ export function GuestAvatar({
         position={[0, 0, 0]}
       />
       <Html position={[0, 1.85, 0]} center style={{ pointerEvents: 'none' }}>
-        <div className="whitespace-nowrap rounded-lg bg-[#1d1730] px-2.5 py-1 text-sm font-medium text-white">
+        <div className="whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-sm font-medium text-white">
           {firstName(guestName)}, misafir
         </div>
       </Html>

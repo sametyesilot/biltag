@@ -252,7 +252,7 @@ export function RoomScene({
                         center
                         style={{ pointerEvents: 'none' }}
                       >
-                        <div className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#1d1730] px-2 py-0.5 text-sm font-medium text-white">
+                        <div className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-ink px-2 py-0.5 text-sm font-medium text-white">
                           <span className="size-2 rounded-full" style={{ backgroundColor: STATUS_DOT[player.status] }} />
                           {firstName(player.displayName)}
                         </div>

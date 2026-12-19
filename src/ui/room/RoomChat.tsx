@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Flag, Send, X } from 'lucide-react'
 import type { ChatMessage } from '@/types'
+import { FIELD, ICON, PRIMARY } from './kit'
 import { firstName, seatColor } from './seat'
 import type { RoomMember } from './seat'
 
@@ -34,19 +35,19 @@ export function RoomChat({ messages, players, myUid, onSend, onReport, onClose }
   }
 
   return (
-    <section aria-label="Sohbet" className="room-surface flex max-h-[min(24rem,calc(100dvh-12rem))] flex-col rounded-[1.25rem]">
-      <div className="flex items-center justify-between pl-4 pr-1.5 pt-1.5">
-        <h2 className="text-lg font-semibold tracking-tight">Sohbet</h2>
+    <section aria-label="Sohbet" className="room-surface flex max-h-full min-h-0 flex-col overflow-hidden rounded-2xl">
+      <div className="flex min-h-14 items-center justify-between border-b border-white/10 pl-4 pr-1.5">
+        <h2 className="text-lg font-semibold">Sohbet</h2>
         <button
           type="button"
           onClick={onClose}
           aria-label="Sohbeti kapat"
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white"
+          className={ICON}
         >
           <X className="h-5 w-5" strokeWidth={1.75} />
         </button>
       </div>
-      <ol ref={list} aria-live="polite" className="min-h-16 flex-1 space-y-2.5 overflow-y-auto px-4 pb-3 text-[0.95rem] leading-snug">
+      <ol ref={list} aria-live="polite" className="min-h-16 flex-1 space-y-2.5 overflow-y-auto px-4 py-3 text-sm leading-relaxed">
         {messages.length === 0 && <li className="text-white/70">Henüz mesaj yok. İlk merhabayı sen yaz.</li>}
         {messages.map((message, i) => {
           const author = players.find((p) => p.uid === message.uid)
@@ -75,24 +76,24 @@ export function RoomChat({ messages, players, myUid, onSend, onReport, onClose }
         })}
       </ol>
       {error && (
-        <p role="alert" className="px-4 pb-2 text-sm text-rose-200">
+        <p role="alert" className="px-4 pb-2 text-sm text-bad">
           {error}
         </p>
       )}
-      <form onSubmit={(e) => void submit(e)} className="flex gap-1.5 p-1.5">
+      <form onSubmit={(e) => void submit(e)} className="flex gap-2 border-t border-white/10 p-3">
         <input
           value={text}
           maxLength={200}
           onChange={(e) => setText(e.target.value)}
           aria-label="Mesaj"
           placeholder="Odaya yaz"
-          className="h-11 min-w-0 flex-1 rounded-xl bg-black/25 px-3.5 text-base placeholder:text-white/60 sm:text-sm"
+          className={FIELD}
         />
         <button
           type="submit"
           disabled={sending || !text.trim()}
           aria-label="Mesajı gönder"
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl bg-white text-[#1d1730] hover:bg-white/85 disabled:opacity-45"
+          className={`${PRIMARY} px-3.5`}
         >
           <Send className="h-4 w-4" strokeWidth={1.75} />
         </button>

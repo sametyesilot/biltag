@@ -10,7 +10,6 @@ import {
   Swords,
   Trophy,
   Users,
-  X,
 } from 'lucide-react'
 import type { AreaId, ItemDef, Reward, RoomPlayer, TaskDef } from '@/types'
 import type { DuelCandidate } from '@/types/duel'
@@ -49,26 +48,33 @@ import { accessibilityActions } from '@/ui/accessibility'
 import { useI18n } from '@/ui/i18n'
 import { AreaErrorBoundary } from '@/ui/AreaErrorBoundary'
 import { TaskPanel } from '@/ui/TaskPanel'
-import { ShopDrawer, slotLabel } from '@/ui/ShopDrawer'
-import { TryOnBar } from '@/ui/room/TryOnBar'
+import { ComparePanel } from '@/ui/room/ComparePanel'
+import { MentorPanel } from '@/ui/room/MentorPanel'
+import { PRIMARY, Panel, SECONDARY } from '@/ui/room/kit'
 import { PlayerCard } from '@/ui/room/PlayerCard'
 import { RoomChat } from '@/ui/room/RoomChat'
 import { RoomDock } from '@/ui/room/RoomDock'
+import { TryOnBar } from '@/ui/room/TryOnBar'
+import { ShopPanel } from '@/ui/room/ShopPanel'
 import { RoomTopBar } from '@/ui/room/RoomTopBar'
 import type { RoomMenuItem } from '@/ui/room/RoomTopBar'
 import { STATUS_TR, firstName } from '@/ui/room/seat'
 import type { RoomMember } from '@/ui/room/seat'
-import { CompareModal } from '@/ui/CompareModal'
 import { CoinFlyAnimation } from '@/ui/CoinFlyAnimation'
 import type { CoinBurstEvent } from '@/ui/CoinFlyAnimation'
-import { MentorModal } from '@/ui/MentorModal'
 import { ExamCornerPanel } from '@/ui/exam'
 import { DuelPanel } from '@/ui/DuelPanel'
-import { SettingsPanel } from '@/ui/SettingsPanel'
+import { SettingsForm } from '@/ui/SettingsPanel'
 import { SubtitleBar } from '@/ui/SubtitleBar'
 
 /** Chat and tasks do not fit next to each other below this width. */
 const isNarrow = () => window.matchMedia('(max-width: 1023px)').matches
+
+/** Right of the room; on a phone a sheet above the dock, so the room stays visible over it. */
+const SIDE =
+  'fixed inset-x-2 bottom-[5.25rem] max-h-[58dvh] flex-col sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-20 sm:max-h-[calc(100dvh-11.5rem)] sm:w-96'
+
+type SidePanel = 'shop' | 'mentor' | 'exam' | 'players' | 'compare' | 'settings'
 
 export function AreaPage() {
   const { areaId: rawAreaId } = useParams()
@@ -112,13 +118,15 @@ export function AreaPage() {
   const blocked = useBlocked()
   const blockedIds = useMemo(() => blocked ?? new Set<string>(), [blocked])
   const likes = useRoomLikes()
-  const [shopOpen, setShopOpen] = useState(false)
-  const [duelLobbyOpen, setDuelLobbyOpen] = useState(false)
-  const [localDnd, setLocalDnd] = useState(false)
-  const [mentorOpen, setMentorOpen] = useState(searchParams.get('mentor') === '1')
-  const [examOpen, setExamOpen] = useState(
-    areaId === 'library' && searchParams.get('exam') === '1',
+  // One window at a time beside the room; it takes the place of the tasks until it is closed.
+  const [panel, setPanel] = useState<SidePanel | null>(() =>
+    searchParams.get('mentor') === '1'
+      ? 'mentor'
+      : areaId === 'library' && searchParams.get('exam') === '1'
+        ? 'exam'
+        : null,
   )
+  const [localDnd, setLocalDnd] = useState(false)
   const [compareNeighbor, setCompareNeighbor] = useState<RoomPlayer | null>(null)
   const [duelOpponent, setDuelOpponent] = useState<RoomMember | null>(null)
   const [activeLiveDuelId, setActiveLiveDuelId] = useState<string | null>(searchParams.get('duel'))
@@ -156,6 +164,7 @@ export function AreaPage() {
   useEffect(() => {
     setDuelOpponent(null)
     setActiveLiveDuelId(invitedDuel)
+    if (invitedDuel) setPanel(null)
   }, [areaId, invitedDuel])
 
   useEffect(() => {
@@ -416,7 +425,7 @@ export function AreaPage() {
         },
       )
       setActiveLiveDuelId(null)
-      setDuelLobbyOpen(false)
+      setPanel(null)
     },
     [activePlayers, mySeat, state.user.avatar],
   )
@@ -529,6 +538,18 @@ export function AreaPage() {
     setActiveLiveDuelId(null)
     setDuelOpponent(p)
     setSelectedSeat(null)
+    setPanel(null)
+  }
+  const openPanel = (next: SidePanel) => {
+    setPanel(next)
+    if (isNarrow()) {
+      setChatOpen(false)
+      setSelectedSeat(null)
+    }
+  }
+  const closePanel = () => {
+    setPanel(null)
+    setCompareNeighbor(null)
   }
   const chooseSeat = (seat: number) => {
     if (seat === mySeat) {
@@ -538,12 +559,23 @@ export function AreaPage() {
       setCameraMode('room')
       setSelectedSeat(selectedSeat === seat ? null : seat)
       if (isNarrow()) {
+        setPanel(null)
         setTaskPanelOpen(false)
         setChatOpen(false)
       }
     }
     focusSeat(seat)
   }
+  const practiceWithBot = () =>
+    challenge({
+      seat: ((mySeat + 1) % 5) as RoomPlayer['seat'],
+      displayName: 'Pratik botu',
+      avatar: DEFAULT_AVATAR,
+      power: 0,
+      placed: {},
+      status: 'idle',
+      online: true,
+    })
   const chooseView = (next: CameraMode) => {
     setCameraMode(next)
     setSelectedSeat(null)
@@ -564,16 +596,16 @@ export function AreaPage() {
   const menu: RoomMenuItem[] = [
     ...(kids.kidsMode
       ? []
-      : [{ label: 'Çevrimiçi oyuncular', icon: <Swords className={menuIcon} strokeWidth={1.75} />, onSelect: () => setDuelLobbyOpen(true) }]),
+      : [{ label: 'Çevrimiçi oyuncular', icon: <Swords className={menuIcon} strokeWidth={1.75} />, onSelect: () => openPanel('players') }]),
     ...(areaId === 'library'
-      ? [{ label: t('area.examCorner'), icon: <GraduationCap className={menuIcon} strokeWidth={1.75} />, onSelect: () => setExamOpen(true) }]
+      ? [{ label: t('area.examCorner'), icon: <GraduationCap className={menuIcon} strokeWidth={1.75} />, onSelect: () => openPanel('exam') }]
       : []),
     {
       label: t('area.mentor'),
       icon: <Lightbulb className={menuIcon} strokeWidth={1.75} />,
       onSelect: () => {
         triggerMentorAction('talk')
-        setMentorOpen(true)
+        openPanel('mentor')
       },
     },
     { label: 'Masandan bak', icon: <Eye className={menuIcon} strokeWidth={1.75} />, onSelect: () => chooseView('1P'), phoneOnly: true },
@@ -583,7 +615,7 @@ export function AreaPage() {
     ...(isLiveConnected && !kids.kidsMode
       ? [{ label: 'Düello davetleri', icon: <BellOff className={menuIcon} strokeWidth={1.75} />, onSelect: () => void handleToggleDnd(), checked: !dndEnabled }]
       : []),
-    { label: t('nav.settings'), icon: <Accessibility className={menuIcon} strokeWidth={1.75} />, onSelect: () => accessibilityActions.setPanelOpen(true) },
+    { label: t('nav.settings'), icon: <Accessibility className={menuIcon} strokeWidth={1.75} />, onSelect: () => openPanel('settings') },
   ]
 
   const tryOnCompatibleSlots = useMemo(() => {
@@ -631,7 +663,7 @@ export function AreaPage() {
         online={isOnline}
         menu={menu}
         onBack={() => leaveRoomFor('/map')}
-        onOpenShop={() => setShopOpen(true)}
+        onOpenShop={() => openPanel('shop')}
       />
 
       {/* KIDS MODE FRIENDLY BANNER (1.08 Early Childhood) */}
@@ -640,14 +672,14 @@ export function AreaPage() {
           className="pointer-events-none fixed inset-x-0 top-16 flex justify-center px-4 sm:top-20"
           style={{ zIndex: 'var(--z-panel)' }}
         >
-          <div className="pointer-events-auto hud-glass-strong flex items-center gap-3 rounded-full border border-amber-400/50 px-5 py-2 text-xs sm:text-sm text-amber-100">
+          <div className="room-surface pointer-events-auto flex items-center gap-3 rounded-lg py-1.5 pl-4 pr-1.5 text-sm">
             <span className="font-semibold">
-              Çocuk Modu Açık — Eşyalara dokun ve İngilizcesini dinle!
+              Eşyalara dokun ve İngilizcesini dinle
             </span>
             <button
               type="button"
               onClick={() => kids.setKidsMode(false)}
-              className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-white hover:bg-white/25 cursor-pointer"
+              className={SECONDARY}
             >
               Çık
             </button>
@@ -661,13 +693,11 @@ export function AreaPage() {
           className="pointer-events-none fixed inset-x-0 top-16 flex justify-center px-4 sm:top-20"
           style={{ zIndex: 'var(--z-panel)' }}
         >
-          <div className="pointer-events-auto hud-glass flex flex-wrap items-center gap-2.5 rounded-full border border-amber-400/40 px-4 py-1.5 text-xs text-amber-100">
-            <span>
-              {progress.showInactivityReminder
-                ? 'Tekrar hoş geldin! İlk görevinde 2x Geri Dönüş Ödülü otomatik eklenecek.'
-                : 'Bu alan biraz tozlanmış — 1 görev çözünce hemen parlar!'}
-            </span>
-          </div>
+          <p className="room-surface rounded-lg px-4 py-2.5 text-sm">
+            {progress.showInactivityReminder
+              ? 'Tekrar hoş geldin. İlk görevin iki kat ödül verecek.'
+              : 'Odan biraz tozlandı. Bir görev çözünce parlar.'}
+          </p>
         </div>
       )}
 
@@ -677,7 +707,7 @@ export function AreaPage() {
           key={tryOnPreview.item.id}
           item={tryOnPreview.item}
           slotId={tryOnPreview.slotId}
-          slots={tryOnCompatibleSlots.map(({ id }) => ({ id, label: slotLabel(id) }))}
+          slots={tryOnCompatibleSlots.map(({ id }, i) => ({ id, label: `Yer ${i + 1}` }))}
           owned={userArea.owned.includes(tryOnPreview.item.id)}
           tokenName={areaDef.tokenName}
           error={tryOnError}
@@ -693,14 +723,10 @@ export function AreaPage() {
         />
       )}
 
-      {/* RIGHT FLOATING TASK PANEL (T-05 + T-31 ErrorBoundary) — hidden while VS Duel is active */}
+      {/* RIGHT: TASKS, OR THE WINDOW OPENED OVER THEM. Tasks stay mounted so an answer in progress is kept. */}
       {taskPanelOpen && !duelActive && (
-        <div
-          // Küçük ekranda denenen eşyanın önünü kapatmasın; gizlenir ama görev kaldığı yerde durur.
-          className={`fixed right-3 top-[4.75rem] w-[min(23rem,calc(100vw-1.5rem))] sm:right-4 sm:top-20 ${tryOnPreview ? 'max-lg:hidden' : ''}`}
-          style={{ zIndex: 'var(--z-panel)' }}
-        >
-          <AreaErrorBoundary label="Görev Paneli">
+        <div className={`${SIDE} ${panel || (tryOnPreview && isNarrow()) ? 'hidden' : 'flex'}`} style={{ zIndex: 'var(--z-panel)' }}>
+          <AreaErrorBoundary label="Görev paneli">
             <TaskPanel
               key={`${areaId}-${useLiveProgress}`}
               areaDef={areaDef}
@@ -714,8 +740,87 @@ export function AreaPage() {
               onDrill={handleDrill}
               onRecordError={handleRecordError}
               onStatusChange={handleTaskStatusChange}
-              onOpenShop={() => setShopOpen(true)}
+              onOpenShop={() => openPanel('shop')}
             />
+          </AreaErrorBoundary>
+        </div>
+      )}
+
+      {panel && (
+        <div key={panel} className={`${SIDE} flex`} style={{ zIndex: 'var(--z-panel)' }}>
+          <AreaErrorBoundary label="Pencere">
+            {panel === 'shop' && (
+              <ShopPanel
+                areaDef={areaDef}
+                userArea={userArea}
+                userCoin={coinBalance}
+                onBuyItem={handleShopBuy}
+                onPlaceItem={handleShopPlace}
+                onClose={closePanel}
+                onItemPlaced={handleItemPlaced}
+                onTryInRoom={handleTryInRoom}
+              />
+            )}
+            {panel === 'mentor' && <MentorPanel areaDef={areaDef} onClose={closePanel} />}
+            {panel === 'compare' && compareNeighbor && (
+              <ComparePanel areaDef={areaDef} selfPlayer={selfPlayer} neighbor={compareNeighbor} onClose={closePanel} />
+            )}
+            {panel === 'settings' && (
+              <Panel title={t('settings.title')} closeLabel={t('settings.close')} onClose={closePanel}>
+                <SettingsForm />
+              </Panel>
+            )}
+            {panel === 'exam' && (
+              <ExamCornerPanel
+                onClose={closePanel}
+                onComplete={(scorePct) => {
+                  if (!useLiveProgress) {
+                    const applied = appActions.awardTaskReward(areaId, examReward(scorePct))
+                    handleRewardEarned(applied)
+                    return Promise.resolve(applied)
+                  }
+                  return progress.finishExam(scorePct).then((reward) => {
+                    if (reward) handleRewardEarned(reward)
+                    return reward
+                  })
+                }}
+              />
+            )}
+            {panel === 'players' && (
+              <Panel
+                title="Çevrimiçi oyuncular"
+                onClose={closePanel}
+                footer={
+                  <button type="button" onClick={practiceWithBot} className={`${SECONDARY} w-full`}>
+                    Botla pratik yap
+                  </button>
+                }
+              >
+                {duelCandidates.length === 0 && (
+                  <p className="text-sm text-white/75">Şu an senden başka çevrimiçi kimse yok. Beklerken botla pratik yapabilirsin.</p>
+                )}
+                <ul className="-my-2 divide-y divide-white/10">
+                  {duelCandidates.map((cand) => (
+                    <li key={cand.uid} className="flex items-center gap-3 py-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-semibold">{cand.displayName}</p>
+                        <p className="text-sm text-white/65">
+                          {getAreaById(cand.areaId).name}, {STATUS_TR[cand.status]}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={!cand.invitable}
+                        onClick={() => handleChallengeCandidate(cand)}
+                        className={PRIMARY}
+                      >
+                        {cand.invitable ? 'Düelloya çağır' : 'Davet kapalı'}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </Panel>
+            )}
           </AreaErrorBoundary>
         </div>
       )}
@@ -723,7 +828,7 @@ export function AreaPage() {
       {/* LEFT: CHAT */}
       {chatOpen && (
         <div
-          className="fixed bottom-24 left-3 w-[min(20rem,calc(100vw-1.5rem))] sm:left-4"
+          className="fixed inset-x-2 bottom-[5.25rem] flex max-h-[min(24rem,55dvh)] flex-col sm:inset-x-auto sm:left-4 sm:bottom-24 sm:w-80"
           style={{ zIndex: 'var(--z-panel)' }}
         >
           <RoomChat
@@ -749,7 +854,7 @@ export function AreaPage() {
           <button
             type="button"
             onClick={() => liveRoom.retry()}
-            className="h-11 shrink-0 cursor-pointer rounded-xl bg-white px-4 font-semibold text-[#1d1730] hover:bg-white/85"
+            className={PRIMARY}
           >
             Yeniden dene
           </button>
@@ -762,7 +867,7 @@ export function AreaPage() {
         style={{ zIndex: 'var(--z-panel)' }}
       >
         {(roomNotice || reactionText) && (
-          <p role="status" className="room-surface rounded-xl px-4 py-2.5 text-sm">
+          <p role="status" className="room-surface rounded-lg px-4 py-2.5 text-sm">
             {roomNotice ?? reactionText}
           </p>
         )}
@@ -776,7 +881,10 @@ export function AreaPage() {
             duelBlockedBy={isLiveConnected ? duelBlockedReason(selectedPlayer) : undefined}
             canHint={isLiveConnected && canHint(selectedPlayer)}
             onDuel={kids.kidsMode ? undefined : () => challenge(selectedPlayer)}
-            onCompare={() => setCompareNeighbor(selectedPlayer)}
+            onCompare={() => {
+              setCompareNeighbor(selectedPlayer)
+              openPanel('compare')
+            }}
             onLike={() => void handleLike(selectedPlayer)}
             onReact={(emoji) => void handleLiveReactionSend(selectedPlayer, emoji)}
             onBlock={isLiveConnected && selectedPlayer.uid ? () => void handleBlock(selectedPlayer) : undefined}
@@ -793,152 +901,31 @@ export function AreaPage() {
         mode={mode}
         unread={unread}
         chatOpen={chatOpen}
-        tasksOpen={taskPanelOpen}
+        tasksOpen={taskPanelOpen && !panel}
         onSeat={chooseSeat}
         onView={chooseView}
         onToggleChat={() => {
           setChatOpen(!chatOpen)
           if (!chatOpen && isNarrow()) {
+            setPanel(null)
             setTaskPanelOpen(false)
             setSelectedSeat(null)
           }
         }}
         onToggleTasks={() => {
-          setTaskPanelOpen(!taskPanelOpen)
-          if (!taskPanelOpen && isNarrow()) {
+          // With another window in the way, the button brings the tasks back instead of closing them.
+          const show = !taskPanelOpen || panel !== null
+          closePanel()
+          setTaskPanelOpen(show)
+          if (show && isNarrow()) {
             setChatOpen(false)
             setSelectedSeat(null)
           }
         }}
       />
 
-      {/* SHOP MODAL (T-06 + T-10 + T-16) */}
-      <ShopDrawer
-        open={shopOpen}
-        areaDef={areaDef}
-        userArea={userArea}
-        userCoin={coinBalance}
-        onBuyItem={handleShopBuy}
-        onPlaceItem={handleShopPlace}
-        onClose={() => setShopOpen(false)}
-        onItemPlaced={handleItemPlaced}
-        onTryInRoom={handleTryInRoom}
-      />
-
-      {/* COMPARE MODAL (T-08) */}
-      <CompareModal
-        open={Boolean(compareNeighbor)}
-        areaDef={areaDef}
-        selfPlayer={selfPlayer}
-        neighbor={compareNeighbor}
-        onClose={() => setCompareNeighbor(null)}
-      />
-
       {/* COIN FLY REWARD ANIMATION (T-05) */}
       <CoinFlyAnimation burst={coinBurst} />
-
-      {/* MENTOR MODAL (T-14) */}
-      <MentorModal open={mentorOpen} areaDef={areaDef} onClose={() => setMentorOpen(false)} />
-
-      {/* LIBRARY EXAM CORNER (sametanti @/ui/exam — DÖNGÜ 1/4 HATA-1 birleştirildi) */}
-      {areaId === 'library' && examOpen && (
-        <div
-          className="fixed inset-0 flex items-center justify-center bg-black/25 p-4 backdrop-blur-sm"
-          style={{ zIndex: 'var(--z-modal)' }}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Sınav Köşesi"
-          onClick={() => setExamOpen(false)}
-        >
-          <div
-            className="w-full max-w-xl max-h-[88vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <ExamCornerPanel
-              onClose={() => setExamOpen(false)}
-              onComplete={(scorePct) => {
-                if (!useLiveProgress) {
-                  const applied = appActions.awardTaskReward(areaId, examReward(scorePct))
-                  handleRewardEarned(applied)
-                  return Promise.resolve(applied)
-                }
-                return progress.finishExam(scorePct).then((reward) => {
-                  if (reward) handleRewardEarned(reward)
-                  return reward
-                })
-              }}
-            />
-          </div>
-        </div>
-      )}
-
-      {/* DUEL LOBBY MODAL (T-30 — usePlayersInArea across same & all areas) */}
-      {!kids.kidsMode && duelLobbyOpen && (
-        <div
-          className="fixed inset-0 flex items-center justify-center bg-black/25 p-4 backdrop-blur-sm"
-          style={{ zIndex: 'var(--z-modal)' }}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Çevrimiçi oyuncular"
-          onClick={() => setDuelLobbyOpen(false)}
-        >
-          <div className="room-surface w-full max-w-md rounded-[1.25rem] p-4" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold tracking-tight">Çevrimiçi oyuncular</h2>
-              <button
-                type="button"
-                onClick={() => setDuelLobbyOpen(false)}
-                aria-label="Kapat"
-                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white/70 hover:bg-white/10 hover:text-white"
-              >
-                <X className="h-5 w-5" strokeWidth={1.75} />
-              </button>
-            </div>
-            {duelCandidates.length === 0 && (
-              <p className="mt-2 text-white/75">Şu an senden başka çevrimiçi kimse yok.</p>
-            )}
-            <ul className="mt-2 max-h-72 space-y-1 overflow-y-auto">
-              {duelCandidates.map((cand) => (
-                <li key={cand.uid} className="flex min-h-14 items-center gap-3">
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold">{cand.displayName}</p>
-                    <p className="text-sm text-white/70">
-                      {getAreaById(cand.areaId).name}, {STATUS_TR[cand.status]}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    disabled={!cand.invitable}
-                    onClick={() => handleChallengeCandidate(cand)}
-                    className="h-11 cursor-pointer rounded-xl bg-white px-4 text-sm font-semibold text-[#1d1730] hover:bg-white/85 disabled:cursor-default disabled:opacity-45"
-                  >
-                    {cand.invitable ? 'Düelloya çağır' : 'Davet kapalı'}
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <button
-              type="button"
-              onClick={() => {
-                setDuelLobbyOpen(false)
-                setActiveLiveDuelId(null)
-                setDuelOpponent({
-                  seat: ((mySeat + 1) % 5) as RoomPlayer['seat'],
-                  displayName: 'Pratik botu',
-                  avatar: DEFAULT_AVATAR,
-                  power: 0,
-                  placed: {},
-                  status: 'idle',
-                  online: true,
-                })
-              }}
-              className="mt-3 h-12 w-full cursor-pointer rounded-xl bg-white/10 font-semibold hover:bg-white/20"
-            >
-              Botla pratik yap
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* VS DUEL PANEL (Sprint 4/5 T-17/T-30 — live multiplayer + demo fallback, hidden in Kids Mode) */}
       {!kids.kidsMode && (duelOpponent || activeLiveDuelId) && (
@@ -979,9 +966,7 @@ export function AreaPage() {
         </div>
       )}
 
-      {/* ACCESSIBILITY & SUBTITLES (T-11 / T-12) */}
-      <SettingsPanel />
-      <SubtitleBar />
+      <SubtitleBar top />
     </div>
   )
 }

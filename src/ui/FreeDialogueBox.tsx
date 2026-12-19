@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { MessageSquare, Mic, Send, Volume2 } from 'lucide-react'
+import { Mic, Send } from 'lucide-react'
+import { CHOICE, CHOICE_IDLE, FIELD, ICON, Listen, PRIMARY } from './room/kit'
 import type { Reward, ScenarioDef, TaskDef } from '@/types'
 import { useFreeDialogue } from '@/ai'
-import { accessibilityActions } from './accessibility'
 
 type DialogueTask = Extract<TaskDef, { type: 'dialogue' }>
 
@@ -103,159 +103,94 @@ export function FreeDialogueBox({
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 border border-white/20 text-xs font-bold text-white/80">
-            {scenario.npc.name[0]}
-          </span>
-          <div>
-            <p className="text-xs font-semibold text-white">{scenario.npc.name}</p>
-            <p className="text-xs capitalize text-slate-400">{scenario.npc.role}</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5">
-          {ai.mode === 'ai' && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-200">
-              AI
-            </span>
-          )}
-          {ai.mode === 'ai' && ai.choices.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setPreferScripted((prev) => !prev)}
-              className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-white/10 cursor-pointer"
-            >
-              <MessageSquare className="h-3 w-3" strokeWidth={1.5} />
-              <span>{preferScripted ? 'Serbest Yaz (AI)' : 'Seçenekli Mod'}</span>
-            </button>
-          )}
-        </div>
+        <p className="text-sm text-white/65">
+          <span className="font-semibold text-white">{scenario.npc.name}</span>, {scenario.npc.role}
+        </p>
+        {ai.mode === 'ai' && ai.choices.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setPreferScripted((prev) => !prev)}
+            className="min-h-11 cursor-pointer text-sm text-white/75 underline underline-offset-4 hover:text-white"
+          >
+            {preferScripted ? 'Kendin yaz' : 'Seçeneklerden seç'}
+          </button>
+        )}
       </div>
 
-      {/* Chat Bubble Stream */}
-      <div className="flex max-h-52 flex-col gap-2.5 overflow-y-auto rounded-2xl border border-white/8 bg-black/25/90 p-3">
+      <div className="flex max-h-52 flex-col gap-2 overflow-y-auto" aria-live="polite">
         {ai.history.map((entry, idx) => (
-          <div
-            key={idx}
-            className={`flex flex-col gap-1 ${
-              entry.role === 'user' ? 'items-end' : 'items-start'
-            }`}
-          >
-            <div className="flex items-start gap-1.5 max-w-[95%]">
-              <div
-                className={`rounded-2xl px-3.5 py-2 text-xs leading-relaxed ${
-                  entry.role === 'user'
-                    ? 'bg-white text-[#14102a] rounded-br-sm'
-                    : 'bg-white/[0.08] border border-white/10 text-slate-100 rounded-bl-sm'
-                }`}
-              >
-                {entry.text}
-              </div>
-              {entry.role === 'npc' && (
-                <button
-                  type="button"
-                  onClick={() => accessibilityActions.speak(entry.text, { force: true })}
-                  aria-label="NPC repliğini dinle"
-                  className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
-                >
-                  <Volume2 className="h-3 w-3" strokeWidth={1.5} />
-                </button>
-              )}
-            </div>
+          <div key={idx} className={`flex items-start gap-1 ${entry.role === 'user' ? 'justify-end' : ''}`}>
+            <p
+              lang="en"
+              className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-base leading-snug ${
+                entry.role === 'user' ? 'bg-white text-ink' : 'bg-white/10'
+              }`}
+            >
+              {entry.text}
+            </p>
+            {entry.role === 'npc' && <Listen text={entry.text} label="Cümleyi dinle" />}
           </div>
         ))}
       </div>
 
-      {/* AI Error / Automatic Safe Fallback Banner */}
-      {ai.error && (
-        <p className="rounded-xl border border-amber-400/35 bg-amber-500/12 px-3 py-2 text-xs text-amber-100">
-          {ai.error}
-        </p>
-      )}
+      {ai.error && <p className="text-sm text-gold">{ai.error}</p>}
 
-      {/* AI Grade & Corrections */}
       {ai.grade && (
-        <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs text-white/80 space-y-1">
-          <p className="font-semibold">
-            {ai.grade.success ? '✓ Hedefe ulaştın!' : 'Biraz daha devam et!'} ({ai.grade.score0to100}/100)
+        <div className="space-y-1 text-sm text-white/75">
+          <p className="font-semibold text-white">
+            {ai.grade.success ? 'Hedefe ulaştın' : 'Biraz daha devam et'}, {ai.grade.score0to100} / 100
           </p>
           {ai.grade.corrections.map((c, i) => (
-            <p key={i} className="text-slate-300">
-              “{c.wrong}” → <strong className="text-emerald-200">{c.right}</strong> ({c.why_tr})
+            <p key={i}>
+              “{c.wrong}” yerine <strong className="text-good">{c.right}</strong>: {c.why_tr}
             </p>
           ))}
         </div>
       )}
 
-      {/* Last Scripted Choice Feedback */}
       {lastChoiceFeedback && (
-        <p
-          className={`rounded-xl border px-3 py-2 text-xs ${
-            lastChoiceFeedback.ok
-              ? 'border-emerald-400/35 bg-emerald-500/12 text-emerald-100'
-              : 'border-amber-400/35 bg-amber-500/12 text-amber-100'
-          }`}
-        >
+        <p role="status" className={`text-sm ${lastChoiceFeedback.ok ? 'text-good' : 'text-gold'}`}>
           {lastChoiceFeedback.text}
         </p>
       )}
 
-      {/* AI Free Text Input + Mic */}
       {showFreeInput && !completed && (
-        <form onSubmit={(e) => void handleSubmit(e)} className="flex items-center gap-2">
+        <form onSubmit={(e) => void handleSubmit(e)} className="flex items-center gap-1">
           <input
             type="text"
             value={input}
             disabled={ai.pending}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="İngilizce yanıtını yaz..."
-            className="flex-1 rounded-xl border border-white/15 bg-black/25 px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-white/20 focus:outline-none disabled:opacity-60"
+            aria-label="Yanıtın"
+            placeholder="İngilizce yanıtını yaz"
+            className={FIELD}
           />
           <button
             type="button"
             onClick={handleMicInput}
             aria-label="Sesle yaz"
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors cursor-pointer ${
-              isListeningMic
-                ? 'border-rose-400 bg-rose-500/25 text-rose-200 animate-pulse'
-                : 'border-white/12 bg-white/5 text-slate-300 hover:bg-white/12'
-            }`}
+            aria-pressed={isListeningMic}
+            className={`${ICON} ${isListeningMic ? 'bg-bad/20 text-bad' : ''}`}
           >
-            <Mic className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <Mic className="size-5" strokeWidth={1.75} />
           </button>
-          <button
-            type="submit"
-            disabled={ai.pending || !input.trim()}
-            aria-label="Gönder"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#14102a] hover:bg-white/85 disabled:opacity-50 cursor-pointer"
-          >
-            <Send className="h-3.5 w-3.5" strokeWidth={1.5} />
+          <button type="submit" disabled={ai.pending || !input.trim()} aria-label="Gönder" className={`${PRIMARY} px-3`}>
+            <Send className="size-5" strokeWidth={1.75} />
           </button>
         </form>
       )}
 
-      {/* Scripted Choices (default when VITE_AI_ENABLED !== 'true', offline, PII, or timeout fallback) */}
+      {/* Scripted choices: AI off, offline, personal data in the text, or a timeout */}
       {!showFreeInput && !completed && ai.choices.length > 0 && (
         <div className="flex flex-col gap-2">
           {ai.choices.map((choice, idx) => (
-            <div key={choice.text} className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => handleChoose(idx)}
-                className="flex-1 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-left text-xs text-slate-100 transition-colors hover:border-white/20 hover:bg-white/15 cursor-pointer"
-              >
+            <div key={choice.text} className="flex items-center gap-1">
+              <button type="button" onClick={() => handleChoose(idx)} className={`${CHOICE} ${CHOICE_IDLE}`}>
                 {choice.text}
               </button>
-              <button
-                type="button"
-                onClick={() => accessibilityActions.speak(choice.text, { force: true })}
-                aria-label={`${choice.text} seçeneğini dinle`}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/12 hover:text-white cursor-pointer"
-              >
-                <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
-              </button>
+              <Listen text={choice.text} label={`${choice.text} seçeneğini dinle`} />
             </div>
           ))}
         </div>

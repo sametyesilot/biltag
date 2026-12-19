@@ -5,6 +5,14 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Room interface: one graphite surface, white for the main action, three meanings in colour. */
+@theme {
+    --color-ink: #17181c;
+    --color-gold: #f3c766;
+    --color-good: #7fd8a6;
+    --color-bad: #ffaba3;
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Geist Variable', sans-serif;

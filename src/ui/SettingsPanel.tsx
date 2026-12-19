@@ -1,22 +1,14 @@
 import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import {
-  Baby,
-  Contrast,
-  SlidersHorizontal,
-  Subtitles,
-  Type,
-  Volume2,
-  X,
-} from 'lucide-react'
+import { X } from 'lucide-react'
 import { useKidsMode } from '@/three/kidsMode'
 import { accessibilityActions, useAccessibility } from './accessibility'
 import { SUPPORTED_LANGUAGES, useI18n } from './i18n'
+import { Segmented } from './room/kit'
 
 export function SettingsPanel() {
   const a11y = useAccessibility()
-  const { lang, setLang, t } = useI18n()
-  const kids = useKidsMode()
+  const { t } = useI18n()
 
   useEffect(() => {
     if (!a11y.panelOpen) return
@@ -26,39 +18,6 @@ export function SettingsPanel() {
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [a11y.panelOpen])
-
-  const toggles = [
-    {
-      key: 'ttsEnabled' as const,
-      label: t('settings.tts'),
-      icon: Volume2,
-      checked: a11y.ttsEnabled,
-    },
-    {
-      key: 'subtitlesEnabled' as const,
-      label: t('settings.subtitles'),
-      icon: Subtitles,
-      checked: a11y.subtitlesEnabled,
-    },
-    {
-      key: 'highContrast' as const,
-      label: t('settings.highContrast'),
-      icon: Contrast,
-      checked: a11y.highContrast,
-    },
-    {
-      key: 'dyslexicFont' as const,
-      label: t('settings.dyslexic'),
-      icon: Type,
-      checked: a11y.dyslexicFont,
-    },
-    {
-      key: 'reducedMotion' as const,
-      label: t('settings.reducedMotion'),
-      icon: SlidersHorizontal,
-      checked: a11y.reducedMotion,
-    },
-  ]
 
   return (
     <AnimatePresence>
@@ -99,121 +58,107 @@ export function SettingsPanel() {
               </button>
             </div>
 
-            <div className="flex flex-col gap-5 p-6">
-              {/* Language Switcher (TR / EN / AR RTL / UK) */}
-              <div className="space-y-2.5">
-                <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-                  <span>{t('settings.language')}</span>
-                </p>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  {SUPPORTED_LANGUAGES.map((opt) => {
-                    const active = lang === opt.code
-                    return (
-                      <button
-                        key={opt.code}
-                        type="button"
-                        onClick={() => setLang(opt.code)}
-                        aria-pressed={active}
-                        className={`flex flex-col items-center rounded-xl border px-3 py-2 text-xs transition-colors cursor-pointer ${
-                          active
-                            ? 'border-white/20 bg-white text-[#14102a] font-semibold'
-                            : 'border-white/12 bg-white/[0.04] text-slate-200 hover:bg-white/10'
-                        }`}
-                      >
-                        <span className=" text-xs">{opt.label}</span>
-                        <span className="text-xs opacity-90">{opt.native}</span>
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-
-              {/* Accessibility Switches */}
-              <div className="flex flex-col gap-2.5">
-                {toggles.map(({ key, label, icon: Icon, checked }) => (
-                  <button
-                    key={key}
-                    type="button"
-                    role="switch"
-                    aria-checked={checked}
-                    onClick={() => accessibilityActions.update({ [key]: !checked })}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left text-xs font-medium text-slate-100 transition-colors hover:bg-white/[0.08] cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <Icon className="h-4 w-4 text-white/80 shrink-0" strokeWidth={1.5} />
-                      <span>{label}</span>
-                    </span>
-                    <span
-                      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-                        checked ? 'bg-emerald-500' : 'bg-white/15'
-                      }`}
-                    >
-                      <span
-                        className={`inline-block h-4 w-4 rounded-full bg-white transition-transform ${
-                          checked ? 'translate-x-6' : 'translate-x-1'
-                        }`}
-                      />
-                    </span>
-                  </button>
-                ))}
-              </div>
-
-              {/* Speech Rate */}
-              {a11y.ttsEnabled && (
-                <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs">
-                  <span className="text-slate-300">Okuma hızı</span>
-                  <div className="flex items-center gap-1.5">
-                    {[0.75, 1, 1.2].map((rate) => (
-                      <button
-                        key={rate}
-                        type="button"
-                        onClick={() => {
-                          accessibilityActions.update({ speechRate: rate })
-                          accessibilityActions.speak('Hello! Welcome to EduLife.', { rate, force: true })
-                        }}
-                        className={`rounded-full px-3 py-1 text-xs cursor-pointer ${
-                          a11y.speechRate === rate
-                            ? 'bg-white text-[#14102a] font-semibold'
-                            : 'border border-white/12 bg-white/[0.05] text-slate-300 hover:bg-white/10'
-                        }`}
-                      >
-                        {rate}x
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Kids Mode (1.08) from @/three */}
-              <div className="space-y-2 border-t border-white/10 pt-3">
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={kids.kidsMode}
-                  onClick={() => kids.toggleKidsMode()}
-                  className="flex w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left text-xs font-medium text-slate-100 transition-colors hover:bg-white/[0.08] cursor-pointer"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Baby className="h-4 w-4 text-amber-300 shrink-0" strokeWidth={1.5} />
-                    <span>Çocuk Modu (Ses + Görsel Odaklı)</span>
-                  </span>
-                  <span
-                    className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-                      kids.kidsMode ? 'bg-emerald-500' : 'bg-white/15'
-                    }`}
-                  >
-                    <span
-                      className={`inline-block h-4 w-4 rounded-full bg-white transition-transform ${
-                        kids.kidsMode ? 'translate-x-6' : 'translate-x-1'
-                      }`}
-                    />
-                  </span>
-                </button>
-              </div>
+            <div className="max-h-[70dvh] overflow-y-auto p-6">
+              <SettingsForm />
             </div>
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
+  )
+}
+
+/** Language, sound and reading aids. Shown in the dialog above and docked inside a room. */
+export function SettingsForm() {
+  const a11y = useAccessibility()
+  const { lang, setLang, t } = useI18n()
+  const kids = useKidsMode()
+
+  const toggles = [
+    {
+      key: 'ttsEnabled' as const,
+      label: t('settings.tts'),
+      checked: a11y.ttsEnabled,
+    },
+    {
+      key: 'subtitlesEnabled' as const,
+      label: t('settings.subtitles'),
+      checked: a11y.subtitlesEnabled,
+    },
+    {
+      key: 'highContrast' as const,
+      label: t('settings.highContrast'),
+      checked: a11y.highContrast,
+    },
+    {
+      key: 'dyslexicFont' as const,
+      label: t('settings.dyslexic'),
+      checked: a11y.dyslexicFont,
+    },
+    {
+      key: 'reducedMotion' as const,
+      label: t('settings.reducedMotion'),
+      checked: a11y.reducedMotion,
+    },
+  ]
+
+  return (
+    <div className="space-y-6 text-white">
+      <div>
+        <h3 className="mb-2 text-sm text-white/65">{t('settings.language')}</h3>
+        <div className="grid grid-cols-2 gap-2">
+          {SUPPORTED_LANGUAGES.map((opt) => (
+            <button
+              key={opt.code}
+              type="button"
+              onClick={() => setLang(opt.code)}
+              aria-pressed={lang === opt.code}
+              className={`min-h-11 cursor-pointer rounded-lg px-3 text-sm transition-colors ${
+                lang === opt.code ? 'bg-white font-semibold text-ink' : 'bg-white/8 hover:bg-white/15'
+              }`}
+            >
+              {opt.native}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="divide-y divide-white/10 border-y border-white/10">
+        {toggles.map(({ key, label, checked }) => (
+          <Switch key={key} label={label} checked={checked} onChange={() => accessibilityActions.update({ [key]: !checked })} />
+        ))}
+        <Switch label="Çocuk modu" checked={kids.kidsMode} onChange={() => kids.toggleKidsMode()} />
+      </div>
+      {a11y.ttsEnabled && (
+        <div>
+          <h3 className="mb-2 text-sm text-white/65">Okuma hızı</h3>
+          <Segmented
+            label="Okuma hızı"
+            options={[{ id: 0.75, label: 'Yavaş' }, { id: 1, label: 'Normal' }, { id: 1.2, label: 'Hızlı' }]}
+            value={a11y.speechRate}
+            onChange={(rate) => {
+              accessibilityActions.update({ speechRate: rate })
+              accessibilityActions.speak('Hello! Welcome to EduLife.', { rate, force: true })
+            }}
+          />
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Switch({ label, checked, onChange }: { label: string; checked: boolean; onChange: () => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      onClick={onChange}
+      className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 py-2 text-start text-sm"
+    >
+      {label}
+      <span aria-hidden className={`flex h-6 w-10 shrink-0 items-center rounded-full p-0.5 transition-colors ${checked ? 'bg-good' : 'bg-white/20'}`}>
+        <span className={`size-5 rounded-full bg-white transition-transform ${checked ? 'translate-x-4' : ''}`} />
+      </span>
+    </button>
   )
 }

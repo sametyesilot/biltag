@@ -54,7 +54,7 @@ export function DuelInvites() {
       {invite ? (
         <InviteCard key={invite.id} invite={invite} onAnswer={(accept) => void answer(invite, accept)} />
       ) : (
-        <p role="status" className="room-surface rounded-[1.25rem] px-5 py-3 text-sm">
+        <p role="status" className="room-surface rounded-2xl px-5 py-3 text-sm">
           {failed}
         </p>
       )}
@@ -95,16 +95,16 @@ function InviteCard({ invite, onAnswer }: { invite: DuelInvite; onAnswer: (accep
     }
   }, [invite.name])
 
-  const button = 'h-12 flex-1 cursor-pointer rounded-xl text-base font-semibold transition-colors'
+  const button = 'h-12 flex-1 cursor-pointer rounded-lg text-base font-semibold transition-colors'
   return (
     <section
       role="alertdialog"
       aria-labelledby="duel-invite-title"
       aria-describedby="duel-invite-text"
-      className="room-surface pointer-events-auto w-full max-w-md rounded-[1.25rem] p-5"
+      className="room-surface pointer-events-auto w-full max-w-md rounded-2xl p-5"
     >
       <div className="flex items-start gap-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10">
+        <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-white/10">
           <Swords className="size-5" strokeWidth={1.75} aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
@@ -122,7 +122,7 @@ function InviteCard({ invite, onAnswer }: { invite: DuelInvite; onAnswer: (accep
         )}
       </div>
       <div className="mt-4 flex gap-3">
-        <button type="button" onClick={() => onAnswer(true)} className={`${button} bg-white text-[#1d1730] hover:bg-white/85`}>
+        <button type="button" onClick={() => onAnswer(true)} className={`${button} bg-white text-ink hover:bg-white/85`}>
           Kabul et
         </button>
         <button type="button" onClick={() => onAnswer(false)} className={`${button} bg-white/10 text-white hover:bg-white/20`}>
