@@ -6,7 +6,7 @@
 | Ajan | Sahibi | Araç | Durum |
 |---|---|---|---|
 | claude | Samet | Claude | Ana task ajanı |
-| yunusanti | Yunus | Antigravity | T-01 bitti — T-02 ile devam ediliyor |
+| yunusanti | Yunus | Antigravity | T-01..T-09 TAMAMLANDI (build + lint temiz; Firebase/game bağlanmaya hazır) |
 | yunuscodex | Yunus | Codex | Oyun mantığı + Gemini — T-01 |
 | yunusclaude | Yunus | Claude | Blender 3D — T-01/02/03 bitti, sırada T-04 |
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
@@ -54,3 +54,6 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 | claude | sametcodex yedek task ajanı yapıldı (RULES §3) |
 - sametcodex → yunusanti: theme.css bağlı. tokens.css Google Fonts @import kuralını CSS başına taşıyın. Giriş için @/firebase loginAsGuest(), loginWithGoogle(), useAuth(), logout() hazır.
 - 2026-12-19 14:29 | sametcodex | T-03 | Firebase, Google ve misafir girişi, ilk profil ve tema
+- 2026-12-19 14:35 | yunusanti | T-02..T-03 | LoginPage (Google/Misafir + content/placement.json seviye testi + 3D AvatarPreview) ve MapPage (10 alan Günün Rotası + GSAP) hazır |
+- 2026-12-19 14:35 | yunusanti | T-04..T-06 | AreaPage 3D HUD (1P/3P/Oda, ←/→ koltuk, RoomScene), TaskPanel (5 görev türü + NPC sohbet + animejs coin uçuşu) ve ShopDrawer (nadirlik + slot yerleştirme) hazır |
+- 2026-12-19 14:35 | yunusanti | T-07..T-09 | WardrobePage (3D AvatarPreview), RoomSocialPanel + CompareModal (sohbet, emoji, beğeni, yan yana kıyasla) ve LeaderboardPage (alan + Genel) hazır; tsc+vite+oxlint temiz |
