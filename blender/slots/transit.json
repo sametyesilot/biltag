@@ -4,7 +4,7 @@
     {
       "id": "sign-pole",
       "position": [
-        -1.2,
+        -1.0,
         0.0,
         -0.48
       ],
@@ -46,7 +46,7 @@
       "position": [
         -1.72,
         0.0,
-        0.15
+        0.24
       ],
       "rotation": [
         0,
@@ -76,9 +76,14 @@
     {
       "id": "lamp-post",
       "position": [
-        -1.72,
+        -1.6,
         0.0,
-        -0.46
+        -0.58
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
       ],
       "accepts": [
         "lighting",
@@ -203,9 +208,9 @@
       "anchor": "floor",
       "model": "/models/items/transit/bike-rack.glb",
       "size": [
-        1.1,
-        0.718,
-        0.436
+        0.88,
+        0.574,
+        0.349
       ]
     },
     {
@@ -302,9 +307,9 @@
       "anchor": "floor",
       "model": "/models/items/transit/recycling-bin.glb",
       "size": [
-        1.12,
-        0.92,
-        0.36
+        0.896,
+        0.736,
+        0.288
       ]
     },
     {

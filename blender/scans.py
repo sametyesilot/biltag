@@ -168,3 +168,8 @@ SCANS = {
     ("market", "apples"): apples, ("market", "bananas"): lambda: ph("bananas", ("y", .24), parts=["bananas_bunch"], tris=6000, res=1024), ("market", "fruit-crate"): fruit_crate, ("market", "cash-register"): lambda: ph("CashRegister_01", ("x", .44), tris=7800, res=1024),
     ("transit", "flower-planter"): planter, ("transit", "street-lamp"): lambda: ph("street_lamp_01", ("z", 2.58), tris=7600, res=1024), ("transit", "trash-bin"): lambda: ph("metal_trash_can", ("z", .9), parts=["trash_can=", "can_handle", "can_lid"], tris=6000, res=1024),
 }
+# place_check.py bulgularına göre (ölçek, kaydırma): saksı yaprağı/merdiven duvara girmesin, uzun eşya yuvaya sığsın
+ADJ = {
+    ("cafe", "cafe-plant"): (1, (0, -.035, 0)), ("library", "potted-fern"): (.86, (0, -.045, 0)), ("library", "library-ladder"): (1, (0, -.10, 0)),
+    ("market", "produce-stand"): (.9, (0, 0, 0)), ("market", "glass-bakery-case"): (.95, (0, -.02, 0)), ("transit", "recycling-bin"): (.8, (0, 0, 0)), ("transit", "bike-rack"): (.8, (0, 0, 0)),
+}

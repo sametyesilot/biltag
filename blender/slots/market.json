@@ -272,9 +272,9 @@
       "anchor": "floor",
       "model": "/models/items/market/produce-stand.glb",
       "size": [
-        0.865,
-        0.51,
-        0.403
+        0.778,
+        0.459,
+        0.363
       ]
     },
     {
@@ -327,9 +327,9 @@
       "anchor": "floor",
       "model": "/models/items/market/frozen-peas.glb",
       "size": [
-        0.5,
-        0.566,
-        0.364
+        0.585,
+        0.556,
+        0.389
       ]
     },
     {
@@ -415,9 +415,9 @@
       "anchor": "floor",
       "model": "/models/items/market/glass-bakery-case.glb",
       "size": [
-        0.8,
-        0.495,
-        0.38
+        0.76,
+        0.47,
+        0.361
       ]
     },
     {

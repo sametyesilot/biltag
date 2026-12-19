@@ -464,11 +464,15 @@ def export_area(area):
 
 def export_items(area, items):
     """items: [(id, kategori, anchor, fonksiyon)] anchor: floor | wall | ceiling"""
-    from scans import SCANS; meta = []; only = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []       # -- id ...: yalnız bunları yeniden üret
+    from scans import SCANS, ADJ; meta = []; only = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []       # -- id ...: yalnız bunları yeniden üret
     for id, cat, anchor, fn in items:
         if only and id not in only:
             meta.append(next(i for i in json.loads((SLOTS / f"{area}.json").read_text())["items"] if i["id"] == id)); continue
         reset(); SCANS.get((area, id), fn)()
+        if (area, id) in ADJ:
+            k, loc = ADJ[area, id]
+            for o in _parts:
+                o.data.transform(Matrix.Translation(loc) @ Matrix.Scale(k, 4))
         ob = merge(id); bake_ao([ob], 256, dist=max(.04, min(.5, max(ob.dimensions) * .5)))
         _export(MODELS / f"items/{area}/{id}.glb")
         co = np.array([v.co[:] for v in ob.data.vertices]); e = np.ptp(co, axis=0)

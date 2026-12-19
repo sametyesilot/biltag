@@ -313,12 +313,21 @@ def oven():
     cyl(.07, .42, (0, .1, 1.1), mat("pipe", "#2b2b2e", .5, .8), seg=20); lathe([(.11, 1.5), (.0, 1.58)], (0, .1, 0), mat("pipe"), 20); text("FORNO", .07, (0, -.335, 1.06), GOLD(), depth=.012, res=1)
 
 
+def stoneware():
+    """Sırlı taş tabak: ayak halkası, kabartma kenar, sırın inceldiği kahverengi ağız ve mavi çizgi."""
+    g, rim, blue = mat("glaze", "#ece6d8", .2, coat=.7), mat("rim", "#a9825a", .5), mat("blue", "#4a6a8c", .35)
+    lathe([(0, .004), (.058, .004), (.060, 0), (.066, 0), (.068, .004), (.088, .008), (.112, .017), (.1195, .0205)], (0, 0, 0), g, 56, smooth=60)
+    lathe([(.1195, .0205), (.1212, .0222), (.1208, .0242), (.1185, .0246)], (0, 0, 0), rim, 56, smooth=80)
+    lathe([(.1185, .0246), (.112, .0222), (.104, .0205), (.098, .0190), (.094, .0158), (.084, .0112), (.074, .0092), (.030, .0086), (0, .0086)], (0, 0, 0), g, 56, smooth=70)
+    tube([(.107 * math.cos(2 * PI * i / 56), .107 * math.sin(2 * PI * i / 56), .0212) for i in range(56)], .0009, blue, seg=5, closed=True)
+
+
 export_items("pizzeria", [
     ("pizzeria-chair", "seat", "floor", pizzeria_chair), ("pizza-menu", "menu", "floor", menu_card), ("checkered-tablecloth", "table-linen", "cloth", cloth),
     ("olive-oil", "condiment", "floor", olive_oil), ("margherita-pizza", "food", "floor", lambda: pizza("margherita")), ("garlic-bread", "food", "floor", bread),
     ("hanging-lamp", "lighting", "ceiling", pendant), ("italy-poster", "wall-decor", "wall", poster), ("red-booth", "seat", "floor", red_booth),
     ("neon-sign", "wall-decor", "wall", neon), ("pizza-board", "food", "floor", pizza_board), ("jukebox", "gadget", "floor", jukebox),
-    ("plain-plate", "tableware", "floor", lambda: plate()), ("soda-glass", "drink", "floor", soda), ("basil-pot", "window-decor", "floor", basil),
+    ("plain-plate", "tableware", "floor", stoneware), ("soda-glass", "drink", "floor", soda), ("basil-pot", "window-decor", "floor", basil),
     ("string-lights", "lighting", "ceiling", string_lights), ("trattoria-plate", "tableware", "floor", pasta_plate), ("wine-glass", "drink", "floor", wine_glass),
     ("padded-bench", "seat", "floor", padded_bench), ("hand-painted-plate", "tableware", "floor", painted_plate), ("wine-decanter", "drink", "floor", decanter),
     ("wood-fired-oven-mini", "gadget", "floor", oven),

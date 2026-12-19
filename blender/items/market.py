@@ -118,9 +118,12 @@ def milk():
 
 def peas():
     """Küçük buz kutusunda donmuş bezelye paketi."""
-    b = M("#7fb8d8", .4, coat=.3); box((.5, .36, .34), (0, 0, .17), b, bevel=.03, seg=3); box((.44, .3, .01), (0, 0, .338), M("#eaf6fb", .5), bevel=0); text("FROZEN", .08, (0, -.182, .18), WHT(), depth=.004, res=1)
-    for i in range(14):
-        box((.05, .05, .04), (-.19 + (i % 7) * .063, -.1 + (i // 7) * .2, .345), M("#dff0f6", .1, coat=.5), rot=(i, i * .7, i * 1.3), bevel=.006, seg=1)
+    b, w = M("#3f86b4", .45, coat=.2), M("#eef3f5", .4); R = random.Random(4); box((.5, .36, .30), (0, 0, .16), b, bevel=.025, seg=3); box((.52, .38, .03), (0, 0, .025), M("#2d658a", .6), bevel=.012)
+    for s in (-1, 1):                                       # beyaz ağız çerçevesi + katlanır kulp
+        box((.53, .045, .035), (0, s * .172, .322), w, bevel=.012, seg=3); box((.045, .30, .035), (s * .2425, 0, .322), w, bevel=.012, seg=3); tube([(s * .256, -.09, .25), (s * .285, -.08, .235), (s * .285, .08, .235), (s * .256, .09, .25)], .008, w, seg=10)
+    box((.44, .30, .01), (0, 0, .312), w, bevel=0); box((.30, .004, .11), (0, -.181, .17), w, bevel=.002); text("FROZEN", .06, (0, -.185, .17), M("#2d658a", .5), depth=.002, res=2)
+    for i in range(64):
+        k = R.uniform(.030, .044); box((k, k * .9, k * .8), (R.uniform(-.20, .20), R.uniform(-.13, .13), .325 + R.uniform(0, .018)), mat("ice", "#dff0f7", .06, coat=1), rot=(R.random() * 3, R.random() * 3, R.random() * 3), bevel=.007, seg=1)
     n = mark(); box((.2, .055, .26), (0, 0, .13), M("#2f8f4a", .35, coat=.6), bevel=.022, seg=3); text("PEAS", .06, (0, -.0295, .19), WHT(), depth=.002, res=1); cyl(.06, .002, (0, -.0275, .1), WHT(), seg=28, rot=(PI / 2, 0, 0), bevel=0)
     for i in range(8):
         a = i * 2.4; r = .013 * i ** .5; sphere(.012, (r * math.cos(a) * 1.1, -.032, .1 + r * math.sin(a) * 1.1), M("#7fc84a", .35, coat=.4), seg=10, rings=6)

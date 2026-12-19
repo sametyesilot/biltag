@@ -20,6 +20,6 @@ Sütunlar: **Ö**lçü/oran · **K**enar (bevel) · **P**BR doku · **Y**üzey k
 
 Eşyalar: 12 eşyanın render'ına tek tek, kalanına yalnız thumbnail tablosunda bakıldı (`public/models/thumbs`); eşya başına puan verilmedi.
 Düzeltilenler: siyah çıkan meyve/kek/kruvasan (UV katmanı), ters ve opak çerçeve, dev muz, koyu yapraklar.
-Zayıf kalanlar: coffee-mug (köşeli kulp, düz etiket), frozen-food, plain-plate.
+T-11: coffee-mug, plain-plate ve frozen-peas yeniden modellendi.
 
 Uygulama içi kontrol: 10 alan ve mentor `AreaScene` içinde 3P açıldı, model yükleme hatası yok.

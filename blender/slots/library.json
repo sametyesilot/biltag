@@ -110,9 +110,9 @@
     {
       "id": "floor-right",
       "position": [
-        1.5,
+        1.46,
         0.0,
-        -1.55
+        -1.36
       ],
       "rotation": [
         0,
@@ -222,9 +222,9 @@
       "anchor": "floor",
       "model": "/models/items/library/potted-fern.glb",
       "size": [
-        0.52,
-        0.355,
-        0.47
+        0.447,
+        0.305,
+        0.404
       ]
     },
     {

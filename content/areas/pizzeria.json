@@ -106,9 +106,9 @@
     {
       "id": "floor-left",
       "position": [
-        -1.5,
+        -1.44,
         0.0,
-        -1.6
+        -1.52
       ],
       "accepts": [
         "gadget",

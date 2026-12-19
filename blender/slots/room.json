@@ -320,9 +320,9 @@
       "anchor": "floor",
       "model": "/models/items/room/coffee-mug.glb",
       "size": [
-        0.11,
+        0.116,
         0.095,
-        0.079
+        0.085
       ]
     },
     {
