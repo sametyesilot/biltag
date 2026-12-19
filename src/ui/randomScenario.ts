@@ -187,27 +187,44 @@ function pickUniqueDistractors<T>(
   return distractors
 }
 
+function vocabKey(en: string): string {
+  return `vocab:${en.trim().toLowerCase()}`
+}
+
+function phraseKey(en: string): string {
+  return `phrase:${en.trim().toLowerCase()}`
+}
+
 function takeFresh<T>(
   candidates: readonly T[],
-  getKey: (item: T) => string,
+  getKeys: (item: T) => readonly string[],
   usedKeys: Set<string>,
+  scenarioUsedKeys: Set<string>,
   rng: () => number,
 ): T | null {
   if (candidates.length === 0) return null
-  const fresh = candidates.filter((c) => !usedKeys.has(getKey(c)))
-  const pool = fresh.length > 0 ? fresh : candidates
+  const unusedInScenario = candidates.filter((c) =>
+    getKeys(c).every((key) => !scenarioUsedKeys.has(key)),
+  )
+  if (unusedInScenario.length === 0) return null
+  const fresh = unusedInScenario.filter((c) => getKeys(c).every((key) => !usedKeys.has(key)))
+  const pool = fresh.length > 0 ? fresh : unusedInScenario
   const chosen = pool[Math.floor(rng() * pool.length)]
-  usedKeys.add(getKey(chosen))
+  for (const key of getKeys(chosen)) {
+    usedKeys.add(key)
+    scenarioUsedKeys.add(key)
+  }
   return chosen
 }
 
 function makeVocabEnToTrTask(
   vocabPool: readonly UnifiedVocab[],
   usedKeys: Set<string>,
+  scenarioUsedKeys: Set<string>,
   rng: () => number,
 ): TaskDef | null {
   if (vocabPool.length < 4) return null
-  const target = takeFresh(vocabPool, (v) => `en2tr:${v.key}`, usedKeys, rng)
+  const target = takeFresh(vocabPool, (v) => [v.key], usedKeys, scenarioUsedKeys, rng)
   if (!target) return null
   const distractors = pickUniqueDistractors(vocabPool, target.tr, (v) => v.tr, 3, rng)
   if (distractors.length < 3) return null
@@ -228,10 +245,11 @@ function makeVocabEnToTrTask(
 function makeVocabTrToEnTask(
   vocabPool: readonly UnifiedVocab[],
   usedKeys: Set<string>,
+  scenarioUsedKeys: Set<string>,
   rng: () => number,
 ): TaskDef | null {
   if (vocabPool.length < 4) return null
-  const target = takeFresh(vocabPool, (v) => `tr2en:${v.key}`, usedKeys, rng)
+  const target = takeFresh(vocabPool, (v) => [v.key], usedKeys, scenarioUsedKeys, rng)
   if (!target) return null
   const distractors = pickUniqueDistractors(vocabPool, target.en, (v) => v.en, 3, rng)
   if (distractors.length < 3) return null
@@ -257,10 +275,11 @@ export function blankOut(en: string, example: string): string | null {
 function makeFillBlankTask(
   vocabPool: readonly UnifiedVocab[],
   usedKeys: Set<string>,
+  scenarioUsedKeys: Set<string>,
   rng: () => number,
 ): TaskDef | null {
   const usable = vocabPool.filter((v) => blankOut(v.en, v.example) !== null)
-  const target = takeFresh(usable, (v) => `blank:${v.key}`, usedKeys, rng)
+  const target = takeFresh(usable, (v) => [v.key], usedKeys, scenarioUsedKeys, rng)
   if (!target) return null
   const blanked = blankOut(target.en, target.example)
   const sentence = target.exampleTr
@@ -278,6 +297,7 @@ function makeListeningTask(
   areaDef: AreaDef,
   vocabPool: readonly UnifiedVocab[],
   usedKeys: Set<string>,
+  scenarioUsedKeys: Set<string>,
   rng: () => number,
 ): TaskDef | null {
   interface ListenEntry {
@@ -289,17 +309,17 @@ function makeListeningTask(
   const entries: ListenEntry[] = []
   for (const p of areaDef.phrases) {
     if (p.en.trim() && p.tr.trim()) {
-      entries.push({ key: `listen:phrase:${p.en.toLowerCase()}`, audioText: p.en.trim(), tr: p.tr.trim() })
+      entries.push({ key: phraseKey(p.en), audioText: p.en.trim(), tr: p.tr.trim() })
     }
   }
   for (const v of vocabPool) {
     if (v.example && v.exampleTr) {
-      entries.push({ key: `listen:ex:${v.key}`, audioText: v.example, tr: v.exampleTr })
+      entries.push({ key: v.key, audioText: v.example, tr: v.exampleTr })
     }
   }
   if (entries.length < 4) return null
 
-  const target = takeFresh(entries, (e) => e.key, usedKeys, rng)
+  const target = takeFresh(entries, (e) => [e.key], usedKeys, scenarioUsedKeys, rng)
   if (!target) return null
   const distractors = pickUniqueDistractors(entries, target.tr, (e) => e.tr, 3, rng)
   if (distractors.length < 3) return null
@@ -319,10 +339,11 @@ function makeSituationTask(
   areaDef: AreaDef,
   duelRounds: readonly DuelRound[],
   usedKeys: Set<string>,
+  scenarioUsedKeys: Set<string>,
   rng: () => number,
 ): TaskDef | null {
   if (duelRounds.length > 0) {
-    const round = takeFresh(duelRounds, (r) => `duel:${r.id}`, usedKeys, rng)
+    const round = takeFresh(duelRounds, (r) => [`duel:${r.id}`], usedKeys, scenarioUsedKeys, rng)
     if (round && round.options.length >= 2) {
       const bestIdx = round.options.findIndex((opt) => opt.quality === 3)
       const correctIdx = bestIdx >= 0 ? bestIdx : 0
@@ -343,7 +364,13 @@ function makeSituationTask(
   }
 
   if (areaDef.phrases.length >= 4) {
-    const target = takeFresh(areaDef.phrases, (p) => `phrase:${p.en.toLowerCase()}`, usedKeys, rng)
+    const target = takeFresh(
+      areaDef.phrases,
+      (p) => [phraseKey(p.en)],
+      usedKeys,
+      scenarioUsedKeys,
+      rng,
+    )
     if (target) {
       const distractors = pickUniqueDistractors(areaDef.phrases, target.en, (p) => p.en, 3, rng)
       if (distractors.length >= 3) {
@@ -366,10 +393,19 @@ function makeSituationTask(
 function makeObjectNameTask(
   areaDef: AreaDef,
   usedKeys: Set<string>,
+  scenarioUsedKeys: Set<string>,
   rng: () => number,
 ): TaskDef | null {
   if (areaDef.items.length === 0) return null
-  const item = takeFresh(areaDef.items, (it) => `obj:${it.id}`, usedKeys, rng)
+  const getItemKeys = (it: AreaDef['items'][number]): string[] => {
+    const keys = [`obj:${it.id}`, vocabKey(it.nameEn)]
+    const simplified = it.nameEn.replace(/\([^)]*\)/g, '').trim()
+    if (simplified && simplified.toLowerCase() !== it.nameEn.trim().toLowerCase()) {
+      keys.push(vocabKey(simplified))
+    }
+    return keys
+  }
+  const item = takeFresh(areaDef.items, getItemKeys, usedKeys, scenarioUsedKeys, rng)
   if (!item) return null
   const answers = [item.nameEn]
   const simplified = item.nameEn.replace(/\([^)]*\)/g, '').trim()
@@ -400,19 +436,22 @@ export function generateRandomScenario({
   const vocabPool = levelMatched.length >= 8 ? levelMatched : allVocab
 
   // Reset history gently if almost everything has been seen so endless play never stalls
-  const totalPoolSize = allVocab.length * 2 + areaDef.phrases.length + areaDef.items.length + duelRounds.length
+  const totalPoolSize =
+    allVocab.length + areaDef.phrases.length + areaDef.items.length + duelRounds.length
   if (totalPoolSize > 0 && usedKeys.size >= Math.max(12, Math.floor(totalPoolSize * 0.75))) {
     usedKeys.clear()
   }
 
+  const scenarioUsedKeys = new Set<string>()
+
   const builders: Array<() => TaskDef | null> = shuffleArray(
     [
-      () => makeSituationTask(areaDef, duelRounds, usedKeys, rng),
-      () => makeVocabEnToTrTask(vocabPool, usedKeys, rng),
-      () => makeListeningTask(areaDef, allVocab, usedKeys, rng),
-      () => makeFillBlankTask(allVocab, usedKeys, rng),
-      () => makeObjectNameTask(areaDef, usedKeys, rng),
-      () => makeVocabTrToEnTask(vocabPool, usedKeys, rng),
+      () => makeSituationTask(areaDef, duelRounds, usedKeys, scenarioUsedKeys, rng),
+      () => makeVocabEnToTrTask(vocabPool, usedKeys, scenarioUsedKeys, rng),
+      () => makeListeningTask(areaDef, allVocab, usedKeys, scenarioUsedKeys, rng),
+      () => makeFillBlankTask(allVocab, usedKeys, scenarioUsedKeys, rng),
+      () => makeObjectNameTask(areaDef, usedKeys, scenarioUsedKeys, rng),
+      () => makeVocabTrToEnTask(vocabPool, usedKeys, scenarioUsedKeys, rng),
     ],
     rng,
   )
@@ -429,9 +468,9 @@ export function generateRandomScenario({
   while (tasks.length < taskCount && safety < 12) {
     safety += 1
     const fallback =
-      makeVocabEnToTrTask(allVocab, usedKeys, rng) ??
-      makeVocabTrToEnTask(allVocab, usedKeys, rng) ??
-      makeObjectNameTask(areaDef, usedKeys, rng)
+      makeVocabEnToTrTask(allVocab, usedKeys, scenarioUsedKeys, rng) ??
+      makeVocabTrToEnTask(allVocab, usedKeys, scenarioUsedKeys, rng) ??
+      makeObjectNameTask(areaDef, usedKeys, scenarioUsedKeys, rng)
     if (!fallback) break
     tasks.push(fallback)
   }

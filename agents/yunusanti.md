@@ -69,3 +69,5 @@
 
 - [x] **T-35 (Rastgele Senaryo & Dinamik Kelime/Görev Üretici):** Alan içi senaryoların her girişte ve geçişte rastgele sırayla ve karıştırılmış seçeneklerle gelmesi; ayrıca `content/vocabulary/*.json`, `areaDef.vocabulary`, `areaDef.phrases`, `areaDef.items` ve `content/duels/*.json` havuzundan tekrar etmeyen dinamik rastgele senaryolar üreten "🎲 Rastgele" modu (`src/ui/randomScenario.ts` + `TaskPanel.tsx`).
   > Model: Gemini Pro (düşük düşünme) — Mevcut içerik havuzlarından rastgele senaryo/kelime görevi üretimi ve TaskPanel entegrasyonu standart özellik geliştirme kademesinde.
+- [x] **T-36 (Rastgele Görevlerde Görev Türleri Arası Ortak Tekrar Kontrolü):** `src/ui/randomScenario.ts` içinde çeviri (EN→TR / TR→EN), dinleme, boşluk doldurma, durum ve 3D nesne soruları arasında ortak kelime/kalıp anahtarları + set içi tekrar koruması ekle ve birim testlerle doğrula.
+  > Model: Gemini Pro (düşük düşünme) — Mevcut rastgele görev üreticisinde ortak anahtar bazlı tekrar kontrolü ve test ekleme standart geliştirme kademesinde.
