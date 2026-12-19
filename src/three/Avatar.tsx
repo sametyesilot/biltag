@@ -1,4 +1,4 @@
-import { Component, Suspense, useEffect, useMemo, useRef } from 'react'
+import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import type { ErrorInfo, ReactNode } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, useAnimations, useGLTF } from '@react-three/drei'
@@ -362,7 +362,8 @@ function RiggedGltfAvatar({
   const cloned = useMemo(() => cloneSkeleton(gltf.scene), [gltf.scene])
   const { actions, names } = useAnimations(gltf.animations, groupRef)
 
-  useEffect(() => {
+  // Çizimden önce: yoksa bir kare boyunca bütün kıyafetler üst üste görünür.
+  useLayoutEffect(() => {
     applyGltfOutfitVisibility(cloned, avatar, { hideHeadAccessories })
   }, [cloned, avatar, hideHeadAccessories])
 

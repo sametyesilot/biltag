@@ -21,6 +21,7 @@ import {
   MAX_AREA_TOKEN_BOOST,
   placeItem as economyPlaceItem,
 } from '@/game'
+import { DEFAULT_AVATAR, wornAvatar } from '@/game/avatar'
 import { ECONOMY_ERROR_TR } from '@/game/economy'
 import { duelDay } from '@/game/duelStats'
 import { shownStreak } from '@/game/earnings'
@@ -84,11 +85,6 @@ interface PersistedAppState {
 }
 
 const STORAGE_KEY = 'biltag.app.state.v1'
-
-const DEFAULT_AVATAR: Avatar = {
-  hair: 'hair-short',
-  outfitIds: ['top-tshirt', 'bottom-jeans', 'shoes-sneakers'],
-}
 
 const DEFAULT_TALENTS: Record<TalentAxis, TalentStat> = {
   listening: { correct: 4, attempts: 5 },
@@ -386,7 +382,6 @@ export function useAppStore(): PersistedAppState {
 export const appActions = {
   /** Live profile replaces the sample user. */
   syncProfile(uid: string, profile: UserProfile) {
-    const dressed = profile.avatar?.outfitIds?.length > 0
     state = syncUserToRooms({
       ...state,
       user: {
@@ -396,7 +391,7 @@ export const appActions = {
         coin: profile.coin,
         streak: shownStreak(profile, duelDay(Date.now())),
         authMode: 'google',
-        avatar: dressed ? profile.avatar : DEFAULT_AVATAR,
+        avatar: wornAvatar(profile.avatar),
         ownedWardrobe: [
           ...getWardrobeItems().filter((item) => item.default).map((item) => item.id),
           ...(profile.wardrobe ?? []),

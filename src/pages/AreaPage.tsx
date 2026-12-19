@@ -23,6 +23,7 @@ import {
 } from '@/three'
 import type { CameraMode } from '@/three'
 import { firebaseConfigured, useAuth } from '@/firebase'
+import { DEFAULT_AVATAR } from '@/game/avatar'
 import { calculateDuelReward } from '@/game/duelRewards'
 import type { DuelOutcome } from '@/game/duelRewards'
 import { examReward, useAreaProgress } from '@/game/progress'
@@ -954,7 +955,7 @@ export function AreaPage() {
                 setDuelOpponent({
                   seat: ((mySeat + 1) % 5) as RoomPlayer['seat'],
                   displayName: 'Pratik botu',
-                  avatar: { hair: 'default', outfitIds: [] },
+                  avatar: DEFAULT_AVATAR,
                   power: 0,
                   placed: {},
                   status: 'idle',

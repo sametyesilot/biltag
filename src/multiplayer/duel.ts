@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { get, onDisconnect, onValue, push, ref, remove, serverTimestamp, set, update } from 'firebase/database'
 import { services, useAuth } from '../firebase/client.ts'
+import { wornAvatar } from '../game/avatar.ts'
 import type { DuelOutcome } from '../game/duelRewards.ts'
 import type { AreaId, RoomPlayer } from '../types/index.ts'
 import type { DuelDef, DuelGuest, DuelInvite, DuelMode, DuelSession } from '../types/duel.ts'
@@ -482,7 +483,7 @@ export function useDuelGuests(): DuelGuest[] {
           Object.entries((s.val() ?? {}) as Record<string, Omit<DuelGuest, 'uid'>>).map(([uid, guest]) => ({
             ...guest,
             uid,
-            avatar: { ...guest.avatar, outfitIds: guest.avatar?.outfitIds ?? [] },
+            avatar: wornAvatar(guest.avatar),
           })),
         ),
       () => setGuests([]),
@@ -518,7 +519,7 @@ export function useOnlinePlayer(uid: string | undefined): OnlinePlayer | null {
       (s) => {
         const value = s.val() as RoomPlayer | null
         if (!value) return
-        const avatar = { ...value.avatar, outfitIds: value.avatar.outfitIds ?? [] }
+        const avatar = wornAvatar(value.avatar)
         setPlayer({ ...value, uid, areaId, placed: value.placed ?? {}, avatar })
       },
       () => {},

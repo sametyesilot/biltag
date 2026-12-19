@@ -5,6 +5,7 @@ import { beforeAuthStateChanged } from 'firebase/auth'
 import { doc, getDoc, onSnapshot } from 'firebase/firestore'
 import { get, onDisconnect, onValue, ref, set, update, type Database } from 'firebase/database'
 import { services, useAuth, ensureProfile } from '../firebase/index.ts'
+import { wornAvatar } from '../game/avatar.ts'
 import type { AreaId, RoomPlayer, UserArea, UserProfile } from '../types/index.ts'
 
 const seats = [0,1,2,3,4] as const
@@ -159,7 +160,7 @@ function settle(session: Session) {
   const account = doc(db, 'users', uid)
   const stopProfile = onSnapshot(account, snap => {
     const profile = snap.data() as UserProfile | undefined
-    if (profile) mirror({ displayName: profile.displayName, avatar: profile.avatar, level: profile.level })
+    if (profile) mirror({ displayName: profile.displayName, avatar: wornAvatar(profile.avatar), level: profile.level })
   }, () => {})
   const stopArea = onSnapshot(doc(account, 'areas', areaId), snap => {
     const area = snap.data() as UserArea | undefined
@@ -186,7 +187,7 @@ async function enter(areaId: AreaId, invite?: string) {
   // Remembered "do not disturb" choice; a missing rule must not block the seat.
   const dnd = await get(ref(realtime,'duelPrefs/' + user.uid + '/dnd')).then(s => s.val() === true,() => false)
   const session = await claimSeat(realtime, areaId, user.uid, {
-    displayName: profile.displayName, avatar: profile.avatar, power: area?.power ?? 0,
+    displayName: profile.displayName, avatar: wornAvatar(profile.avatar), power: area?.power ?? 0,
     placed: area?.placed ?? {}, status: 'idle', online: true, level:profile.level, dnd,
   },invite)
   settle(session)
@@ -334,7 +335,7 @@ export function useRoom(areaId: AreaId, invite?:string) {
     return onValue(ref(services().realtime,session.path + '/players'), snap => {
       const entries: Record<string,RoomPlayer> = snap.val() ?? {}
       setPlayers(Object.entries(entries).map(([uid,p]) => ({
-        ...p, uid, placed: p.placed ?? {}, avatar: {...p.avatar, outfitIds:p.avatar.outfitIds ?? []},
+        ...p, uid, placed: p.placed ?? {}, avatar: wornAvatar(p.avatar),
       })).sort((a,b) => a.seat-b.seat))
     }, e => console.warn('Oda okunamadı', e.message))
   },[session])
