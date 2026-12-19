@@ -12,6 +12,9 @@ import {
   Sparkles,
   UserCheck,
 } from 'lucide-react'
+import { useUserStats } from '@/firebase'
+import { calculateSkillProfile } from '@/game'
+import type { SkillStats } from '@/game'
 import { shareWeeklyReport } from '@/teacher'
 import { useAppStore } from '@/ui/appStore'
 import { FloatingNav } from '@/ui/FloatingNav'
@@ -43,6 +46,7 @@ function buildRadarPoints(axes: SkillAxis[], radius: number, cx: number, cy: num
 
 export function SkillsPage() {
   const state = useAppStore()
+  const userStats = useUserStats()
   const [shareToken, setShareToken] = useState<string | null>(null)
   const [sharing, setSharing] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -61,8 +65,43 @@ export function SkillsPage() {
     [state.areas],
   )
 
-  // Mock/local fallback until yunuscodex skills.ts provides exact stats breakdown.
+  const totalStatsAttempts = useMemo(
+    () =>
+      Object.values(userStats.byType).reduce((sum, s) => sum + s.total, 0),
+    [userStats.byType],
+  )
+
+  const liveProfile = useMemo(() => {
+    const mapped: SkillStats = {
+      listening: {
+        correct: userStats.byType.listening.ok,
+        attempts: userStats.byType.listening.total,
+      },
+      vocabulary: {
+        correct: userStats.byType.vocabulary.ok,
+        attempts: userStats.byType.vocabulary.total,
+      },
+      dialogue: {
+        correct: userStats.byType.dialogue.ok,
+        attempts: userStats.byType.dialogue.total,
+      },
+      reading: {
+        correct: userStats.byType.reading.ok,
+        attempts: userStats.byType.reading.total,
+      },
+    }
+    return calculateSkillProfile(mapped)
+  }, [userStats.byType])
+
   const axes: SkillAxis[] = useMemo(() => {
+    if (totalStatsAttempts > 0) {
+      return [
+        { key: 'listening', label: 'Dinleme', score: liveProfile.scores.listening },
+        { key: 'vocabulary', label: 'Kelime', score: liveProfile.scores.vocabulary },
+        { key: 'dialogue', label: 'Diyalog', score: liveProfile.scores.dialogue },
+        { key: 'reading', label: 'Okuma', score: liveProfile.scores.reading },
+      ]
+    }
     const base = Math.min(35, totalCompleted * 6)
     return [
       { key: 'listening', label: 'Dinleme', score: Math.min(96, 54 + base) },
@@ -70,10 +109,39 @@ export function SkillsPage() {
       { key: 'dialogue', label: 'Diyalog', score: Math.min(95, 58 + base) },
       { key: 'reading', label: 'Okuma', score: Math.min(94, 52 + base) },
     ]
-  }, [totalCompleted, totalPower])
+  }, [totalStatsAttempts, liveProfile.scores, totalCompleted, totalPower])
 
-  const badges: SkillBadge[] = useMemo(
-    () => [
+  const badges: SkillBadge[] = useMemo(() => {
+    if (totalStatsAttempts > 0) {
+      const earnedIds = new Set(liveProfile.badges.map((b) => b.id))
+      return [
+        {
+          id: 'natural-speaker',
+          title: 'Doğal Konuşmacı',
+          description: 'Diyalog görevlerinde en az 5 deneme ve %80+ doğruluk',
+          earned: earnedIds.has('natural-speaker'),
+        },
+        {
+          id: 'sharp-ear',
+          title: 'Keskin Kulak',
+          description: 'Dinleme görevlerinde en az 5 deneme ve %80+ doğruluk',
+          earned: earnedIds.has('sharp-ear'),
+        },
+        {
+          id: 'word-wizard',
+          title: 'Kelime Ustası',
+          description: 'Kelime görevlerinde en az 5 deneme ve %80+ doğruluk',
+          earned: earnedIds.has('word-wizard'),
+        },
+        {
+          id: 'keen-reader',
+          title: 'Dikkatli Okur',
+          description: 'Okuma görevlerinde en az 5 deneme ve %80+ doğruluk',
+          earned: earnedIds.has('keen-reader'),
+        },
+      ]
+    }
+    return [
       {
         id: 'natural-speaker',
         title: 'Doğal Konuşmacı',
@@ -87,7 +155,7 @@ export function SkillsPage() {
         earned: axes[0]!.score >= 60,
       },
       {
-        id: 'word-builder',
+        id: 'word-wizard',
         title: 'Kelime Mimarı',
         description: 'Alan eşyalarıyla 50+ Güç Skoru',
         earned: totalPower >= 50,
@@ -98,9 +166,8 @@ export function SkillsPage() {
         description: 'Aktif öğrenme serisi korundu',
         earned: state.user.streak >= 1,
       },
-    ],
-    [axes, totalPower, state.user.streak],
-  )
+    ]
+  }, [totalStatsAttempts, liveProfile.badges, axes, totalPower, state.user.streak])
 
   async function handleShareReport() {
     setSharing(true)
