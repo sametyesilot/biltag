@@ -1049,8 +1049,8 @@
       "level": "B1",
       "title": "Otobüs gecikti",
       "npc": {
-        "role": "fellow commuter",
-        "name": "Rafael",
+        "role": "ferry captain",
+        "name": "Capt. Mireille Laurent",
         "persona": "Chatty commuter from Lisbon stuck at the stop because of roadworks, suggests alternative routes."
       },
       "goal": "Gecikmeyi anla, alternatif güzergâh sor ve aktarma yap.",

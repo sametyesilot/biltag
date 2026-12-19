@@ -19,7 +19,8 @@ export async function claimSeat(db: Database, areaId: AreaId, uid: string, playe
   for (let index = 1; ; index++) {
     const roomId = invite === undefined ? 'room-' + index : privateRoomId(invite)
     const path = 'rooms/' + areaId + '/' + roomId
-    const room = ref(db,path)
+    const room = ref(db)
+    const listing = "areaPlayers/" + uid
     const slots = ref(db,path + '/seats')
     for (let attempt = 0; attempt < 6; attempt++) {
       const taken = (await get(slots)).val() ?? {}
@@ -28,19 +29,21 @@ export async function claimSeat(db: Database, areaId: AreaId, uid: string, playe
         if (invite !== undefined) throw new Error('Özel oda dolu.')
         break
       }
-      const slot = 'seats/' + seat
-      const key = 'players/' + uid
-      const cleanup = { [slot]: null, [key]: null }
-      const disconnect = onDisconnect(room)
+      const slot = path+'/seats/' + seat
+      const key = path+'/players/' + uid
+      const cleanup = { [slot]: null, [key]: null, [listing]:null }
+      const disconnect = Object.keys(cleanup).map(key=>onDisconnect(ref(db,key)))
       try {
-        await disconnect.update(cleanup)
-        await update(room, { [slot]: uid, [key]: { ...player, seat } })
+        await Promise.all(disconnect.map(d=>d.remove()))
+        await update(room, { [slot]: uid, [key]: { dnd:false,...player, seat }, [listing]:invite===undefined?{
+ areaId, roomId,displayName: player.displayName,level:player.level??null,status:player.status,dnd:player.dnd??false
+}:null })
         return { uid, areaId, roomId, path, seat, leave: async () => {
           await update(room, cleanup)
-          await disconnect.cancel()
+          await Promise.all(disconnect.map(d=>d.cancel()))
         } }
       } catch (error) {
-        await disconnect.cancel()
+        await Promise.all(disconnect.map(d=>d.cancel()))
         const owner = (await get(slots)).child(String(seat)).val()
         if (!owner || owner === uid || attempt === 5) throw error
       }
@@ -104,9 +107,14 @@ export function joinRoom(areaId: AreaId, invite?:string) {
     return session
   })
 }
-export function updateMyPresence(partial: Partial<Pick<Presence,'avatar'|'placed'|'power'|'status'|'displayName'|'taskId'|'level'>>) {
-  const { path, uid } = requireSession()
-  return update(ref(services().realtime,path + '/players/' + uid),partial)
+export function updateMyPresence(partial: Partial<Pick<Presence,'avatar'|'placed'|'power'|'status'|'displayName'|'taskId'|'level'|'dnd'>>) {
+  const { path, uid,roomId } = requireSession()
+  const edits:Record<string,unknown>={}
+  for(const [key,value] of Object.entries(partial)){
+    edits[path+'/players/'+uid+'/'+key]=value
+    if(roomId.startsWith('room-') && ['level','displayName','status','dnd'].includes(key)) edits['areaPlayers/'+uid+'/'+key]=value
+  }
+  return update(ref(services().realtime),edits)
 }
 
 export function useRoom(areaId: AreaId, invite?:string) {

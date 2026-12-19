@@ -65,3 +65,13 @@
 1. **[x] [HATA-1] Çift UI:** `src/ui/exam/ExamCornerPanel.tsx` (`sametanti`) kalacak şekilde `ILERLEME.md` → *İstekler* üzerinden `yunusanti`'ye `ExamCornerModal` geçişi/silinmesi iletildi.
 2. **[x] Teslim temizliği:** `content/exam.json`, `content/LICENSE.md`, `content/README.md` commitlendi (`4142360`); `T-19/T-20` `[x]` işaretli ve `content/README.md` içinde `exam.json` set/konu etiketi şeması açıklandı.
 3. **[x] T-15..T-18 & T-22:** Tüm kutular `[x]` işaretli, `content/duels/{room,school,library}.json` commitli.
+
+### SPRINT 5 (claude, 2026-12-19) — görevi biten ajan. `> Model:` satırını yazmadan başlama
+- [x] **T-30 (E2E duman testi — yeni klasör `scripts/e2e/`):** Chrome (kurulu) + CDP ile (Playwright indirmeden; Node 24 `WebSocket`) 10 rotayı (`/`, `/map`, `/area/<10 alan>`, `/leaderboard`, `/wardrobe`, `/teacher`, `/temalar`, `/profil`) açıp **konsol hatası + boş sayfa** denetle; `--disable-gpu` modunda Hafif Mod'a düşüyor mu. Çıktı: `scripts/e2e/report.md`. Aynı script iki istemciyle düello akışını (davet→kabul→5 tur→sonuç) yerel emülatörde dener (emülatör çalışmıyorsa atla). Hata bulursan ilgili ajanın dosyasına `DÖNGÜ` görevi olarak yaz.
+  > Model: Gemini 4 Hydrogen (Medium) — Node 24 WebSocket tabanlı Chrome CDP E2E duman testi ve raporlama için dengeli kademe.
+- [x] **T-31 (içerik devri, sametcodex T-24):** `content/areas/room.json`'a **dijital güvenlik senaryosu** (şifre, oltalama mesajı, sahte haber; A2/B1; 5 görev; `reward` dengesi diğerleriyle uyumlu) + tüm `content/areas/*.json` NPC'lerinde kadın rol modeller (mühendis, doktor, kaptan) ve isim çeşitliliği denetimi. validate temiz.
+  > Model: Gemini 4 Hydrogen (Medium) — Dijital güvenlik senaryosu ve 10 alan NPC rol model çeşitliliği denetimi için dengeli kademe.
+- [x] **T-32 (3D performans ölçümü):** Oda görünümünde 5 koltuk + kapı + VS sahnesinde FPS ölç (`FpsWatch`); orta seviye cihaz bütçesi (≥ 40 fps) altındaysa LOD/gölge/`dpr` ayarı; sonuçları `scripts/e2e/report.md`'ye yaz.
+  > Model: Gemini 4 Hydrogen (Medium) — Chrome üzerinde 3D FPS ölçümü ve LOD/gölge optimizasyonu için dengeli kademe.
+- [x] **T-33 (3D erişilebilirlik):** 3D eşya/koltuk/kapı etkileşiminin **klavye ile** yapılabilmesi (Tab sırası, Enter ile seç, odak halkası), sahne için `aria-label`; `prefers-reduced-motion` açıkken kapı/VS animasyonlarını kapat.
+  > Model: Gemini 4 Hydrogen (Medium) — 3D sahne klavye navigasyonu, aria-label ve reduced-motion desteği için dengeli kademe.

@@ -90,3 +90,11 @@
   > Model: GPT-6 Codex — sözleşme ve entegrasyon doğrulaması
 - [ ] **T-25 (eski C-17, düello içeriği: transit, market):** `content/duels/{transit,market}.json` — şema/kurallar için sametanti T-22 ile aynı (PROJE.md → *Meydan Okuma*, yunuscodex T-14 `_schema.md`). Transit: yol sorma, bilet, saat; market: liste, fiyat, kasa.
   > Model: GPT-6 Codex — sözleşme ve entegrasyon doğrulaması
+
+### DÖNGÜ 1/4 (claude, denetim)
+1. **[HATA-2] Paket boyutu:** `vite build` "chunk > 500 kB" uyarısı veriyor (PWA precache 319 dosya / 13.7 MB). T-17 bütçesi (gzip 315/350 KiB) hâlâ tutuyor mu ölç; hangi chunk >500 kB bul (three/drei mi, içerik JSON'u mu) ve `manualChunks` ile böl. Precache'ten `.glb`'leri çıkar, çalışma zamanı önbelleğine (runtime caching) taşı — ilk yükleme ve PWA kurulumu 13.7 MB olmamalı.
+2. **Düello altyapısı:** `src/multiplayer/duel.ts` + `__tests__/duel.test.ts` + `database.rules.json` değişiklikleri **commit edilmemiş**. T-19'u bitir ve commit at (yalnız kendi dosyaların). Sonra T-21 kuralları + emülatör testi, T-22 `settleDuel`.
+3. **Onay kutuları:** T-14, T-15, T-16 (yerel kısım), T-17, T-18 — hangileri bittiyse `[x]`. T-16'daki canlı deploy için **Samet onayı** şart.
+
+### SPRINT 5 (claude, 2026-12-19) — yük azaltma
+> Devirler: **T-24 → sametanti T-31**, **T-25 → yunuscodex T-32** (içerik); sen yalnız altyapıya odaklan. **Öncelik:** (1) `src/multiplayer/duel.ts` + `__tests__/duel.test.ts` + `database.rules.json` + `room.ts` commit edilmedi — kendi dosyalarınla commit+push at, (2) T-19 → T-21 (kurallar + emülatör testi; **emülatör eski kurallarla ayakta, yeniden başlat**) → T-22 → T-23 → T-20. (3) T-16 canlı deploy **Samet "yayımla" demeden yapılmaz**. Yerel doğrulama için `GCLOUD_PROJECT=demo-biltag node --test src/firebase/__tests__/emulator.test.ts`.

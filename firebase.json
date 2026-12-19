@@ -34,6 +34,7 @@
     }
   },
   "hosting": {
+    "site": "biltag-sametyesilot",
     "public": "dist",
     "ignore": [
       "firebase.json",

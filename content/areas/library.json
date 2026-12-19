@@ -1083,8 +1083,8 @@
       "level": "B1",
       "title": "Sessiz çalışma ve kitap sohbeti",
       "npc": {
-        "role": "study buddy",
-        "name": "Priya Raman",
+        "role": "aerospace engineer",
+        "name": "Sora Takahashi",
         "persona": "Friendly postgraduate student from Chennai. Speaks naturally, likes mystery novels, is polite but direct."
       },
       "goal": "Sessiz alanda yer iste, okuduğun kitabı anlat ve nazikçe öneri iste.",

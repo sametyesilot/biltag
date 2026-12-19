@@ -5,7 +5,9 @@ import { ContactShadows, Environment, Html } from '@react-three/drei'
 import * as THREE from 'three'
 import type { AreaDef, AreaId, RoomPlayer } from '@/types'
 import { resolveAreaWithMarkers } from './areaContent.ts'
+import { resolvePlacedItems } from './areaSceneUtils.ts'
 import { getEnvironmentPresetForTime, SEAT_SPACING } from './areaSceneUtils.ts'
+import { focusSeat } from './cameraStore.ts'
 import { AreaContent } from './AreaScene.tsx'
 import { AvatarModel } from './Avatar.tsx'
 import { CameraRig } from './CameraRig.tsx'
@@ -19,6 +21,7 @@ import { GuestAvatar } from './duel/GuestAvatar.tsx'
 import { FpsWatch } from './FpsWatch.tsx'
 import { useKidsMode } from './kidsMode.ts'
 import { LiteRoomScene } from './lite/LiteRoomScene.tsx'
+import { isWebGLAvailable } from './lite/liteUtils.ts'
 import { useLiteMode } from './lite/useLiteMode.ts'
 import { preloadAreaModels } from './ModelLoader.tsx'
 import { computeSeatDetailLevel } from './performanceUtils.ts'
@@ -80,13 +83,14 @@ export function RoomScene({
   )
   const envPreset = getEnvironmentPresetForTime(areaDef.timeOfDay)
   const { mode, focusedSeat } = useCameraMode()
+  const useLite = (liteEnabled && !force3D) || !isWebGLAvailable()
 
   useEffect(() => {
-    if (liteEnabled && !force3D) return
+    if (useLite) return
     preloadAreaModels(areaDef)
-  }, [areaDef, liteEnabled, force3D])
+  }, [areaDef, useLite])
 
-  if (liteEnabled && !force3D) {
+  if (useLite) {
     return (
       <LiteRoomScene
         areaId={areaId}
@@ -106,8 +110,58 @@ export function RoomScene({
     )
   }
 
+  const activePlacedItems = useMemo(() => {
+    const activePlayer = seatViews.find((s) => s.seatIndex === activeSeat)?.player
+    return resolvePlacedItems(areaDef, activePlayer?.placed ?? {})
+  }, [areaDef, seatViews, activeSeat])
+
   return (
-    <div className={className}>
+    <div
+      className={`relative ${className}`}
+      role="region"
+      aria-label={`${areaDef.name} ${seats} koltuklu 3D oda sahnesi`}
+    >
+      {/* Klavye erişilebilirliği: koltuklar, kapılar ve aktif koltuk eşyaları */}
+      <div
+        role="toolbar"
+        aria-label="3D oda klavye kontrolleri"
+        className="sr-only focus-within:not-sr-only focus-within:absolute focus-within:top-16 focus-within:left-4 focus-within:z-50 focus-within:flex focus-within:max-w-md focus-within:flex-wrap focus-within:gap-1.5 focus-within:rounded-xl focus-within:border focus-within:border-amber-400/50 focus-within:bg-slate-950/95 focus-within:p-2.5 focus-within:shadow-xl"
+      >
+        {seatViews.map(({ seatIndex, player, isEmpty }) => (
+          <div key={seatIndex} className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => focusSeat(seatIndex)}
+              className="rounded-lg border border-white/15 bg-slate-900 px-2 py-1 text-xs font-medium text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            >
+              Koltuk {seatIndex + 1}
+              {player ? ` (${player.displayName})` : ' (Boş)'}
+            </button>
+            {!isEmpty && seatIndex !== activeSeat && (
+              <button
+                type="button"
+                onClick={() => onDoorKnock?.(seatIndex)}
+                className="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2 py-1 text-xs font-medium text-amber-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              >
+                Kapıyı Çal
+              </button>
+            )}
+          </div>
+        ))}
+        {activePlacedItems.map(({ item }) => (
+          <button
+            key={item.id}
+            type="button"
+            onFocus={() => onItemHover?.(item.id)}
+            onBlur={() => onItemHover?.(null)}
+            onClick={() => onItemClick?.(item.id)}
+            className="rounded-lg border border-sky-400/35 bg-sky-500/15 px-2 py-1 text-xs font-medium text-sky-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            {item.nameEn}
+          </button>
+        ))}
+      </div>
+
       <Canvas
         shadows
         dpr={[1, 1.5]}

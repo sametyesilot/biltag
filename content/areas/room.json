@@ -928,27 +928,27 @@
       ]
     },
     {
-      "id": "room-morning-a2",
+      "id": "room-digital-safety-a2",
       "areaId": "room",
       "level": "A2",
-      "title": "Sabah rutini",
+      "title": "Dijital güvenlik",
       "npc": {
-        "role": "roommate",
-        "name": "Emma",
-        "persona": "Roommate chatting in the kitchen doorway in the morning, curious about your routine."
+        "role": "cybersecurity engineer",
+        "name": "Nadia Al-Mansoor",
+        "persona": "Friendly cybersecurity engineer helping you protect your passwords, spot phishing links, and verify news online."
       },
-      "goal": "Sabah rutinini sırasıyla anlat ve geç kaldığını söyle.",
+      "goal": "Şifre güvenliği, oltalama (phishing) bağlantıları ve sahte haber kontrolü hakkında İngilizce iletişim kur.",
       "tasks": [
         {
           "type": "choice",
-          "question": "Which is the correct order of a morning routine?",
+          "question": "You receive an email saying 'Click here immediately to win a free laptop!' What should you do?",
           "options": [
-            "get dressed → wake up → brush teeth",
-            "wake up → brush teeth → get dressed",
-            "brush teeth → wake up → get dressed"
+            "Enter your password right away",
+            "Do not click the suspicious phishing link and report it",
+            "Forward the link to all your classmates"
           ],
           "answer": 1,
-          "explanation": "Önce uyanılır (wake up), sonra diş fırçalanır, sonra giyinilir.",
+          "explanation": "Şüpheli bağlantılar oltalama (phishing) tuzağı olabilir; tıklamadan bildirmek gerekir.",
           "reward": {
             "coin": 10,
             "areaToken": 1
@@ -956,10 +956,9 @@
         },
         {
           "type": "fillBlank",
-          "sentence": "I usually ___ up at 7:30.",
+          "sentence": "Never ___ your account password with anyone online.",
           "answer": [
-            "wake",
-            "get"
+            "share"
           ],
           "reward": {
             "coin": 10,
@@ -981,12 +980,12 @@
         },
         {
           "type": "listening",
-          "audioText": "Hurry up! It's already eight fifteen and the bus leaves at eight thirty.",
-          "question": "What time does the bus leave?",
+          "audioText": "Before sharing shocking news from social media, always check an official website first.",
+          "question": "What should you do before sharing shocking news?",
           "options": [
-            "8:15",
-            "8:30",
-            "8:50"
+            "Share it immediately",
+            "Check an official website first",
+            "Delete your browser"
           ],
           "answer": 1,
           "reward": {
@@ -996,11 +995,11 @@
         },
         {
           "type": "dialogue",
-          "prompt": "Emma asks about your morning. Describe your routine.",
+          "prompt": "Nadia asks how you stay safe online at your desk.",
           "successCriteria": [
-            "uses usually/always",
-            "uses first/then",
-            "mentions time"
+            "protects password",
+            "avoids phishing links",
+            "verifies news sources"
           ],
           "reward": {
             "coin": 25,
@@ -1008,62 +1007,62 @@
           },
           "script": [
             {
-              "npc": "Good morning! You look tired. What time did you wake up?",
+              "npc": "Hi! Someone sent you a strange link promising 5,000 free coins. What do you do?",
               "choices": [
                 {
-                  "text": "I woke up at six. I studied late.",
+                  "text": "I never click unknown links because it could be a phishing trap.",
                   "correct": true,
-                  "feedback": "Geçmiş zaman doğru: 'woke up'."
+                  "feedback": "Harika! Oltalama bağlantısını hemen fark ettin."
                 },
                 {
-                  "text": "I wake up six yesterday.",
+                  "text": "I click it and type my email.",
                   "correct": false,
-                  "feedback": "Geçmiş için 'woke up' ve 'at six' kullan."
+                  "feedback": "Bilinmeyen bağlantılara tıklayıp bilgi girmek risklidir."
                 },
                 {
-                  "text": "Six is tired.",
+                  "text": "Link is free coins yes.",
                   "correct": false,
-                  "feedback": "Anlamsız. 'I woke up at six.'"
+                  "feedback": "Tam cümle kur: 'I never click unknown links.'"
                 }
               ]
             },
             {
-              "npc": "What do you usually do first in the morning?",
+              "npc": "Smart move! And what if a friend asks for your password to check your score?",
               "choices": [
                 {
-                  "text": "First I brush my teeth, then I make coffee.",
+                  "text": "I keep my password private and show my screen instead.",
                   "correct": true,
-                  "feedback": "'First ..., then ...' sıralaması süper."
+                  "feedback": "Mükemmel: şifreyi gizli tutmak en güvenli yol."
                 },
                 {
-                  "text": "First coffee then teeth brushing me.",
+                  "text": "I send half of my password.",
                   "correct": false,
-                  "feedback": "Özne ve fiil eksik: 'First I ..., then I ...'"
+                  "feedback": "Şifrenin hiçbir kısmını paylaşmamalısın."
                 },
                 {
-                  "text": "I usually am coffee.",
+                  "text": "Password is for everybody.",
                   "correct": false,
-                  "feedback": "'I usually make coffee.' olmalı."
+                  "feedback": "'I keep my password private.' kalıbını kullan."
                 }
               ]
             },
             {
-              "npc": "Oh no, look at the time! It's 8:20!",
+              "npc": "Great! Lastly, a random post says school is canceled tomorrow. Is it true?",
               "choices": [
                 {
-                  "text": "I'm running late! See you later!",
+                  "text": "Let's check the official school website before believing fake news.",
                   "correct": true,
-                  "feedback": "Tam bir İngiliz sabahı :)"
+                  "feedback": "Süper! Sahte habere karşı kaynak doğrulaması yaptın."
                 },
                 {
-                  "text": "I am late running.",
+                  "text": "Yes, let's repost it everywhere!",
                   "correct": false,
-                  "feedback": "Kalıp: 'I'm running late!'"
+                  "feedback": "Doğrulanmamış haberi paylaşmadan önce resmi kaynağı kontrol et."
                 },
                 {
-                  "text": "Time is 8:20 yes.",
+                  "text": "Fake news is tasty.",
                   "correct": false,
-                  "feedback": "Durumu söyle: 'I'm running late!'"
+                  "feedback": "Kaynak kontrolü öner: 'Let's check the official website.'"
                 }
               ]
             }

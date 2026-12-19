@@ -22,7 +22,7 @@ Cevaba göre kendi dosyanı belirle: `agents/<ajan-adı>.md`.
 - Görev bitince `ILERLEME.md` içindeki log'a bir satır ekle.
 
 ## 3. Roller
-- **claude** = ana task ajanı / Scrum Master. Görev dağıtır, kuralları ve projeyi günceller. Uygulama kodu yazmaz; sadece içerik üretimi (`content/`, `scripts/content/`) yapar.
+- **claude** = ana task ajanı / Scrum Master. Görev dağıtır, kuralları ve projeyi günceller, devredilen işleri inceler. Uygulama kodu yazmaz. **İçerik üretimi (`content/`, `scripts/content/`) v5'ten itibaren diğer ajanlara devredilmiştir** (bkz. `agents/claude.md` → DEVİR); içerik görevlerini alan ajan ilgili dosyaların sahibidir.
 - **sametcodex** = **yedek task ajanı (2. Scrum Master)**. Kendi uygulama görevlerine devam eder; ana ajan (claude) limitine takılır ya da ulaşılamazsa görev dağıtımını devralır.
 - Diğer ajanlar = uygulayıcı ajanlar.
 
@@ -75,6 +75,7 @@ Aracındaki güncel model adlarını kullan. Bir görev orta kademede iki kez ba
 **Blender CLI:** 3D varlık (maskot, ikon, sahne) gerekirse `blender -b ... --python script.py` ile üret ve `.glb` olarak `assets/3d/` altına koy. Script'i de repoya ekle.
 
 ## Kural Geçmişi
+- v5: içerik üretimi claude'dan alındı, görev bazında diğer ajanlara dağıtıldı; içerik şemasına uyum `scripts/content/validate.py` ile zorunlu.
 - v1: Başlangıç kuralları (ajan sorusu, okuma sırası, tikleme).
 - v4: sametcodex yedek task ajanı.
 - v3: Model seçimi zorunluluğu, git/klasör sahipliği, bağımlılık kuralı.

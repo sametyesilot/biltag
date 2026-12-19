@@ -139,9 +139,26 @@ Alan senaryosuna bağlı, karışık türler:
 | `src/three/` (3D sahne, kamera, avatar, eşya yerleştirme) | sametanti |
 | `src/ui/`, `src/pages/`, `src/styles/` | yunusanti |
 | `blender/` (scriptler), `public/models/` (`.glb`) | yunusclaude |
-| `content/` (alan veri dosyaları), `scripts/content/` | claude |
+| `src/ui/ShopDrawer.tsx`, `src/ui/ShopItemPreview.tsx`, `src/pages/{WardrobePage,MapPage,LoginPage}.tsx`, `src/styles/` | **yunusclaude (geçici, Sprint 3 UI/UX — T-12)**; hook/servis kodu yunusanti'de kalır |
+| `content/` (alan veri dosyaları), `scripts/content/` | claude (yalnız inceleme) — dosya bazlı devir: aşağıdaki satırlar |
+| `content/areas/*.json` (slot/accepts, C-04), `scripts/content/validate.py` (varlık denetimi, C-14) | yunusclaude |
+| `content/exam.json`, `content/kids.json`, `content/LICENSE.md`, `content/README.md`, `content/duels/{room,school,library}.json` | sametanti |
+| `content/duels/{transit,market}.json` | yunuscodex (sametcodex'ten devir, Sprint 5) |
+| oda alanı dijital güvenlik senaryosu (`content/areas/room.json` → scenarios), `scripts/e2e/` | sametanti (Sprint 5) |
+| `content/i18n/` (AR/UK görev çevirileri), `content/duels/{gym,pharmacy}.json` | yunusanti |
+| `content/duels/_schema.md`, `content/duels/{cafe,kitchen,pizzeria}.json`, düello doğrulaması (`validate.py` düello bölümü) | yunuscodex |
 | `src/pages/TeacherPage.tsx`, `src/pages/ParentReportPage.tsx`, `src/three/lite/` | sametanti |
 | `src/offline/`, `src/teacher/` (veri servisi) | sametcodex |
+| `src/ui/exam/`, `src/ui/mentor/`, `src/pages/ThemesPage.tsx`, `src/pages/SkillsPage.tsx` | sametanti (yunusanti'den devir, Sprint 2) |
+| `src/firebase/stats.ts` (kullanıcı istatistikleri) | sametcodex |
+| `src/game/adaptive.ts`, `skills.ts`, `streak.ts`, `rewardExplain.ts`, `src/ai/moderate.ts` | yunuscodex |
+| `content/duels/`, `scripts/content/` düello doğrulaması | claude |
+| `src/multiplayer/duel.ts`, `src/types/duel.ts`, düello kuralları | sametcodex |
+| `src/game/duel.ts`, `src/game/duelRewards.ts`, `src/ai/duelGrading.ts` | yunuscodex |
+| `src/ui/duel/` (düello arayüzü: davet, tur ekranı, sonuç, banner) | yunusanti |
+| `src/three/door/`, `src/three/duel/` (kapı, VS sahnesi, misafir avatar) | sametanti |
+| `public/models/door/`, `public/models/props/` (kapı, kupa) | yunusclaude |
+| `content/exam.json`, `content/kids.json`, `content/i18n/`, `content/LICENSE.md`, `content/README.md` | claude |
 
 ## Ortak Sözleşmeler (herkes buna uyar; sahibi: sametcodex → `src/types/`)
 ```ts
@@ -201,6 +218,102 @@ interface PlacementQuestion { level: 'A1'|'A2'|'B1'|'B2'; question: string; opti
 // rooms/{areaId}/{roomId}/reactions/{id}: { from, to, emoji, ts }
 ```
 
+## Meydan Okuma (Düello) — "Kapıyı Çal"
+> Ana ajan kararı (2026-12-19, Samet fikri). Rakamlar varsayılandır; denge testinde değişebilir. Faz 1'de **yapay zekâ yok**: statik içerik + oyuncular arası gerçek zamanlı eşleşme.
+
+### Fikir
+Oyuncular alana **kapıdan girer** (kapı animasyonu → koltuğa oturma). Oturunca yandaki koltuktaki — ya da başka bir odadaki/alandaki — oyuncuya **"Kapıyı çal" (Meydan oku)** diyebilir. Kabul eden "Kapıyı açar"; ikisi **o alana uygun** bir İngilizce görevde yarışır; kazanan daha çok puan alır. Kafede günlük konuşma, mutfakta yemek-tarif konuşması, pizzacıda sipariş/şikâyet gibi. Yarışma, ürünün "çöz → kazan → kıyasla → daha çok çöz" döngüsünün **sosyal** hâlidir.
+
+### Kapsam: kim kime meydan okur
+| Seviye | Kime | Tema |
+|---|---|---|
+| **A (MVP)** | Aynı odadaki **komşu koltuk** (yan) — hatta odadaki herhangi biri | Odanın alanı |
+| **B** | **Başka odadaki** oyuncu (aynı alanın diğer odası) | O alan |
+| **C** | **Başka alandaki** oyuncu: davet eden oyuncu karşı tarafın alanına **misafir** gider (koltuk almaz, kapıda belirir); tema = ev sahibinin alanı | Ev sahibinin alanı |
+Sunucu kapasitesi (5 koltuk) bozulmaz: düello ayrı bir oturumdur (`duels/{id}`), koltuk tüketmez.
+
+### Akış
+1. **Keşif:** komşu avatarına tıkla / oda listesinden seç → "Kapıyı çal" + mod seç. Karşı tarafta **durum** görünür: `idle` / `solving` / `duelde` / "rahatsız etme".
+2. **Davet:** davet İngilizce kalıpla gelir ("Would you like to practice ordering with me?") — kalıp öğretisi. 15 sn içinde **Kabul / Reddet** (sessiz geçmek = ret). Reddedene ceza yok.
+3. **Sahne:** 3 sn geri sayım; kamera iki alanı yan yana (VS) gösterir; odadakiler "Düello" rozeti ve canlı skor görür.
+4. **Turlar:** moda göre (aşağıda). Her iki taraf **aynı anda** oynar; rakibin durumu canlı: "yazıyor / cevapladı", cevabı turdan sonra açılır.
+5. **Sonuç:** kazanan, ödül, **"Neden bu puan?"** dökümü, "Rövanş" ve "Emoji ile tebrik". Oda geneline banner: "Ayşe ➜ Mert'i yendi 🏆".
+6. **Kopma:** bağlantı 10 sn kesilirse hükmen mağlup; kopan taraf ödül kaybeder ama **ceza/rating düşüşü yok** (okuldan kopma temasına uygun: kopmayı cezalandırma).
+
+### Modlar
+- **Hızlı Düello (MVP, Faz 1):** 5 tur. Her turda alan durumu ("Garson: *What would you like to drink?*") + 4 cevap; seçenekler içerikte **kalite 0–3** ile işaretli (3 = en doğal). İki taraf aynı turda cevap verir; süre 15 sn. Tur puanı = `kalite × 10` + (kalite ≥ 2 ise) hız bonusu 0–5. En çok toplam puan kazanır; beraberlikte toplam süresi kısa olan.
+- **Sohbet Düellosu (Faz 1 sonu):** İki oyuncuya **rol kartı** verilir (ör. kafede müşteri ↔ barista) ve her role **hedef kalıplar** (içerikteki `phrases`). 90 sn serbest yazılı sohbet. Puan: hedef kalıp/kelime kullanımı (kural tabanlı eşleşme) + karşı tarafın "doğal buldum 👍" oyu. Moderasyondan geçer (sametcodex filtresi + yunuscodex `moderate()`). **Faz 2:** `gradeDuelChat` ile Gemini puanlar (arayüz baştan uyumlu).
+- **Turnuva / izleyici (Faz 3, zaman kalırsa):** odadakiler izler, 5 kişilik mini turnuva.
+
+### Adalet (Alt Tema 3.04 — "Adil Yapay Zekâ")
+- Turlar iki oyuncudan **düşük seviyede** olanın seviyesinden seçilir; A1, B2'ye karşı da kazanabilir. Yüksek seviyeli oyuncuya ek yük yok ama rövanş seviyesi kendi seviyesine çıkar.
+- **Para ile üstünlük yok:** bahis/yatırma yok; ödülü sistem verir. Eşya bonusu mevcut **%25 sınırına** tabidir (`applyBonuses`).
+- Aksan/telaffuz cezalandırılmaz (yazılı + seçmeli).
+
+### Ödül ve ekonomi (varsayılan)
+| | Coin | Alan jetonu | Düello puanı (rating) |
+|---|---|---|---|
+| Katılım (herkes) | +5 | +2 | – |
+| Kazanan ek | +20 | +8 | +16 (Elo-lite, K=16) |
+| Kaybeden | 0 ek | 0 ek | −8 (alt sınır: hiçbir zaman 0'ın altına inmez) |
+- Alan jetonu = **düellonun yapıldığı alanın** jetonu. Kazanan ayrıca "Düello Galibi" sayacı alır (rozet: 5, 25, 100 galibiyet).
+- **Kötüye kullanım önlemi:** günde ilk 8 düello tam ödül, sonrası %50; aynı ikili arasında günde en fazla 3 ödüllü maç; aynı kişiye üst üste meydan okuma artan bekleme. Ödül **idempotent**: `duelId` başına bir kez.
+- **Düello Puanı** ayrı bir sıralama sekmesidir (`leaderboard/duel`); genel sıralamaya doğrudan girmez.
+
+### Güvenlik (Alt Tema 1.05 ile uyumlu)
+- Yalnızca **rıza ile** başlar; **"Rahatsız etme"** anahtarı (varsayılan açık: herkes davet alabilir; kapatınca davet gelmez); **engellenmiş** kişi davet gönderemez.
+- Özel/arkadaş odasında yalnızca odadakiler meydan okuyabilir (kız çocukları için güvenli mod).
+- Sohbet Düellosu'nda filtre + **Şikâyet** düğmesi; takma ad ve fotoğrafsız avatar dışında kişisel bilgi yok.
+- **Hile riski (kabul edilen):** Cloud Functions yoksa istemciler skoru birlikte üretir; kurallar skorun üst sınırını ve ödül sınırını zorlar, iki istemcinin sonucu uyuşmazsa ödül **verilmez**.
+
+### Sözleşme (sahibi: sametcodex → `src/types/`)
+```ts
+type DuelMode = 'quick' | 'chat';
+type DuelStatus = 'invited'|'countdown'|'active'|'finished'|'declined'|'expired'|'forfeit';
+
+interface DuelRound {           // content/duels/<areaId>.json → rounds[]
+  id: string; level: 'A1'|'A2'|'B1'|'B2';
+  situation: { en: string; tr: string };
+  npc: string;                  // karakterin repliği
+  options: { text: string; quality: 0|1|2|3; feedback: string }[];   // 4 seçenek
+  timeLimitSec: number;         // varsayılan 15
+  phraseId?: string;            // area.phrases ile bağ (opsiyonel)
+}
+interface RoleCard {            // content/duels/<areaId>.json → roleCards[]
+  id: string; level: 'A1'|'A2'|'B1'|'B2'; durationSec: number; openingLine: string;
+  roleA: { role: string; goal: string; targetPhrases: string[] };
+  roleB: { role: string; goal: string; targetPhrases: string[] };
+}
+interface DuelDef {             // content/duels/<areaId>.json
+  areaId: AreaId;
+  inviteLines: { en: string; tr: string }[];     // "Kapıyı çal" davet kalıpları
+  acceptLines: { en: string; tr: string }[];
+  declineLines: { en: string; tr: string }[];    // nazik ret kalıpları
+  rounds: DuelRound[];          // en az 12
+  roleCards: RoleCard[];        // en az 3
+}
+interface DuelSession {         // RTDB duels/{duelId}
+  id: string; areaId: AreaId; mode: DuelMode; status: DuelStatus;
+  hostUid: string; guestUid: string; hostRoomId: string; guestRoomId?: string;
+  roundIds: string[];           // host tohumla seçer, iki taraf aynı sırayı görür
+  round: number;                // aktif tur
+  answers: Record<string, Record<string, { choice: number; ms: number }>>;  // uid → roundId → cevap
+  scores: Record<string, number>;
+  winnerUid?: string | null;    // null = beraberlik
+  createdAt: number; expiresAt: number;
+}
+// RTDB:  duels/{duelId}   ·   duelInbox/{uid}/{duelId}: { from, areaId, mode, ts, expiresAt }
+// Presence ek alanı: rooms/.../players/{uid}.status: 'idle'|'solving'|'duel',  dnd: boolean
+// Firestore: users/{uid}/duel: { rating (başlangıç 1000), wins, losses, streak, dayKey, dayCount, pairCounts: Record<uid,number> }
+//            leaderboard/duel/entries/{uid}: { displayName, rating, wins }
+```
+
+### Fazlar ve bağımlılık sırası
+1. **Sözleşme (ilk 1 saat):** sametcodex tipleri + claude içerik şeması + 3 vitrin alan içeriği (cafe, kitchen, pizzeria).
+2. **MVP (Seviye A + Hızlı Düello):** servis (sametcodex) ‖ saf mantık (yunuscodex) ‖ UI (yunusanti) ‖ kapı + VS sahnesi (sametanti) ‖ kapı modeli (yunusclaude) ‖ içerik (claude). Hepsi mock ile paralel başlar.
+3. **Seviye B/C + Sohbet Düellosu + Düello sıralaması.**
+4. **Faz 2:** Gemini ile sohbet puanlama. **Faz 3:** izleyici/turnuva.
+
 ## Akışlar (taslak)
 1. Kayıt/Giriş → seviye testi → avatar oluştur
 2. Alan seç (günün rotası haritası) → 5 kişilik odaya katıl
@@ -217,3 +330,9 @@ interface PlacementQuestion { level: 'A1'|'A2'|'B1'|'B2'; question: string; opti
 - 2026-12-19: Kamera 3 mod (1P/3P/oda), klasör sahipliği ve ortak sözleşmeler eklendi.
 - 2026-12-19: API kredisi yok → içerik ana ajan tarafından sohbette üretilir; Gemini Faz 2'ye alındı. `dialogue` görevine hazır `script` eklendi.
 - 2026-12-19: Tema eşleme: 3 alt temanın 20 alt başlığına özellik eşlendi.
+- 2026-12-19: Sprint 2: kritik yol = UI'nın `@/game`/`@/offline`/`@/teacher`/`@/multiplayer` servislerine bağlanması (yunusanti T-16). Yük dengeleme: Sınav Köşesi, Mentor UI, `/temalar`, Yetenek Profili sayfası → sametanti. Yeni Firestore yolu: `users/{uid}/stats/summary` (sametcodex T-14: `{ byType, wrongWords[], lastActiveAt }`).
+
+- 2026-12-19: Sprint 3 (Samet isteği): mağaza modelleri/yerleşim doğrulaması (yunusclaude T-11) ve skill'li UI/UX iyileştirme (yunusclaude T-12); ilgili UI dosyaları geçici olarak yunusclaude'a açıldı.
+- 2026-12-19: **Meydan Okuma (Düello)** kurgusu eklendi: Kapıyı çal → Hızlı Düello / Sohbet Düellosu, adalet ve güvenlik kuralları, sözleşme ve fazlar. Görevler: claude C-15..C-18, sametcodex T-18..T-23, yunuscodex T-10..T-13, yunusanti T-17..T-21, sametanti T-15..T-18, yunusclaude T-13..T-14.
+- 2026-12-19: İçerik üretimi (C-xx) claude'dan diğer ajanlara devredildi (Samet kararı); claude yalnız Scrum Master/inceleyici. Meslek Modu (C-09) askıda.
+- 2026-12-19: Sprint 5: görevi biten ajanlara yeni paket (T-30+ numaralandırması ajan başına); düello UI/servis bağlantısı, ErrorBoundary+WebGL fallback, E2E duman testi, kapı/kupa modelleri, Faz 2 Gemini bağlantısı, `npm run check`.

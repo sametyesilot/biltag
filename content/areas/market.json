@@ -789,7 +789,7 @@
       "title": "Meyve reyonunda",
       "npc": {
         "role": "shop assistant",
-        "name": "Priya",
+        "name": "Lina Haddad",
         "persona": "Friendly assistant at the fruit stand, speaks slowly and uses short, simple sentences."
       },
       "goal": "Meyve reyonunda ne istediğini söyle ve fiyatı sor.",
@@ -933,7 +933,7 @@
       "title": "Rafları bulma",
       "npc": {
         "role": "store clerk",
-        "name": "Tomás",
+        "name": "Mateo Silva",
         "persona": "Helpful clerk who stacks shelves and gives directions with aisle numbers, 'next to' and 'at the end of'."
       },
       "goal": "Alışveriş listendeki ürünlerin yerini sor ve miktarları doğru söyle.",

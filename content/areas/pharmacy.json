@@ -1050,8 +1050,8 @@
       "level": "B1",
       "title": "İlaç etiketini anlama",
       "npc": {
-        "role": "pharmacist",
-        "name": "Chiara",
+        "role": "doctor & pharmacist",
+        "name": "Dr. Chiara Conti",
         "persona": "Experienced pharmacist who explains label instructions clearly, checks for allergies and gives only general label information."
       },
       "goal": "Etiketteki kullanım talimatını anla, alerjini belirt ve yan etkileri sor.",

@@ -23,6 +23,7 @@ import { SeatDoor } from './door/SeatDoor.tsx'
 import { FpsWatch } from './FpsWatch.tsx'
 import { useKidsMode } from './kidsMode.ts'
 import { LiteAreaScene } from './lite/LiteAreaScene.tsx'
+import { isWebGLAvailable } from './lite/liteUtils.ts'
 import { useLiteMode } from './lite/useLiteMode.ts'
 import { MentorCharacter } from './MentorCharacter.tsx'
 import { useCameraMode } from './useCameraMode.ts'
@@ -208,13 +209,14 @@ export function AreaScene({
     [areaId, explicitAreaDef],
   )
   const envPreset = getEnvironmentPresetForTime(areaDef.timeOfDay)
+  const useLite = (liteEnabled && !force3D) || !isWebGLAvailable()
 
   useEffect(() => {
-    if (liteEnabled && !force3D) return
+    if (useLite) return
     preloadAreaModels(areaDef)
-  }, [areaDef, liteEnabled, force3D])
+  }, [areaDef, useLite])
 
-  if (liteEnabled && !force3D) {
+  if (useLite) {
     return (
       <LiteAreaScene
         areaId={areaId}
@@ -233,8 +235,46 @@ export function AreaScene({
     )
   }
 
+  const placedAccessibilityItems = useMemo(
+    () => resolvePlacedItems(areaDef, placed),
+    [areaDef, placed],
+  )
+
   return (
-    <div className={className}>
+    <div
+      className={`relative ${className}`}
+      role="region"
+      aria-label={`${areaDef.name} 3D etkileşimli öğrenme sahnesi`}
+    >
+      {/* Klavye erişilebilirliği: Tab ile odaklanınca görünen eşya ve kapı kontrolleri */}
+      <div
+        role="toolbar"
+        aria-label="3D sahne klavye kontrolleri"
+        className="sr-only focus-within:not-sr-only focus-within:absolute focus-within:top-16 focus-within:left-4 focus-within:z-50 focus-within:flex focus-within:max-w-sm focus-within:flex-wrap focus-within:gap-1.5 focus-within:rounded-xl focus-within:border focus-within:border-amber-400/50 focus-within:bg-slate-950/95 focus-within:p-2.5 focus-within:shadow-xl"
+      >
+        {placedAccessibilityItems.map(({ item }) => (
+          <button
+            key={item.id}
+            type="button"
+            onFocus={() => rest.onItemHover?.(item.id)}
+            onBlur={() => rest.onItemHover?.(null)}
+            onClick={() => rest.onItemClick?.(item.id)}
+            className="rounded-lg border border-white/15 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            {item.nameEn}
+          </button>
+        ))}
+        {rest.showDoor !== false && (
+          <button
+            type="button"
+            onClick={() => rest.onDoorKnock?.(rest.seatIndex ?? 0)}
+            className="rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            Kapı ({rest.seatIndex ?? 0})
+          </button>
+        )}
+      </div>
+
       <Canvas
         shadows
         dpr={[1, 2]}

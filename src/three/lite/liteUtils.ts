@@ -42,6 +42,16 @@ export function detectLiteModeRecommended(signals: DeviceSignals): {
   return { recommended: false, reason: null }
 }
 
+export function isWebGLAvailable(): boolean {
+  if (typeof document === 'undefined') return true
+  try {
+    const canvas = document.createElement('canvas')
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+
 export function getItemThumbUrl(areaId: AreaId, itemId: string): string {
   return `/models/thumbs/${areaId}/${itemId}.png`
 }
