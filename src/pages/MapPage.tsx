@@ -13,6 +13,8 @@ import {
 } from 'lucide-react'
 import { AREA_ROUTE_META, getAllAreas } from '@/ui/contentLoader'
 import { useAppStore } from '@/ui/appStore'
+import { useAdaptiveUser } from '@/firebase'
+import { recommendNext } from '@/game/adaptive'
 import { isReducedMotionPreferred } from '@/ui/accessibility'
 import { useI18n } from '@/ui/i18n'
 import { FloatingNav } from '@/ui/FloatingNav'
@@ -33,11 +35,26 @@ const PERIOD_FILTERS: { id: PeriodFilter; label: string }[] = [
 export function MapPage() {
   const navigate = useNavigate()
   const state = useAppStore()
+  const adaptiveUser = useAdaptiveUser()
   const { t } = useI18n()
   const containerRef = useRef<HTMLDivElement>(null)
   const [period, setPeriod] = useState<PeriodFilter>('all')
 
   const allAreas = useMemo(() => getAllAreas(), [])
+
+  const recommended = useMemo(() => {
+    const userForAdaptive = {
+      level: adaptiveUser.level ?? state.user.level ?? 'A1',
+      attempts: adaptiveUser.attempts,
+      reviewQueue: adaptiveUser.reviewQueue,
+    }
+    const candidateArea =
+      allAreas.find((a) => (state.areas[a.id]?.completedScenarios.length ?? 0) === 0) ??
+      allAreas[0]
+    if (!candidateArea) return null
+    const rec = recommendNext(userForAdaptive, candidateArea)
+    return rec ? { area: candidateArea, rec } : null
+  }, [adaptiveUser, allAreas, state.areas, state.user.level])
 
   const filteredAreas = useMemo(() => {
     if (period === 'all') return allAreas
@@ -128,6 +145,52 @@ export function MapPage() {
             </div>
           </div>
         </section>
+
+        {/* Personalized "Senin için sıradaki" Recommendation Card (2.01 Adaptive) */}
+        {recommended && (
+          <section className="mb-8 rounded-[1.75rem] border border-indigo-400/35 bg-indigo-500/10 p-4 sm:p-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="space-y-1">
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-indigo-200">
+                <Sparkles className="h-3.5 w-3.5 text-emerald-300" strokeWidth={1.5} />
+                <span>Senin İçin Sıradaki</span>
+              </p>
+              {recommended.rec.kind === 'review' ? (
+                <>
+                  <h2 className="text-base font-bold text-white font-[var(--font-heading)]">
+                    Tekrar Zamanı: &ldquo;{recommended.rec.term}&rdquo;
+                  </h2>
+                  <p className="text-xs text-slate-300">
+                    1-3-7 gün aralıklı tekrar kuyruğundaki kelimeni pekiştirmek için{' '}
+                    {recommended.area.name} alanına geç.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2 className="text-base font-bold text-white font-[var(--font-heading)]">
+                    {recommended.area.name} · {recommended.rec.scenario.title} (
+                    {recommended.rec.scenario.level})
+                  </h2>
+                  <p className="text-xs text-slate-300">
+                    {recommended.rec.reason === 'weak-area'
+                      ? 'Zayıf olduğun görev türüne göre kişiselleştirilmiş pratik önerisi.'
+                      : 'Seviyene en uygun bir sonraki senaryo hazır.'}
+                  </p>
+                </>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => navigate(`/area/${recommended.area.id}`)}
+              className="group inline-flex w-fit shrink-0 items-center gap-2.5 rounded-full bg-indigo-600 pl-5 pr-2 py-2 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
+            >
+              <span>Hemen Başla</span>
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+              </span>
+            </button>
+          </section>
+        )}
 
         {/* Time-of-Day Filter Bar */}
         <div className="mb-10 flex flex-wrap items-center gap-2">

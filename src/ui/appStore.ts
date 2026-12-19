@@ -21,6 +21,7 @@ import {
   MAX_AREA_TOKEN_BOOST,
   placeItem as economyPlaceItem,
 } from '@/game'
+import { moderate } from '@/ai'
 import { AREA_ORDER, getAreaById, getWardrobeItems } from './contentLoader'
 
 export type MoodKey = 'great' | 'good' | 'okay' | 'tired' | 'rough'
@@ -92,8 +93,6 @@ const DEFAULT_TALENTS: Record<TalentAxis, TalentStat> = {
   dialogue: { correct: 5, attempts: 6 },
   reading: { correct: 4, attempts: 6 },
 }
-
-const PROFANITY_LIST = ['aptal', 'salak', 'küfür', 'fuck', 'shit', 'idiot', 'spam']
 
 function mapTaskToAxis(type: TaskDef['type']): TalentAxis {
   switch (type) {
@@ -677,9 +676,9 @@ export const appActions = {
   sendChatMessage(areaId: AreaId, text: string): { ok: boolean; error?: string } {
     const clean = text.trim()
     if (!clean) return { ok: false, error: 'Boş mesaj gönderilemez.' }
-    const lower = clean.toLowerCase()
-    if (PROFANITY_LIST.some((word) => lower.includes(word))) {
-      return { ok: false, error: 'Mesaj moderasyon filtresine takıldı.' }
+    const mod = moderate(clean)
+    if (!mod.ok) {
+      return { ok: false, error: mod.reason || 'Mesaj moderasyon filtresine takıldı.' }
     }
     const room = state.rooms[areaId]
     if (!room) return { ok: false }

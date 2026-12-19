@@ -15,6 +15,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import type { AreaDef, Reward, ScenarioDef, TaskDef, UserArea } from '@/types'
+import { applyBonuses, explainReward, MAX_AREA_TOKEN_BOOST } from '@/game/economy'
 import { checkAnswer } from '@/game/tasks'
 import { useHint } from '@/multiplayer/safety'
 import { appActions, computeAreaBonuses, useAppStore } from './appStore'
@@ -91,6 +92,31 @@ export function TaskPanel({
   const activeTask: TaskDef | undefined = activeScenario?.tasks[taskIdx]
   const activeTaskKey = activeScenario ? `${activeScenario.id}_${taskIdx}` : undefined
   const peerHint = useHint(activeTaskKey)
+
+  const whyScoreLines = useMemo(() => {
+    if (!activeTask) return []
+    const byId = new Map(areaDef.items.map((item) => [item.id, item]))
+    const contributingItems: { nameTr: string; boost: number }[] = []
+    let rawBoost = 0
+    for (const itemId of new Set(Object.values(userArea.placed))) {
+      const item = byId.get(itemId)
+      if (item?.effect?.type === 'tokenBoost' && Number.isFinite(item.effect.value)) {
+        rawBoost += Math.max(0, item.effect.value)
+        contributingItems.push({ nameTr: item.nameTr, boost: item.effect.value })
+      }
+    }
+    const applied = applyBonuses(activeTask.reward, userArea, areaDef.items)
+    return explainReward({
+      baseCoin: activeTask.reward.coin,
+      baseToken: activeTask.reward.areaToken,
+      finalCoin: applied.coin,
+      finalToken: applied.areaToken,
+      cappedBoost: Math.min(MAX_AREA_TOKEN_BOOST, rawBoost),
+      capLimit: MAX_AREA_TOKEN_BOOST,
+      contributingItems,
+      tokenName: areaDef.tokenName,
+    })
+  }, [activeTask, areaDef.items, areaDef.tokenName, userArea])
 
   // Reset per-area when areaDef changes (pick A1 first if preferEasy)
   useEffect(() => {
@@ -879,8 +905,8 @@ export function TaskPanel({
                 </div>
               )}
 
-              {/* T-15 Fair AI: "Neden bu puan?" expandable explanation */}
-              {taskCompleted && state.lastRewardBreakdown && (
+              {/* T-15 Fair AI: "Neden bu puan?" expandable explanation via @/game explainReward */}
+              {taskCompleted && whyScoreLines.length > 0 && (
                 <div className="rounded-xl border border-indigo-400/30 bg-indigo-500/10 px-3 py-2 text-[11px]">
                   <button
                     type="button"
@@ -896,33 +922,9 @@ export function TaskPanel({
                   </button>
                   {showWhyScore && (
                     <div className="mt-2 space-y-1 border-t border-white/10 pt-2 text-slate-200">
-                      <p>
-                        Taban ödül:{' '}
-                        <strong className="font-[var(--font-mono)] text-amber-300">
-                          +{state.lastRewardBreakdown.baseCoin} Coin
-                        </strong>{' '}
-                        ·{' '}
-                        <strong className="font-[var(--font-mono)] text-cyan-300">
-                          +{state.lastRewardBreakdown.baseToken}{' '}
-                          {state.lastRewardBreakdown.tokenName}
-                        </strong>
-                      </p>
-                      <p>
-                        Eşya bonusu:{' '}
-                        <strong className="font-[var(--font-mono)] text-emerald-300">
-                          +%{Math.round(state.lastRewardBreakdown.cappedBoost * 100)}
-                        </strong>{' '}
-                        (Adil oyun üst sınırı: %
-                        {Math.round(state.lastRewardBreakdown.capLimit * 100)})
-                      </p>
-                      {state.lastRewardBreakdown.contributingItems.length > 0 && (
-                        <p className="text-[10px] text-slate-300">
-                          Katkı sağlayanlar:{' '}
-                          {state.lastRewardBreakdown.contributingItems
-                            .map((i) => `${i.nameTr} (+%${Math.round(i.boost * 100)})`)
-                            .join(', ')}
-                        </p>
-                      )}
+                      {whyScoreLines.map((line) => (
+                        <p key={line}>{line}</p>
+                      ))}
                       <p className="text-[10px] text-slate-400">
                         Kazanmak için para yoktur; aksan veya yazım hızı cezalandırılmaz.
                       </p>

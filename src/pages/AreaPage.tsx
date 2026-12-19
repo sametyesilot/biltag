@@ -538,6 +538,23 @@ export function AreaPage() {
         </div>
       </header>
 
+      {/* GENTLE COMEBACK / DUSTY AREA REMINDER (2.05 Dropout Prevention) */}
+      {!tryOnPreview && (progress.showInactivityReminder || userArea.dusty) && (
+        <div
+          className="pointer-events-none fixed inset-x-0 top-16 flex justify-center px-4 sm:top-20"
+          style={{ zIndex: 'var(--z-panel)' }}
+        >
+          <div className="pointer-events-auto hud-glass flex flex-wrap items-center gap-2.5 rounded-full border border-amber-400/40 px-4 py-1.5 text-xs text-amber-100">
+            <Sparkles className="h-3.5 w-3.5 text-amber-300 shrink-0" strokeWidth={1.5} />
+            <span>
+              {progress.showInactivityReminder
+                ? 'Tekrar hoş geldin! İlk görevinde 2x Geri Dönüş Ödülü otomatik eklenecek.'
+                : 'Bu alan biraz tozlanmış — 1 görev çözünce hemen parlar!'}
+            </span>
+          </div>
+        </div>
+      )}
+
       {/* T-10: LOCAL TRY-ON PREVIEW BANNER (never written to presence) */}
       {tryOnPreview && (
         <div
