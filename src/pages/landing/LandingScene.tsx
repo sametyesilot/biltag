@@ -155,7 +155,6 @@ function WalkingFriend({ phases }: { phases: PhasesRef }) {
       swing(bones.sr, Math.max(0, Math.sin(phase)) * amp * 1.1)
       swing(bones.al, -Math.sin(phase) * amp * 0.6)
       swing(bones.ar, Math.sin(phase) * amp * 0.6)
-      if (bones.hips) bones.hips.position.y += Math.abs(Math.cos(phase)) * 0.0
       g.position.y = Math.abs(Math.cos(phase)) * 0.025 * amp
     }
   })
