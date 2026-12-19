@@ -1,5 +1,5 @@
 import { getGenerativeModel } from 'firebase/ai'
-import type { AreaDef, PlacementQuestion, ScenarioDef, TaskDef } from '../types/index.ts'
+import type { AreaDef, PlacementChoice, ScenarioDef, TaskDef } from '../types/index.ts'
 import { getFirebaseAI } from '../firebase/client.ts'
 import {
   recommendNext,
@@ -192,7 +192,7 @@ const PLACEMENT_SCHEMA = {
 }
 
 /** Generates a short, balanced placement quiz without exposing answer keys in the UI. */
-export async function placementTest(): Promise<PlacementQuestion[]> {
+export async function placementTest(): Promise<PlacementChoice[]> {
   const model = getModel(
     'Create an English placement quiz for Turkish learners. Return exactly 8 multiple-choice questions: two each at A1, A2, B1, and B2, with exactly 3 options and one unambiguous correct answer index. Keep question and options in English.',
     PLACEMENT_SCHEMA,
@@ -202,9 +202,9 @@ export async function placementTest(): Promise<PlacementQuestion[]> {
   if (!parsed || typeof parsed !== 'object' || !Array.isArray((parsed as { questions?: unknown }).questions)) {
     throw new Error('Seviye testi oluşturulamadı.')
   }
-  const questions = (parsed as { questions: unknown[] }).questions.filter((item): item is PlacementQuestion => {
+  const questions = (parsed as { questions: unknown[] }).questions.filter((item): item is PlacementChoice => {
     if (!item || typeof item !== 'object') return false
-    const q = item as Partial<PlacementQuestion>
+    const q = item as Partial<PlacementChoice>
     return ['A1', 'A2', 'B1', 'B2'].includes(String(q.level))
       && typeof q.question === 'string'
       && Array.isArray(q.options) && q.options.length === 3 && q.options.every((option) => typeof option === 'string')
@@ -218,14 +218,14 @@ export async function placementTest(): Promise<PlacementQuestion[]> {
 }
 
 export interface PlacementAnswer {
-  question: PlacementQuestion
+  question: PlacementChoice
   selectedIndex: number
 }
 
 /** Passes a level when at least two thirds of its questions are correct. */
-export function scoreLevel(answers: readonly PlacementAnswer[]): PlacementQuestion['level'] {
+export function scoreLevel(answers: readonly PlacementAnswer[]): PlacementChoice['level'] {
   const levels = ['A1', 'A2', 'B1', 'B2'] as const
-  let passed: PlacementQuestion['level'] = 'A1'
+  let passed: PlacementChoice['level'] = 'A1'
   for (const level of levels) {
     const levelAnswers = answers.filter((answer) => answer.question.level === level)
     if (levelAnswers.length && levelAnswers.filter(({ question, selectedIndex }) =>

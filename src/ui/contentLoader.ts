@@ -134,23 +134,3 @@ export function getWardrobeItems(): WardrobeItem[] {
 export function isValidAreaId(value: string | undefined): value is AreaId {
   return Boolean(value && (AREA_ORDER as readonly string[]).includes(value))
 }
-
-export function scorePlacement(
-  questions: PlacementQuestion[],
-  answers: Record<number, number>,
-): 'A1' | 'A2' | 'B1' | 'B2' {
-  const levels: ('A1' | 'A2' | 'B1' | 'B2')[] = ['A1', 'A2', 'B1', 'B2']
-  let highest: 'A1' | 'A2' | 'B1' | 'B2' = 'A1'
-
-  for (const level of levels) {
-    const indices = questions
-      .map((q, idx) => (q.level === level ? idx : -1))
-      .filter((idx) => idx >= 0)
-    if (indices.length === 0) continue
-    const correctCount = indices.filter((idx) => answers[idx] === questions[idx].answer).length
-    if (correctCount / indices.length >= 2 / 3) {
-      highest = level
-    }
-  }
-  return highest
-}

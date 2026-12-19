@@ -1,5 +1,5 @@
 {
-  "description": "Seviye testi: 12 soru, A1→B2. Sonuç: bir seviyedeki soruların en az 2/3'ü doğruysa o seviye geçilmiş sayılır; geçilen en yüksek seviye kullanıcı seviyesidir (hiçbiri → A1).",
+  "description": "Seviye testi: 12 soru, A1→B2; her seviyede 2 çoktan seçmeli, 1 boşluk doldurma (`type: \"fillBlank\"`, kabul edilen yanıtlar `answers`). Sonuç: bir seviyedeki soruların en az 2/3'ü doğruysa o seviye geçilmiş sayılır; geçilen en yüksek seviye kullanıcı seviyesidir (hiçbiri → A1).",
   "questions": [
     {
       "level": "A1",
@@ -13,13 +13,13 @@
     },
     {
       "level": "A1",
+      "type": "fillBlank",
       "question": "She ___ a student.",
-      "options": [
-        "are",
+      "tr": "O bir öğrenci.",
+      "answers": [
         "is",
-        "am"
-      ],
-      "answer": 1
+        "'s"
+      ]
     },
     {
       "level": "A1",
@@ -33,13 +33,12 @@
     },
     {
       "level": "A2",
+      "type": "fillBlank",
       "question": "I ___ to the cinema yesterday.",
-      "options": [
-        "go",
-        "went",
-        "going"
-      ],
-      "answer": 1
+      "tr": "Dün sinemaya gittim.",
+      "answers": [
+        "went"
+      ]
     },
     {
       "level": "A2",
@@ -73,13 +72,12 @@
     },
     {
       "level": "B1",
+      "type": "fillBlank",
       "question": "I've lived here ___ 2020.",
-      "options": [
-        "for",
-        "since",
-        "from"
-      ],
-      "answer": 1
+      "tr": "2020'den beri burada yaşıyorum.",
+      "answers": [
+        "since"
+      ]
     },
     {
       "level": "B1",
@@ -90,6 +88,16 @@
         "My laptop is sleeping."
       ],
       "answer": 1
+    },
+    {
+      "level": "B2",
+      "type": "fillBlank",
+      "question": "I'm looking forward to ___ you.",
+      "tr": "Seni görmeyi dört gözle bekliyorum.",
+      "answers": [
+        "seeing",
+        "meeting"
+      ]
     },
     {
       "level": "B2",
@@ -110,16 +118,6 @@
         "cut"
       ],
       "answer": 0
-    },
-    {
-      "level": "B2",
-      "question": "'I'm looking forward ___ you.'",
-      "options": [
-        "to see",
-        "to seeing",
-        "seeing"
-      ],
-      "answer": 1
     }
   ]
 }

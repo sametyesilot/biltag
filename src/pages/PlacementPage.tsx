@@ -2,13 +2,14 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/firebase'
 import { savePlacementLevel, WELCOME_COINS } from '@/game/progress'
-import { getPlacementQuestions, scorePlacement } from '@/ui/contentLoader'
+import { getPlacementQuestions } from '@/ui/contentLoader'
+import { scorePlacement, shortTest } from '@/ui/placement'
+import type { PlacementAnswer } from '@/ui/placement'
 import { useAppStore } from '@/ui/appStore'
 import { FloatingNav } from '@/ui/FloatingNav'
 import { chip, cta } from '@/ui/PageHeader'
 
 type Level = 'A1' | 'A2' | 'B1' | 'B2'
-const LEVELS: Level[] = ['A1', 'A2', 'B1', 'B2']
 
 const ABOUT: Record<Level, string> = {
   A1: 'Tanışma, sipariş ve kısa günlük cümlelerle başlıyorsun.',
@@ -26,15 +27,13 @@ export function PlacementPage() {
   const all = useMemo(() => getPlacementQuestions(), [])
   const [full, setFull] = useState(true)
   const [index, setIndex] = useState(0)
-  const [answers, setAnswers] = useState<Record<number, number>>({})
+  const [answers, setAnswers] = useState<Record<number, PlacementAnswer>>({})
+  const [typed, setTyped] = useState('')
   const [result, setResult] = useState<{ level: Level; welcome: boolean } | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const questions = useMemo(
-    () => (full ? all : LEVELS.flatMap((level) => all.find((q) => q.level === level) ?? [])),
-    [all, full],
-  )
+  const questions = useMemo(() => (full ? all : shortTest(all)), [all, full])
   const question = questions[index]
 
   async function save(level: Level, then: () => void) {
@@ -50,9 +49,10 @@ export function PlacementPage() {
     }
   }
 
-  function choose(option: number) {
-    const next = { ...answers, [index]: option }
+  function choose(answer: PlacementAnswer) {
+    const next = { ...answers, [index]: answer }
     setAnswers(next)
+    setTyped('')
     if (index + 1 < questions.length) return setIndex(index + 1)
     const level = scorePlacement(questions, next)
     const welcome = !current
@@ -85,28 +85,74 @@ export function PlacementPage() {
                   setFull(!full)
                   setIndex(0)
                   setAnswers({})
+                  setTyped('')
                 }}
               >
                 {full ? 'Kısa teste dön' : `${all.length} soruluk testi çöz`}
               </button>
             </div>
             <h1 lang="en" className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-              {question.question}
+              {'answers' in question
+                ? question.question.split('___').map((part, i) => (
+                    <span key={i}>
+                      {i > 0 && (
+                        <span className="mx-1 inline-block min-w-20 border-b-2 border-white/50 px-1 text-center">
+                          {typed || '\u00a0'}
+                        </span>
+                      )}
+                      {part}
+                    </span>
+                  ))
+                : question.question}
             </h1>
-            <div className="mt-8 grid gap-3">
-              {question.options.map((option, i) => (
-                <button
-                  key={option}
-                  type="button"
-                  lang="en"
-                  disabled={busy}
-                  onClick={() => choose(i)}
-                  className="min-h-14 cursor-pointer rounded-2xl bg-white/10 px-5 py-3 text-start text-lg transition-colors hover:bg-white hover:text-[#14102a] disabled:opacity-50"
-                >
-                  {option}
+            {'answers' in question ? (
+              <form
+                key={index}
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  if (typed.trim() && !busy) choose(typed)
+                }}
+              >
+                <p className="mt-4 text-lg text-white/75">{question.tr}</p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <input
+                    autoFocus
+                    lang="en"
+                    value={typed}
+                    onChange={(e) => setTyped(e.target.value)}
+                    maxLength={30}
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    aria-label="Eksik kelime"
+                    placeholder="Eksik kelimeyi yaz"
+                    className="min-h-14 min-w-0 flex-1 rounded-2xl border border-white/20 bg-white/10 px-5 text-lg placeholder:text-white/60"
+                  />
+                  <button type="submit" disabled={busy || !typed.trim()} className={`${cta} disabled:opacity-50`}>
+                    {index + 1 < questions.length ? 'Sonraki' : 'Bitir'}
+                  </button>
+                </div>
+                <button type="button" disabled={busy} onClick={() => choose('')} className={`${chip(false)} mt-4`}>
+                  Bilmiyorum
                 </button>
-              ))}
-            </div>
+              </form>
+            ) : (
+              <div className="mt-8 grid gap-3">
+                {question.options.map((option, i) => (
+                  <button
+                    key={option}
+                    type="button"
+                    lang="en"
+                    disabled={busy}
+                    onClick={() => choose(i)}
+                    className="min-h-14 cursor-pointer rounded-2xl bg-white/10 px-5 py-3 text-start text-lg transition-colors hover:bg-white hover:text-[#14102a] disabled:opacity-50"
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+            )}
             <button
               type="button"
               disabled={busy}

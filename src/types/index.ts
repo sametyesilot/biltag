@@ -45,7 +45,10 @@ export interface WardrobeItem {        // content/wardrobe.json → items[]
   default?: boolean;            // başlangıçta verilir
   unlock?: { type: 'streak'|'areaComplete'; value: number };
 }
-export interface PlacementQuestion { level: 'A1'|'A2'|'B1'|'B2'; question: string; options: string[]; answer: number }  // content/placement.json → questions[]
+export interface PlacementChoice { level: 'A1'|'A2'|'B1'|'B2'; question: string; options: string[]; answer: number }
+/** The learner types the missing word; `question` has one `___`, `tr` is its meaning. */
+export interface PlacementBlank { level: PlacementChoice['level']; type: 'fillBlank'; question: string; tr: string; answers: string[] }
+export type PlacementQuestion = PlacementChoice | PlacementBlank  // content/placement.json → questions[]
 
 export interface Avatar {
   outfitIds: string[]
