@@ -240,7 +240,7 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - Testler: proje testleri `node --test` ile çalışıyor (vitest değil). `node --test src/multiplayer/__tests__/duel.test.ts` → 10/10.
 
 **Kalanlar:**
-1. `duelChat` kurallarını emülatörde doğrula (deneme scripti: @firebase/rules-unit-testing ile; 19000 portu başka bir süreçte, farklı portta çalıştır). Elle üretilen JWT'ler emülatörde yönetici gibi geçiyor, resmi kütüphaneyi kullan.
+1. ~~`duelChat` kurallarını emülatörde doğrula~~ ✅ YAPILDI: @firebase/rules-unit-testing ile 12/12 (sıra, atlama, değiştirme, puan sınırı, yabancı okuma/yazma, başkası adına yazma hepsi reddediliyor). Not: emülatör 19000 portu başka bir süreçte; testi 19500 portunda ayrı klasörde çalıştır (Java 25 gerekir).
 2. Yan duvar kapılarına (`src/three/door/SideDoor.tsx`) tıklayınca kapı çalma → komşuya davet: `RoomScene`'de `onDoorKnock(komşuKoltuk)`; `AreaPage`/`DuelPanel` davet akışına bağla (eski turuncu `SeatDoor` kaldırıldı, kapı çalma butonu onunla gitti). Davette hızlı/sohbet modu seçimi.
 3. Kuralları canlıya yayınla (`firebase deploy --only database`) — **Samet'in onayı gerekli.**
 4. İki tarayıcıyla uçtan uca canlı test: davet → kabul → host ilk cümle → sırayla 10 mesaj → sonuç.
