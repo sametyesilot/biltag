@@ -52,6 +52,7 @@ function DevPreview() {
   const [view, setView] = useState<'room-multi' | 'area-pizzeria' | 'area-library' | 'avatar'>('room-multi')
   const [players, setPlayers] = useState<RoomPlayer[]>(INITIAL_PLAYERS)
   const [clicked, setClicked] = useState<string>('none')
+  const [duelOn, setDuelOn] = useState(false)
   const [hovered, setHovered] = useState<string>('none')
   const { mode, focusedSeat } = useCameraMode()
 
@@ -68,6 +69,9 @@ function DevPreview() {
   return (
     <div className="relative h-screen w-screen bg-slate-950 text-white">
       <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-2 rounded-xl bg-slate-900/90 p-2.5 text-xs ring-1 ring-white/15">
+        <button id="duel-toggle" onClick={() => setDuelOn((v) => !v)} className="rounded bg-amber-500 px-3 py-1 text-sm text-black">
+          Düello {duelOn ? 'bitir' : 'başlat'} (koltuk 2 → 0)
+        </button>
         <button
           data-testid="view-room-multi"
           onClick={() => setView('room-multi')}
@@ -144,6 +148,7 @@ function DevPreview() {
           areaId="room"
           players={players}
           activeSeat={0}
+          duel={duelOn ? { active: true, hostSeat: 0, opponentSeat: 2, hostName: 'Samet', guestName: 'Yunus', hostScore: 0, guestScore: 0, winner: null } : undefined}
           onItemClick={(id) => setClicked(id)}
           onItemHover={(id) => setHovered(id ?? 'none')}
         />

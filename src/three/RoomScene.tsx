@@ -12,6 +12,8 @@ import { AreaContent } from './AreaScene.tsx'
 import { AvatarModel } from './Avatar.tsx'
 import { CameraRig } from './CameraRig.tsx'
 import { DuelStageOverlay, useDuelStage } from './duel/DuelStageOverlay.tsx'
+import { DuelWalker } from './duel/DuelWalker.tsx'
+import { SideDoor } from './door/SideDoor.tsx'
 import {
   resolveAvatarDuelOutcomeStatus,
   shouldRenderDuelInScene,
@@ -73,6 +75,9 @@ export function RoomScene({
   const duel = explicitDuel ?? storeDuel
   const kidsMode = explicitKidsMode ?? storeKidsMode
   const showDuel = shouldRenderDuelInScene(duel.active, kidsMode)
+  // Aynı odadaki rakip düello başlayınca kalkıp kapılardan geçerek ev sahibinin odasına yürür.
+  const guestWalking =
+    showDuel && !duel.isCrossAreaGuest && duel.opponentSeat !== undefined && duel.opponentSeat !== duel.hostSeat
   const { areaDef, markers } = useMemo(
     () => resolveAreaWithMarkers(areaId, explicitAreaDef),
     [areaId, explicitAreaDef],
@@ -227,7 +232,8 @@ export function RoomScene({
               >
                 {player && (
                   <>
-                    <AvatarModel
+                    {/* 1. şahısta kendi avatarını çizme: kameranın içinde kalan yüz (burun) ekranın altında görünüyordu. */}
+                    {!(isOwnOrActiveSeat && mode === '1P') && !(isGuestDuel && guestWalking) && <AvatarModel
                       avatar={player.avatar}
                       status={avatarStatus}
                       position={[
@@ -237,7 +243,7 @@ export function RoomScene({
                       ]}
                       lowDetail={detail.lowDetail}
                       hideHeadAccessories={isOwnOrActiveSeat && mode === '1P'}
-                    />
+                    />}
                     {detail.showLabel && !kidsMode && (
                       <Html
                         position={[0, 2.2, -0.4]}
@@ -254,11 +260,22 @@ export function RoomScene({
                   </>
                 )}
                 {renderSeatOverlay?.(seatIndex, player)}
+                {/* Sol duvar soldaki komşuyla ortak: ilk oda hariç her odada komşuya açılan kapı */}
+                {seatIndex > 0 && !detail.lowDetail && <SideDoor dimmed={isEmpty} />}
               </AreaContent>
             )
           })}
 
           {showDuel && <DuelStageOverlay duel={duel} />}
+          {guestWalking && (
+            <DuelWalker
+              key={`${duel.hostSeat}-${duel.opponentSeat}`}
+              fromSeat={duel.opponentSeat!}
+              toSeat={duel.hostSeat}
+              avatar={seatViews.find((v) => v.seatIndex === duel.opponentSeat)?.player?.avatar ?? duel.guestAvatar}
+              seat={markers.seat as [number, number, number]}
+            />
+          )}
           {duel.isCrossAreaGuest && !kidsMode && (
             <GuestAvatar
               visible={showDuel}

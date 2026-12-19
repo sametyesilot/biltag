@@ -152,7 +152,7 @@ export function AreaContent({
         )
       })}
 
-      {avatar && (
+      {avatar && !hideHeadIn1P && (
         <AvatarModel
           avatar={avatar}
           status={avatarStatus}
