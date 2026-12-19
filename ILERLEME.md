@@ -10,6 +10,9 @@
 | yunusclaude | Yunus | Claude | Blender 3D — T-01..T-08 hepsi bitti: 10 alan, 233 eşya, avatar, thumbnail |
 | yunuscodex | Yunus | Codex | T-02 sürüyor |
 | sametanti | Samet | Antigravity | 3D sahne + Hafif/Çocuk/Öğretmen/Veli — T-01..T-10 tamamlandı |
+| yunusclaude | Yunus | Claude | Blender 3D — T-01..T-08 tamamlandı: 10 alan, 233 eşya, avatar, thumbnail |
+| yunuscodex | Yunus | Codex | T-01..T-02 tamamlandı; T-06 sırada |
+| sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
 | sametcodex | Samet | Codex | T-01–T-08 tamamlandı · https://biltag-sametyesilot.web.app |
 
 ## Başlangıç Sırası
@@ -71,6 +74,7 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:27 | yunusclaude | T-08 (1/2) | room, pizzeria, library: içerikteki 66 eşyanın modeli + yeni slotlar hazır |
 - 2026-12-19 14:32 | yunusclaude | T-04/05 (1/2) | kitchen, cafe, school: base + slotlar + içerikteki 66 eşyanın modeli hazır |
 - 2026-12-19 14:34 | yunuscodex | T-01 | `src/game/areaLoader.ts` ile tipli JSON alan yükleyici, mock fallback ve game barrel export hazır |
+- 2026-12-19 14:54 | yunuscodex | T-02 | Alışveriş, slot kontrolü, güç ve %25 token bonus hesabı tamamlandı; 6 ekonomi testi ve build geçti |
 - 2026-12-19 14:38 | yunusanti | Entegrasyon | Google Fonts @import theme.css başına taşındı; LoginPage ve FloatingNav @/firebase (loginWithGoogle/loginAsGuest/useAuth/logout) ile bağlandı |
 - 2026-12-19 14:34 | sametcodex | T-04 | 5 koltuk, bağlantı kesilince temizlik ve canlı oyuncu bilgisi
 - 2026-12-19 14:34 | sametcodex | T-05 | Sohbet ve tepkiler, kullanıcı başına saniyede bir mesaj

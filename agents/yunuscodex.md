@@ -10,7 +10,9 @@
 ## Görevler
 - [x] **T-01:** Alan verisi yükleyici: `loadArea(areaId): AreaDef` → `content/areas/<id>.json`. İçerik hazır değilse `content/areas/_mock.json` ile çalış.
   > Model: GPT-6 (orta reasoning) — tipli veri yükleyici orta kapsamlı saf TypeScript işidir.
-- [ ] **T-02:** Ekonomi `src/game/economy.ts` (birim testli):
+- [x] **T-02:** Ekonomi `src/game/economy.ts` (birim testli):
+  > Model: GPT-6 (orta reasoning) — ekonomi kuralları ve saf TypeScript durum dönüşü orta kapsamlı özellik geliştirmedir.
+  > Slot uyumu için `placeItem` alan kataloğunu, bonus hesabı için `applyBonuses` eşya kataloğunu ek girdi alır.
   - `buyItem(user, areaState, item)`: coin + areaToken kontrolü, unlock kontrolü, sahipliğe ekle.
   - `placeItem(areaState, slotId, itemId)`: slot `accepts` kategorisine uyuyor mu.
   - `computePower(areaState, items)`: yerleştirilmiş eşyaların power toplamı.
