@@ -55,6 +55,7 @@ Aracındaki güncel model adlarını kullan. Bir görev orta kademede iki kez ba
 - Aynı klasörde birden fazla ajan çalışabilir: **`git add -A` / `git add .` YASAK.** Sadece kendi dosyalarını yolla ekle (`git add agents/ben.md src/benim-klasorum/`).
 
 ## 2d. Takılınca / Bağımlılık
+- Yerel dalın `origin/main`'in gerisinde olması **bekleme sebebi değildir.** İhtiyacın olan dosyalar yerelde varsa çalışmaya başla; pull/push'u kullanıcı ya da sen uygun olunca yaparsın. Sadece gereken dosya yerelde **yoksa** BEKLİYOR yaz.
 - Bir görev başka ajanın işine bağlıysa ve o iş bitmediyse: `ILERLEME.md`'de durumunu `BEKLİYOR: <ajan> T-xx` yap ve bağımsız bir sonraki görevine geç. Boş bekleme.
 - Bağımlı olunan iş henüz yoksa **sahte veri/mock** ile ilerle, sözleşmeye uy, sonra gerçeğine bağla.
 
