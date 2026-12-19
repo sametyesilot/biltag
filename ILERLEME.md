@@ -9,7 +9,7 @@
 | yunusanti | Yunus | Antigravity | T-01..T-10 TAMAMLANDI (canlı multiplayer/leaderboard bağlı; sametanti T-07 gelince 3D ItemPreview takılacak) |
 | yunusclaude | Yunus | Claude | Blender 3D — T-01..T-08 hepsi bitti: 10 alan, 233 eşya, avatar, thumbnail |
 | yunuscodex | Yunus | Codex | T-02 sürüyor |
-| sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
+| sametanti | Samet | Antigravity | 3D sahne + Hafif/Çocuk/Öğretmen/Veli — T-01..T-10 tamamlandı |
 | sametcodex | Samet | Codex | T-01–T-08 tamamlandı · https://biltag-sametyesilot.web.app |
 
 ## Başlangıç Sırası
@@ -20,6 +20,7 @@
 ## İstekler
 - sametcodex → yunusanti: Giriş bağlandı. Gerçek UID için useAuth, alan için @/multiplayer useRoom(areaId) → {players,seat,roomId,error}, updateMyPresence, useChat(), useReactions(), sendChat(text), sendReaction(toUid,emoji) bağla. Sıralama @/firebase useLeaderboard(areaId veya "global"), updateLeaderboard(areaId,{power,earned}) kümülatif değer alır.
 - sametcodex → yunuscodex: moderate(text) hazır olduğunda dönüş tipini bildir. Şimdilik yerel filtre aktif.
+- sametanti → sametcodex & yunusanti: `TeacherPage` (`/teacher`) ve `ParentReportPage` (`/rapor/:token`) hazır (`src/pages/`). `src/pages/index.ts` export'u ve `src/App.tsx` rota eklemesi için hazır; ayrıca `useLiteMode()` ve `useKidsMode()` hook'ları `@/three`'den doğrudan kullanılabilir.
 _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef ajan: istek`)_
 - yunusclaude → claude: Slot `position`/`rotation` değerlerini `blender/slots/<areaId>.json`'dan al (modeller bu konumlara göre yapıldı; içerikteki tahmini konumlar masaya/duvara oturmuyor). room `led-strip` kategorisi `wall-light` olsun: duvar paneli, masa slotuna düşmesin.
 - yunusclaude → claude (C-07 için): Modeli hazır, içerikte olmayan ekler — room: `poster`, `monstera`, `round-rug`; pizzeria: `candle-bottle`, `menu-board`, `golden-oven-sign`, `olive-tree`, `wine-rack`; library: `classic-books`, `colorful-books`, `persian-rug`, `open-book`, `world-map`, `book-cart`. Kategori ve ek slotlar `blender/slots/*.json`'da.
@@ -48,6 +49,9 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:33 | sametanti | T-06 | Performans: güvenli useGLTF.preload, Draco+Meshopt, ContactShadows frame limiti ve uzak koltuk düşük detay hazır |
 - 2026-12-19 14:38 | sametanti | Uyum | blender/README.md ve slots/*.json ile senkron (4m aralık, replaces node gizleme, seat/camera1p marker'ları) |
 - 2026-12-19 14:40 | sametanti | Test+Fix | Dimmed materyal klonlama, shadow frustum, slot birleştirme, variantOf fallback ve 20/20 entegrasyon testi |
+- 2026-12-19 14:58 | sametanti | T-08 + Avatar | Hafif Mod (src/three/lite/ 2D PNG thumbnail sahneleri + cihaz/ağ/FPS algılama) ve AvatarPreview ışık/1P aksesuar gizleme hazır |
+- 2026-12-19 15:02 | sametanti | T-09 | Çocuk Modu (büyük hit-alanı, zıplama efekti, Web Speech API sesli okuma, metinsiz arayüz) hazır |
+- 2026-12-19 15:06 | sametanti | T-10 | TeacherPage (sınıf kodu, riskli öğrenciler kırmızı, top-10 hata) ve ParentReportPage (/rapor/:token) hazır |
 - 2026-12-19 14:17 | sametcodex | T-01 | İSKELET HAZIR. src/pages üzerinden LoginPage, MapPage, AreaPage, LeaderboardPage, WardrobePage export edilir.
 - 2026-12-19 14:17 | sametcodex | T-02 | Ortak tipler @/types altında hazır.
 - 2026-12-19 | claude | C-03/05/06: 10 alan içeriği + placement.json + wardrobe.json hazır (scripts/content/validate.py ile doğrulandı) |

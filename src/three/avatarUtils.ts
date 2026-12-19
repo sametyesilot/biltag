@@ -87,11 +87,23 @@ export function pickAnimationClipName(
   return clipNames[0] ?? null
 }
 
-export function applyGltfOutfitVisibility(root: Object3D, avatar?: Avatar): void {
+const HEAD_OVERLAY_IDS = new Set([
+  'acc-glasses',
+  'acc-cap',
+  'acc-headphones',
+  'acc-crown',
+])
+
+export function applyGltfOutfitVisibility(
+  root: Object3D,
+  avatar?: Avatar,
+  options?: { hideHeadAccessories?: boolean },
+): void {
   const activeIds = new Set<string>([
     avatar?.hair ?? 'hair-short',
     ...(avatar?.outfitIds ?? []),
   ])
+  const hideHead = options?.hideHeadAccessories ?? false
 
   root.traverse((node) => {
     const name = node.name
@@ -100,7 +112,11 @@ export function applyGltfOutfitVisibility(root: Object3D, avatar?: Avatar): void
       name.startsWith(prefix),
     )
     if (isVariantMesh) {
-      node.visible = activeIds.has(name)
+      if (hideHead && (name.startsWith('hair-') || HEAD_OVERLAY_IDS.has(name))) {
+        node.visible = false
+      } else {
+        node.visible = activeIds.has(name)
+      }
     }
   })
 }

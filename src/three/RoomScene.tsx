@@ -9,6 +9,10 @@ import { getEnvironmentPresetForTime, SEAT_SPACING } from './areaSceneUtils.ts'
 import { AreaContent } from './AreaScene.tsx'
 import { AvatarModel } from './Avatar.tsx'
 import { CameraRig } from './CameraRig.tsx'
+import { FpsWatch } from './FpsWatch.tsx'
+import { useKidsMode } from './kidsMode.ts'
+import { LiteRoomScene } from './lite/LiteRoomScene.tsx'
+import { useLiteMode } from './lite/useLiteMode.ts'
 import { preloadAreaModels } from './ModelLoader.tsx'
 import { computeSeatDetailLevel } from './performanceUtils.ts'
 import { buildRoomSeats } from './roomSceneUtils.ts'
@@ -21,10 +25,13 @@ export interface RoomSceneProps {
   players?: RoomPlayer[]
   activeSeat?: number
   className?: string
+  kidsMode?: boolean
+  force3D?: boolean
   highlightedItemId?: string | null
   recentlyPlacedItemId?: string | null
   onItemClick?: (itemId: string) => void
   onItemHover?: (itemId: string | null) => void
+  onKidsSpeak?: (word: string) => void
   renderSeatOverlay?: (seatIndex: number, player: RoomPlayer | null) => ReactNode
   controls?: ReactNode
 }
@@ -36,13 +43,19 @@ export function RoomScene({
   players = [],
   activeSeat = 0,
   className = 'h-full w-full',
+  kidsMode: explicitKidsMode,
+  force3D = false,
   highlightedItemId = null,
   recentlyPlacedItemId = null,
   onItemClick,
   onItemHover,
+  onKidsSpeak,
   renderSeatOverlay,
   controls,
 }: RoomSceneProps) {
+  const { enabled: liteEnabled } = useLiteMode()
+  const { kidsMode: storeKidsMode } = useKidsMode()
+  const kidsMode = explicitKidsMode ?? storeKidsMode
   const { areaDef, markers } = useMemo(
     () => resolveAreaWithMarkers(areaId, explicitAreaDef),
     [areaId, explicitAreaDef],
@@ -52,11 +65,31 @@ export function RoomScene({
     [seats, players],
   )
   const envPreset = getEnvironmentPresetForTime(areaDef.timeOfDay)
-  const { focusedSeat } = useCameraMode()
+  const { mode, focusedSeat } = useCameraMode()
 
   useEffect(() => {
+    if (liteEnabled && !force3D) return
     preloadAreaModels(areaDef)
-  }, [areaDef])
+  }, [areaDef, liteEnabled, force3D])
+
+  if (liteEnabled && !force3D) {
+    return (
+      <LiteRoomScene
+        areaId={areaId}
+        areaDef={areaDef}
+        seats={seats}
+        players={players}
+        activeSeat={activeSeat}
+        kidsMode={kidsMode}
+        highlightedItemId={highlightedItemId}
+        recentlyPlacedItemId={recentlyPlacedItemId}
+        onItemClick={onItemClick}
+        onItemHover={onItemHover}
+        onKidsSpeak={onKidsSpeak}
+        className={className}
+      />
+    )
+  }
 
   return (
     <div className={className}>
@@ -106,10 +139,12 @@ export function RoomScene({
                 isOwnSeat={isOwnOrActiveSeat}
                 dimmed={isEmpty}
                 lowDetail={detail.lowDetail}
+                kidsMode={kidsMode}
                 highlightedItemId={isOwnOrActiveSeat ? highlightedItemId : null}
                 recentlyPlacedItemId={recentlyPlacedItemId}
                 onItemClick={isOwnOrActiveSeat ? onItemClick : undefined}
                 onItemHover={isOwnOrActiveSeat ? onItemHover : undefined}
+                onKidsSpeak={onKidsSpeak}
               >
                 {player && (
                   <>
@@ -122,8 +157,9 @@ export function RoomScene({
                         markers.seat[2],
                       ]}
                       lowDetail={detail.lowDetail}
+                      hideHeadAccessories={isOwnOrActiveSeat && mode === '1P'}
                     />
-                    {detail.showLabel && (
+                    {detail.showLabel && !kidsMode && (
                       <Html
                         position={[0, 2.2, -0.4]}
                         center
@@ -154,6 +190,7 @@ export function RoomScene({
           />
         </Suspense>
 
+        <FpsWatch />
         {controls ?? (
           <CameraRig ownSeat={activeSeat} totalSeats={seats} markers={markers} />
         )}

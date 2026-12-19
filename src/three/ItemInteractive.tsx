@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import * as THREE from 'three'
@@ -8,6 +8,12 @@ import {
   computeItemEffectState,
   shouldEnableItemInteraction,
 } from './itemInteractionUtils.ts'
+import { getKidsSpeechMap, speakEnglishWord } from './kidsMode.ts'
+import {
+  computeKidsBounceOffset,
+  resolveKidsSpeechText,
+  shouldShowItemTextLabel,
+} from './kidsModeUtils.ts'
 import { ItemPlaceholder, SafeModel } from './ModelLoader.tsx'
 import { useCameraMode } from './useCameraMode.ts'
 
@@ -19,13 +25,16 @@ export interface InteractiveItemProps {
   isOwnSeat?: boolean
   dimmed?: boolean
   lowDetail?: boolean
+  kidsMode?: boolean
   highlighted?: boolean
   justPlaced?: boolean
   onItemClick?: (itemId: string) => void
   onItemHover?: (itemId: string | null) => void
+  onKidsSpeak?: (word: string) => void
 }
 
 const POP_DURATION_SEC = 0.72
+const BOUNCE_DURATION_SEC = 0.52
 
 export function InteractiveItem({
   item,
@@ -35,10 +44,12 @@ export function InteractiveItem({
   isOwnSeat = true,
   dimmed = false,
   lowDetail = false,
+  kidsMode = false,
   highlighted = false,
   justPlaced = false,
   onItemClick,
   onItemHover,
+  onKidsSpeak,
 }: InteractiveItemProps) {
   const { mode } = useCameraMode()
   const interactive = shouldEnableItemInteraction(mode, isOwnSeat)
@@ -49,6 +60,9 @@ export function InteractiveItem({
   const ringMatRef = useRef<THREE.MeshBasicMaterial>(null)
   const popElapsedRef = useRef(0)
   const isPoppingRef = useRef(false)
+  const bounceElapsedRef = useRef(0)
+  const isBouncingRef = useRef(false)
+  const speechMap = useMemo(() => getKidsSpeechMap(), [])
 
   useEffect(() => {
     if (!interactive && hovered) {
@@ -77,6 +91,20 @@ export function InteractiveItem({
   }, [justPlaced, item.id])
 
   useFrame((_, delta) => {
+    if (isBouncingRef.current && groupRef.current) {
+      bounceElapsedRef.current += delta
+      const p = bounceElapsedRef.current / BOUNCE_DURATION_SEC
+      if (p >= 1) {
+        isBouncingRef.current = false
+        groupRef.current.position.set(position[0], position[1], position[2])
+        groupRef.current.scale.setScalar(1)
+      } else {
+        const { yOffset, scale } = computeKidsBounceOffset(p)
+        groupRef.current.position.set(position[0], position[1] + yOffset, position[2])
+        groupRef.current.scale.setScalar(scale)
+      }
+    }
+
     if (!isPoppingRef.current) return
     popElapsedRef.current += delta
     const p = popElapsedRef.current / POP_DURATION_SEC
@@ -103,6 +131,24 @@ export function InteractiveItem({
   const effect = computeItemEffectState(hovered, highlighted, null)
   const accent = getRarityAccentColor(item.rarity)
   const showRing = popping || effect.glowOpacity > 0
+  const showTextLabel = shouldShowItemTextLabel(effect.showLabel, kidsMode)
+
+  const handleActivate = () => {
+    if (!interactive) return
+    if (kidsMode) {
+      const spoken = resolveKidsSpeechText(item.id, item.nameEn, speechMap)
+      speakEnglishWord(spoken)
+      onKidsSpeak?.(spoken)
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (!prefersReducedMotion) {
+        bounceElapsedRef.current = 0
+        isBouncingRef.current = true
+      }
+    }
+    onItemClick?.(item.id)
+  }
 
   return (
     <group
@@ -111,9 +157,10 @@ export function InteractiveItem({
       rotation={rotation}
       scale={popping ? undefined : effect.scale}
       onClick={(e) => {
-        if (!interactive || !onItemClick) return
+        if (!interactive) return
+        if (!onItemClick && !kidsMode) return
         e.stopPropagation()
-        onItemClick(item.id)
+        handleActivate()
       }}
       onPointerOver={(e) => {
         if (!interactive) return
@@ -144,6 +191,14 @@ export function InteractiveItem({
         }
       />
 
+      {/* Enlarged touch/click hit area in Kids Mode */}
+      {kidsMode && interactive && (
+        <mesh position={[0, 0.2, 0]}>
+          <sphereGeometry args={[0.52, 12, 12]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+      )}
+
       {showRing && (
         <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[0.2, 0.34, 24]} />
@@ -157,7 +212,7 @@ export function InteractiveItem({
         </mesh>
       )}
 
-      {effect.showLabel && (
+      {showTextLabel && (
         <Html
           position={[0, position[1] > 2 ? -0.28 : 0.42, 0]}
           center

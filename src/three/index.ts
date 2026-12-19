@@ -35,6 +35,18 @@ export {
   computeSeatDetailLevel,
 } from './performanceUtils.ts'
 export type { SeatDetailLevel } from './performanceUtils.ts'
+export {
+  useKidsMode,
+  setKidsMode,
+  speakEnglishWord,
+  getKidsSpeechMap,
+} from './kidsMode.ts'
+export {
+  shouldShowItemTextLabel,
+  computeKidsBounceOffset,
+  resolveKidsSpeechText,
+} from './kidsModeUtils.ts'
+export * from './lite/index.ts'
 export { resolveAreaDef, resolveAreaWithMarkers } from './areaContent.ts'
 export {
   SEAT_SPACING,

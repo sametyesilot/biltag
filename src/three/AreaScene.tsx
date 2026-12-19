@@ -19,6 +19,11 @@ import {
 import { InteractiveItem } from './ItemInteractive.tsx'
 import { AvatarModel } from './Avatar.tsx'
 import { CameraRig } from './CameraRig.tsx'
+import { FpsWatch } from './FpsWatch.tsx'
+import { useKidsMode } from './kidsMode.ts'
+import { LiteAreaScene } from './lite/LiteAreaScene.tsx'
+import { useLiteMode } from './lite/useLiteMode.ts'
+import { useCameraMode } from './useCameraMode.ts'
 
 export interface AreaContentProps {
   areaId?: AreaId
@@ -28,12 +33,14 @@ export interface AreaContentProps {
   isOwnSeat?: boolean
   dimmed?: boolean
   lowDetail?: boolean
+  kidsMode?: boolean
   highlightedItemId?: string | null
   recentlyPlacedItemId?: string | null
   avatar?: Avatar
   avatarStatus?: 'idle' | 'solving'
   onItemClick?: (itemId: string) => void
   onItemHover?: (itemId: string | null) => void
+  onKidsSpeak?: (word: string) => void
   children?: ReactNode
 }
 
@@ -45,18 +52,24 @@ export function AreaContent({
   isOwnSeat = true,
   dimmed = false,
   lowDetail = false,
+  kidsMode: explicitKidsMode,
   highlightedItemId = null,
   recentlyPlacedItemId = null,
   avatar,
   avatarStatus = 'idle',
   onItemClick,
   onItemHover,
+  onKidsSpeak,
   children,
 }: AreaContentProps) {
   const { areaDef, markers } = useMemo(
     () => resolveAreaWithMarkers(areaId, explicitAreaDef),
     [areaId, explicitAreaDef],
   )
+  const { mode } = useCameraMode()
+  const { kidsMode: storeKidsMode } = useKidsMode()
+  const kidsMode = explicitKidsMode ?? storeKidsMode
+  const hideHeadIn1P = isOwnSeat && mode === '1P'
 
   const resolvedItems = useMemo(
     () => resolvePlacedItems(areaDef, placed),
@@ -118,10 +131,12 @@ export function AreaContent({
             isOwnSeat={isOwnSeat}
             dimmed={dimmed}
             lowDetail={lowDetail}
+            kidsMode={kidsMode}
             highlighted={isHighlighted}
             justPlaced={justPlaced}
             onItemClick={onItemClick}
             onItemHover={onItemHover}
+            onKidsSpeak={onKidsSpeak}
           />
         )
       })}
@@ -133,6 +148,7 @@ export function AreaContent({
           position={[markers.seat[0], markers.seat[1] - 0.48, markers.seat[2]]}
           dimmed={dimmed}
           lowDetail={lowDetail}
+          hideHeadAccessories={hideHeadIn1P}
         />
       )}
 
@@ -144,6 +160,7 @@ export function AreaContent({
 export interface AreaSceneProps extends AreaContentProps {
   className?: string
   showShadows?: boolean
+  force3D?: boolean
   controls?: ReactNode
 }
 
@@ -153,10 +170,14 @@ export function AreaScene({
   placed = {},
   className = 'h-full w-full',
   showShadows = true,
+  force3D = false,
   controls,
   children,
   ...rest
 }: AreaSceneProps) {
+  const { enabled: liteEnabled } = useLiteMode()
+  const { kidsMode: storeKidsMode } = useKidsMode()
+  const effectiveKidsMode = rest.kidsMode ?? storeKidsMode
   const { areaDef, markers } = useMemo(
     () => resolveAreaWithMarkers(areaId, explicitAreaDef),
     [areaId, explicitAreaDef],
@@ -164,8 +185,28 @@ export function AreaScene({
   const envPreset = getEnvironmentPresetForTime(areaDef.timeOfDay)
 
   useEffect(() => {
+    if (liteEnabled && !force3D) return
     preloadAreaModels(areaDef)
-  }, [areaDef])
+  }, [areaDef, liteEnabled, force3D])
+
+  if (liteEnabled && !force3D) {
+    return (
+      <LiteAreaScene
+        areaId={areaId}
+        areaDef={areaDef}
+        placed={placed}
+        className={className}
+        kidsMode={effectiveKidsMode}
+        highlightedItemId={rest.highlightedItemId}
+        recentlyPlacedItemId={rest.recentlyPlacedItemId}
+        avatar={rest.avatar}
+        avatarStatus={rest.avatarStatus}
+        onItemClick={rest.onItemClick}
+        onItemHover={rest.onItemHover}
+        onKidsSpeak={rest.onKidsSpeak}
+      />
+    )
+  }
 
   return (
     <div className={className}>
@@ -210,6 +251,7 @@ export function AreaScene({
           )}
         </Suspense>
 
+        <FpsWatch />
         {controls ?? <CameraRig ownSeat={0} totalSeats={1} markers={markers} />}
       </Canvas>
     </div>

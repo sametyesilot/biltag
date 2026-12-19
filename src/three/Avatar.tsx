@@ -18,6 +18,7 @@ export interface AvatarModelProps {
   scale?: number
   dimmed?: boolean
   lowDetail?: boolean
+  hideHeadAccessories?: boolean
 }
 
 function ProceduralSeatedAvatar({
@@ -25,11 +26,13 @@ function ProceduralSeatedAvatar({
   status = 'idle',
   dimmed = false,
   lowDetail = false,
+  hideHeadAccessories = false,
 }: {
   avatar?: Avatar
   status?: 'idle' | 'solving'
   dimmed?: boolean
   lowDetail?: boolean
+  hideHeadAccessories?: boolean
 }) {
   const appearance = useMemo(() => resolveAvatarAppearance(avatar), [avatar])
   const torsoRef = useRef<THREE.Group>(null)
@@ -213,40 +216,44 @@ function ProceduralSeatedAvatar({
           </mesh>
 
           {/* Hair */}
-          <mesh position={[0, 0.06, 0.01]} castShadow>
-            <sphereGeometry
-              args={[
-                appearance.hairVariant === 'curly' ? 0.162 : 0.15,
-                16,
-                16,
-                0,
-                Math.PI * 2,
-                0,
-                Math.PI * 0.62,
-              ]}
-            />
-            <meshStandardMaterial
-              color={appearance.hairColor}
-              roughness={0.85}
-              transparent={transparent}
-              opacity={opacity}
-            />
-          </mesh>
-          {appearance.hairVariant === 'long' && (
-            <mesh position={[0, -0.06, 0.09]} castShadow>
-              <boxGeometry args={[0.25, 0.24, 0.1]} />
-              <meshStandardMaterial color={appearance.hairColor} roughness={0.85} />
-            </mesh>
-          )}
-          {appearance.hairVariant === 'bun' && (
-            <mesh position={[0, 0.18, 0.07]} castShadow>
-              <sphereGeometry args={[0.065, 12, 12]} />
-              <meshStandardMaterial color={appearance.hairColor} roughness={0.85} />
-            </mesh>
+          {!hideHeadAccessories && (
+            <>
+              <mesh position={[0, 0.06, 0.01]} castShadow>
+                <sphereGeometry
+                  args={[
+                    appearance.hairVariant === 'curly' ? 0.162 : 0.15,
+                    16,
+                    16,
+                    0,
+                    Math.PI * 2,
+                    0,
+                    Math.PI * 0.62,
+                  ]}
+                />
+                <meshStandardMaterial
+                  color={appearance.hairColor}
+                  roughness={0.85}
+                  transparent={transparent}
+                  opacity={opacity}
+                />
+              </mesh>
+              {appearance.hairVariant === 'long' && (
+                <mesh position={[0, -0.06, 0.09]} castShadow>
+                  <boxGeometry args={[0.25, 0.24, 0.1]} />
+                  <meshStandardMaterial color={appearance.hairColor} roughness={0.85} />
+                </mesh>
+              )}
+              {appearance.hairVariant === 'bun' && (
+                <mesh position={[0, 0.18, 0.07]} castShadow>
+                  <sphereGeometry args={[0.065, 12, 12]} />
+                  <meshStandardMaterial color={appearance.hairColor} roughness={0.85} />
+                </mesh>
+              )}
+            </>
           )}
 
           {/* Glasses */}
-          {!lowDetail && appearance.accessories.glasses && (
+          {!lowDetail && !hideHeadAccessories && appearance.accessories.glasses && (
             <group position={[0, 0.01, -0.14]}>
               <mesh position={[-0.05, 0, 0]}>
                 <torusGeometry args={[0.032, 0.007, 8, 16]} />
@@ -260,7 +267,7 @@ function ProceduralSeatedAvatar({
           )}
 
           {/* Cap */}
-          {appearance.accessories.cap && (
+          {!hideHeadAccessories && appearance.accessories.cap && (
             <group position={[0, 0.11, -0.02]}>
               <mesh>
                 <sphereGeometry args={[0.155, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
@@ -274,7 +281,7 @@ function ProceduralSeatedAvatar({
           )}
 
           {/* Headphones */}
-          {!lowDetail && appearance.accessories.headphones && (
+          {!lowDetail && !hideHeadAccessories && appearance.accessories.headphones && (
             <group>
               <mesh rotation={[0, Math.PI / 2, 0]}>
                 <torusGeometry args={[0.16, 0.015, 8, 20, Math.PI]} />
@@ -292,7 +299,7 @@ function ProceduralSeatedAvatar({
           )}
 
           {/* Crown */}
-          {appearance.accessories.crown && (
+          {!hideHeadAccessories && appearance.accessories.crown && (
             <mesh position={[0, 0.19, 0]}>
               <cylinderGeometry args={[0.1, 0.08, 0.08, 6]} />
               <meshStandardMaterial color="#fbbf24" metalness={0.85} roughness={0.2} />
@@ -307,9 +314,11 @@ function ProceduralSeatedAvatar({
 function RiggedGltfAvatar({
   avatar,
   status = 'idle',
+  hideHeadAccessories = false,
 }: {
   avatar?: Avatar
   status?: 'idle' | 'solving'
+  hideHeadAccessories?: boolean
 }) {
   const gltf = useGLTF(AVATAR_GLB_URL, true, true)
   const groupRef = useRef<THREE.Group>(null)
@@ -317,8 +326,8 @@ function RiggedGltfAvatar({
   const { actions, names } = useAnimations(gltf.animations, groupRef)
 
   useEffect(() => {
-    applyGltfOutfitVisibility(cloned, avatar)
-  }, [cloned, avatar])
+    applyGltfOutfitVisibility(cloned, avatar, { hideHeadAccessories })
+  }, [cloned, avatar, hideHeadAccessories])
 
   useEffect(() => {
     const clipName = pickAnimationClipName(names, status)
@@ -362,6 +371,7 @@ export function AvatarModel({
   scale = 1,
   dimmed = false,
   lowDetail = false,
+  hideHeadAccessories = false,
 }: AvatarModelProps) {
   const hasGltf = useModelAvailable(AVATAR_GLB_URL)
   const fallback = (
@@ -370,6 +380,7 @@ export function AvatarModel({
       status={status}
       dimmed={dimmed}
       lowDetail={lowDetail}
+      hideHeadAccessories={hideHeadAccessories}
     />
   )
 
@@ -378,7 +389,11 @@ export function AvatarModel({
       {hasGltf ? (
         <AvatarBoundary fallback={fallback}>
           <Suspense fallback={fallback}>
-            <RiggedGltfAvatar avatar={avatar} status={status} />
+            <RiggedGltfAvatar
+              avatar={avatar}
+              status={status}
+              hideHeadAccessories={hideHeadAccessories}
+            />
           </Suspense>
         </AvatarBoundary>
       ) : (
@@ -409,10 +424,10 @@ export function AvatarPreview({
         }}
       >
         <color attach="background" args={['#0f172a']} />
-        <ambientLight intensity={0.45} />
-        <directionalLight position={[2, 4, -3]} intensity={1.4} castShadow />
+        <ambientLight intensity={0.25} />
+        <directionalLight position={[2, 4, -3]} intensity={0.7} castShadow />
         <Suspense fallback={null}>
-          <Environment preset="studio" />
+          <Environment preset="studio" environmentIntensity={0.5} />
           <AvatarModel
             avatar={avatar}
             status={status}
