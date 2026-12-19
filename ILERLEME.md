@@ -242,9 +242,9 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 **Kalanlar:**
 1. ~~`duelChat` kurallarını emülatörde doğrula~~ ✅ YAPILDI: @firebase/rules-unit-testing ile 12/12 (sıra, atlama, değiştirme, puan sınırı, yabancı okuma/yazma, başkası adına yazma hepsi reddediliyor). Not: emülatör 19000 portu başka bir süreçte; testi 19500 portunda ayrı klasörde çalıştır (Java 25 gerekir).
 2. ~~Yan kapıya kapı çalma~~ ✅ YAPILDI: kendi odandaki sol/sağ kapıya tıkla → o kapının arkasındaki komşuya DuelPanel açılır (hızlı/sohbet seçimi panelde).
-3. ⚠️ DÜZELTME: yalnız **RTDB** kuralları yayınlanmıştı (`--only database`). Canlı **Firestore** kuralları 14:33'teki ilk sürümde (8ec915c) kalmış; mağazadaki "Missing or insufficient permissions" bundan. `firestore.rules` + `database.rules.json` + hosting yayını **Samet'in onayını bekliyor**.
+3. ⚠️ DÜZELTME: yalnız **RTDB** kuralları yayınlanmıştı (`--only database`). Canlı **Firestore** kuralları 14:33'teki ilk sürümde (8ec915c) kalmış; mağazadaki "Missing or insufficient permissions" bundan. ✅ `firestore.rules`, `database.rules.json` ve hosting Samet'in onayıyla yayınlandı (41d45f0, 2026-12-19).
 4. ✅ YEREL EMÜLATÖRDE YAPILDI: iki kullanıcıyla davet → kabul → 5 tur / 10 mesaj → sonuç ve ödül. ⏳ Canlıda Google hesabıyla denenmedi.
-5. Test verisi silme: ✅ RTDB tamamı ve Firestore (`users`, `leaderboard`) silindi. ⏳ 4 Auth kullanıcısı duruyor (CLI'da toplu silme yok): Firebase Console → Authentication → Users'dan elle silinebilir; silinmese de yeniden girişte profil sıfırdan oluşur.
+5. ✅ Test verisi silindi: RTDB, Firestore ve 2 anonim Auth hesabı. Kalan 2 hesap Samet ve Yunus'un gerçek Google hesapları, silinmedi.
 6. Not: Önceki bir stash çakışması `DuelPanel.tsx`'e çakışma işareti sokmuştu (91cea5f); a42875e ile temizlendi. `git stash list`'te eski autostash'ler duruyor, gerekmiyorsa temizlenebilir.
 2. Yan duvar kapılarına (`src/three/door/SideDoor.tsx`) tıklayınca kapı çalma → komşuya davet: `RoomScene`'de `onDoorKnock(komşuKoltuk)`; `AreaPage`/`DuelPanel` davet akışına bağla (eski turuncu `SeatDoor` kaldırıldı, kapı çalma butonu onunla gitti). Davette hızlı/sohbet modu seçimi.
 3. Kuralları canlıya yayınla (`firebase deploy --only database`) — **Samet'in onayı gerekli.**
