@@ -966,11 +966,6 @@ export function DuelPanel({
                   <span>Rol Pratiğini Tamamla &amp; Katılım Ödülü Al</span>
                 </button>
               ) : (
-<<<<<<< Updated upstream
-                <p className="text-center text-xs text-slate-400">
-                  Oda sohbetinden rolünü oyna — süre bitince katılım ödülü otomatik işlenir.
-                </p>
-=======
                 live.session && myUidForChat ? (
                   <LiveChatDuel
                     duel={live.session}
@@ -982,7 +977,6 @@ export function DuelPanel({
                     targetPhrases={(live.isHost ? activeRoleCard.roleA : activeRoleCard.roleB).targetPhrases}
                   />
                 ) : null
->>>>>>> Stashed changes
               )}
             </div>
           )}

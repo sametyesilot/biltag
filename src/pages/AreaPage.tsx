@@ -517,6 +517,13 @@ export function AreaPage() {
               highlightedItemId={highlightedItemId}
               recentlyPlacedItemId={recentlyPlacedItemId}
               onItemClick={(itemId) => setClicked3DItemId(itemId)}
+              onDoorKnock={(seat) => {
+                // Yan duvardaki kapıyı çal: o odadaki komşuya düello paneli açılır (hızlı ya da sohbet).
+                const target = activePlayers.find((p) => p.seat === seat && p.seat !== mySeat)
+                if (!target) return
+                setActiveLiveDuelId(null)
+                setDuelOpponent(target)
+              }}
               onKidsSpeak={(word) => accessibilityActions.speak(word, { force: true })}
               className="h-full w-full"
             />

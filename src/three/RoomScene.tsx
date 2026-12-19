@@ -261,7 +261,18 @@ export function RoomScene({
                 )}
                 {renderSeatOverlay?.(seatIndex, player)}
                 {/* Sol duvar soldaki komşuyla ortak: ilk oda hariç her odada komşuya açılan kapı */}
-                {seatIndex > 0 && !detail.lowDetail && <SideDoor dimmed={isEmpty} />}
+                {seatIndex > 0 && !detail.lowDetail && (() => {
+                  // Bu kapı (seatIndex-1) ile seatIndex arasında. Kendi odanın kapısıysa karşı taraftaki komşuyu çalarsın.
+                  const target = activeSeat === seatIndex ? seatIndex - 1 : activeSeat === seatIndex - 1 ? seatIndex : null
+                  const neighbour = target === null ? null : seatViews.find((v) => v.seatIndex === target)?.player
+                  return (
+                    <SideDoor
+                      dimmed={isEmpty}
+                      onKnock={neighbour && onDoorKnock && !kidsMode ? () => onDoorKnock(target!) : undefined}
+                      knockLabel={neighbour ? `${neighbour.displayName}'in kapısını çal` : undefined}
+                    />
+                  )
+                })()}
               </AreaContent>
             )
           })}
