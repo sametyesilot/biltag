@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Download, GraduationCap, Layers, Sparkles } from 'lucide-react'
+import { Download, GraduationCap, Sparkles } from 'lucide-react'
 import { getAllAreas, getPlacementQuestions, getWardrobeItems } from './contentLoader'
 import { useI18n } from './i18n'
 
@@ -54,13 +54,6 @@ export function OpenLicenseFooter() {
             <span>Öğretmen Paneli</span>
           </Link>
 
-          <Link
-            to="/temalar"
-            className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/35 bg-indigo-500/12 px-3.5 py-1.5 font-medium text-indigo-200 transition-colors hover:bg-indigo-500/22"
-          >
-            <Layers className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-            <span>{t('footer.themes')}</span>
-          </Link>
         </div>
       </div>
     </footer>

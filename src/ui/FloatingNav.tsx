@@ -7,7 +7,6 @@ import {
   Coins,
   Compass,
   Flame,
-  Layers,
   LogOut,
   Shirt,
   Trophy,
@@ -26,7 +25,6 @@ const NAV_ITEMS = [
   { to: '/wardrobe', key: 'nav.wardrobe' as const, icon: Shirt },
   { to: '/leaderboard', key: 'nav.leaderboard' as const, icon: Trophy },
   { to: '/profil', key: 'nav.profile' as const, icon: Award },
-  { to: '/temalar', key: 'nav.themes' as const, icon: Layers },
 ] as const
 
 export function FloatingNav() {
