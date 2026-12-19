@@ -159,7 +159,7 @@ function WordCard({
       </div>
       <button
         type="button"
-        onClick={() => accessibilityActions.speak(`${en}. ${example}`, { force: true })}
+        onClick={() => accessibilityActions.speak([en, example], { force: true })}
         aria-label={`${en} kelimesini dinle`}
         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
       >

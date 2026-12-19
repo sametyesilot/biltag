@@ -86,6 +86,16 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/__/],
         runtimeCaching: [
           {
+            urlPattern: /\/audio\/voice\/.*\.mp3$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'biltag-voice',
+              cacheableResponse: { statuses: [200] },
+              rangeRequests: true,
+              expiration: { maxEntries: 600 },
+            },
+          },
+          {
             urlPattern: /\.glb(?:\?.*)?$/i,
             handler: 'StaleWhileRevalidate',
             options: {

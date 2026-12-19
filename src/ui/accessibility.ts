@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { playVoice, stopVoice } from './voicePlayer.ts'
 
 export interface AccessibilitySettings {
   ttsEnabled: boolean
@@ -139,8 +140,10 @@ export const accessibilityActions = {
     emit(false)
   },
 
-  speak(text: string, opts?: { lang?: string; rate?: number; force?: boolean }) {
-    const clean = text.trim()
+  /** `text` dizi verilirse parçalar sırayla okunur (kelime, ardından örnek cümle). */
+  speak(text: string | readonly string[], opts?: { lang?: string; rate?: number; force?: boolean }) {
+    const parts = (typeof text === 'string' ? [text] : text).map((part) => part.trim()).filter(Boolean)
+    const clean = parts.join(parts.length > 1 ? '. ' : '')
     if (!clean) return
     if (!opts?.force && !snapshot.ttsEnabled) return
 
@@ -154,21 +157,32 @@ export const accessibilityActions = {
       emit(false)
     }
 
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      subtitleClearTimer = setTimeout(() => accessibilityActions.clearSubtitle(), 4500)
-      return
+    const clearSoon = (ms: number) => {
+      if (subtitleClearTimer) clearTimeout(subtitleClearTimer)
+      subtitleClearTimer = setTimeout(() => accessibilityActions.clearSubtitle(), ms)
+    }
+    const rate = opts?.rate ?? snapshot.speechRate
+    const synth =
+      typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null
+    synth?.cancel()
+    stopVoice()
+
+    const speakWithBrowser = () => {
+      if (!synth) {
+        clearSoon(4500)
+        return
+      }
+      const utter = new SpeechSynthesisUtterance(clean)
+      utter.lang = opts?.lang ?? 'en-US'
+      utter.rate = rate
+      utter.onend = () => clearSoon(1200)
+      // Yeni bir okuma başladığı için kesilen ses, yeni altyazıyı silmemeli.
+      utter.onerror = (event) => {
+        if (event.error !== 'canceled' && event.error !== 'interrupted') clearSoon(2000)
+      }
+      synth.speak(utter)
     }
 
-    window.speechSynthesis.cancel()
-    const utter = new SpeechSynthesisUtterance(clean)
-    utter.lang = opts?.lang ?? 'en-US'
-    utter.rate = opts?.rate ?? snapshot.speechRate
-    utter.onend = () => {
-      subtitleClearTimer = setTimeout(() => accessibilityActions.clearSubtitle(), 1200)
-    }
-    utter.onerror = () => {
-      subtitleClearTimer = setTimeout(() => accessibilityActions.clearSubtitle(), 2000)
-    }
-    window.speechSynthesis.speak(utter)
+    if (!playVoice(parts, rate, () => clearSoon(1200), speakWithBrowser)) speakWithBrowser()
   },
 }

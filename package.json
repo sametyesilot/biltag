@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "test": "node --test",
     "check": "tsc -b && oxlint && python3 scripts/content/validate.py && npm test",
+    "voice": "node --env-file-if-exists=.env scripts/voice/generate.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
