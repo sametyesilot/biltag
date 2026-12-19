@@ -1,0 +1,511 @@
+{
+  "areaId": "transit",
+  "inviteLines": [
+    {
+      "en": "Would you like to practise asking for directions?",
+      "tr": "Yolculuk İngilizcesi çalışmak ister misin?"
+    },
+    {
+      "en": "Want to try a bus-stop English challenge?",
+      "tr": "Yolculuk İngilizcesi çalışmak ister misin?"
+    },
+    {
+      "en": "Shall we practise buying a travel ticket?",
+      "tr": "Yolculuk İngilizcesi çalışmak ister misin?"
+    },
+    {
+      "en": "Ready to practise a transit conversation?",
+      "tr": "Yolculuk İngilizcesi çalışmak ister misin?"
+    }
+  ],
+  "acceptLines": [
+    {
+      "en": "Sure, let us find the right bus.",
+      "tr": "Tabii, birlikte pratik yapalım."
+    },
+    {
+      "en": "Sounds good. I will ask first.",
+      "tr": "Tabii, birlikte pratik yapalım."
+    },
+    {
+      "en": "Yes, let us practise together.",
+      "tr": "Tabii, birlikte pratik yapalım."
+    },
+    {
+      "en": "Absolutely. I am ready.",
+      "tr": "Tabii, birlikte pratik yapalım."
+    }
+  ],
+  "declineLines": [
+    {
+      "en": "Maybe later, thank you.",
+      "tr": "Teşekkürler, belki başka zaman."
+    },
+    {
+      "en": "Not right now, but thanks for inviting me.",
+      "tr": "Teşekkürler, belki başka zaman."
+    },
+    {
+      "en": "I cannot practise now. Perhaps another time.",
+      "tr": "Teşekkürler, belki başka zaman."
+    },
+    {
+      "en": "Thanks, but I will pass today.",
+      "tr": "Teşekkürler, belki başka zaman."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "transit-a1-01",
+      "level": "A1",
+      "situation": {
+        "en": "You need a bus to the station.",
+        "tr": "You need a bus to the station."
+      },
+      "npc": "Excuse me, which bus goes to the station?",
+      "options": [
+        {
+          "text": "Bus 4.",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "Bus four, please.",
+          "quality": 2,
+          "feedback": "Give me your bus now!"
+        },
+        {
+          "text": "Which bus goes to the station?",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "I want station bus.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "transit-a1-02",
+      "level": "A1",
+      "situation": {
+        "en": "You want a return ticket to the city centre.",
+        "tr": "You want a return ticket to the city centre."
+      },
+      "npc": "A return ticket to the city centre, please.",
+      "options": [
+        {
+          "text": "Return ticket, please.",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "I need two tickets yesterday.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "Do you sell sandwiches?",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Gidiş-dönüş bilet istediğini söyle.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "transit-a1-03",
+      "level": "A1",
+      "situation": {
+        "en": "You want to know when the next bus leaves.",
+        "tr": "You want to know when the next bus leaves."
+      },
+      "npc": "What time is the next bus?",
+      "options": [
+        {
+          "text": "When is next bus?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "The bus is blue.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "Tell me your phone number.",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Saat hakkında kısa ve anlaşılır bir soru sor.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "transit-a2-04",
+      "level": "A2",
+      "situation": {
+        "en": "You want to know whether this bus stops at the museum.",
+        "tr": "You want to know whether this bus stops at the museum."
+      },
+      "npc": "Does this bus stop at the museum?",
+      "options": [
+        {
+          "text": "Museum stop on this bus?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "This bus stopped yesterday at my house.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "You must stop the bus for me!",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Bir durakta inip inmeyeceğini nazikçe sor.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "transit-a2-05",
+      "level": "A2",
+      "situation": {
+        "en": "You need to change buses and want to know where.",
+        "tr": "You need to change buses and want to know where."
+      },
+      "npc": "Where do I change for the number 8 bus?",
+      "options": [
+        {
+          "text": "Where change bus 8?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "I changed my shirt on the bus.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "Can I have a cup of tea?",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Aktarma yerini ve otobüs numarasını sor.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "transit-a2-06",
+      "level": "A2",
+      "situation": {
+        "en": "The bus is late and you want an updated arrival time.",
+        "tr": "The bus is running late."
+      },
+      "npc": "Do you know how long the delay will be?",
+      "options": [
+        {
+          "text": "How long is the delay?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "The bus late and I no happy.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "That is not my problem.",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Gecikme süresini öğrenmek için kibarca sor.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "transit-b1-07",
+      "level": "B1",
+      "situation": {
+        "en": "You are unsure how many stops remain before your destination.",
+        "tr": "We are getting close to the university."
+      },
+      "npc": "Could you tell me how many stops are left?",
+      "options": [
+        {
+          "text": "How many stops to go?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "How many stop left yesterday?",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "I do not care where we are.",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Kalan durak sayısını net biçimde öğren.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "transit-b1-08",
+      "level": "B1",
+      "situation": {
+        "en": "You missed a connection because the first bus was delayed.",
+        "tr": "The connecting bus has already left."
+      },
+      "npc": "Could you tell me the quickest alternative route?",
+      "options": [
+        {
+          "text": "Is there another bus I can take?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "You made me miss my bus, fix it!",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "I would like a return ticket to the airport.",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Sorunu açıklayıp işe yarar bir alternatif iste.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "transit-b1-09",
+      "level": "B1",
+      "situation": {
+        "en": "You need help finding an accessible route to the platform.",
+        "tr": "The lift near platform two is out of service."
+      },
+      "npc": "Is there another step-free way to reach the platform?",
+      "options": [
+        {
+          "text": "Could you show me an accessible route?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "I cannot use the lift, so cancel the station.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "Where can I buy a newspaper?",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Erişilebilir bir alternatif yolu sor.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "transit-b2-10",
+      "level": "B2",
+      "situation": {
+        "en": "A route change means you may arrive late for an appointment.",
+        "tr": "There is a diversion because of road works."
+      },
+      "npc": "Could you explain how the diversion affects arrival time?",
+      "options": [
+        {
+          "text": "Will this route take much longer?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "I arrive late yesterday because the bus.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "You should have known about this!",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Güzergâh değişikliğinin etkisini ayrıntılı ve nazik sor.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "transit-b2-11",
+      "level": "B2",
+      "situation": {
+        "en": "Your ticket was charged twice at the machine.",
+        "tr": "The payment system shows two charges."
+      },
+      "npc": "Could you help me check whether one charge can be refunded?",
+      "options": [
+        {
+          "text": "I think I was charged twice.",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "Take the money back right now!",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "What time is the next bus?",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Çifte çekimi açıklayıp iade konusunda yardım iste.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "transit-b2-12",
+      "level": "B2",
+      "situation": {
+        "en": "You need to reach the airport, but the direct service is suspended.",
+        "tr": "The direct airport bus is suspended until noon."
+      },
+      "npc": "What combination of services would get me there reliably?",
+      "options": [
+        {
+          "text": "Could I take a train and then another bus?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "I need airport. You solve.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "I would like a kilo of apples.",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Alternatif ulaşım seçeneklerini netleştir.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    }
+  ],
+  "roleCards": [
+    {
+      "id": "transit-a1-passenger-driver",
+      "level": "A1",
+      "durationSec": 60,
+      "openingLine": "Hello! Where are you going today?",
+      "roleA": {
+        "role": "Passenger",
+        "goal": "Sorup bilet almak ve varış yerini söyle.",
+        "targetPhrases": [
+          "Excuse me, which bus goes to ...?",
+          "A return ticket to ..., please."
+        ]
+      },
+      "roleB": {
+        "role": "Bus driver",
+        "goal": "Yolcunun gideceği yeri sor ve doğru otobüsü anlat.",
+        "targetPhrases": [
+          "A return ticket to ..., please.",
+          "What time is the next bus?"
+        ]
+      }
+    },
+    {
+      "id": "transit-a2-traveler-assistant",
+      "level": "A2",
+      "durationSec": 75,
+      "openingLine": "Good afternoon. How can I help you?",
+      "roleA": {
+        "role": "Traveler",
+        "goal": "Aktarma ve sonraki otobüs hakkında bilgi iste.",
+        "targetPhrases": [
+          "Does this bus stop at ...?",
+          "The bus is running late."
+        ]
+      },
+      "roleB": {
+        "role": "Station assistant",
+        "goal": "Güzergâh ve saat bilgisi ver.",
+        "targetPhrases": [
+          "The bus is running late.",
+          "Where do I change?"
+        ]
+      }
+    },
+    {
+      "id": "transit-b1-commuter-inspector",
+      "level": "B1",
+      "durationSec": 90,
+      "openingLine": "I am sorry, but this bus is delayed.",
+      "roleA": {
+        "role": "Commuter",
+        "goal": "Gecikmenin nedenini ve alternatif güzergâhı öğren.",
+        "targetPhrases": [
+          "How much is the fare?",
+          "Could you tell me when we get to ...?"
+        ]
+      },
+      "roleB": {
+        "role": "Transit officer",
+        "goal": "Gecikmeyi açıkla ve uygulanabilir bir alternatif sun.",
+        "targetPhrases": [
+          "Could you tell me when we get to ...?",
+          "How many stops is it?"
+        ]
+      }
+    }
+  ]
+}

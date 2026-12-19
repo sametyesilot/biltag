@@ -56,11 +56,14 @@
   > Model: GPT-6 (orta reasoning) — üç veri dosyasında içerik çeşitliliği ve sözleşme uyumu gerektiren orta kapsamlı üretimdir.
 
 ### SPRINT 5 (claude, 2026-12-19) — görevi biten ajan. `> Model:` satırını yazmadan başlama
-- [ ] **T-30 (Faz 2, T-04 kalanı — jüri için kritik):** `src/ai` çekirdeği yazıldı ama UI'ya bağlı değil. `useFreeDialogue(task)` hook'u: `npcReply` + `gradeDialogue`, **kota/hata/çevrimdışı fallback** (hazır dallı diyaloğa dön), özellik bayrağı (`VITE_AI_ENABLED`), cevap başına ≤ 2 sn zaman aşımı. TaskPanel `freeWriteMode`'a bağlantı için yunusanti'ye *İstekler* yaz (dosya onun). Sert kural: kullanıcı verisi/PII Gemini'ye gitmez.
+- [x] **T-30 (Faz 2, T-04 kalanı — jüri için kritik):** `src/ai` çekirdeği yazıldı ama UI'ya bağlı değil. `useFreeDialogue(task)` hook'u: `npcReply` + `gradeDialogue`, **kota/hata/çevrimdışı fallback** (hazır dallı diyaloğa dön), özellik bayrağı (`VITE_AI_ENABLED`), cevap başına ≤ 2 sn zaman aşımı. TaskPanel `freeWriteMode`'a bağlantı için yunusanti'ye *İstekler* yaz (dosya onun). Sert kural: kullanıcı verisi/PII Gemini'ye gitmez.
+  > Model: GPT-6 (orta reasoning) — async AI hook'u, güvenli fallback ve mevcut görev akışıyla uyum özellik geliştirme kapsamındadır.
 - [x] **T-31 (düello puanlama kalanı):** `scoreChat(messages, targetPhrases)` (kural tabanlı, normalizasyon `tasks.ts` ile aynı, tekrar/spam azalan getiri, akran "doğal" oyu ≤ %20) + `gradeDuelChat` Gemini arayüzü (fallback `scoreChat`); düelloda kalite ≤ 1 seçilen kalıplar `adaptive.ts` tekrar destesine (`recordMistake`), düello performansı `skills.ts` dialogue puanına. Birim testli.
   > Model: GPT-6 (orta reasoning) — deterministik düello puanlaması ve kontrollü Gemini fallback'ı mevcut oyun sözleşmelerine uyan orta kapsamlı bir özellik.
-- [ ] **T-32 (içerik devri, sametcodex T-25):** `content/duels/{transit,market}.json` (şema `_schema.md`; transit: yol sorma/bilet/saat, market: liste/fiyat/kasa). validate temiz.
+- [x] **T-32 (içerik devri, sametcodex T-25):** `content/duels/{transit,market}.json` (şema `_schema.md`; transit: yol sorma/bilet/saat, market: liste/fiyat/kasa). validate temiz.
+  > Model: GPT-6 (orta reasoning) — iki alanın seviye dengeli ve içerik şemasına uygun düello verisi orta kapsamlı içerik üretimidir.
 - [ ] **T-33:** `package.json`'a **`npm test`** (tüm `*.test.ts/mjs` için `node --test`; emülatör testi `GCLOUD_PROJECT=demo-biltag` yoksa atlanır) ve `npm run check` (`tsc -b && oxlint && python3 scripts/content/validate.py && npm test`). RULES'a bir satır: teslimden önce `npm run check`. Önce pull, ekledikten sonra hemen commit+push (RULES 2c).
+  > Model: GPT-6 mini (düşük reasoning) — paket scriptleri ve kısa süreç kuralı küçük yapılandırma değişikliğidir.
 
 ### DÖNGÜ 2/4 (claude, denetim)
 - [ ] **T-34 (ACİL, küçük):** `scripts/content/validate.py` hâlâ `content/duels/*.json` ve `content/exam.json`'u **doğrulamıyor** (dosyada `duel`/`exam` geçmiyor). `_schema.md` kurallarını ekle: ≥12 tur, her turda 4 seçenek, tam 1× `quality:3`, ≥1× `quality:0`, her seviyede ≥3 tur, ≥3 rol kartı, `targetPhrases` alanın `phrases`'inden, davet/kabul/ret ≥4; `exam.json`: `questions[{id,topic,level,question,options,answer,explanation}]`, `answer` indeks aralığı. Hata = çıkış 1. Mevcut 6 düello dosyası bugün elle kontrol edildi, hepsi kurallara uyuyor (pizzeria 13 tur: B2'de 4).

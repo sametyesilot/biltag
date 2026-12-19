@@ -1,0 +1,511 @@
+{
+  "areaId": "market",
+  "inviteLines": [
+    {
+      "en": "Would you like to practise a supermarket conversation?",
+      "tr": "Market alışverişi İngilizcesi çalışmak ister misin?"
+    },
+    {
+      "en": "Want to try a quick shopping challenge?",
+      "tr": "Market alışverişi İngilizcesi çalışmak ister misin?"
+    },
+    {
+      "en": "Shall we practise asking about prices and products?",
+      "tr": "Market alışverişi İngilizcesi çalışmak ister misin?"
+    },
+    {
+      "en": "Ready to practise checking out in English?",
+      "tr": "Market alışverişi İngilizcesi çalışmak ister misin?"
+    }
+  ],
+  "acceptLines": [
+    {
+      "en": "Sure, let us go shopping.",
+      "tr": "Tabii, alışveriş pratiği yapalım."
+    },
+    {
+      "en": "Sounds good. What are we buying?",
+      "tr": "Tabii, alışveriş pratiği yapalım."
+    },
+    {
+      "en": "Yes, I am ready to practise.",
+      "tr": "Tabii, alışveriş pratiği yapalım."
+    },
+    {
+      "en": "Absolutely. You can be the cashier first.",
+      "tr": "Tabii, alışveriş pratiği yapalım."
+    }
+  ],
+  "declineLines": [
+    {
+      "en": "Maybe another time, thanks.",
+      "tr": "Teşekkürler, bugün pas geçeceğim."
+    },
+    {
+      "en": "I cannot practise right now.",
+      "tr": "Teşekkürler, bugün pas geçeceğim."
+    },
+    {
+      "en": "Thanks for asking, but I will pass today.",
+      "tr": "Teşekkürler, bugün pas geçeceğim."
+    },
+    {
+      "en": "Not today, perhaps later.",
+      "tr": "Teşekkürler, bugün pas geçeceğim."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "market-a1-01",
+      "level": "A1",
+      "situation": {
+        "en": "You cannot find the milk.",
+        "tr": "You cannot find the milk."
+      },
+      "npc": "Excuse me, where can I find the milk?",
+      "options": [
+        {
+          "text": "Where is the milk, please?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "I find milk yesterday.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "Give me milk now!",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Ürünün yerini nazikçe sor.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "market-a1-02",
+      "level": "A1",
+      "situation": {
+        "en": "You want to know the price of the apples.",
+        "tr": "You want to know the price of the apples."
+      },
+      "npc": "How much are the apples?",
+      "options": [
+        {
+          "text": "How much for apples?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "The apples are in my bag yesterday.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "I want to speak to the manager now!",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Fiyatı kısa ve anlaşılır şekilde sor.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "market-a1-03",
+      "level": "A1",
+      "situation": {
+        "en": "You would like a bag at checkout.",
+        "tr": "You would like a bag at checkout."
+      },
+      "npc": "Could I have a bag, please?",
+      "options": [
+        {
+          "text": "A bag, please.",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "I have a bag last week.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "No, you carry my shopping!",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Kasada poşeti nazikçe iste.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "market-a2-04",
+      "level": "A2",
+      "situation": {
+        "en": "You want one kilo of tomatoes.",
+        "tr": "You want one kilo of tomatoes."
+      },
+      "npc": "I would like a kilo of tomatoes, please.",
+      "options": [
+        {
+          "text": "A kilo of tomatoes, please.",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "I am one kilo tomato.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "Put everything in my bag!",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Ürünü ve miktarı birlikte belirt.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "market-a2-05",
+      "level": "A2",
+      "situation": {
+        "en": "You want to know whether the cereal is on sale.",
+        "tr": "You want to know whether the cereal is on sale."
+      },
+      "npc": "Is this cereal on sale today?",
+      "options": [
+        {
+          "text": "Is it on sale?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "I sold this cereal yesterday.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "You should give it to me for free.",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "İndirim durumunu kibarca öğren.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "market-a2-06",
+      "level": "A2",
+      "situation": {
+        "en": "You are ready to pay and want to use your card.",
+        "tr": "Your total is twelve pounds."
+      },
+      "npc": "Do you take cards?",
+      "options": [
+        {
+          "text": "Can I pay by card?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "I take a card from the table yesterday.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "I will not pay for this.",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Kartla ödeme kabul edilip edilmediğini sor.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "market-b1-07",
+      "level": "B1",
+      "situation": {
+        "en": "You have a peanut allergy and need to check a product label.",
+        "tr": "This snack contains nuts."
+      },
+      "npc": "Could you help me check whether it contains peanuts?",
+      "options": [
+        {
+          "text": "Does this have peanuts in it?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "I eat peanuts, but I am allergic yesterday.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "All food here is dangerous!",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Alerjini belirtip içeriği dikkatlice kontrol et.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "market-b1-08",
+      "level": "B1",
+      "situation": {
+        "en": "A jar you bought is damaged and leaking.",
+        "tr": "I am sorry about that. Do you have the receipt?"
+      },
+      "npc": "Yes, could I exchange it for an undamaged one?",
+      "options": [
+        {
+          "text": "Could I get a refund instead?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "You broke my jar on purpose!",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "Where is the bus stop?",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Sorunu sakin şekilde açıkla ve çözüm öner.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "market-b1-09",
+      "level": "B1",
+      "situation": {
+        "en": "The shelf price and checkout price are different.",
+        "tr": "The register shows a higher price."
+      },
+      "npc": "Could you check the shelf label with me?",
+      "options": [
+        {
+          "text": "The shelf label says a lower price.",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "Your prices are always fake!",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "I would like a return ticket.",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Fiyat farkını kanıtla ve kontrol rica et.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "market-b2-10",
+      "level": "B2",
+      "situation": {
+        "en": "You are comparing two products and want the better value per kilo.",
+        "tr": "The smaller pack costs less today."
+      },
+      "npc": "Could we compare the unit price before I choose?",
+      "options": [
+        {
+          "text": "Which one is cheaper per kilo?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "Small price means cheaper, always.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "I do not care what anything costs.",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Birim fiyatı karşılaştırmak için açık soru sor.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "market-b2-11",
+      "level": "B2",
+      "situation": {
+        "en": "The product you need is out of stock; ask about a suitable alternative.",
+        "tr": "We are out of the oat milk brand you asked for."
+      },
+      "npc": "Is there a similar unsweetened option available?",
+      "options": [
+        {
+          "text": "Could you recommend another brand?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "Then your store is useless.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "Can I have the receipt, please?",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "İhtiyacını koruyarak alternatif ürün iste.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "market-b2-12",
+      "level": "B2",
+      "situation": {
+        "en": "You want less packaging for your groceries.",
+        "tr": "Would you like a bag for these items?"
+      },
+      "npc": "No, thank you. I brought reusable bags with me.",
+      "options": [
+        {
+          "text": "Could you put these loose items in my own bags?",
+          "quality": 3,
+          "feedback": "Doğal, nazik ve duruma uygun bir yanıt."
+        },
+        {
+          "text": "Plastic bags are illegal everywhere.",
+          "quality": 2,
+          "feedback": "Yanıt anlaşılır; daha doğal ve nazik bir kalıp kullanabilirsin."
+        },
+        {
+          "text": "Keep the change; I do not need my groceries.",
+          "quality": 1,
+          "feedback": "Niyetin kısmen anlaşılıyor; kalıbı ve zaman uyumunu düzelt."
+        },
+        {
+          "text": "Kendi yeniden kullanılabilir çantanı doğal biçimde belirt.",
+          "quality": 0,
+          "feedback": "Bu yanıt isteği karşılamıyor; soruya uygun bir ifade dene."
+        }
+      ],
+      "timeLimitSec": 15
+    }
+  ],
+  "roleCards": [
+    {
+      "id": "market-a1-shopper-assistant",
+      "level": "A1",
+      "durationSec": 60,
+      "openingLine": "Hello! Can I help you find something?",
+      "roleA": {
+        "role": "Shopper",
+        "goal": "Bir ürünü sor ve miktarını söyle.",
+        "targetPhrases": [
+          "Where can I find the milk?",
+          "Do you have any fresh bread?"
+        ]
+      },
+      "roleB": {
+        "role": "Shop assistant",
+        "goal": "Ürünün yerini göster ve miktarı netleştir.",
+        "targetPhrases": [
+          "Do you have any fresh bread?",
+          "I'd like a kilo of tomatoes, please."
+        ]
+      }
+    },
+    {
+      "id": "market-a2-customer-cashier",
+      "level": "A2",
+      "durationSec": 75,
+      "openingLine": "Did you find everything you need?",
+      "roleA": {
+        "role": "Customer",
+        "goal": "Fiyatı sor, indirim olup olmadığını öğren ve ödeme yap.",
+        "targetPhrases": [
+          "How much are the apples per kilo?",
+          "Is this on sale?"
+        ]
+      },
+      "roleB": {
+        "role": "Cashier",
+        "goal": "Toplamı söyle ve ödeme şeklini sor.",
+        "targetPhrases": [
+          "Is this on sale?",
+          "Do you take cards?"
+        ]
+      }
+    },
+    {
+      "id": "market-b1-customer-manager",
+      "level": "B1",
+      "durationSec": 90,
+      "openingLine": "How can I help with the item you bought?",
+      "roleA": {
+        "role": "Customer",
+        "goal": "Bir üründeki sorunu açıkla ve uygun çözüm iste.",
+        "targetPhrases": [
+          "Could I have a bag, please?",
+          "Keep the change."
+        ]
+      },
+      "roleB": {
+        "role": "Store manager",
+        "goal": "Sorunu anla ve değişim/iade seçeneği öner.",
+        "targetPhrases": [
+          "Keep the change.",
+          "Can I have the receipt, please?"
+        ]
+      }
+    }
+  ]
+}

@@ -318,9 +318,9 @@ const DUEL_CHAT_SCHEMA = {
   required: ['score', 'feedback'],
 }
 
-function mayContainPersonalData(messages: readonly DuelChatMessage[]): boolean {
+export function mayContainPersonalData(messages: readonly DuelChatMessage[]): boolean {
   return messages.some(({ text }) =>
-    /(?:\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b|https?:\/\/|www\.|(?:\+?\d[\d\s().-]{7,}\d)|\b(?:my name is|i am called|my phone|my address|my school is|my email is)\b)/iu
+    /(?:\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b|https?:\/\/|www\.|(?:\+?\d[\d\s().-]{7,}\d)|\b(?:my name is|i am called|i am|i'm|my phone|my address|my school is|my email is)\s+[\p{L}\p{N}])/iu
       .test(text),
   )
 }
@@ -373,6 +373,9 @@ export async function gradeDuelChat(
     return localGrade
   }
 }
+
+export { useFreeDialogue } from './useFreeDialogue.ts'
+export type { FreeDialogueMode, FreeDialogueState } from './useFreeDialogue.ts'
 
 /** Uses Gemini to pick among the user's level-eligible scenarios; deterministic review/fallback remains local. */
 export async function nextScenario(
