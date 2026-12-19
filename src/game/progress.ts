@@ -121,8 +121,8 @@ export async function commitProgress(uid: string, def: AreaDef, action: Action, 
   })
 }
 
-export async function syncProgress(uid: string) {
-  return outbox<Pending | PendingResult>(uid).flush(async (id, pending) => {
+export async function syncProgress(uid: string, storage?: Storage) {
+  return outbox<Pending | PendingResult>(uid, storage).flush(async (id, pending) => {
     if ('result' in pending) return commitResult(uid, id, pending)
     const { loadArea } = await import('./areaLoader.ts')
     return commitProgress(uid, loadArea(pending.areaId), pending.action, id)

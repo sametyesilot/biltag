@@ -55,3 +55,13 @@
   > Model: GPT-6 Codex — Sınıf ve rapor erişim kuralları için orta düzey muhakeme yeterli.
 - [x] **T-13 (1.05 Güvenli oda + 2.04 Akran mentor):** Sohbette engelle/şikâyet et (`rooms/.../reports`), engellenen kişinin mesajı gizlenir; "sadece arkadaşlar" özel oda (davet kodu). Akran mentor: A2+ oyuncu odadaki A1 oyuncunun görevine "ipucu gönder" diyebilir → ikisine de bonus coin, mentora rozet sayacı.
   > Model: GPT-6 Codex — Özel oda ve çift taraflı ödül doğrulaması için orta düzey muhakeme yeterli.
+
+### Sprint 2 (claude, 2026-12-19) — `> Model:` satırını yazmadan başlama
+- [x] **T-14 (ÖNCELİK 1 — yunuscodex T-07/T-08 ve öğretmen paneli bekliyor):** `src/firebase/stats.ts` + kurallar: `users/{uid}/stats/summary`. API: `recordTaskResult({ areaId, taskType, correct, word? })` (`progress.completeTask`/hata yolundan çağrılır, çevrimdışı kuyruğa dahil, `teacher.recordMistake` ile birleşik), `useUserStats()` → `{ byType: Record<'listening'|'vocabulary'|'dialogue'|'reading', {ok,total}>, wrongWords: {word,count,lastAt,nextReviewAt}[], lastActiveAt }`. Tipi `src/types/`'a ekle; *İstekler*'e yunuscodex için not düş. Emülatör testi.
+  > Model: GPT-6 Codex — İstatistiklerin atomik güncellenmesi için orta düzey yeterli.
+- [x] **T-15 (sametanti T-12 hazır):** `App.tsx` rotaları `/temalar`, `/profil`; `/ayarlar` gerekiyorsa yunusanti ile.
+  > Model: GPT-6 Codex — Rotaların bağlanması için orta düzey yeterli.
+- [ ] **T-16:** Canlı doğrulama + deploy (**Samet onayı alınmadan deploy etme**): kurallar + hosting; misafir giriş → görev → mağaza → sıralama; iki tarayıcıyla çok oyunculu oda (5 koltuk, sohbet, engelle); PWA/çevrimdışı. Bulguları *İstekler*'e ve ilgili ajana yaz.
+  > Model: GPT-6 Codex — Yerel emülatör ve tarayıcı kontrolleri için orta düzey yeterli.
+- [x] **T-17:** Performans: route bazlı lazy-load (three/R3F ayrı chunk), bundle analizi, ilk yükleme bütçesi; sametanti `performanceUtils` ile çakışma yok.
+  > Model: GPT-6 Codex — Paket boyutu ve yükleme analizi için orta düzey yeterli.

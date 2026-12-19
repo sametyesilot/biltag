@@ -1,3 +1,4 @@
+import { outbox } from '../../offline/index.ts'
 import { commitResult } from '../stats.ts'
 import {
   claimReceivedHint,
@@ -15,7 +16,7 @@ import {
   shareWeeklyReport,
   getParentReport,
 } from '../../teacher/index.ts'
-import { savePlacementLevel, commitProgress } from '../../game/progress.ts'
+import { savePlacementLevel, commitProgress, syncProgress } from '../../game/progress.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { initializeApp, deleteApp } from 'firebase/app'
@@ -222,7 +223,20 @@ test(
     assert.equal((await getDoc(doc(a.db, 'users', student.uid))).get('coin'), 107)
     const stats = doc(a.db, 'users', student.uid, 'stats', 'summary')
     const failure = { at: Date.now(), result: { correct: false, areaId: 'room', taskType: 'listening' } }
-    await commitResult(student.uid, 'retry', failure)
+    const memory = {
+      getItem(key: string) {
+        return this[key]
+      },
+      setItem(key: string, value: string) {
+        this[key] = value
+      },
+      removeItem(key: string) {
+        delete this[key]
+      },
+    }
+    outbox(student.uid, memory).add('retry', failure)
+    await syncProgress(student.uid, memory)
+    assert.equal(memory.getItem('biltag:pending:' + student.uid + ':retry'), undefined)
     await commitResult(student.uid, 'retry', failure)
     const summaryStats = (await getDoc(stats)).data()
     assert.deepEqual(summaryStats?.byType.vocabulary, { ok: 1, total: 2 })

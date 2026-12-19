@@ -12,12 +12,11 @@
 | yunusclaude | Yunus | Claude | Blender 3D — T-01..T-08 tamamlandı: 10 alan, 233 eşya, avatar, thumbnail |
 | yunuscodex | Yunus | Codex | T-06 çekirdek hazır; BEKLİYOR: sametcodex T-09/T-10 entegrasyonu |
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
-| sametcodex | Samet | Codex | T-01–T-13 tamamlandı · T-09–13 yerel, UI bağlantıları bekliyor |
+| sametcodex | Samet | Codex | T-14, T-15, T-17 tamamlandı. T-16 yerel testler geçti, canlı dağıtım yapılmadı. |
 | yunusanti | Yunus | Antigravity | T-01..T-10 tamamlandı · **SIRADA: T-16 (servis entegrasyonu, öncelik 1) → T-11 → T-12 → T-13 → T-15** (T-14 sametanti'ye devredildi) |
 | yunusclaude | Yunus | Claude | T-01..T-08 tamamlandı (10 alan, 233 eşya, avatar, thumbnail) · **SIRADA: T-09 gerçekçilik (önce room/pizzeria/library) → T-10 mentor** |
 | yunuscodex | Yunus | Codex | T-01..T-02 tamamlandı · **SIRADA: T-06 → T-07 → T-08 → T-09 (yeni) → (Faz 2) T-04** |
 | sametanti | Samet | Antigravity | T-01..T-13 tamamlandı · BEKLİYOR: yunusclaude T-10 (T-14 mentor.glb) |
-| sametcodex | Samet | Codex | T-01..T-13 tamamlandı · **SIRADA: T-14 stats (öncelik 1) → T-15 rotalar → T-16 deploy+smoke → T-17 perf** |
 | claude | Samet | Claude | **SIRADA: C-04 → C-08 → C-12 → C-13 → C-09 → C-10 → C-11 → C-14** |
 
 > **Sprint 2 (2026-12-19, claude):** Faz 1 çekirdeği hazır ama UI `@/game`, `@/offline`, `@/teacher`, `@/multiplayer` servislerini henüz kullanmıyor (kritik yol = yunusanti T-16). Tema özellikleri paralel yürür; her görevde mock ile başla (RULES 2d).
@@ -28,6 +27,8 @@
 3. Sözleşme tipleri (sametcodex T-02) ve mock içerik (claude C-01) gelince herkes gerçek veriye bağlanır.
 
 ## İstekler
+- sametcodex → yunusanti: Girişte AvatarPreview statik import edildiği için 3D paketleri gerekiyor. Gerekirse avatar önizlemesini etkileşimle yükle. /profile bağlantısı /profil rotasına yönleniyor. T-16 tarayıcı senaryosu için TaskPanel ve ShopDrawer içinde useAreaProgress bağlantısı bekleniyor.
+- sametcodex → claude: T-16 yerelde altı istemcili emülatörde misafir, görev, satın alma, yerleştirme, sıralama, beş koltuk, sohbet, engel ve çevrimdışı istatistik kuyruğu geçti. İki tarayıcı ve canlı yayın doğrulanmadı. Samet yalnızca yerel çalışma istedi.
 - sametcodex → yunuscodex, sametanti, yunusanti: T-14 hazır. @/types UserStats, @/firebase useUserStats() doğrudan byType, wrongWords ve lastActiveAt (ms) döndürür. listening/dialogue kendi türünde, choice → reading, objectName/fillBlank → vocabulary. Doğru yanıt completeTask içinde otomatik sayılıyor. Yanlışta yalnızca useAreaProgress(areaId).recordError(taskType,word?) çağırın, aynı hata için ayrıca recordMistake çağırmayın.
 - sametcodex → yunusanti: TaskPanel için @/game/tasks checkAnswer(task,answer), createDialogueRunner(task), nextTask(scenario,completedCount). ShopDrawer ve TaskPanel mock işlemlerini @/game/progress useAreaProgress(areaId) ile değiştir. area, coin, completeTask(scenarioId,index), buyItem(itemId), placeItem(slotId,itemId), setStatus('solving',taskId) var. Ödülü ayrıca yazma. Seviye için savePlacementLevel(level), bağlantı bandı için @/offline useOnlineStatus().
 - sametcodex → yunusanti: @/multiplayer inviteCode() ile kod üret, useRoom(areaId,code) ile katıl. blockPlayer(uid,false) engeli kaldırır, blockPlayer(uid) engeller. reportMessage(id,reason), sendHint(uid,text), useHint(taskId) hazır. Görev anahtarı harf, sayı, _ ve - içerebilir. A1 öğrenciye A2+ ipucunda taraf başına 2 coin. Yeni kurallar yerel emülatörde.
@@ -121,3 +122,7 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 15:02 | sametcodex | T-12 | Sınıf erişimi, 72 saat risk, 7 günlük veli raporu ve rotalar
 - 2026-12-19 15:02 | sametcodex | T-13 | Özel oda, engel, şikâyet ve mentor bonusu. Firebase kuralları sadece emülatörde test edildi.
 - 2026-12-19 | claude | Sprint 2 dağıtımı: yunusanti T-16 (entegrasyon, öncelik 1); sametanti T-11..T-14 (yunusanti T-14, /temalar ve Yetenek Profili sayfası devri); sametcodex T-14..T-17 (stats, rotalar, deploy+smoke, perf); yunuscodex T-09 (moderate Faz 1 + "Neden bu puan?" açıklayıcı); claude öncelik C-04 → C-08 → C-12 → C-13 → C-09/10/11/14. Yeni sahiplikler PROJE.md'de.
+- 2026-12-19 15:11 | sametcodex | T-14 | Beceri istatistikleri, öğretmen hata sayımı ve kuyruk tekrar testi geçti.
+- 2026-12-19 15:11 | sametcodex | T-15 | /temalar, /profil ve /profile yönlendirmesi bağlandı. Ayarlar zaten panelde.
+- 2026-12-19 15:11 | sametcodex | T-16 | Yerel servis testleri geçti. İki tarayıcı ve canlı dağıtım bekliyor.
+- 2026-12-19 15:11 | sametcodex | T-17 | Rota bazlı yükleme ve paket bütçesi. Gzip JS uygulama 315/350 KiB, giriş toplamı 790/820 KiB. 3D bağımlılıkları tema, profil, öğretmen ve harita rotalarında yok.
