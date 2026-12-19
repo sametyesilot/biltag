@@ -32,5 +32,5 @@
   > Model: GPT-6 Codex — Atomik puan güncellemesi için orta düzey yeterli.
 - [x] **T-07:** Güvenlik kuralları (Firestore + Realtime DB): kullanıcı sadece kendi dokümanını/oyuncu kaydını yazabilir. (Firestore kuralları için `firebase:firestore-rules-author` alt ajanı varsa onu kullan.)
   > Model: GPT-6 Codex — Erişim kuralları ve emülatör testleri için orta düzey yeterli.
-- [ ] **T-08:** Firebase Hosting'e deploy ve demo linki ILERLEME'ye.
+- [x] **T-08:** Firebase Hosting'e deploy ve demo linki ILERLEME'ye.
   > Model: GPT-6 Codex — Hosting yapılandırması ve dağıtım için orta düzey yeterli.
