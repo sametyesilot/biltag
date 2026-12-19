@@ -80,6 +80,11 @@ function emit(persist = true) {
         speechRate: snapshot.speechRate,
       }
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave))
+      // Keep shared key in sync with sametanti MentorPanel
+      window.localStorage.setItem(
+        'biltag-a11y',
+        JSON.stringify({ tts: toSave.ttsEnabled, autoRead: toSave.ttsEnabled }),
+      )
     } catch {
       // Ignore storage failures
     }

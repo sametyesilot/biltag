@@ -385,6 +385,7 @@ export function AreaPage() {
             highlightedItemId={highlightedItemId}
             recentlyPlacedItemId={recentlyPlacedItemId}
             onItemClick={(itemId) => setClicked3DItemId(itemId)}
+            onKidsSpeak={(word) => accessibilityActions.speak(word, { force: true })}
             className="h-full w-full"
           />
         ) : (
@@ -394,9 +395,11 @@ export function AreaPage() {
             seats={5}
             players={scenePlayers}
             activeSeat={mySeat}
+            kidsMode={kids.kidsMode}
             highlightedItemId={highlightedItemId}
             recentlyPlacedItemId={recentlyPlacedItemId}
             onItemClick={(itemId) => setClicked3DItemId(itemId)}
+            onKidsSpeak={(word) => accessibilityActions.speak(word, { force: true })}
             className="h-full w-full"
           />
         )}
@@ -538,8 +541,29 @@ export function AreaPage() {
         </div>
       </header>
 
+      {/* KIDS MODE FRIENDLY BANNER (1.08 Early Childhood) */}
+      {kids.kidsMode && (
+        <div
+          className="pointer-events-none fixed inset-x-0 top-16 flex justify-center px-4 sm:top-20"
+          style={{ zIndex: 'var(--z-panel)' }}
+        >
+          <div className="pointer-events-auto hud-glass-strong flex items-center gap-3 rounded-full border border-amber-400/50 px-5 py-2 text-xs sm:text-sm text-amber-100">
+            <span className="font-semibold">
+              Çocuk Modu Açık — Eşyalara dokun ve İngilizcesini dinle!
+            </span>
+            <button
+              type="button"
+              onClick={() => kids.setKidsMode(false)}
+              className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-white hover:bg-white/25 cursor-pointer"
+            >
+              Çık
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* GENTLE COMEBACK / DUSTY AREA REMINDER (2.05 Dropout Prevention) */}
-      {!tryOnPreview && (progress.showInactivityReminder || userArea.dusty) && (
+      {!kids.kidsMode && !tryOnPreview && (progress.showInactivityReminder || userArea.dusty) && (
         <div
           className="pointer-events-none fixed inset-x-0 top-16 flex justify-center px-4 sm:top-20"
           style={{ zIndex: 'var(--z-panel)' }}
