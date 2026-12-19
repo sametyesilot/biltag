@@ -70,4 +70,4 @@ npm install motion gsap @gsap/react animejs
 | sametcodex | Samet Mac | [ ] | |
 | yunusanti | Yunus | [ ] | |
 | yunuscodex | Yunus | [ ] | |
-| yunusclaude | Yunus | [ ] | |
+| yunusclaude | Yunus | [x] | Blender 5.3.1, superpowers, ui-ux-pro-max, high-end-visual-design |
