@@ -10,7 +10,7 @@
 | yunusclaude | Yunus | Claude | Blender 3D — T-01/02/03 bitti, T-08 vitrin alanları bitti, T-04/05 sürüyor |
 | yunuscodex | Yunus | Codex | T-01 tamamlandı; T-02 sırada |
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
-| sametcodex | Samet | Codex | İSKELET HAZIR — T-01 ve T-02 tamamlandı |
+| sametcodex | Samet | Codex | T-01–T-08 tamamlandı · https://biltag-sametyesilot.web.app |
 
 ## Başlangıç Sırası
 1. **Hemen, paralel:** sametcodex T-01 (iskelet) · yunusclaude T-01/T-02 · yunusanti T-01 · claude C-01
@@ -69,3 +69,4 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:34 | sametcodex | T-05 | Sohbet ve tepkiler, kullanıcı başına saniyede bir mesaj
 - 2026-12-19 14:34 | sametcodex | T-06 | Alan ve genel sıralama, anlık ilk 50
 - 2026-12-19 14:34 | sametcodex | T-07 | Firestore ve RTDB kuralları yayımlandı. 6 istemcili emülatör testi geçti.
+- 2026-12-19 14:36 | sametcodex | T-08 | Hosting https://biltag-sametyesilot.web.app — 5 rota ve misafir girişi doğrulandı. Oda, sohbet ve sıralama arayüz bağlantısı yunusanti tarafında bekliyor.
