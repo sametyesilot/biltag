@@ -1,0 +1,895 @@
+{
+  "id": "pharmacy",
+  "name": "Eczane / Doktor",
+  "nameEn": "Pharmacy & Doctor",
+  "timeOfDay": "20:30",
+  "tokenName": "Kalp",
+  "baseModel": "/models/areas/pharmacy/base.glb",
+  "slots": [
+    {
+      "id": "counter-left",
+      "position": [
+        -0.8,
+        0.9,
+        -0.3
+      ],
+      "accepts": [
+        "supplies",
+        "medicine"
+      ]
+    },
+    {
+      "id": "counter-right",
+      "position": [
+        0.8,
+        0.9,
+        -0.3
+      ],
+      "accepts": [
+        "equipment",
+        "supplies"
+      ]
+    },
+    {
+      "id": "shelf-wall",
+      "position": [
+        0,
+        0,
+        -0.9
+      ],
+      "accepts": [
+        "shelf"
+      ]
+    },
+    {
+      "id": "wall-sign",
+      "position": [
+        0,
+        2.2,
+        -0.95
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "wall-side",
+      "position": [
+        1.4,
+        2.0,
+        -0.5
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "bed-spot",
+      "position": [
+        -1.1,
+        0,
+        -0.5
+      ],
+      "accepts": [
+        "bed"
+      ]
+    },
+    {
+      "id": "seat-spot",
+      "position": [
+        1.1,
+        0,
+        0.5
+      ],
+      "accepts": [
+        "seat"
+      ]
+    },
+    {
+      "id": "floor-center",
+      "position": [
+        0,
+        0,
+        0.4
+      ],
+      "accepts": [
+        "equipment",
+        "seat"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "first-aid-kit",
+      "areaId": "pharmacy",
+      "nameEn": "first aid kit",
+      "nameTr": "ilk yardım çantası",
+      "category": "supplies",
+      "model": "/models/items/pharmacy/first-aid-kit.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "thermometer",
+      "areaId": "pharmacy",
+      "nameEn": "thermometer",
+      "nameTr": "ateş ölçer",
+      "category": "equipment",
+      "model": "/models/items/pharmacy/thermometer.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "pill-bottle",
+      "areaId": "pharmacy",
+      "nameEn": "pill bottle",
+      "nameTr": "ilaç şişesi",
+      "category": "medicine",
+      "model": "/models/items/pharmacy/pill-bottle.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "bandages",
+      "areaId": "pharmacy",
+      "nameEn": "bandages",
+      "nameTr": "sargı / yara bandı",
+      "category": "supplies",
+      "model": "/models/items/pharmacy/bandages.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "stethoscope",
+      "areaId": "pharmacy",
+      "nameEn": "stethoscope",
+      "nameTr": "steteskop",
+      "category": "equipment",
+      "model": "/models/items/pharmacy/stethoscope.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 9
+      },
+      "power": 13,
+      "effect": {
+        "type": "tokenBoost",
+        "value": 0.1
+      }
+    },
+    {
+      "id": "wall-clock",
+      "areaId": "pharmacy",
+      "nameEn": "wall clock",
+      "nameTr": "duvar saati",
+      "category": "wall-decor",
+      "model": "/models/items/pharmacy/wall-clock.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 70,
+        "areaToken": 8
+      },
+      "power": 12,
+      "effect": {
+        "type": "extraTime",
+        "value": 5
+      }
+    },
+    {
+      "id": "medicine-shelf",
+      "areaId": "pharmacy",
+      "nameEn": "medicine shelf",
+      "nameTr": "ilaç rafı",
+      "category": "shelf",
+      "model": "/models/items/pharmacy/medicine-shelf.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 110,
+        "areaToken": 12
+      },
+      "power": 18,
+      "effect": {
+        "type": "dailyHint",
+        "value": 1
+      }
+    },
+    {
+      "id": "exam-table",
+      "areaId": "pharmacy",
+      "nameEn": "examination table",
+      "nameTr": "muayene masası",
+      "category": "bed",
+      "model": "/models/items/pharmacy/exam-table.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 200,
+        "areaToken": 22
+      },
+      "power": 32
+    },
+    {
+      "id": "blood-pressure-monitor",
+      "areaId": "pharmacy",
+      "nameEn": "blood pressure monitor",
+      "nameTr": "tansiyon aleti",
+      "category": "equipment",
+      "model": "/models/items/pharmacy/blood-pressure-monitor.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 180,
+        "areaToken": 20
+      },
+      "power": 30
+    },
+    {
+      "id": "waiting-sofa",
+      "areaId": "pharmacy",
+      "nameEn": "waiting room sofa",
+      "nameTr": "bekleme salonu koltuğu",
+      "category": "seat",
+      "model": "/models/items/pharmacy/waiting-sofa.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 150,
+        "areaToken": 18
+      },
+      "power": 26
+    },
+    {
+      "id": "pharmacy-sign",
+      "areaId": "pharmacy",
+      "nameEn": "green cross sign",
+      "nameTr": "eczane yeşil haç tabelası",
+      "category": "wall-decor",
+      "model": "/models/items/pharmacy/pharmacy-sign.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 300,
+        "areaToken": 40
+      },
+      "power": 60,
+      "unlock": {
+        "type": "streak",
+        "value": 7
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "en": "first aid kit",
+      "tr": "ilk yardım çantası",
+      "example": "We keep a first aid kit in the kitchen.",
+      "itemId": "first-aid-kit"
+    },
+    {
+      "en": "thermometer",
+      "tr": "ateş ölçer",
+      "example": "Use the thermometer to check your temperature.",
+      "itemId": "thermometer"
+    },
+    {
+      "en": "pill bottle",
+      "tr": "ilaç şişesi",
+      "example": "Read the label on the pill bottle.",
+      "itemId": "pill-bottle"
+    },
+    {
+      "en": "bandage",
+      "tr": "sargı / yara bandı",
+      "example": "I put a bandage on my finger.",
+      "itemId": "bandages"
+    },
+    {
+      "en": "stethoscope",
+      "tr": "steteskop",
+      "example": "The doctor listens with a stethoscope.",
+      "itemId": "stethoscope"
+    },
+    {
+      "en": "wall clock",
+      "tr": "duvar saati",
+      "example": "The wall clock says it's ten past three.",
+      "itemId": "wall-clock"
+    },
+    {
+      "en": "medicine shelf",
+      "tr": "ilaç rafı",
+      "example": "The cough syrup is on the medicine shelf.",
+      "itemId": "medicine-shelf"
+    },
+    {
+      "en": "examination table",
+      "tr": "muayene masası",
+      "example": "Please sit on the examination table.",
+      "itemId": "exam-table"
+    },
+    {
+      "en": "blood pressure monitor",
+      "tr": "tansiyon aleti",
+      "example": "The nurse uses a blood pressure monitor.",
+      "itemId": "blood-pressure-monitor"
+    },
+    {
+      "en": "waiting room",
+      "tr": "bekleme salonu",
+      "example": "Please wait in the waiting room.",
+      "itemId": "waiting-sofa"
+    },
+    {
+      "en": "pharmacy",
+      "tr": "eczane",
+      "example": "The pharmacy opens at nine.",
+      "itemId": "pharmacy-sign"
+    },
+    {
+      "en": "pharmacist",
+      "tr": "eczacı",
+      "example": "The pharmacist explained how to take it."
+    },
+    {
+      "en": "headache",
+      "tr": "baş ağrısı",
+      "example": "I have a bad headache."
+    },
+    {
+      "en": "fever",
+      "tr": "ateş (hastalık)",
+      "example": "He has a fever and feels cold."
+    },
+    {
+      "en": "cough",
+      "tr": "öksürük / öksürmek",
+      "example": "I've had a cough for three days."
+    },
+    {
+      "en": "sore throat",
+      "tr": "boğaz ağrısı",
+      "example": "I have a sore throat."
+    },
+    {
+      "en": "stomachache",
+      "tr": "karın ağrısı",
+      "example": "I have a stomachache after lunch."
+    },
+    {
+      "en": "pain",
+      "tr": "ağrı",
+      "example": "I feel a pain in my back."
+    },
+    {
+      "en": "symptom",
+      "tr": "belirti",
+      "example": "What are your symptoms?"
+    },
+    {
+      "en": "appointment",
+      "tr": "randevu",
+      "example": "I have a doctor's appointment at four."
+    },
+    {
+      "en": "prescription",
+      "tr": "reçete",
+      "example": "This medicine needs a prescription."
+    },
+    {
+      "en": "twice a day",
+      "tr": "günde iki kez",
+      "example": "Take it twice a day."
+    },
+    {
+      "en": "after meals",
+      "tr": "yemeklerden sonra",
+      "example": "Take one tablet after meals."
+    },
+    {
+      "en": "side effects",
+      "tr": "yan etkiler",
+      "example": "Read about the side effects on the label."
+    },
+    {
+      "en": "allergic",
+      "tr": "alerjisi olan",
+      "example": "I'm allergic to pollen."
+    }
+  ],
+  "phrases": [
+    {
+      "en": "What seems to be the problem?",
+      "tr": "Şikâyetiniz nedir?",
+      "context": "doktor / eczacı sorusu"
+    },
+    {
+      "en": "I have a headache.",
+      "tr": "Başım ağrıyor.",
+      "context": "şikâyet anlatma"
+    },
+    {
+      "en": "I've had a fever since yesterday.",
+      "tr": "Dünden beri ateşim var.",
+      "context": "şikâyet anlatma"
+    },
+    {
+      "en": "I'd like to make an appointment.",
+      "tr": "Randevu almak istiyorum.",
+      "context": "randevu"
+    },
+    {
+      "en": "Do you have anything for a sore throat?",
+      "tr": "Boğaz ağrısı için bir şeyiniz var mı?",
+      "context": "eczanede"
+    },
+    {
+      "en": "Take one tablet twice a day, after meals.",
+      "tr": "Günde iki kez, yemeklerden sonra bir tablet alın.",
+      "context": "ilaç etiketi"
+    },
+    {
+      "en": "Do I need a prescription?",
+      "tr": "Reçete gerekli mi?",
+      "context": "eczanede"
+    },
+    {
+      "en": "Are there any side effects?",
+      "tr": "Yan etkisi var mı?",
+      "context": "eczanede"
+    },
+    {
+      "en": "I'm allergic to pollen.",
+      "tr": "Polen alerjim var.",
+      "context": "sağlık bilgisi"
+    },
+    {
+      "en": "Get plenty of rest and drink lots of water.",
+      "tr": "Bol bol dinlen ve çok su iç.",
+      "context": "genel öneri"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pharmacy-headache-a1",
+      "areaId": "pharmacy",
+      "level": "A1",
+      "title": "Başım ağrıyor",
+      "npc": {
+        "role": "pharmacist",
+        "name": "Ingrid",
+        "persona": "Gentle pharmacist who asks simple questions about how you feel and speaks slowly."
+      },
+      "goal": "Eczacıya basit bir şikâyetini anlat ve teşekkür et.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "The pharmacist asks: 'How can I help you?' You have a headache. What do you say?",
+          "options": [
+            "I have a headache. Do you have anything for it?",
+            "I am headache.",
+            "My head is having pain me."
+          ],
+          "answer": 0,
+          "explanation": "'I have a headache' sabit bir kalıptır; 'I am headache' kullanılmaz.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I ___ a fever.",
+          "answer": [
+            "have"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "thermometer",
+          "answer": [
+            "thermometer",
+            "a thermometer"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Take one tablet in the morning and one in the evening, with water.",
+          "question": "When should you take the tablet?",
+          "options": [
+            "Only at night",
+            "Morning and evening",
+            "Before every meal"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Ingrid the pharmacist asks about your problem. Explain simply.",
+          "successCriteria": [
+            "says the problem",
+            "says how long",
+            "thanks the pharmacist"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hello! How can I help you?",
+              "choices": [
+                {
+                  "text": "I am headache, give medicine.",
+                  "correct": false,
+                  "feedback": "'I have a headache' de; 'I am headache' = 'Ben baş ağrısıyım' :)"
+                },
+                {
+                  "text": "My head is pain.",
+                  "correct": false,
+                  "feedback": "'pain' isim: 'My head hurts' ya da 'I have a headache'."
+                },
+                {
+                  "text": "Hi, I have a headache. Do you have anything for it?",
+                  "correct": true,
+                  "feedback": "Şikâyet + soru, çok net."
+                }
+              ]
+            },
+            {
+              "npc": "I'm sorry to hear that. How long have you had it?",
+              "choices": [
+                {
+                  "text": "Since this morning.",
+                  "correct": true,
+                  "feedback": "'Since' başlangıç noktası içindir: 'since this morning'."
+                },
+                {
+                  "text": "For this morning.",
+                  "correct": false,
+                  "feedback": "'For' süre içindir (for two hours); başlangıç için 'since'."
+                },
+                {
+                  "text": "From this morning until now have.",
+                  "correct": false,
+                  "feedback": "Kısa tut: 'Since this morning.'"
+                }
+              ]
+            },
+            {
+              "npc": "Here you go. Take one tablet with water. Anything else?",
+              "choices": [
+                {
+                  "text": "No more thank you give.",
+                  "correct": false,
+                  "feedback": "Doğal kapanış: 'No, thank you.'"
+                },
+                {
+                  "text": "No, thank you very much. Have a nice day!",
+                  "correct": true,
+                  "feedback": "Nazik bir kapanış."
+                },
+                {
+                  "text": "Yes... I am nothing.",
+                  "correct": false,
+                  "feedback": "Başka bir şeyin yoksa 'No, thank you.' de."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacy-appointment-a2",
+      "areaId": "pharmacy",
+      "level": "A2",
+      "title": "Doktor randevusu",
+      "npc": {
+        "role": "clinic receptionist",
+        "name": "Dmitri",
+        "persona": "Busy but polite receptionist who offers appointment times and asks about symptoms."
+      },
+      "goal": "Doktor için randevu al ve şikâyetini kısaca anlat.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You want to see a doctor. What do you say on the phone?",
+          "options": [
+            "Hello, I want to do an appointment.",
+            "Hello, I make a randevu.",
+            "Hello, I'd like to make an appointment, please."
+          ],
+          "answer": 2,
+          "explanation": "'Make an appointment' kalıbı kullanılır; 'do an appointment' denmez.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I have a sore ___ and a cough.",
+          "answer": [
+            "throat"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "stethoscope",
+          "answer": [
+            "stethoscope",
+            "a stethoscope"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Dr. Brown can see you on Thursday at ten thirty or on Friday at two.",
+          "question": "Which times are available?",
+          "options": [
+            "Thursday at 10:30 or Friday at 2:00",
+            "Tuesday at 10:30 or Friday at 3:00",
+            "Thursday at 2:30 only"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Dmitri books your appointment. Give your symptoms and choose a time.",
+          "successCriteria": [
+            "asks for an appointment",
+            "describes symptoms",
+            "chooses a time"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Good morning, City Clinic. How can I help?",
+              "choices": [
+                {
+                  "text": "I want a doctor now come.",
+                  "correct": false,
+                  "feedback": "Kibar kalıp: 'I'd like to make an appointment.'"
+                },
+                {
+                  "text": "Hi, I'd like to make an appointment with a doctor.",
+                  "correct": true,
+                  "feedback": "Kibar ve doğru kalıp."
+                },
+                {
+                  "text": "I need appointment of doctor.",
+                  "correct": false,
+                  "feedback": "'an appointment with a doctor' — 'a' ve 'with' gerekir."
+                }
+              ]
+            },
+            {
+              "npc": "Sure. What seems to be the problem?",
+              "choices": [
+                {
+                  "text": "I have cough and throat sore since three days.",
+                  "correct": false,
+                  "feedback": "'a sore throat' ve 'for three days' (since değil)."
+                },
+                {
+                  "text": "I am coughing and throat is hurting me yes.",
+                  "correct": false,
+                  "feedback": "Kalıp: 'I have a cough and a sore throat.'"
+                },
+                {
+                  "text": "I've had a cough and a sore throat for three days.",
+                  "correct": true,
+                  "feedback": "'for three days' süre için doğru."
+                }
+              ]
+            },
+            {
+              "npc": "We have Thursday at ten thirty or Friday at two. Which is better?",
+              "choices": [
+                {
+                  "text": "Thursday at ten thirty works for me. Thank you!",
+                  "correct": true,
+                  "feedback": "'works for me' uygunluğu söylemenin doğal yolu."
+                },
+                {
+                  "text": "Thursday ten thirty I am come.",
+                  "correct": false,
+                  "feedback": "'I'll come on Thursday at ten thirty.' ya da 'works for me'."
+                },
+                {
+                  "text": "Both are not good, I am busy.",
+                  "correct": false,
+                  "feedback": "Kaba duruyor :) 'Could we try another day?' diyebilirdin."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pharmacy-medicine-b1",
+      "areaId": "pharmacy",
+      "level": "B1",
+      "title": "İlaç etiketini anlama",
+      "npc": {
+        "role": "pharmacist",
+        "name": "Chiara",
+        "persona": "Experienced pharmacist who explains label instructions clearly, checks for allergies and gives only general label information."
+      },
+      "goal": "Etiketteki kullanım talimatını anla, alerjini belirt ve yan etkileri sor.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "The label says: 'Take one tablet twice a day after meals.' What does it mean?",
+          "options": [
+            "Take two tablets once, before eating.",
+            "Take a tablet in the morning and evening, after eating.",
+            "Take one tablet a day, any time you want."
+          ],
+          "answer": 1,
+          "explanation": "'Twice a day' günde iki kez, 'after meals' yemeklerden sonra demektir.",
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Are there any side ___?",
+          "answer": [
+            "effects"
+          ],
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "pill-bottle",
+          "answer": [
+            "pill bottle",
+            "bottle",
+            "medicine bottle",
+            "bottle of pills",
+            "a pill bottle",
+            "pills"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Don't take this medicine on an empty stomach. If you feel dizzy or have a rash, stop using it and talk to your doctor.",
+          "question": "What should you do if you feel dizzy?",
+          "options": [
+            "Take a double dose",
+            "Wait a week and continue",
+            "Stop using it and talk to your doctor"
+          ],
+          "answer": 2,
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Chiara explains how to use your medicine. Ask the right questions.",
+          "successCriteria": [
+            "mentions an allergy",
+            "checks the instructions",
+            "asks about side effects"
+          ],
+          "reward": {
+            "coin": 30,
+            "areaToken": 4
+          },
+          "script": [
+            {
+              "npc": "Before I give you this, are you allergic to anything?",
+              "choices": [
+                {
+                  "text": "Yes, I'm allergic to pollen, but not to any medicine.",
+                  "correct": true,
+                  "feedback": "'I'm allergic to ...' kalıbı doğru kullanıldı."
+                },
+                {
+                  "text": "Yes, I have allergy to pollen, but medicine no.",
+                  "correct": false,
+                  "feedback": "'allergy' isim; 'I'm allergic to pollen' sıfatla kurulur."
+                },
+                {
+                  "text": "Yes, I am allergy of pollen.",
+                  "correct": false,
+                  "feedback": "'allergic to' olmalı: 'I'm allergic to pollen.'"
+                }
+              ]
+            },
+            {
+              "npc": "Okay. Take one tablet twice a day, after meals.",
+              "choices": [
+                {
+                  "text": "So I eat after, and take twice, right yes?",
+                  "correct": false,
+                  "feedback": "Daha net sor: 'So one in the morning and one in the evening?'"
+                },
+                {
+                  "text": "Just to check: so one in the morning and one in the evening?",
+                  "correct": true,
+                  "feedback": "Teyit sorusu çok iyi; 'Just to check'."
+                },
+                {
+                  "text": "I understand not. Say again the twice.",
+                  "correct": false,
+                  "feedback": "'Sorry, could you repeat that?' çok daha kibar."
+                }
+              ]
+            },
+            {
+              "npc": "Exactly. Do you have any other questions?",
+              "choices": [
+                {
+                  "text": "Yes, has it side effects?",
+                  "correct": false,
+                  "feedback": "'Are there any side effects?' kalıbı kullanılır."
+                },
+                {
+                  "text": "Yes, is it dangerous or not dangerous?",
+                  "correct": false,
+                  "feedback": "Daha doğal: 'Are there any side effects?'"
+                },
+                {
+                  "text": "Yes, are there any side effects I should know about?",
+                  "correct": true,
+                  "feedback": "Güvenlik için çok doğru bir soru."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

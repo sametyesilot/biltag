@@ -8,13 +8,15 @@
 > Biten görevi `[x]` yap, `ILERLEME.md` log’una satır ekle, commit mesajı `[ajan] T-xx: ...`.
 
 ## Görevler
-- [ ] **T-01 (EN ÖNCELİKLİ — herkes bunu bekliyor, ilk 30 dk):** Proje iskeleti.
+- [x] **T-01 (EN ÖNCELİKLİ — herkes bunu bekliyor, ilk 30 dk):** Proje iskeleti.
+  > Model: GPT-6 Codex — Standart Vite kurulumu ve yönlendirme için orta düzey yeterli.
   - `npm create vite@latest` → React + TypeScript, repo köküne. Tailwind v4, React Router, `three`, `@react-three/fiber`, `@react-three/drei`, `firebase`, `motion gsap @gsap/react animejs` kur.
   - shadcn init + `components.json` içine React Bits registry'sini ekle (KURULUM.md §3).
   - PROJE.md'deki klasörleri boş `index.ts` ile oluştur; `.env.example` (Firebase config + `VITE_` anahtar isimleri, değersiz); `.gitignore`'da `.env*` (`.env.example` hariç).
   - Router iskeleti: `/` giriş, `/map` günün rotası, `/area/:areaId` alan, `/leaderboard`, `/wardrobe`. Sayfa bileşenleri yunusanti'nin `src/pages/` klasöründen import edilir; şimdilik placeholder koy.
   - `npm run build` çalışıyor olmalı. Push et ve ILERLEME'ye "İSKELET HAZIR" yaz.
-- [ ] **T-02:** `src/types/` → PROJE.md *Ortak Sözleşmeler*'deki tüm tipleri birebir yaz ve export et.
+- [x] **T-02:** `src/types/` → PROJE.md *Ortak Sözleşmeler*'deki tüm tipleri birebir yaz ve export et.
+  > Model: GPT-6 Codex — Mevcut sözleşmenin TypeScript tiplerine aktarımı için düşük düzey yeterli.
 - [ ] **T-03:** Firebase: `src/firebase/` init (Auth, Firestore, Realtime DB, AI Logic). Auth: Google ile giriş + misafir (anonim) giriş. İlk girişte `users/{uid}` dokümanı oluştur (coin: 100, level: null).
   - Firebase projesini Samet ile birlikte oluştur; config'i `.env.local`'a Samet koyar.
 - [ ] **T-04:** Çok oyunculu oda servisi `src/multiplayer/`:

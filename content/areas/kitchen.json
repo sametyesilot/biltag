@@ -1,0 +1,922 @@
+{
+  "id": "kitchen",
+  "name": "Mutfak",
+  "nameEn": "Kitchen",
+  "timeOfDay": "08:00",
+  "tokenName": "Kaşık",
+  "baseModel": "/models/areas/kitchen/base.glb",
+  "slots": [
+    {
+      "id": "stove-top",
+      "position": [
+        -0.8,
+        0.9,
+        -0.6
+      ],
+      "accepts": [
+        "cookware"
+      ]
+    },
+    {
+      "id": "counter-center",
+      "position": [
+        0,
+        0.9,
+        -0.7
+      ],
+      "accepts": [
+        "appliance"
+      ]
+    },
+    {
+      "id": "counter-right",
+      "position": [
+        0.8,
+        0.9,
+        -0.6
+      ],
+      "accepts": [
+        "utensil",
+        "prep"
+      ]
+    },
+    {
+      "id": "island-top",
+      "position": [
+        0,
+        0.95,
+        0.1
+      ],
+      "accepts": [
+        "prep",
+        "produce",
+        "gadget"
+      ]
+    },
+    {
+      "id": "wall-shelf",
+      "position": [
+        0.7,
+        1.6,
+        -0.95
+      ],
+      "accepts": [
+        "storage",
+        "book"
+      ]
+    },
+    {
+      "id": "wall-hooks",
+      "position": [
+        -0.7,
+        1.7,
+        -0.95
+      ],
+      "accepts": [
+        "utensil",
+        "cookware"
+      ]
+    },
+    {
+      "id": "floor-right",
+      "position": [
+        1.3,
+        0,
+        -0.4
+      ],
+      "accepts": [
+        "furniture",
+        "appliance"
+      ]
+    },
+    {
+      "id": "counter-left",
+      "position": [
+        -1.3,
+        0.9,
+        -0.5
+      ],
+      "accepts": [
+        "gadget",
+        "produce",
+        "appliance"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "wooden-spoon",
+      "areaId": "kitchen",
+      "nameEn": "wooden spoon",
+      "nameTr": "tahta kaşık",
+      "category": "utensil",
+      "model": "/models/items/kitchen/wooden-spoon.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "chopping-board",
+      "areaId": "kitchen",
+      "nameEn": "chopping board",
+      "nameTr": "kesme tahtası",
+      "category": "prep",
+      "model": "/models/items/kitchen/chopping-board.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "frying-pan",
+      "areaId": "kitchen",
+      "nameEn": "frying pan",
+      "nameTr": "tava",
+      "category": "cookware",
+      "model": "/models/items/kitchen/frying-pan.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 7
+    },
+    {
+      "id": "fruit-bowl",
+      "areaId": "kitchen",
+      "nameEn": "fruit bowl",
+      "nameTr": "meyve kasesi",
+      "category": "produce",
+      "model": "/models/items/kitchen/fruit-bowl.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "chef-knife",
+      "areaId": "kitchen",
+      "nameEn": "chef's knife",
+      "nameTr": "şef bıçağı",
+      "category": "utensil",
+      "model": "/models/items/kitchen/chef-knife.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 75,
+        "areaToken": 8
+      },
+      "power": 13
+    },
+    {
+      "id": "kitchen-timer",
+      "areaId": "kitchen",
+      "nameEn": "kitchen timer",
+      "nameTr": "mutfak zamanlayıcısı",
+      "category": "gadget",
+      "model": "/models/items/kitchen/kitchen-timer.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 70,
+        "areaToken": 8
+      },
+      "power": 12,
+      "effect": {
+        "type": "extraTime",
+        "value": 5
+      }
+    },
+    {
+      "id": "spice-rack",
+      "areaId": "kitchen",
+      "nameEn": "spice rack",
+      "nameTr": "baharatlık",
+      "category": "storage",
+      "model": "/models/items/kitchen/spice-rack.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 95,
+        "areaToken": 10
+      },
+      "power": 16,
+      "effect": {
+        "type": "tokenBoost",
+        "value": 0.1
+      }
+    },
+    {
+      "id": "recipe-book",
+      "areaId": "kitchen",
+      "nameEn": "recipe book",
+      "nameTr": "yemek tarifi kitabı",
+      "category": "book",
+      "model": "/models/items/kitchen/recipe-book.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 105,
+        "areaToken": 12
+      },
+      "power": 17,
+      "effect": {
+        "type": "dailyHint",
+        "value": 1
+      }
+    },
+    {
+      "id": "copper-pot-set",
+      "areaId": "kitchen",
+      "nameEn": "copper pot set",
+      "nameTr": "bakır tencere seti",
+      "category": "cookware",
+      "model": "/models/items/kitchen/copper-pot-set.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 150,
+        "areaToken": 18
+      },
+      "power": 25
+    },
+    {
+      "id": "stand-mixer",
+      "areaId": "kitchen",
+      "nameEn": "stand mixer",
+      "nameTr": "stand mikser",
+      "category": "appliance",
+      "model": "/models/items/kitchen/stand-mixer.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 190,
+        "areaToken": 22
+      },
+      "power": 30
+    },
+    {
+      "id": "refrigerator",
+      "areaId": "kitchen",
+      "nameEn": "refrigerator",
+      "nameTr": "buzdolabı",
+      "category": "furniture",
+      "model": "/models/items/kitchen/refrigerator.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 220,
+        "areaToken": 25
+      },
+      "power": 35
+    },
+    {
+      "id": "professional-range",
+      "areaId": "kitchen",
+      "nameEn": "professional range cooker",
+      "nameTr": "profesyonel ocak",
+      "category": "appliance",
+      "model": "/models/items/kitchen/professional-range.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 300,
+        "areaToken": 40
+      },
+      "power": 60,
+      "unlock": {
+        "type": "areaComplete",
+        "value": 1
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "en": "ingredient",
+      "tr": "malzeme",
+      "example": "Check that you have every ingredient."
+    },
+    {
+      "en": "recipe",
+      "tr": "yemek tarifi",
+      "example": "This recipe is very easy.",
+      "itemId": "recipe-book"
+    },
+    {
+      "en": "wooden spoon",
+      "tr": "tahta kaşık",
+      "example": "Stir the soup with a wooden spoon.",
+      "itemId": "wooden-spoon"
+    },
+    {
+      "en": "chopping board",
+      "tr": "kesme tahtası",
+      "example": "Put the onion on the chopping board.",
+      "itemId": "chopping-board"
+    },
+    {
+      "en": "frying pan",
+      "tr": "tava",
+      "example": "Heat the oil in the frying pan.",
+      "itemId": "frying-pan"
+    },
+    {
+      "en": "knife",
+      "tr": "bıçak",
+      "example": "Be careful, this knife is very sharp.",
+      "itemId": "chef-knife"
+    },
+    {
+      "en": "fruit bowl",
+      "tr": "meyve kasesi",
+      "example": "There are apples in the fruit bowl.",
+      "itemId": "fruit-bowl"
+    },
+    {
+      "en": "timer",
+      "tr": "zamanlayıcı",
+      "example": "Set the timer for ten minutes.",
+      "itemId": "kitchen-timer"
+    },
+    {
+      "en": "spice",
+      "tr": "baharat",
+      "example": "I add a little spice to the rice.",
+      "itemId": "spice-rack"
+    },
+    {
+      "en": "mixer",
+      "tr": "mikser",
+      "example": "Use the mixer to make the cake batter.",
+      "itemId": "stand-mixer"
+    },
+    {
+      "en": "fridge",
+      "tr": "buzdolabı",
+      "example": "The milk is in the fridge.",
+      "itemId": "refrigerator"
+    },
+    {
+      "en": "pot",
+      "tr": "tencere",
+      "example": "Put the water in a big pot.",
+      "itemId": "copper-pot-set"
+    },
+    {
+      "en": "stove",
+      "tr": "ocak",
+      "example": "Don't leave the stove on.",
+      "itemId": "professional-range"
+    },
+    {
+      "en": "chop",
+      "tr": "doğramak",
+      "example": "Chop the carrots into small pieces."
+    },
+    {
+      "en": "boil",
+      "tr": "kaynatmak",
+      "example": "Boil the potatoes for fifteen minutes."
+    },
+    {
+      "en": "stir",
+      "tr": "karıştırmak (kaşıkla)",
+      "example": "Stir the sauce slowly."
+    },
+    {
+      "en": "fry",
+      "tr": "kızartmak",
+      "example": "I fry two eggs every morning."
+    },
+    {
+      "en": "peel",
+      "tr": "soymak",
+      "example": "Peel the onions and the garlic."
+    },
+    {
+      "en": "mix",
+      "tr": "karıştırmak, birbirine katmak",
+      "example": "Mix the flour and the sugar in a bowl."
+    },
+    {
+      "en": "a pinch of",
+      "tr": "bir tutam",
+      "example": "Add a pinch of salt."
+    },
+    {
+      "en": "teaspoon / tablespoon",
+      "tr": "çay kaşığı / yemek kaşığı",
+      "example": "Add one teaspoon of salt and two tablespoons of oil."
+    },
+    {
+      "en": "cup",
+      "tr": "su bardağı (ölçü)",
+      "example": "You need one cup of flour."
+    },
+    {
+      "en": "preheat",
+      "tr": "önceden ısıtmak",
+      "example": "Preheat the oven to 180 degrees."
+    },
+    {
+      "en": "slice",
+      "tr": "dilimlemek",
+      "example": "Slice the tomatoes thinly."
+    },
+    {
+      "en": "grate",
+      "tr": "rendelemek",
+      "example": "Grate the cheese for the pizza."
+    }
+  ],
+  "phrases": [
+    {
+      "en": "What are we cooking today?",
+      "tr": "Bugün ne pişiriyoruz?",
+      "context": "sohbet"
+    },
+    {
+      "en": "Can you pass me the ...?",
+      "tr": "Bana ...'ı uzatır mısın?",
+      "context": "yardım isteme"
+    },
+    {
+      "en": "How much ... do we need?",
+      "tr": "Ne kadar ... lazım?",
+      "context": "miktar sorma"
+    },
+    {
+      "en": "Chop the onions finely.",
+      "tr": "Soğanları ince ince doğra.",
+      "context": "tarif"
+    },
+    {
+      "en": "Bring it to a boil, then turn the heat down.",
+      "tr": "Kaynat, sonra ateşi kıs.",
+      "context": "tarif"
+    },
+    {
+      "en": "Stir it every few minutes.",
+      "tr": "Birkaç dakikada bir karıştır.",
+      "context": "tarif"
+    },
+    {
+      "en": "Add a pinch of salt.",
+      "tr": "Bir tutam tuz ekle.",
+      "context": "tarif"
+    },
+    {
+      "en": "Is it ready yet?",
+      "tr": "Hazır mı artık?",
+      "context": "sohbet"
+    },
+    {
+      "en": "It smells amazing!",
+      "tr": "Harika kokuyor!",
+      "context": "iltifat"
+    },
+    {
+      "en": "Careful, it's hot!",
+      "tr": "Dikkat, sıcak!",
+      "context": "uyarı"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "kitchen-breakfast-a1",
+      "areaId": "kitchen",
+      "level": "A1",
+      "title": "Kahvaltı hazırlığı",
+      "npc": {
+        "role": "host mother",
+        "name": "Priya",
+        "persona": "Warm host mother from Mumbai making breakfast, speaks slowly and simply, loves feeding people."
+      },
+      "goal": "Kahvaltıda ne istediğini söyle, malzemeyi iste ve yemek yapmaya yardım et.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Priya says: 'Can you pass me the spoon?' You give it to her. What do you say?",
+          "options": [
+            "Here you are.",
+            "You are welcome here.",
+            "Spoon is yes."
+          ],
+          "answer": 0,
+          "explanation": "Bir şeyi uzatırken 'Here you are.' denir.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I usually ___ eggs for breakfast.",
+          "answer": [
+            "eat",
+            "have"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "wooden-spoon",
+          "answer": [
+            "spoon",
+            "wooden spoon",
+            "a spoon",
+            "a wooden spoon"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "We need two eggs, one cup of milk and a little salt.",
+          "question": "How many eggs do we need?",
+          "options": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Priya is making breakfast. Tell her what you want and help her.",
+          "successCriteria": [
+            "says what they want",
+            "uses please/can",
+            "follows a simple instruction"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Good morning! Are you hungry? What would you like for breakfast?",
+              "choices": [
+                {
+                  "text": "I want omelette me.",
+                  "correct": false,
+                  "feedback": "'I want ...' demek yeterli, 'me' gereksiz."
+                },
+                {
+                  "text": "I'd like an omelette, please.",
+                  "correct": true,
+                  "feedback": "Kibar ve doğal: 'I'd like ..., please.'"
+                },
+                {
+                  "text": "Omelette is hungry.",
+                  "correct": false,
+                  "feedback": "Omlet aç değil, sen açsın :) 'I'd like an omelette.'"
+                }
+              ]
+            },
+            {
+              "npc": "Okay! Can you get the eggs from the fridge?",
+              "choices": [
+                {
+                  "text": "Yes, I get fridge eggs.",
+                  "correct": false,
+                  "feedback": "Cümle eksik: 'Sure, I'll get them.'"
+                },
+                {
+                  "text": "Yes, I am getting the eggs yesterday.",
+                  "correct": false,
+                  "feedback": "'Yesterday' ile şimdiki zaman olmaz :)"
+                },
+                {
+                  "text": "Sure! How many eggs do you need?",
+                  "correct": true,
+                  "feedback": "Hem kabul ettin hem soru sordun."
+                }
+              ]
+            },
+            {
+              "npc": "Thank you! Now stir the eggs with the spoon.",
+              "choices": [
+                {
+                  "text": "Sure. Like this?",
+                  "correct": true,
+                  "feedback": "Kısa ve doğal bir doğrulama sorusu."
+                },
+                {
+                  "text": "Yes, I stirs.",
+                  "correct": false,
+                  "feedback": "'I stir' olmalı, 's' sadece he/she/it'te."
+                },
+                {
+                  "text": "No, spoon is eating.",
+                  "correct": false,
+                  "feedback": "Kaşık yemek yemez :) 'Sure, like this?'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kitchen-recipe-a2",
+      "areaId": "kitchen",
+      "level": "A2",
+      "title": "Tarifi takip et",
+      "npc": {
+        "role": "cooking-class chef",
+        "name": "Tomás",
+        "persona": "Patient Brazilian chef teaching a pancake class, explains measurements and steps clearly, jokes a lot."
+      },
+      "goal": "Tarifi oku, ölçüleri anla ve pişirme adımlarını sırayla takip et.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "The recipe says: 'Add 2 tablespoons of sugar.' What do you add?",
+          "options": [
+            "Two small cups of sugar",
+            "Two large spoonfuls of sugar",
+            "Two kilograms of sugar"
+          ],
+          "answer": 1,
+          "explanation": "Tablespoon = yemek kaşığı, yani iki büyük kaşık.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "First ___ the onions, then fry them.",
+          "answer": [
+            "chop",
+            "slice",
+            "dice",
+            "peel"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "frying-pan",
+          "answer": [
+            "frying pan",
+            "pan",
+            "a frying pan",
+            "a pan"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Pour the milk slowly and stir for two minutes. Then let it rest for ten minutes.",
+          "question": "How long should you stir?",
+          "options": [
+            "Ten minutes",
+            "Twelve minutes",
+            "Two minutes"
+          ],
+          "answer": 2,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Tomás is teaching you to make pancakes. Follow the recipe and answer his questions.",
+          "successCriteria": [
+            "names ingredients",
+            "reads a measurement",
+            "follows steps in order"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Welcome to my class! Today we make pancakes. What do we need first?",
+              "choices": [
+                {
+                  "text": "First we need to the flour eggs.",
+                  "correct": false,
+                  "feedback": "'to' fazla ve 'and' eksik. 'Flour, eggs and milk.'"
+                },
+                {
+                  "text": "We needing flour, eggs and milk.",
+                  "correct": false,
+                  "feedback": "'need' durum fiili, '-ing' almaz: 'we need'."
+                },
+                {
+                  "text": "First, we need flour, eggs and milk.",
+                  "correct": true,
+                  "feedback": "'First' ile sıralamaya başladın, süper."
+                }
+              ]
+            },
+            {
+              "npc": "Look at the recipe. How much flour do we need?",
+              "choices": [
+                {
+                  "text": "It says one cup of flour.",
+                  "correct": true,
+                  "feedback": "Tarifi okurken 'It says ...' kullanılır."
+                },
+                {
+                  "text": "It say one cup flour.",
+                  "correct": false,
+                  "feedback": "'says' ve 'of' eksik: 'It says one cup of flour.'"
+                },
+                {
+                  "text": "It says one cups of flour.",
+                  "correct": false,
+                  "feedback": "'One' ile tekil: 'one cup'."
+                }
+              ]
+            },
+            {
+              "npc": "Good! The pan is hot now. What do we do next?",
+              "choices": [
+                {
+                  "text": "Pour the batter to the pan and waiting.",
+                  "correct": false,
+                  "feedback": "'into the pan' ve 'and wait' olmalı."
+                },
+                {
+                  "text": "We pour some batter into the pan and wait.",
+                  "correct": true,
+                  "feedback": "Adım adım anlatım, tam isabet."
+                },
+                {
+                  "text": "Batter pour pan.",
+                  "correct": false,
+                  "feedback": "Cümle kur :) 'We pour some batter into the pan.'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kitchen-dinner-b1",
+      "areaId": "kitchen",
+      "level": "B1",
+      "title": "Akşam yemeği krizi",
+      "npc": {
+        "role": "flatmate",
+        "name": "Nia",
+        "persona": "Funny flatmate cooking dinner for guests, uses phrasal verbs (run out of, turn down, give me a hand), gets a little stressed."
+      },
+      "goal": "Misafirler gelmeden yemeği yetiştir: yardım et, sorunu çöz ve tadına bak.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You open the cupboard and there is no rice left. What do you say?",
+          "options": [
+            "We've run out of rice. Could you pick some up?",
+            "The rice has finished by us.",
+            "There isn't any rice have."
+          ],
+          "answer": 0,
+          "explanation": "'Run out of' = bitmek (stok). 'Pick up' = yoldan almak.",
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Turn ___ the heat, the sauce is boiling over!",
+          "answer": [
+            "down"
+          ],
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "stand-mixer",
+          "answer": [
+            "mixer",
+            "stand mixer",
+            "a mixer",
+            "a stand mixer",
+            "electric mixer"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Bring the water to a boil, add the pasta and cook it for ten minutes. Stir it from time to time, or it will stick to the bottom.",
+          "question": "Why should you stir the pasta?",
+          "options": [
+            "So it doesn't stick to the pot",
+            "To cool it down faster",
+            "To add salt"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Guests arrive in an hour. Help Nia with dinner and fix the problems.",
+          "successCriteria": [
+            "offers help",
+            "uses phrasal verbs",
+            "gives instructions politely"
+          ],
+          "reward": {
+            "coin": 30,
+            "areaToken": 4
+          },
+          "script": [
+            {
+              "npc": "Hey! The guests arrive in an hour. Can you give me a hand with the salad?",
+              "choices": [
+                {
+                  "text": "Yes, I give you hand.",
+                  "correct": false,
+                  "feedback": "'give you a hand' olmalı, 'a' eksik."
+                },
+                {
+                  "text": "Of course! I will chopping vegetables.",
+                  "correct": false,
+                  "feedback": "'will' sonrası fiil yalın: 'I'll chop'."
+                },
+                {
+                  "text": "Of course! Shall I chop up the vegetables?",
+                  "correct": true,
+                  "feedback": "'Shall I ...?' yardım teklifi için çok doğal."
+                }
+              ]
+            },
+            {
+              "npc": "Perfect. Oh no, I think the soup is burning!",
+              "choices": [
+                {
+                  "text": "Quick, turn the heat down and give it a stir!",
+                  "correct": true,
+                  "feedback": "'Turn down' + 'give it a stir' tam gündelik İngilizce."
+                },
+                {
+                  "text": "Quick, close the fire and stir!",
+                  "correct": false,
+                  "feedback": "'Close the fire' Türkçeden gelir. 'Turn the heat down/off' de."
+                },
+                {
+                  "text": "Quick, soup is burn, you stir!",
+                  "correct": false,
+                  "feedback": "Acele ederken bile cümle kur :) 'The soup is burning!'"
+                }
+              ]
+            },
+            {
+              "npc": "Phew, saved it! Do you think it needs more salt?",
+              "choices": [
+                {
+                  "text": "I tasted it. Add salt pinch one.",
+                  "correct": false,
+                  "feedback": "'Add a pinch of salt' olmalı."
+                },
+                {
+                  "text": "Let me taste it. Maybe just a pinch more.",
+                  "correct": true,
+                  "feedback": "'Let me taste it' + 'a pinch' doğal ve kibar."
+                },
+                {
+                  "text": "Taste is not enough salt.",
+                  "correct": false,
+                  "feedback": "'The soup doesn't taste salty enough.' derdin :)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

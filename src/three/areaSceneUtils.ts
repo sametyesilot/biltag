@@ -1,0 +1,80 @@
+import type { AreaDef, ItemDef, Rarity } from '../types/index.ts'
+
+export const SEAT_SPACING = 6
+
+export interface ResolvedSlotItem {
+  slot: AreaDef['slots'][number]
+  item: ItemDef
+  position: [number, number, number]
+  rotation: [number, number, number]
+}
+
+export function resolvePlacedItems(
+  areaDef: AreaDef,
+  placed: Record<string, string> = {},
+): ResolvedSlotItem[] {
+  const itemById = new Map<string, ItemDef>()
+  for (const item of areaDef.items) {
+    itemById.set(item.id, item)
+  }
+
+  const resolved: ResolvedSlotItem[] = []
+  for (const slot of areaDef.slots) {
+    const itemId = placed[slot.id]
+    if (!itemId) continue
+    const item = itemById.get(itemId)
+    if (!item) continue
+    resolved.push({
+      slot,
+      item,
+      position: slot.position,
+      rotation: slot.rotation ?? [0, 0, 0],
+    })
+  }
+  return resolved
+}
+
+export function isValidGlbResponse(contentType: string | null): boolean {
+  if (!contentType) return false
+  const normalized = contentType.toLowerCase()
+  if (normalized.includes('text/html') || normalized.includes('application/json')) {
+    return false
+  }
+  return (
+    normalized.includes('model/gltf-binary') ||
+    normalized.includes('model/gltf+json') ||
+    normalized.includes('application/octet-stream')
+  )
+}
+
+export function getSlotWorldPosition(
+  localPosition: [number, number, number],
+  seatIndex: number,
+  spacing: number = SEAT_SPACING,
+): [number, number, number] {
+  return [localPosition[0] + seatIndex * spacing, localPosition[1], localPosition[2]]
+}
+
+export function getRarityAccentColor(rarity: Rarity): string {
+  switch (rarity) {
+    case 'common':
+      return '#94a3b8'
+    case 'rare':
+      return '#38bdf8'
+    case 'epic':
+      return '#a855f7'
+    case 'legendary':
+      return '#f59e0b'
+  }
+}
+
+export function getEnvironmentPresetForTime(
+  timeOfDay: string,
+): 'apartment' | 'city' | 'dawn' | 'sunset' | 'night' {
+  const hour = Number.parseInt(timeOfDay.split(':')[0] ?? '12', 10)
+  if (Number.isNaN(hour)) return 'apartment'
+  if (hour < 9) return 'dawn'
+  if (hour < 17) return 'apartment'
+  if (hour < 20) return 'sunset'
+  return 'night'
+}

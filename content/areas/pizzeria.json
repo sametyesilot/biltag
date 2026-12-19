@@ -1,0 +1,926 @@
+{
+  "id": "pizzeria",
+  "name": "Pizzacı",
+  "nameEn": "Pizzeria",
+  "timeOfDay": "19:30",
+  "tokenName": "Pizza Dilimi",
+  "baseModel": "/models/areas/pizzeria/base.glb",
+  "slots": [
+    {
+      "id": "table-center",
+      "position": [
+        0,
+        0.75,
+        -0.2
+      ],
+      "accepts": [
+        "food"
+      ]
+    },
+    {
+      "id": "table-left",
+      "position": [
+        -0.6,
+        0.75,
+        -0.1
+      ],
+      "accepts": [
+        "condiment",
+        "menu"
+      ]
+    },
+    {
+      "id": "table-right",
+      "position": [
+        0.6,
+        0.75,
+        -0.1
+      ],
+      "accepts": [
+        "food",
+        "menu"
+      ]
+    },
+    {
+      "id": "table-cloth",
+      "position": [
+        0,
+        0.76,
+        0.1
+      ],
+      "accepts": [
+        "table-linen"
+      ]
+    },
+    {
+      "id": "seat-front",
+      "position": [
+        0,
+        0,
+        0.7
+      ],
+      "accepts": [
+        "seat"
+      ]
+    },
+    {
+      "id": "seat-side",
+      "position": [
+        1.2,
+        0,
+        -0.3
+      ],
+      "accepts": [
+        "seat"
+      ]
+    },
+    {
+      "id": "wall-back",
+      "position": [
+        0,
+        1.8,
+        -0.95
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "ceiling",
+      "position": [
+        0,
+        2.4,
+        -0.1
+      ],
+      "accepts": [
+        "lighting"
+      ]
+    },
+    {
+      "id": "floor-left",
+      "position": [
+        -1.3,
+        0,
+        -0.5
+      ],
+      "accepts": [
+        "gadget"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "pizzeria-chair",
+      "areaId": "pizzeria",
+      "nameEn": "chair",
+      "nameTr": "sandalye",
+      "category": "seat",
+      "model": "/models/items/pizzeria/pizzeria-chair.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "pizza-menu",
+      "areaId": "pizzeria",
+      "nameEn": "menu",
+      "nameTr": "menü",
+      "category": "menu",
+      "model": "/models/items/pizzeria/pizza-menu.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "checkered-tablecloth",
+      "areaId": "pizzeria",
+      "nameEn": "tablecloth",
+      "nameTr": "masa örtüsü",
+      "category": "table-linen",
+      "model": "/models/items/pizzeria/checkered-tablecloth.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "olive-oil",
+      "areaId": "pizzeria",
+      "nameEn": "olive oil bottle",
+      "nameTr": "zeytinyağı şişesi",
+      "category": "condiment",
+      "model": "/models/items/pizzeria/olive-oil.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "margherita-pizza",
+      "areaId": "pizzeria",
+      "nameEn": "pizza",
+      "nameTr": "pizza",
+      "category": "food",
+      "model": "/models/items/pizzeria/margherita-pizza.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 90,
+        "areaToken": 10
+      },
+      "power": 15
+    },
+    {
+      "id": "garlic-bread",
+      "areaId": "pizzeria",
+      "nameEn": "garlic bread",
+      "nameTr": "sarımsaklı ekmek",
+      "category": "food",
+      "model": "/models/items/pizzeria/garlic-bread.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 9
+      },
+      "power": 13
+    },
+    {
+      "id": "hanging-lamp",
+      "areaId": "pizzeria",
+      "nameEn": "hanging lamp",
+      "nameTr": "sarkıt lamba",
+      "category": "lighting",
+      "model": "/models/items/pizzeria/hanging-lamp.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 85,
+        "areaToken": 9
+      },
+      "power": 14,
+      "effect": {
+        "type": "tokenBoost",
+        "value": 0.1
+      }
+    },
+    {
+      "id": "italy-poster",
+      "areaId": "pizzeria",
+      "nameEn": "poster",
+      "nameTr": "poster",
+      "category": "wall-decor",
+      "model": "/models/items/pizzeria/italy-poster.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 70,
+        "areaToken": 8
+      },
+      "power": 12,
+      "effect": {
+        "type": "extraTime",
+        "value": 5
+      }
+    },
+    {
+      "id": "red-booth",
+      "areaId": "pizzeria",
+      "nameEn": "booth",
+      "nameTr": "loca koltuk",
+      "category": "seat",
+      "model": "/models/items/pizzeria/red-booth.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 210,
+        "areaToken": 24
+      },
+      "power": 34
+    },
+    {
+      "id": "neon-sign",
+      "areaId": "pizzeria",
+      "nameEn": "neon sign",
+      "nameTr": "neon tabela",
+      "category": "wall-decor",
+      "model": "/models/items/pizzeria/neon-sign.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 160,
+        "areaToken": 19
+      },
+      "power": 28
+    },
+    {
+      "id": "pizza-board",
+      "areaId": "pizzeria",
+      "nameEn": "serving board",
+      "nameTr": "ahşap servis tahtası",
+      "category": "food",
+      "model": "/models/items/pizzeria/pizza-board.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 150,
+        "areaToken": 18
+      },
+      "power": 26
+    },
+    {
+      "id": "jukebox",
+      "areaId": "pizzeria",
+      "nameEn": "jukebox",
+      "nameTr": "müzik kutusu (jukebox)",
+      "category": "gadget",
+      "model": "/models/items/pizzeria/jukebox.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 300,
+        "areaToken": 40
+      },
+      "power": 60,
+      "unlock": {
+        "type": "streak",
+        "value": 7
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "en": "menu",
+      "tr": "menü",
+      "example": "Can I see the menu, please?",
+      "itemId": "pizza-menu"
+    },
+    {
+      "en": "pizza",
+      "tr": "pizza",
+      "example": "I'd like a pizza, please.",
+      "itemId": "margherita-pizza"
+    },
+    {
+      "en": "slice",
+      "tr": "dilim",
+      "example": "Can I have a slice of pizza?"
+    },
+    {
+      "en": "crust",
+      "tr": "hamur / kenar",
+      "example": "I like thin crust."
+    },
+    {
+      "en": "topping",
+      "tr": "malzeme / üstü",
+      "example": "What toppings do you want?"
+    },
+    {
+      "en": "cheese",
+      "tr": "peynir",
+      "example": "Extra cheese, please."
+    },
+    {
+      "en": "tomato sauce",
+      "tr": "domates sosu",
+      "example": "The tomato sauce is fresh."
+    },
+    {
+      "en": "order",
+      "tr": "sipariş vermek",
+      "example": "We are ready to order."
+    },
+    {
+      "en": "waiter",
+      "tr": "garson",
+      "example": "The waiter brought our drinks."
+    },
+    {
+      "en": "bill",
+      "tr": "hesap",
+      "example": "Can we have the bill, please?"
+    },
+    {
+      "en": "tip",
+      "tr": "bahşiş",
+      "example": "I left a small tip."
+    },
+    {
+      "en": "split the bill",
+      "tr": "hesabı bölüşmek",
+      "example": "Could we split the bill?"
+    },
+    {
+      "en": "starter",
+      "tr": "başlangıç yemeği",
+      "example": "We'd like garlic bread as a starter.",
+      "itemId": "garlic-bread"
+    },
+    {
+      "en": "table for two",
+      "tr": "iki kişilik masa",
+      "example": "A table for two, please."
+    },
+    {
+      "en": "chair",
+      "tr": "sandalye",
+      "example": "This chair is wobbly.",
+      "itemId": "pizzeria-chair"
+    },
+    {
+      "en": "booth",
+      "tr": "loca (yan yana oturma yeri)",
+      "example": "We sat in a booth.",
+      "itemId": "red-booth"
+    },
+    {
+      "en": "tablecloth",
+      "tr": "masa örtüsü",
+      "example": "The tablecloth is red and white.",
+      "itemId": "checkered-tablecloth"
+    },
+    {
+      "en": "olive oil",
+      "tr": "zeytinyağı",
+      "example": "Could you pass the olive oil?",
+      "itemId": "olive-oil"
+    },
+    {
+      "en": "serving board",
+      "tr": "servis tahtası",
+      "example": "The pizza came on a wooden board.",
+      "itemId": "pizza-board"
+    },
+    {
+      "en": "hanging lamp",
+      "tr": "sarkıt lamba",
+      "example": "The hanging lamp is warm and yellow.",
+      "itemId": "hanging-lamp"
+    },
+    {
+      "en": "neon sign",
+      "tr": "neon tabela",
+      "example": "The neon sign says OPEN.",
+      "itemId": "neon-sign"
+    },
+    {
+      "en": "poster",
+      "tr": "poster",
+      "example": "There's a poster of Italy on the wall.",
+      "itemId": "italy-poster"
+    },
+    {
+      "en": "jukebox",
+      "tr": "müzik kutusu",
+      "example": "The jukebox plays old songs.",
+      "itemId": "jukebox"
+    },
+    {
+      "en": "spicy",
+      "tr": "acı / baharatlı",
+      "example": "Is this pizza spicy?"
+    },
+    {
+      "en": "delicious",
+      "tr": "çok lezzetli",
+      "example": "This pizza is delicious!"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "A table for two, please.",
+      "tr": "İki kişilik masa lütfen.",
+      "context": "masa isteme"
+    },
+    {
+      "en": "Can I see the menu, please?",
+      "tr": "Menüyü görebilir miyim?",
+      "context": "menü isteme"
+    },
+    {
+      "en": "I'd like a medium pizza with mushrooms.",
+      "tr": "Orta boy mantarlı bir pizza istiyorum.",
+      "context": "sipariş verme"
+    },
+    {
+      "en": "What do you recommend?",
+      "tr": "Ne önerirsiniz?",
+      "context": "öneri isteme"
+    },
+    {
+      "en": "Is it spicy?",
+      "tr": "Acı mı?",
+      "context": "yemek sorma"
+    },
+    {
+      "en": "Could you pass the olive oil, please?",
+      "tr": "Zeytinyağını uzatır mısınız?",
+      "context": "masada rica"
+    },
+    {
+      "en": "This is delicious!",
+      "tr": "Bu çok lezzetli!",
+      "context": "yemek sırasında"
+    },
+    {
+      "en": "Excuse me, my pizza is a bit cold.",
+      "tr": "Pardon, pizzam biraz soğuk.",
+      "context": "nazik şikayet"
+    },
+    {
+      "en": "Could we have the bill, please?",
+      "tr": "Hesabı alabilir miyiz?",
+      "context": "hesap isteme"
+    },
+    {
+      "en": "Can we split the bill?",
+      "tr": "Hesabı bölüşebilir miyiz?",
+      "context": "hesap bölme"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "pizzeria-order-a1",
+      "areaId": "pizzeria",
+      "level": "A1",
+      "title": "Menüden sipariş ver",
+      "npc": {
+        "role": "waiter",
+        "name": "Marco Rossi",
+        "persona": "Cheerful waiter from Naples. Speaks slowly with simple sentences and loves recommending his favorite pizza."
+      },
+      "goal": "Masa iste, menüye bak ve içecek ile pizza siparişini ver.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Marco asks: 'Are you ready to order?' You want a Margherita. What do you say?",
+          "options": [
+            "Yes, I am wanting Margherita.",
+            "Margherita is me.",
+            "Yes, I'd like a Margherita, please."
+          ],
+          "answer": 2,
+          "explanation": "Sipariş için 'I'd like ..., please.' kullan.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Can I ___ the menu, please?",
+          "answer": [
+            "see",
+            "have"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "margherita-pizza",
+          "answer": [
+            "pizza",
+            "a pizza",
+            "margherita",
+            "a margherita"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Today's special is a mushroom pizza with a free drink.",
+          "question": "What comes with the special?",
+          "options": [
+            "A salad",
+            "A free drink",
+            "A dessert"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Marco takes you to a table. Order your drink and your pizza.",
+          "successCriteria": [
+            "asks for a table",
+            "orders a drink",
+            "chooses a size"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Welcome! Table for one?",
+              "choices": [
+                {
+                  "text": "Yes, a table for one, please.",
+                  "correct": true,
+                  "feedback": "Masa isteği için doğru kalıp."
+                },
+                {
+                  "text": "Yes, I am one.",
+                  "correct": false,
+                  "feedback": "Sayı söylenirken 'a table for one' de."
+                },
+                {
+                  "text": "Yes, one table me.",
+                  "correct": false,
+                  "feedback": "Kelimeler karışmış :) 'A table for one, please.'"
+                }
+              ]
+            },
+            {
+              "npc": "What would you like to drink?",
+              "choices": [
+                {
+                  "text": "A lemonade, please.",
+                  "correct": true,
+                  "feedback": "İçecek siparişi: 'A ..., please.'"
+                },
+                {
+                  "text": "I drink lemonade a.",
+                  "correct": false,
+                  "feedback": "Sıralama bozuk. 'A lemonade, please.'"
+                },
+                {
+                  "text": "Lemonade I am want.",
+                  "correct": false,
+                  "feedback": "'I want a lemonade' ya da 'A lemonade, please.'"
+                }
+              ]
+            },
+            {
+              "npc": "Small, medium or large pizza?",
+              "choices": [
+                {
+                  "text": "Medium I want it give.",
+                  "correct": false,
+                  "feedback": "Kelime salatası :) 'A medium one, please.'"
+                },
+                {
+                  "text": "A medium one, please.",
+                  "correct": true,
+                  "feedback": "'One' ile pizzayı tekrar etmekten kurtulursun."
+                },
+                {
+                  "text": "I am medium.",
+                  "correct": false,
+                  "feedback": "Sen boy değilsin, pizza boy :) 'A medium one.'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pizzeria-chat-a2",
+      "areaId": "pizzeria",
+      "level": "A2",
+      "title": "Yemek yerken sohbet",
+      "npc": {
+        "role": "friend",
+        "name": "Aisha Karim",
+        "persona": "Friendly friend from Dubai who loves spicy food, talks a lot and asks questions while eating."
+      },
+      "goal": "Arkadaşınla pizza yerken sohbet et: yemeği yorumla, bir şey iste ve acı olup olmadığını sor.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You want the olive oil. What do you say to your friend?",
+          "options": [
+            "Could you pass the olive oil, please?",
+            "Give olive oil me.",
+            "Pass me olive oil now."
+          ],
+          "answer": 0,
+          "explanation": "'Could you pass ..., please?' masada rica etmenin kalıbı.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "This pizza is really ___!",
+          "answer": [
+            "good",
+            "delicious",
+            "tasty",
+            "great",
+            "amazing"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "olive-oil",
+          "answer": [
+            "olive oil",
+            "oil",
+            "a bottle of olive oil",
+            "bottle of olive oil",
+            "olive oil bottle"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The pizza is a bit spicy, so I'll need some water. Could you ask the waiter for a glass of water?",
+          "question": "What does the speaker need?",
+          "options": [
+            "More cheese",
+            "A glass of water",
+            "The bill"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "You and Aisha are eating. Talk about the food in a natural way.",
+          "successCriteria": [
+            "gives an opinion",
+            "asks about the food",
+            "asks for something politely"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Mmm, this pizza smells amazing! Do you like it?",
+              "choices": [
+                {
+                  "text": "Yes, it's delicious! The crust is so crispy.",
+                  "correct": true,
+                  "feedback": "Güzel: yorum + detay."
+                },
+                {
+                  "text": "Yes, it is very deliciouses.",
+                  "correct": false,
+                  "feedback": "'Delicious' zaten sıfat, çoğul eki almaz."
+                },
+                {
+                  "text": "It smells me good.",
+                  "correct": false,
+                  "feedback": "'It smells good.' (me yok)"
+                }
+              ]
+            },
+            {
+              "npc": "Do you want to try a slice of mine?",
+              "choices": [
+                {
+                  "text": "Yes, I try slice mine.",
+                  "correct": false,
+                  "feedback": "'A slice of yours' denir. 'Sure, thanks!'"
+                },
+                {
+                  "text": "Sure, thanks! Is it spicy?",
+                  "correct": true,
+                  "feedback": "'Is it spicy?' pratik bir soru."
+                },
+                {
+                  "text": "No, I am try.",
+                  "correct": false,
+                  "feedback": "'I am try' olmaz. 'Sure, thanks!'"
+                }
+              ]
+            },
+            {
+              "npc": "A little, but it's not too hot. Do you want some more water?",
+              "choices": [
+                {
+                  "text": "Yes, give me water jug.",
+                  "correct": false,
+                  "feedback": "Rica kalıbı: 'Could you pass ...?'"
+                },
+                {
+                  "text": "Water jug is passing me.",
+                  "correct": false,
+                  "feedback": "Ters oldu :) 'Could you pass the water jug?'"
+                },
+                {
+                  "text": "Yes, please. Could you pass the water jug?",
+                  "correct": true,
+                  "feedback": "Nazik ve net rica."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pizzeria-bill-b1",
+      "areaId": "pizzeria",
+      "level": "B1",
+      "title": "Şikayet ve hesap",
+      "npc": {
+        "role": "waitress",
+        "name": "Giulia Ferrari",
+        "persona": "Professional waitress from Milan. Polite but busy, speaks at natural speed, apologizes quickly and solves problems."
+      },
+      "goal": "Soğuk gelen pizzayı nazikçe şikayet et, ardından hesabı iste ve bölüşmeyi öner.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Your pizza is cold. What is the most polite thing to say?",
+          "options": [
+            "My pizza is cold, you are a bad waiter.",
+            "This pizza is not good, take it.",
+            "Excuse me, I'm afraid my pizza is a bit cold. Could you warm it up, please?"
+          ],
+          "answer": 2,
+          "explanation": "'I'm afraid ...' + 'Could you ...?' = nazik şikayet.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Could we ___ the bill, please?",
+          "answer": [
+            "have",
+            "get"
+          ],
+          "reward": {
+            "coin": 11,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "garlic-bread",
+          "answer": [
+            "garlic bread",
+            "bread",
+            "a garlic bread",
+            "garlic bread basket",
+            "basket of garlic bread"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The total is forty-eight euros. Would you like to split the bill, or will one person pay?",
+          "question": "What does the waitress ask?",
+          "options": [
+            "Whether to split the bill or pay together",
+            "Whether to add dessert",
+            "Whether to leave a tip"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Giulia comes to your table. Handle a small problem and pay the bill.",
+          "successCriteria": [
+            "complains politely",
+            "accepts the apology",
+            "asks to split the bill"
+          ],
+          "reward": {
+            "coin": 30,
+            "areaToken": 4
+          },
+          "script": [
+            {
+              "npc": "Is everything okay with your meal?",
+              "choices": [
+                {
+                  "text": "Actually, my pizza is a bit cold. Could you heat it up, please?",
+                  "correct": true,
+                  "feedback": "Nazik şikayet + çözüm isteği."
+                },
+                {
+                  "text": "No, this pizza is bad.",
+                  "correct": false,
+                  "feedback": "Çok sert. Sorunu açıkla: 'It's a bit cold.'"
+                },
+                {
+                  "text": "Yes, cold pizza I eat.",
+                  "correct": false,
+                  "feedback": "Cevabın yanlış :) önce sorunu söyle."
+                }
+              ]
+            },
+            {
+              "npc": "Of course, I'm so sorry! I'll bring a fresh one right away.",
+              "choices": [
+                {
+                  "text": "No problem, this is your fault.",
+                  "correct": false,
+                  "feedback": "Suçlayıcı. 'Thank you' yeter."
+                },
+                {
+                  "text": "Thank you, I appreciate it.",
+                  "correct": true,
+                  "feedback": "Teşekkür ederek ortamı yumuşattın."
+                },
+                {
+                  "text": "Thanks, but you are slow.",
+                  "correct": false,
+                  "feedback": "Kaba kaçtı. 'Thank you, I appreciate it.'"
+                }
+              ]
+            },
+            {
+              "npc": "Here's the bill. Would you like to pay together or separately?",
+              "choices": [
+                {
+                  "text": "Please we divide to two piece.",
+                  "correct": false,
+                  "feedback": "'Split' kullan: 'Could we split it?'"
+                },
+                {
+                  "text": "We pay half-half to it.",
+                  "correct": false,
+                  "feedback": "'Half-half' günlük dilde olur ama cümle yanlış. 'Could we split it?'"
+                },
+                {
+                  "text": "Could we split it, please?",
+                  "correct": true,
+                  "feedback": "'Split the bill' = hesabı bölüşmek."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

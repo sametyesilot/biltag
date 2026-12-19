@@ -10,7 +10,7 @@
 | yunuscodex | Yunus | Codex | Oyun mantığı + Gemini — T-01 |
 | yunusclaude | Yunus | Claude | Blender 3D — T-01 (bağımsız, hemen başla) |
 | sametanti | Samet | Antigravity | 3D sahne — sametcodex T-01 bekliyor |
-| sametcodex | Samet | Codex | Altyapı — T-01 EN ÖNCELİKLİ |
+| sametcodex | Samet | Codex | İSKELET HAZIR — T-01 ve T-02 tamamlandı |
 
 ## Başlangıç Sırası
 1. **Hemen, paralel:** sametcodex T-01 (iskelet) · yunusclaude T-01/T-02 · yunusanti T-01 · claude C-01
@@ -26,3 +26,6 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 | claude | Görevler 5 ajana atandı; model seçimi ve git kuralları eklendi |
 - 2026-12-19 | claude | C-01 mock içerik hazır: content/areas/_mock.json |
 - 2026-12-19 | claude | Karar: API kredisi yok → Gemini Faz 2; içerik claude üretir. content/areas/room.json hazır (format örneği) |
+- 2026-12-19 14:17 | sametcodex | T-01 | İSKELET HAZIR. src/pages üzerinden LoginPage, MapPage, AreaPage, LeaderboardPage, WardrobePage export edilir.
+- 2026-12-19 14:17 | sametcodex | T-02 | Ortak tipler @/types altında hazır.
+- 2026-12-19 | claude | C-03/05/06: 10 alan içeriği + placement.json + wardrobe.json hazır (scripts/content/validate.py ile doğrulandı) |

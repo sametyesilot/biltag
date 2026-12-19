@@ -1,0 +1,925 @@
+{
+  "id": "school",
+  "name": "Okul / Sınıf",
+  "nameEn": "School & Classroom",
+  "timeOfDay": "09:00",
+  "tokenName": "Yıldız",
+  "baseModel": "/models/areas/school/base.glb",
+  "slots": [
+    {
+      "id": "student-desk",
+      "position": [
+        0,
+        0.75,
+        0.3
+      ],
+      "accepts": [
+        "desk"
+      ]
+    },
+    {
+      "id": "desk-top",
+      "position": [
+        -0.4,
+        0.78,
+        0.3
+      ],
+      "accepts": [
+        "stationery",
+        "teaching"
+      ]
+    },
+    {
+      "id": "chair",
+      "position": [
+        0,
+        0,
+        0.8
+      ],
+      "accepts": [
+        "seat"
+      ]
+    },
+    {
+      "id": "board-wall",
+      "position": [
+        0,
+        1.5,
+        -0.95
+      ],
+      "accepts": [
+        "board"
+      ]
+    },
+    {
+      "id": "wall-side",
+      "position": [
+        1.4,
+        1.9,
+        -0.4
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "wall-back-left",
+      "position": [
+        -1.2,
+        1.9,
+        -0.9
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "ceiling-mount",
+      "position": [
+        0,
+        2.5,
+        0
+      ],
+      "accepts": [
+        "gadget"
+      ]
+    },
+    {
+      "id": "floor-right",
+      "position": [
+        1.2,
+        0,
+        -0.5
+      ],
+      "accepts": [
+        "furniture",
+        "bag"
+      ]
+    },
+    {
+      "id": "floor-left",
+      "position": [
+        -1.2,
+        0,
+        -0.5
+      ],
+      "accepts": [
+        "bag",
+        "furniture",
+        "teaching"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "student-desk",
+      "areaId": "school",
+      "nameEn": "school desk",
+      "nameTr": "sıra",
+      "category": "desk",
+      "model": "/models/items/school/student-desk.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "school-chair",
+      "areaId": "school",
+      "nameEn": "school chair",
+      "nameTr": "okul sandalyesi",
+      "category": "seat",
+      "model": "/models/items/school/school-chair.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "pencil-case",
+      "areaId": "school",
+      "nameEn": "pencil case",
+      "nameTr": "kalemlik",
+      "category": "stationery",
+      "model": "/models/items/school/pencil-case.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "backpack",
+      "areaId": "school",
+      "nameEn": "backpack",
+      "nameTr": "sırt çantası",
+      "category": "bag",
+      "model": "/models/items/school/backpack.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "globe",
+      "areaId": "school",
+      "nameEn": "globe",
+      "nameTr": "dünya küresi",
+      "category": "teaching",
+      "model": "/models/items/school/globe.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 9
+      },
+      "power": 14,
+      "effect": {
+        "type": "tokenBoost",
+        "value": 0.1
+      }
+    },
+    {
+      "id": "world-map",
+      "areaId": "school",
+      "nameEn": "world map",
+      "nameTr": "dünya haritası",
+      "category": "wall-decor",
+      "model": "/models/items/school/world-map.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 70,
+        "areaToken": 8
+      },
+      "power": 12,
+      "effect": {
+        "type": "dailyHint",
+        "value": 1
+      }
+    },
+    {
+      "id": "classroom-clock",
+      "areaId": "school",
+      "nameEn": "classroom clock",
+      "nameTr": "sınıf saati",
+      "category": "wall-decor",
+      "model": "/models/items/school/classroom-clock.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 75,
+        "areaToken": 8
+      },
+      "power": 13,
+      "effect": {
+        "type": "extraTime",
+        "value": 5
+      }
+    },
+    {
+      "id": "locker",
+      "areaId": "school",
+      "nameEn": "locker",
+      "nameTr": "dolap",
+      "category": "furniture",
+      "model": "/models/items/school/locker.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 100,
+        "areaToken": 11
+      },
+      "power": 16
+    },
+    {
+      "id": "whiteboard",
+      "areaId": "school",
+      "nameEn": "whiteboard",
+      "nameTr": "beyaz tahta",
+      "category": "board",
+      "model": "/models/items/school/whiteboard.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 170,
+        "areaToken": 20
+      },
+      "power": 28
+    },
+    {
+      "id": "projector",
+      "areaId": "school",
+      "nameEn": "projector",
+      "nameTr": "projeksiyon cihazı",
+      "category": "gadget",
+      "model": "/models/items/school/projector.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 200,
+        "areaToken": 22
+      },
+      "power": 32
+    },
+    {
+      "id": "microscope",
+      "areaId": "school",
+      "nameEn": "microscope",
+      "nameTr": "mikroskop",
+      "category": "teaching",
+      "model": "/models/items/school/microscope.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 160,
+        "areaToken": 18
+      },
+      "power": 26
+    },
+    {
+      "id": "trophy-cabinet",
+      "areaId": "school",
+      "nameEn": "trophy cabinet",
+      "nameTr": "kupa vitrini",
+      "category": "furniture",
+      "model": "/models/items/school/trophy-cabinet.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 300,
+        "areaToken": 40
+      },
+      "power": 60,
+      "unlock": {
+        "type": "streak",
+        "value": 7
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "en": "classroom",
+      "tr": "sınıf",
+      "example": "Our classroom is on the second floor."
+    },
+    {
+      "en": "desk",
+      "tr": "sıra",
+      "example": "I sit at the desk next to the window.",
+      "itemId": "student-desk"
+    },
+    {
+      "en": "chair",
+      "tr": "sandalye",
+      "example": "Please sit on your chair.",
+      "itemId": "school-chair"
+    },
+    {
+      "en": "pencil case",
+      "tr": "kalemlik",
+      "example": "My pen is in my pencil case.",
+      "itemId": "pencil-case"
+    },
+    {
+      "en": "backpack",
+      "tr": "sırt çantası",
+      "example": "My backpack is very heavy today.",
+      "itemId": "backpack"
+    },
+    {
+      "en": "globe",
+      "tr": "dünya küresi",
+      "example": "Find Turkey on the globe.",
+      "itemId": "globe"
+    },
+    {
+      "en": "world map",
+      "tr": "dünya haritası",
+      "example": "Look at the world map on the wall.",
+      "itemId": "world-map"
+    },
+    {
+      "en": "clock",
+      "tr": "saat (duvar saati)",
+      "example": "The clock says it is nine o'clock.",
+      "itemId": "classroom-clock"
+    },
+    {
+      "en": "locker",
+      "tr": "dolap",
+      "example": "I keep my books in my locker.",
+      "itemId": "locker"
+    },
+    {
+      "en": "whiteboard",
+      "tr": "beyaz tahta",
+      "example": "The teacher writes on the whiteboard.",
+      "itemId": "whiteboard"
+    },
+    {
+      "en": "projector",
+      "tr": "projeksiyon cihazı",
+      "example": "The teacher shows slides with the projector.",
+      "itemId": "projector"
+    },
+    {
+      "en": "microscope",
+      "tr": "mikroskop",
+      "example": "We look at cells with a microscope.",
+      "itemId": "microscope"
+    },
+    {
+      "en": "trophy",
+      "tr": "kupa",
+      "example": "Our school won a trophy.",
+      "itemId": "trophy-cabinet"
+    },
+    {
+      "en": "homework",
+      "tr": "ödev",
+      "example": "I do my homework after school."
+    },
+    {
+      "en": "raise your hand",
+      "tr": "el kaldırmak",
+      "example": "Raise your hand if you have a question."
+    },
+    {
+      "en": "classmate",
+      "tr": "sınıf arkadaşı",
+      "example": "My classmate helps me with math."
+    },
+    {
+      "en": "test / exam",
+      "tr": "sınav",
+      "example": "We have a science test on Monday."
+    },
+    {
+      "en": "grade / mark",
+      "tr": "not",
+      "example": "I got a good grade in English."
+    },
+    {
+      "en": "notebook",
+      "tr": "defter",
+      "example": "Write the new words in your notebook."
+    },
+    {
+      "en": "lesson",
+      "tr": "ders",
+      "example": "The next lesson starts at ten."
+    },
+    {
+      "en": "break",
+      "tr": "teneffüs, ara",
+      "example": "We play football during the break."
+    },
+    {
+      "en": "deadline",
+      "tr": "son teslim tarihi",
+      "example": "The deadline is Friday."
+    },
+    {
+      "en": "borrow",
+      "tr": "ödünç almak",
+      "example": "Can I borrow your eraser?"
+    },
+    {
+      "en": "hand in / turn in",
+      "tr": "teslim etmek",
+      "example": "Hand in your homework before the lesson."
+    },
+    {
+      "en": "pay attention",
+      "tr": "dikkat etmek",
+      "example": "Please pay attention to the board."
+    }
+  ],
+  "phrases": [
+    {
+      "en": "May I ask a question?",
+      "tr": "Bir soru sorabilir miyim?",
+      "context": "derste soru sorma"
+    },
+    {
+      "en": "Could you repeat that, please?",
+      "tr": "Tekrar eder misiniz lütfen?",
+      "context": "anlamadığında"
+    },
+    {
+      "en": "What does ... mean?",
+      "tr": "... ne demek?",
+      "context": "kelime sorma"
+    },
+    {
+      "en": "How do you spell ...?",
+      "tr": "... nasıl yazılır / hecelenir?",
+      "context": "kelime sorma"
+    },
+    {
+      "en": "I didn't get that.",
+      "tr": "Anlayamadım.",
+      "context": "anlamadığında"
+    },
+    {
+      "en": "Can I borrow a pen?",
+      "tr": "Bir kalem ödünç alabilir miyim?",
+      "context": "arkadaşla"
+    },
+    {
+      "en": "When is the homework due?",
+      "tr": "Ödevin son teslim tarihi ne zaman?",
+      "context": "ödev"
+    },
+    {
+      "en": "I forgot my homework at home.",
+      "tr": "Ödevimi evde unuttum.",
+      "context": "öğretmenle"
+    },
+    {
+      "en": "Sorry I'm late.",
+      "tr": "Geciktiğim için özür dilerim.",
+      "context": "öğretmenle"
+    },
+    {
+      "en": "Shall we study together?",
+      "tr": "Birlikte çalışalım mı?",
+      "context": "arkadaşla"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "school-class-a1",
+      "areaId": "school",
+      "level": "A1",
+      "title": "Derste soru sor",
+      "npc": {
+        "role": "English teacher",
+        "name": "Ms. Adeyemi",
+        "persona": "Kind English teacher from Lagos, speaks clearly and slowly, always encourages students to ask questions."
+      },
+      "goal": "Öğretmeni selamla, anlamadığın kelimeyi sor ve tekrar iste.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You don't understand a word. What do you ask the teacher?",
+          "options": [
+            "What mean homework?",
+            "What does 'homework' mean?",
+            "Homework is what?"
+          ],
+          "answer": 1,
+          "explanation": "Kelime anlamı için 'What does ... mean?' kalıbı kullanılır.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "May I ___ a question, please?",
+          "answer": [
+            "ask"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "pencil-case",
+          "answer": [
+            "pencil case",
+            "a pencil case",
+            "pencil box"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Open your books to page twenty-five, please. Today we learn about animals.",
+          "question": "Which page should students open?",
+          "options": [
+            "Page 15",
+            "Page 52",
+            "Page 25"
+          ],
+          "answer": 2,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "The lesson has started. Greet the teacher and ask about a word.",
+          "successCriteria": [
+            "greets",
+            "says they have a question",
+            "asks for the meaning"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Good morning, class! Do you have any questions?",
+              "choices": [
+                {
+                  "text": "Good morning! I have question yes.",
+                  "correct": false,
+                  "feedback": "'a question' ve cümle sırası: 'Yes, I have a question.'"
+                },
+                {
+                  "text": "Good morning! Yes, I have a question.",
+                  "correct": true,
+                  "feedback": "Selam + net cümle, güzel."
+                },
+                {
+                  "text": "Good morning! I am having a question.",
+                  "correct": false,
+                  "feedback": "'Have a question' durum için 'am having' olmaz."
+                }
+              ]
+            },
+            {
+              "npc": "Of course. What's your question?",
+              "choices": [
+                {
+                  "text": "'Borrow' what means?",
+                  "correct": false,
+                  "feedback": "'What does 'borrow' mean?' olmalı."
+                },
+                {
+                  "text": "I don't know borrow.",
+                  "correct": false,
+                  "feedback": "Bilmediğini söylemek yerine sor :) 'What does ... mean?'"
+                },
+                {
+                  "text": "What does 'borrow' mean, please?",
+                  "correct": true,
+                  "feedback": "Kelime sorusu tam kalıbında."
+                }
+              ]
+            },
+            {
+              "npc": "'Borrow' means to take something and give it back later. Is that clear?",
+              "choices": [
+                {
+                  "text": "Yes, I understand now. Thank you, teacher!",
+                  "correct": true,
+                  "feedback": "Anladığını söyleyip teşekkür ettin."
+                },
+                {
+                  "text": "Yes, I am understand. Thanks teacher.",
+                  "correct": false,
+                  "feedback": "'I understand' olmalı, 'am' fazla."
+                },
+                {
+                  "text": "No clear, thank you.",
+                  "correct": false,
+                  "feedback": "'No, it's not clear.' diyeceksen sebebini de söyle :)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-homework-a2",
+      "areaId": "school",
+      "level": "A2",
+      "title": "Ödev konuşması",
+      "npc": {
+        "role": "classmate",
+        "name": "Jun",
+        "persona": "Friendly exchange student from Seoul who studies with you, chats about homework, tests and forgets things a lot."
+      },
+      "goal": "Sınıf arkadaşınla ödevi, çalışma saatini ve ödünç eşyayı konuş.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You need a pen. What do you ask your classmate?",
+          "options": [
+            "Can I borrow your pen, please?",
+            "Can I lend your pen?",
+            "Give pen me, please."
+          ],
+          "answer": 0,
+          "explanation": "Ödünç ALMAK = borrow, ödünç VERMEK = lend. Karıştırma :)",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "When do we have to ___ in the homework?",
+          "answer": [
+            "hand",
+            "turn"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "backpack",
+          "answer": [
+            "backpack",
+            "a backpack",
+            "bag",
+            "school bag",
+            "rucksack"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The history test is on Friday, but the homework is due tomorrow. Don't forget to bring your notebook.",
+          "question": "When is the homework due?",
+          "options": [
+            "Friday",
+            "Tomorrow",
+            "Next week"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Jun asks about the homework. Chat and make a plan together.",
+          "successCriteria": [
+            "talks about progress",
+            "makes a suggestion",
+            "lends something politely"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hey! Did you finish the homework for tomorrow?",
+              "choices": [
+                {
+                  "text": "Not yet. I am still work on exercise three.",
+                  "correct": false,
+                  "feedback": "'still working' olmalı."
+                },
+                {
+                  "text": "No, I didn't finished it yet.",
+                  "correct": false,
+                  "feedback": "'Didn't' sonrası fiil yalın: 'I haven't finished it yet'."
+                },
+                {
+                  "text": "Not yet. I'm still working on exercise three.",
+                  "correct": true,
+                  "feedback": "'Not yet' + 'still working on' çok doğal."
+                }
+              ]
+            },
+            {
+              "npc": "Do you want to study together after school?",
+              "choices": [
+                {
+                  "text": "Sure! Shall we meet in the library at four?",
+                  "correct": true,
+                  "feedback": "'Shall we ...?' öneri için ideal."
+                },
+                {
+                  "text": "Sure, we can meet us at library at four.",
+                  "correct": false,
+                  "feedback": "'meet us' olmaz, 'meet' yeter; 'in the library'."
+                },
+                {
+                  "text": "Yes, I am meeting you in four o'clock library.",
+                  "correct": false,
+                  "feedback": "'at four o'clock' ve yer sonra gelir."
+                }
+              ]
+            },
+            {
+              "npc": "Great! Oh no, I forgot my pencil case at home. Do you have a spare pen?",
+              "choices": [
+                {
+                  "text": "Yes, I can lend from you my pen.",
+                  "correct": false,
+                  "feedback": "'lend from you' olmaz: 'You can borrow mine.'"
+                },
+                {
+                  "text": "Yes, you can borrow mine. Here you are.",
+                  "correct": true,
+                  "feedback": "Ödünç verirken 'borrow mine' doğru."
+                },
+                {
+                  "text": "Yes, take my pen to borrow.",
+                  "correct": false,
+                  "feedback": "'Take' + 'to borrow' yerine 'You can borrow it'."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-presentation-b1",
+      "areaId": "school",
+      "level": "B1",
+      "title": "Sunum ve not",
+      "npc": {
+        "role": "history teacher",
+        "name": "Mr. Lindqvist",
+        "persona": "Strict but fair Swedish history teacher who gives honest feedback and expects polite, clear explanations."
+      },
+      "goal": "Sunum notunu öğren, süre uzatımı iste ve gerekçeni nazikçe anlat.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You missed the deadline. How do you ask for more time politely?",
+          "options": [
+            "Give me more time until Friday.",
+            "I'm sorry, could I possibly have an extension until Friday?",
+            "I want that you wait until Friday."
+          ],
+          "answer": 1,
+          "explanation": "'Could I possibly ...?' ve 'extension' (süre uzatımı) kibar ve doğal.",
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I'm sorry I handed it in late. I ran ___ of time.",
+          "answer": [
+            "out"
+          ],
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "whiteboard",
+          "answer": [
+            "whiteboard",
+            "a whiteboard",
+            "board",
+            "white board"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Your presentation was clear and well organized, but it was a bit too long. Try to keep it under ten minutes next time.",
+          "question": "What is the teacher's advice?",
+          "options": [
+            "Make it shorter",
+            "Speak louder",
+            "Use more slides"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Mr. Lindqvist wants to talk about your presentation. Answer honestly and politely.",
+          "successCriteria": [
+            "evaluates own work",
+            "explains a reason",
+            "asks a polite question"
+          ],
+          "reward": {
+            "coin": 30,
+            "areaToken": 4
+          },
+          "script": [
+            {
+              "npc": "Come in. I'd like to talk about your presentation. How do you think it went?",
+              "choices": [
+                {
+                  "text": "I think it was gone well, but I was nervous bit.",
+                  "correct": false,
+                  "feedback": "'It went well', 'a bit nervous' olmalı."
+                },
+                {
+                  "text": "It was passed good, I have nervous.",
+                  "correct": false,
+                  "feedback": "'Pass' sınav için; sunum için 'it went well'."
+                },
+                {
+                  "text": "I think it went quite well, but I was a bit nervous.",
+                  "correct": true,
+                  "feedback": "'It went well' + 'but' ile dengeli bir değerlendirme."
+                }
+              ]
+            },
+            {
+              "npc": "You made some good points, but you went over the time limit. What happened?",
+              "choices": [
+                {
+                  "text": "I got carried away. Next time I'll practice with a timer.",
+                  "correct": true,
+                  "feedback": "'Get carried away' + gelecek plan, harika."
+                },
+                {
+                  "text": "I carried away. Next time I practice with timer.",
+                  "correct": false,
+                  "feedback": "'I got carried away' ve 'I'll practice' olmalı."
+                },
+                {
+                  "text": "I was carried away. Next time I will to practice.",
+                  "correct": false,
+                  "feedback": "'will' sonrası 'to' kullanılmaz."
+                }
+              ]
+            },
+            {
+              "npc": "Good plan. Do you have any questions about your grade?",
+              "choices": [
+                {
+                  "text": "Yes, can you explain me how calculated the marks?",
+                  "correct": false,
+                  "feedback": "'Explain me' olmaz; 'how the marks are calculated'."
+                },
+                {
+                  "text": "Yes, could you explain how the marks are calculated?",
+                  "correct": true,
+                  "feedback": "Pasif yapı ve 'could you' ile çok kibar."
+                },
+                {
+                  "text": "Yes, how you calculate marks, tell me.",
+                  "correct": false,
+                  "feedback": "Emir gibi oldu :) 'Could you explain ...?'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

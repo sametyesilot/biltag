@@ -1,0 +1,914 @@
+{
+  "id": "transit",
+  "name": "Ulaşım / Otobüs Durağı",
+  "nameEn": "Bus Stop & Transit",
+  "timeOfDay": "08:30",
+  "tokenName": "Bilet",
+  "baseModel": "/models/areas/transit/base.glb",
+  "slots": [
+    {
+      "id": "sign-pole",
+      "position": [
+        -1.2,
+        0,
+        -0.6
+      ],
+      "accepts": [
+        "signage"
+      ]
+    },
+    {
+      "id": "shelter-back",
+      "position": [
+        0,
+        0,
+        -0.9
+      ],
+      "accepts": [
+        "structure"
+      ]
+    },
+    {
+      "id": "bench-spot",
+      "position": [
+        0,
+        0,
+        -0.3
+      ],
+      "accepts": [
+        "seating"
+      ]
+    },
+    {
+      "id": "machine-spot",
+      "position": [
+        1.1,
+        0,
+        -0.5
+      ],
+      "accepts": [
+        "machine"
+      ]
+    },
+    {
+      "id": "wall-board",
+      "position": [
+        0.6,
+        1.6,
+        -0.95
+      ],
+      "accepts": [
+        "wall-decor",
+        "signage"
+      ]
+    },
+    {
+      "id": "lamp-post",
+      "position": [
+        -1.4,
+        0,
+        0.1
+      ],
+      "accepts": [
+        "lighting",
+        "utility"
+      ]
+    },
+    {
+      "id": "curb-left",
+      "position": [
+        -0.9,
+        0,
+        0.6
+      ],
+      "accepts": [
+        "vehicle"
+      ]
+    },
+    {
+      "id": "curb-right",
+      "position": [
+        0.9,
+        0,
+        0.6
+      ],
+      "accepts": [
+        "vehicle",
+        "utility"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "bus-stop-sign",
+      "areaId": "transit",
+      "nameEn": "bus stop sign",
+      "nameTr": "otobüs durağı tabelası",
+      "category": "signage",
+      "model": "/models/items/transit/bus-stop-sign.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "bench",
+      "areaId": "transit",
+      "nameEn": "bench",
+      "nameTr": "bank",
+      "category": "seating",
+      "model": "/models/items/transit/bench.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "trash-bin",
+      "areaId": "transit",
+      "nameEn": "trash bin",
+      "nameTr": "çöp kutusu",
+      "category": "utility",
+      "model": "/models/items/transit/trash-bin.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "bike-rack",
+      "areaId": "transit",
+      "nameEn": "bike rack",
+      "nameTr": "bisiklet park rafı",
+      "category": "utility",
+      "model": "/models/items/transit/bike-rack.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "transit-map",
+      "areaId": "transit",
+      "nameEn": "route map",
+      "nameTr": "güzergâh haritası",
+      "category": "wall-decor",
+      "model": "/models/items/transit/transit-map.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 75,
+        "areaToken": 8
+      },
+      "power": 12,
+      "effect": {
+        "type": "dailyHint",
+        "value": 1
+      }
+    },
+    {
+      "id": "ticket-machine",
+      "areaId": "transit",
+      "nameEn": "ticket machine",
+      "nameTr": "bilet makinesi",
+      "category": "machine",
+      "model": "/models/items/transit/ticket-machine.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 100,
+        "areaToken": 11
+      },
+      "power": 16
+    },
+    {
+      "id": "digital-timetable",
+      "areaId": "transit",
+      "nameEn": "digital timetable",
+      "nameTr": "dijital sefer saati panosu",
+      "category": "signage",
+      "model": "/models/items/transit/digital-timetable.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 105,
+        "areaToken": 12
+      },
+      "power": 17,
+      "effect": {
+        "type": "extraTime",
+        "value": 5
+      }
+    },
+    {
+      "id": "street-lamp",
+      "areaId": "transit",
+      "nameEn": "street lamp",
+      "nameTr": "sokak lambası",
+      "category": "lighting",
+      "model": "/models/items/transit/street-lamp.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 9
+      },
+      "power": 14,
+      "effect": {
+        "type": "tokenBoost",
+        "value": 0.1
+      }
+    },
+    {
+      "id": "bus-shelter",
+      "areaId": "transit",
+      "nameEn": "bus shelter",
+      "nameTr": "otobüs durağı sığınağı",
+      "category": "structure",
+      "model": "/models/items/transit/bus-shelter.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 180,
+        "areaToken": 20
+      },
+      "power": 30
+    },
+    {
+      "id": "electric-scooter",
+      "areaId": "transit",
+      "nameEn": "electric scooter",
+      "nameTr": "elektrikli scooter",
+      "category": "vehicle",
+      "model": "/models/items/transit/electric-scooter.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 160,
+        "areaToken": 18
+      },
+      "power": 26
+    },
+    {
+      "id": "city-bike",
+      "areaId": "transit",
+      "nameEn": "city bike",
+      "nameTr": "şehir bisikleti",
+      "category": "vehicle",
+      "model": "/models/items/transit/city-bike.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 150,
+        "areaToken": 18
+      },
+      "power": 25
+    },
+    {
+      "id": "double-decker-bus",
+      "areaId": "transit",
+      "nameEn": "double-decker bus model",
+      "nameTr": "çift katlı otobüs maketi",
+      "category": "vehicle",
+      "model": "/models/items/transit/double-decker-bus.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 320,
+        "areaToken": 40
+      },
+      "power": 60,
+      "unlock": {
+        "type": "areaComplete",
+        "value": 1
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "en": "bus stop",
+      "tr": "otobüs durağı",
+      "example": "The bus stop is next to the park.",
+      "itemId": "bus-stop-sign"
+    },
+    {
+      "en": "bench",
+      "tr": "bank",
+      "example": "Let's sit on the bench and wait.",
+      "itemId": "bench"
+    },
+    {
+      "en": "ticket",
+      "tr": "bilet",
+      "example": "I need to buy a ticket."
+    },
+    {
+      "en": "ticket machine",
+      "tr": "bilet makinesi",
+      "example": "The ticket machine only takes cards.",
+      "itemId": "ticket-machine"
+    },
+    {
+      "en": "timetable",
+      "tr": "sefer saatleri tablosu",
+      "example": "Check the timetable for the next bus.",
+      "itemId": "digital-timetable"
+    },
+    {
+      "en": "route map",
+      "tr": "güzergâh haritası",
+      "example": "The route map is on the wall.",
+      "itemId": "transit-map"
+    },
+    {
+      "en": "street lamp",
+      "tr": "sokak lambası",
+      "example": "The street lamp turns on at night.",
+      "itemId": "street-lamp"
+    },
+    {
+      "en": "trash bin",
+      "tr": "çöp kutusu",
+      "example": "Throw your cup in the trash bin.",
+      "itemId": "trash-bin"
+    },
+    {
+      "en": "bike rack",
+      "tr": "bisiklet park rafı",
+      "example": "I lock my bike to the bike rack.",
+      "itemId": "bike-rack"
+    },
+    {
+      "en": "shelter",
+      "tr": "durak sığınağı",
+      "example": "It's raining, so let's wait in the shelter.",
+      "itemId": "bus-shelter"
+    },
+    {
+      "en": "scooter",
+      "tr": "scooter",
+      "example": "She goes to work by electric scooter.",
+      "itemId": "electric-scooter"
+    },
+    {
+      "en": "bike",
+      "tr": "bisiklet",
+      "example": "I go to school by bike.",
+      "itemId": "city-bike"
+    },
+    {
+      "en": "double-decker bus",
+      "tr": "iki katlı otobüs",
+      "example": "We sat on the top floor of the double-decker bus.",
+      "itemId": "double-decker-bus"
+    },
+    {
+      "en": "fare",
+      "tr": "yol ücreti",
+      "example": "The fare is two euros."
+    },
+    {
+      "en": "single / return ticket",
+      "tr": "tek yön / gidiş-dönüş bileti",
+      "example": "One return ticket to the airport, please."
+    },
+    {
+      "en": "transfer / change",
+      "tr": "aktarma yapmak",
+      "example": "You have to change at Central Station."
+    },
+    {
+      "en": "get on / get off",
+      "tr": "binmek / inmek",
+      "example": "I get on at Park Street and get off at the library."
+    },
+    {
+      "en": "delay",
+      "tr": "gecikme",
+      "example": "There is a ten-minute delay."
+    },
+    {
+      "en": "departure",
+      "tr": "kalkış",
+      "example": "The departure time is 8:45."
+    },
+    {
+      "en": "arrival",
+      "tr": "varış",
+      "example": "The arrival time is 9:30."
+    },
+    {
+      "en": "next stop",
+      "tr": "bir sonraki durak",
+      "example": "The next stop is the hospital."
+    },
+    {
+      "en": "rush hour",
+      "tr": "yoğun saat",
+      "example": "The bus is full during rush hour."
+    },
+    {
+      "en": "turn left / turn right",
+      "tr": "sola dön / sağa dön",
+      "example": "Turn left at the traffic lights."
+    },
+    {
+      "en": "straight ahead",
+      "tr": "dümdüz ileride",
+      "example": "The station is straight ahead."
+    },
+    {
+      "en": "top up",
+      "tr": "karta bakiye yüklemek",
+      "example": "I need to top up my travel card."
+    }
+  ],
+  "phrases": [
+    {
+      "en": "Excuse me, which bus goes to ...?",
+      "tr": "Affedersiniz, hangi otobüs ...'a gidiyor?",
+      "context": "yol sorma"
+    },
+    {
+      "en": "Does this bus stop at ...?",
+      "tr": "Bu otobüs ...'da duruyor mu?",
+      "context": "yol sorma"
+    },
+    {
+      "en": "A return ticket to ..., please.",
+      "tr": "...'a gidiş-dönüş bilet lütfen.",
+      "context": "bilet alma"
+    },
+    {
+      "en": "How much is the fare?",
+      "tr": "Ücret ne kadar?",
+      "context": "bilet alma"
+    },
+    {
+      "en": "What time is the next bus?",
+      "tr": "Bir sonraki otobüs saat kaçta?",
+      "context": "saat sorma"
+    },
+    {
+      "en": "The bus is running late.",
+      "tr": "Otobüs gecikmeli çalışıyor.",
+      "context": "gecikme"
+    },
+    {
+      "en": "Where do I change?",
+      "tr": "Nerede aktarma yapmalıyım?",
+      "context": "aktarma"
+    },
+    {
+      "en": "Could you tell me when we get to ...?",
+      "tr": "...'a geldiğimizde söyler misiniz?",
+      "context": "yardım isteme"
+    },
+    {
+      "en": "Is this seat taken?",
+      "tr": "Bu yer dolu mu?",
+      "context": "otobüste sohbet"
+    },
+    {
+      "en": "How many stops is it?",
+      "tr": "Kaç durak var?",
+      "context": "yol sorma"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "transit-directions-a1",
+      "areaId": "transit",
+      "level": "A1",
+      "title": "Yolu sor",
+      "npc": {
+        "role": "local passer-by",
+        "name": "Kofi",
+        "persona": "Friendly student from Accra waiting at the bus stop, speaks slowly and gives simple directions."
+      },
+      "goal": "Otobüs durağını bul: kibarca yol sor ve tarifi anla.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You need the bus to the museum. How do you start?",
+          "options": [
+            "Excuse me, which bus goes to the museum?",
+            "Hey, you, museum bus?",
+            "Excuse me, where is museum go bus?"
+          ],
+          "answer": 0,
+          "explanation": "Yabancıya 'Excuse me' ile başlanır.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Go ___ ahead, then turn left.",
+          "answer": [
+            "straight"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "bench",
+          "answer": [
+            "bench",
+            "a bench"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The number twelve bus goes to the city center. It leaves from stop B.",
+          "question": "Which stop does the bus leave from?",
+          "options": [
+            "Stop B",
+            "Stop A",
+            "Stop C"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "You are lost near the bus stop. Ask Kofi for help.",
+          "successCriteria": [
+            "asks for help politely",
+            "understands directions",
+            "says thank you"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hi! You look lost. Can I help you?",
+              "choices": [
+                {
+                  "text": "Yes, where the bus stop is?",
+                  "correct": false,
+                  "feedback": "Soruda sıra: 'Where is the bus stop?'"
+                },
+                {
+                  "text": "Yes, please. Where is the bus stop for the city center?",
+                  "correct": true,
+                  "feedback": "'Where is ...?' soru kalıbı doğru sırada."
+                },
+                {
+                  "text": "Yes, city center bus stop where is?",
+                  "correct": false,
+                  "feedback": "Türkçe sırayla olmaz :) 'Where is ...?'"
+                }
+              ]
+            },
+            {
+              "npc": "It's over there. Go straight ahead and turn right at the café.",
+              "choices": [
+                {
+                  "text": "Thanks! Far it is from here?",
+                  "correct": false,
+                  "feedback": "'Is it far?' olmalı."
+                },
+                {
+                  "text": "Thanks! It is far to here?",
+                  "correct": false,
+                  "feedback": "'far from here' denir."
+                },
+                {
+                  "text": "Thanks! Is it far from here?",
+                  "correct": true,
+                  "feedback": "Doğal bir takip sorusu."
+                }
+              ]
+            },
+            {
+              "npc": "Not far. Five minutes on foot. Anything else?",
+              "choices": [
+                {
+                  "text": "No, that's all. Thank you for your help!",
+                  "correct": true,
+                  "feedback": "Nazik bir kapanış."
+                },
+                {
+                  "text": "No, nothing. Thanks to your help me.",
+                  "correct": false,
+                  "feedback": "'Thank you for your help.' kalıbını kullan."
+                },
+                {
+                  "text": "Yes, I thank you.",
+                  "correct": false,
+                  "feedback": "'Anything else?' sorusuna 'No, thanks.' de :)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transit-ticket-a2",
+      "areaId": "transit",
+      "level": "A2",
+      "title": "Bilet al",
+      "npc": {
+        "role": "ticket office clerk",
+        "name": "Mei",
+        "persona": "Efficient and polite clerk at a bus station booth, speaks at normal speed, repeats prices when asked."
+      },
+      "goal": "Bilet türünü seç, ücreti ve kalkış saatini öğren, bileti al.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You want to go and come back the same day. Which ticket do you ask for?",
+          "options": [
+            "A single ticket, please.",
+            "A return ticket, please.",
+            "A back ticket, please."
+          ],
+          "answer": 1,
+          "explanation": "Gidiş-dönüş = return ticket. 'Back ticket' Türkçeden gelir.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "How much is the ___ to the airport?",
+          "answer": [
+            "fare",
+            "ticket"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "ticket-machine",
+          "answer": [
+            "ticket machine",
+            "a ticket machine",
+            "machine",
+            "ticket vending machine"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The next bus to the airport leaves at ten forty-five from platform three. A single ticket costs six pounds.",
+          "question": "How much is a single ticket?",
+          "options": [
+            "3 pounds",
+            "10 pounds",
+            "6 pounds"
+          ],
+          "answer": 2,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "You are at the ticket office. Buy a return ticket to the airport.",
+          "successCriteria": [
+            "asks for a ticket politely",
+            "chooses single/return",
+            "asks for repetition"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Good morning. Where would you like to go?",
+              "choices": [
+                {
+                  "text": "I want ticket airport go.",
+                  "correct": false,
+                  "feedback": "Cümle eksik: 'I'd like a ticket to ...'"
+                },
+                {
+                  "text": "Give me airport ticket.",
+                  "correct": false,
+                  "feedback": "Biraz emir gibi duruyor :) 'I'd like ..., please.'"
+                },
+                {
+                  "text": "Hello. I'd like a ticket to the airport, please.",
+                  "correct": true,
+                  "feedback": "'I'd like ...' sipariş/istek için en kibar kalıp."
+                }
+              ]
+            },
+            {
+              "npc": "Single or return?",
+              "choices": [
+                {
+                  "text": "A return, please. How much is it?",
+                  "correct": true,
+                  "feedback": "Seçimini söyleyip fiyatı sordun."
+                },
+                {
+                  "text": "I want come back ticket.",
+                  "correct": false,
+                  "feedback": "'A return ticket' de yeter."
+                },
+                {
+                  "text": "Yes, please.",
+                  "correct": false,
+                  "feedback": "'Single or return?' sorusuna 'yes' denmez :)"
+                }
+              ]
+            },
+            {
+              "npc": "That's twelve pounds. The bus leaves at 10:45 from platform three.",
+              "choices": [
+                {
+                  "text": "What? Say again!",
+                  "correct": false,
+                  "feedback": "Kaba durur. 'Could you repeat that?' de."
+                },
+                {
+                  "text": "Thanks! Could you repeat the platform, please?",
+                  "correct": true,
+                  "feedback": "Tekrar istemenin kibar yolu."
+                },
+                {
+                  "text": "I am not understand the platform.",
+                  "correct": false,
+                  "feedback": "'I don't understand' olmalı."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transit-delay-b1",
+      "areaId": "transit",
+      "level": "B1",
+      "title": "Otobüs gecikti",
+      "npc": {
+        "role": "fellow commuter",
+        "name": "Rafael",
+        "persona": "Chatty commuter from Lisbon stuck at the stop because of roadworks, suggests alternative routes."
+      },
+      "goal": "Gecikmeyi anla, alternatif güzergâh sor ve aktarma yap.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "The board says: 'Bus 34 is delayed by 20 minutes.' What does it mean?",
+          "options": [
+            "The bus left 20 minutes ago.",
+            "The bus is cancelled.",
+            "The bus will arrive 20 minutes later than planned."
+          ],
+          "answer": 2,
+          "explanation": "'Delayed' = gecikmeli. Otobüs iptal olmadı, sadece geç gelecek.",
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Excuse me, do I need to change ___ another bus?",
+          "answer": [
+            "to",
+            "onto"
+          ],
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "digital-timetable",
+          "answer": [
+            "timetable",
+            "a timetable",
+            "digital timetable",
+            "schedule",
+            "departure board",
+            "board"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Attention please. Due to roadworks on Station Road, buses on route 34 are running about twenty minutes late. Passengers going to the hospital should take the number nine instead.",
+          "question": "What should passengers going to the hospital do?",
+          "options": [
+            "Wait for route 34",
+            "Take bus number nine",
+            "Walk to Station Road"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Your bus is late. Talk to Rafael and find another way.",
+          "successCriteria": [
+            "describes how long you waited",
+            "suggests an alternative",
+            "repeats the route to confirm"
+          ],
+          "reward": {
+            "coin": 30,
+            "areaToken": 4
+          },
+          "script": [
+            {
+              "npc": "Ugh, the bus is late again. Have you been waiting long?",
+              "choices": [
+                {
+                  "text": "Since fifteen minutes. I will be late to work.",
+                  "correct": false,
+                  "feedback": "Süre için 'for', başlangıç için 'since': 'for fifteen minutes'."
+                },
+                {
+                  "text": "Fifteen minutes ago. I am late to work already.",
+                  "correct": false,
+                  "feedback": "'Ago' geçmişi bildirir; bekleme süresi için 'about fifteen minutes'."
+                },
+                {
+                  "text": "About fifteen minutes. I'm going to be late for work.",
+                  "correct": true,
+                  "feedback": "'Have you been waiting' sorusuna süre + sonuç ile cevap verdin."
+                }
+              ]
+            },
+            {
+              "npc": "There are roadworks on the main road. Maybe we should take another route.",
+              "choices": [
+                {
+                  "text": "Good idea. Do you know which bus goes there instead?",
+                  "correct": true,
+                  "feedback": "Öneriyi kabul edip soru sordun."
+                },
+                {
+                  "text": "Good idea. You know which bus go instead?",
+                  "correct": false,
+                  "feedback": "Soru: 'Do you know which bus goes ...?'"
+                },
+                {
+                  "text": "Good idea. Which bus is there goes?",
+                  "correct": false,
+                  "feedback": "Cümle karıştı :) 'Which bus goes there?'"
+                }
+              ]
+            },
+            {
+              "npc": "Take the 9, then change at Central Station for the 21.",
+              "choices": [
+                {
+                  "text": "So I go down at Central Station and change the 21. Thanks!",
+                  "correct": false,
+                  "feedback": "'Go down' değil, 'get off'. Ayrıca 'change to the 21'."
+                },
+                {
+                  "text": "So I get off at Central Station and change to the 21. Thanks!",
+                  "correct": true,
+                  "feedback": "'Get off' ve 'change to' doğru kullanıldı."
+                },
+                {
+                  "text": "So I get out to Central Station and transfer to 21th?",
+                  "correct": false,
+                  "feedback": "'Get off at', 'the 21' (21th değil)!"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

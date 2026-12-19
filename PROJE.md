@@ -149,6 +149,15 @@ type TaskDef =
   | { type: 'fillBlank'; sentence: string; answer: string[]; reward: Reward };
 interface Reward { coin: number; areaToken: number }
 
+interface WardrobeItem {        // content/wardrobe.json → items[]
+  id: string; slot: 'hair'|'top'|'bottom'|'shoes'|'accessory';
+  nameEn: string; nameTr: string; rarity: Rarity; price: { coin: number };
+  style: number;                // Stil Puanı (kıyaslamada görünür)
+  default?: boolean;            // başlangıçta verilir
+  unlock?: { type: 'streak'|'areaComplete'; value: number };
+}
+interface PlacementQuestion { level: 'A1'|'A2'|'B1'|'B2'; question: string; options: string[]; answer: number }  // content/placement.json → questions[]
+
 // Firestore
 // users/{uid}: { displayName, level, coin, streak, lastActiveAt, avatar: { outfitIds: string[], hair: string } }
 // users/{uid}/areas/{areaId}: { tokens, power, placed: { slotId: itemId }, owned: string[], completedScenarios: string[] }

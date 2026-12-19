@@ -1,0 +1,227 @@
+{
+  "description": "Avatar kıyafet kataloğu. slot: hair|top|bottom|shoes|accessory. style = kıyaslamada görünen Stil Puanı. Kıyafetler Coin ile alınır; 'default' olanlar başlangıçta verilir.",
+  "items": [
+    {
+      "id": "hair-short",
+      "slot": "hair",
+      "nameEn": "short hair",
+      "nameTr": "kısa saç",
+      "rarity": "common",
+      "price": {
+        "coin": 0
+      },
+      "style": 0,
+      "default": true
+    },
+    {
+      "id": "hair-long",
+      "slot": "hair",
+      "nameEn": "long hair",
+      "nameTr": "uzun saç",
+      "rarity": "common",
+      "price": {
+        "coin": 0
+      },
+      "style": 0,
+      "default": true
+    },
+    {
+      "id": "hair-curly",
+      "slot": "hair",
+      "nameEn": "curly hair",
+      "nameTr": "kıvırcık saç",
+      "rarity": "rare",
+      "price": {
+        "coin": 80
+      },
+      "style": 10
+    },
+    {
+      "id": "hair-bun",
+      "slot": "hair",
+      "nameEn": "bun",
+      "nameTr": "topuz",
+      "rarity": "rare",
+      "price": {
+        "coin": 80
+      },
+      "style": 10
+    },
+    {
+      "id": "top-tshirt",
+      "slot": "top",
+      "nameEn": "T-shirt",
+      "nameTr": "tişört",
+      "rarity": "common",
+      "price": {
+        "coin": 0
+      },
+      "style": 0,
+      "default": true
+    },
+    {
+      "id": "top-hoodie",
+      "slot": "top",
+      "nameEn": "hoodie",
+      "nameTr": "kapüşonlu sweatshirt",
+      "rarity": "common",
+      "price": {
+        "coin": 40
+      },
+      "style": 5
+    },
+    {
+      "id": "top-shirt",
+      "slot": "top",
+      "nameEn": "shirt",
+      "nameTr": "gömlek",
+      "rarity": "rare",
+      "price": {
+        "coin": 90
+      },
+      "style": 12
+    },
+    {
+      "id": "top-leather-jacket",
+      "slot": "top",
+      "nameEn": "leather jacket",
+      "nameTr": "deri ceket",
+      "rarity": "epic",
+      "price": {
+        "coin": 200
+      },
+      "style": 25
+    },
+    {
+      "id": "bottom-jeans",
+      "slot": "bottom",
+      "nameEn": "jeans",
+      "nameTr": "kot pantolon",
+      "rarity": "common",
+      "price": {
+        "coin": 0
+      },
+      "style": 0,
+      "default": true
+    },
+    {
+      "id": "bottom-shorts",
+      "slot": "bottom",
+      "nameEn": "shorts",
+      "nameTr": "şort",
+      "rarity": "common",
+      "price": {
+        "coin": 35
+      },
+      "style": 4
+    },
+    {
+      "id": "bottom-cargo",
+      "slot": "bottom",
+      "nameEn": "cargo pants",
+      "nameTr": "kargo pantolon",
+      "rarity": "rare",
+      "price": {
+        "coin": 85
+      },
+      "style": 11
+    },
+    {
+      "id": "shoes-sneakers",
+      "slot": "shoes",
+      "nameEn": "sneakers",
+      "nameTr": "spor ayakkabı",
+      "rarity": "common",
+      "price": {
+        "coin": 0
+      },
+      "style": 0,
+      "default": true
+    },
+    {
+      "id": "shoes-boots",
+      "slot": "shoes",
+      "nameEn": "boots",
+      "nameTr": "bot",
+      "rarity": "rare",
+      "price": {
+        "coin": 95
+      },
+      "style": 12
+    },
+    {
+      "id": "shoes-gold-sneakers",
+      "slot": "shoes",
+      "nameEn": "golden sneakers",
+      "nameTr": "altın spor ayakkabı",
+      "rarity": "legendary",
+      "price": {
+        "coin": 350
+      },
+      "style": 60,
+      "unlock": {
+        "type": "streak",
+        "value": 7
+      }
+    },
+    {
+      "id": "acc-glasses",
+      "slot": "accessory",
+      "nameEn": "glasses",
+      "nameTr": "gözlük",
+      "rarity": "common",
+      "price": {
+        "coin": 30
+      },
+      "style": 4
+    },
+    {
+      "id": "acc-cap",
+      "slot": "accessory",
+      "nameEn": "cap",
+      "nameTr": "şapka (kasket)",
+      "rarity": "common",
+      "price": {
+        "coin": 35
+      },
+      "style": 4
+    },
+    {
+      "id": "acc-headphones",
+      "slot": "accessory",
+      "nameEn": "headphones",
+      "nameTr": "kulaklık",
+      "rarity": "rare",
+      "price": {
+        "coin": 100
+      },
+      "style": 13
+    },
+    {
+      "id": "acc-watch",
+      "slot": "accessory",
+      "nameEn": "watch",
+      "nameTr": "kol saati",
+      "rarity": "epic",
+      "price": {
+        "coin": 180
+      },
+      "style": 22
+    },
+    {
+      "id": "acc-crown",
+      "slot": "accessory",
+      "nameEn": "crown",
+      "nameTr": "taç",
+      "rarity": "legendary",
+      "price": {
+        "coin": 400
+      },
+      "style": 70,
+      "unlock": {
+        "type": "areaComplete",
+        "value": 10
+      }
+    }
+  ]
+}

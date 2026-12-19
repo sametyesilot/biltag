@@ -1,0 +1,924 @@
+{
+  "id": "library",
+  "name": "Kütüphane",
+  "nameEn": "Library",
+  "timeOfDay": "14:00",
+  "tokenName": "Kitap Ayracı",
+  "baseModel": "/models/areas/library/base.glb",
+  "slots": [
+    {
+      "id": "table-center",
+      "position": [
+        0,
+        0.75,
+        -0.3
+      ],
+      "accepts": [
+        "gadget"
+      ]
+    },
+    {
+      "id": "table-front",
+      "position": [
+        0,
+        0.75,
+        0.05
+      ],
+      "accepts": [
+        "stationery"
+      ]
+    },
+    {
+      "id": "table-left",
+      "position": [
+        -0.6,
+        0.75,
+        -0.2
+      ],
+      "accepts": [
+        "lighting",
+        "plant"
+      ]
+    },
+    {
+      "id": "table-right",
+      "position": [
+        0.6,
+        0.75,
+        -0.2
+      ],
+      "accepts": [
+        "books",
+        "decor"
+      ]
+    },
+    {
+      "id": "chair",
+      "position": [
+        0,
+        0,
+        0.7
+      ],
+      "accepts": [
+        "seat"
+      ]
+    },
+    {
+      "id": "wall-back",
+      "position": [
+        0,
+        1.9,
+        -0.95
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "wall-side",
+      "position": [
+        1.4,
+        2.0,
+        -0.5
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "floor-left",
+      "position": [
+        -1.3,
+        0,
+        -0.6
+      ],
+      "accepts": [
+        "furniture"
+      ]
+    },
+    {
+      "id": "floor-right",
+      "position": [
+        1.3,
+        0,
+        -0.5
+      ],
+      "accepts": [
+        "furniture",
+        "seat"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "library-chair",
+      "areaId": "library",
+      "nameEn": "chair",
+      "nameTr": "sandalye",
+      "category": "seat",
+      "model": "/models/items/library/library-chair.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "book-stack",
+      "areaId": "library",
+      "nameEn": "stack of books",
+      "nameTr": "kitap yığını",
+      "category": "books",
+      "model": "/models/items/library/book-stack.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "notebook-pen",
+      "areaId": "library",
+      "nameEn": "notebook and pen",
+      "nameTr": "defter ve kalem",
+      "category": "stationery",
+      "model": "/models/items/library/notebook-pen.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "potted-fern",
+      "areaId": "library",
+      "nameEn": "potted fern",
+      "nameTr": "saksı eğreltiotu",
+      "category": "plant",
+      "model": "/models/items/library/potted-fern.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "reading-lamp",
+      "areaId": "library",
+      "nameEn": "reading lamp",
+      "nameTr": "okuma lambası",
+      "category": "lighting",
+      "model": "/models/items/library/reading-lamp.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 85,
+        "areaToken": 9
+      },
+      "power": 14,
+      "effect": {
+        "type": "tokenBoost",
+        "value": 0.1
+      }
+    },
+    {
+      "id": "globe",
+      "areaId": "library",
+      "nameEn": "globe",
+      "nameTr": "dünya küresi",
+      "category": "decor",
+      "model": "/models/items/library/globe.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 90,
+        "areaToken": 10
+      },
+      "power": 15
+    },
+    {
+      "id": "wall-clock",
+      "areaId": "library",
+      "nameEn": "wall clock",
+      "nameTr": "duvar saati",
+      "category": "wall-decor",
+      "model": "/models/items/library/wall-clock.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 70,
+        "areaToken": 8
+      },
+      "power": 12,
+      "effect": {
+        "type": "extraTime",
+        "value": 5
+      }
+    },
+    {
+      "id": "bookcase",
+      "areaId": "library",
+      "nameEn": "bookcase",
+      "nameTr": "kitaplık",
+      "category": "furniture",
+      "model": "/models/items/library/bookcase.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 110,
+        "areaToken": 12
+      },
+      "power": 18,
+      "effect": {
+        "type": "dailyHint",
+        "value": 1
+      }
+    },
+    {
+      "id": "library-ladder",
+      "areaId": "library",
+      "nameEn": "library ladder",
+      "nameTr": "kütüphane merdiveni",
+      "category": "furniture",
+      "model": "/models/items/library/library-ladder.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 170,
+        "areaToken": 20
+      },
+      "power": 28
+    },
+    {
+      "id": "e-reader",
+      "areaId": "library",
+      "nameEn": "e-reader",
+      "nameTr": "e-kitap okuyucu",
+      "category": "gadget",
+      "model": "/models/items/library/e-reader.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 150,
+        "areaToken": 18
+      },
+      "power": 26
+    },
+    {
+      "id": "leather-armchair",
+      "areaId": "library",
+      "nameEn": "leather armchair",
+      "nameTr": "deri koltuk",
+      "category": "seat",
+      "model": "/models/items/library/leather-armchair.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 220,
+        "areaToken": 25
+      },
+      "power": 35
+    },
+    {
+      "id": "stained-glass-window",
+      "areaId": "library",
+      "nameEn": "stained glass window",
+      "nameTr": "vitray pencere",
+      "category": "wall-decor",
+      "model": "/models/items/library/stained-glass-window.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 300,
+        "areaToken": 40
+      },
+      "power": 60,
+      "unlock": {
+        "type": "areaComplete",
+        "value": 1
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "en": "library card",
+      "tr": "kütüphane kartı",
+      "example": "I need a library card to borrow books."
+    },
+    {
+      "en": "borrow",
+      "tr": "ödünç almak",
+      "example": "Can I borrow this book for two weeks?"
+    },
+    {
+      "en": "return",
+      "tr": "iade etmek",
+      "example": "I have to return these books on Friday."
+    },
+    {
+      "en": "due date",
+      "tr": "iade tarihi",
+      "example": "The due date is written on the receipt."
+    },
+    {
+      "en": "renew",
+      "tr": "süreyi uzatmak",
+      "example": "You can renew the book online."
+    },
+    {
+      "en": "overdue",
+      "tr": "süresi geçmiş",
+      "example": "My book is two days overdue."
+    },
+    {
+      "en": "fine",
+      "tr": "para cezası",
+      "example": "You have to pay a small fine if you are late."
+    },
+    {
+      "en": "librarian",
+      "tr": "kütüphaneci",
+      "example": "The librarian showed me the science section."
+    },
+    {
+      "en": "shelf",
+      "tr": "raf",
+      "example": "The dictionary is on the top shelf."
+    },
+    {
+      "en": "bookcase",
+      "tr": "kitaplık",
+      "example": "The bookcase is full of old novels.",
+      "itemId": "bookcase"
+    },
+    {
+      "en": "book",
+      "tr": "kitap",
+      "example": "I put a stack of books on the table.",
+      "itemId": "book-stack"
+    },
+    {
+      "en": "novel",
+      "tr": "roman",
+      "example": "This novel is about a lost island."
+    },
+    {
+      "en": "author",
+      "tr": "yazar",
+      "example": "Who is the author of this book?"
+    },
+    {
+      "en": "title",
+      "tr": "kitap adı / başlık",
+      "example": "I forgot the title of the book."
+    },
+    {
+      "en": "quiet",
+      "tr": "sessiz",
+      "example": "Please be quiet in the library."
+    },
+    {
+      "en": "reading lamp",
+      "tr": "okuma lambası",
+      "example": "I turn on the reading lamp at night.",
+      "itemId": "reading-lamp"
+    },
+    {
+      "en": "chair",
+      "tr": "sandalye",
+      "example": "Is this chair free?",
+      "itemId": "library-chair"
+    },
+    {
+      "en": "notebook",
+      "tr": "defter",
+      "example": "I write new words in my notebook.",
+      "itemId": "notebook-pen"
+    },
+    {
+      "en": "globe",
+      "tr": "dünya küresi",
+      "example": "The globe is next to the window.",
+      "itemId": "globe"
+    },
+    {
+      "en": "e-reader",
+      "tr": "e-kitap okuyucu",
+      "example": "I read novels on my e-reader.",
+      "itemId": "e-reader"
+    },
+    {
+      "en": "armchair",
+      "tr": "koltuk",
+      "example": "I like reading in the armchair.",
+      "itemId": "leather-armchair"
+    },
+    {
+      "en": "ladder",
+      "tr": "merdiven",
+      "example": "Use the ladder to reach the top shelf.",
+      "itemId": "library-ladder"
+    },
+    {
+      "en": "check out",
+      "tr": "ödünç almak (kayıt yaptırıp)",
+      "example": "I want to check out these two books."
+    },
+    {
+      "en": "return desk",
+      "tr": "iade tezgâhı",
+      "example": "Please leave the books at the return desk."
+    },
+    {
+      "en": "reserve",
+      "tr": "ayırtmak / rezerve etmek",
+      "example": "Can I reserve this book for next week?"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "I'd like to get a library card, please.",
+      "tr": "Kütüphane kartı çıkartmak istiyorum.",
+      "context": "kart çıkarma"
+    },
+    {
+      "en": "How long can I borrow this book?",
+      "tr": "Bu kitabı ne kadar süre ödünç alabilirim?",
+      "context": "ödünç alma"
+    },
+    {
+      "en": "When is it due?",
+      "tr": "İade tarihi ne zaman?",
+      "context": "iade tarihi"
+    },
+    {
+      "en": "Can I renew it online?",
+      "tr": "Süresini internetten uzatabilir miyim?",
+      "context": "süre uzatma"
+    },
+    {
+      "en": "I'm sorry, I'm returning this book late.",
+      "tr": "Üzgünüm, bu kitabı geç getiriyorum.",
+      "context": "gecikme"
+    },
+    {
+      "en": "Do you have any books about ...?",
+      "tr": "... hakkında kitabınız var mı?",
+      "context": "kitap arama"
+    },
+    {
+      "en": "Where can I find the science section?",
+      "tr": "Bilim bölümünü nerede bulabilirim?",
+      "context": "yön sorma"
+    },
+    {
+      "en": "Would you mind keeping your voice down?",
+      "tr": "Sesinizi biraz kısar mısınız?",
+      "context": "nazik uyarı"
+    },
+    {
+      "en": "Is this seat taken?",
+      "tr": "Bu yer dolu mu?",
+      "context": "yer sorma"
+    },
+    {
+      "en": "Can you recommend a good novel?",
+      "tr": "İyi bir roman önerir misiniz?",
+      "context": "kitap önerisi"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "library-card-a1",
+      "areaId": "library",
+      "level": "A1",
+      "title": "Kütüphane kartı çıkar",
+      "npc": {
+        "role": "librarian",
+        "name": "Adaeze Okafor",
+        "persona": "Warm, patient librarian from Manchester. Speaks slowly and clearly, uses very simple sentences."
+      },
+      "goal": "Kütüphaneye üye ol: kart isteğini söyle, kimliğini göster ve nazikçe teşekkür et.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You want to join the library. What do you say to the librarian?",
+          "options": [
+            "I want make card library.",
+            "I'd like to get a library card, please.",
+            "Give me card now."
+          ],
+          "answer": 1,
+          "explanation": "Nazik istek kalıbı: 'I'd like to ..., please.'",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Can I ___ a library card, please?",
+          "answer": [
+            "get",
+            "have"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "book-stack",
+          "answer": [
+            "book",
+            "books",
+            "a book",
+            "stack of books",
+            "a stack of books"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "You need your ID and one photo to get a library card.",
+          "question": "What do you need for the card?",
+          "options": [
+            "Money and a book",
+            "ID and a photo",
+            "Only a phone number"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Adaeze is happy to help you. Get your first library card.",
+          "successCriteria": [
+            "asks for a card politely",
+            "shows ID",
+            "thanks the librarian"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hello! How can I help you today?",
+              "choices": [
+                {
+                  "text": "Hi, I'd like to get a library card, please.",
+                  "correct": true,
+                  "feedback": "Harika, kibar ve net bir istek."
+                },
+                {
+                  "text": "Hello, I want card.",
+                  "correct": false,
+                  "feedback": "Çok kısa kaldı. 'I'd like to get a card' de."
+                },
+                {
+                  "text": "I am get library card.",
+                  "correct": false,
+                  "feedback": "'I am get' olmaz. 'I'd like to get...' kullan."
+                }
+              ]
+            },
+            {
+              "npc": "Sure! Can I see your ID, please?",
+              "choices": [
+                {
+                  "text": "Yes, I'm see.",
+                  "correct": false,
+                  "feedback": "'See' fiilini yanlış yerde kullandın. 'Here you are.' de."
+                },
+                {
+                  "text": "Yes, here you are.",
+                  "correct": true,
+                  "feedback": "'Here you are' bir şey uzatırken kullanılan doğal kalıp."
+                },
+                {
+                  "text": "My ID is I.",
+                  "correct": false,
+                  "feedback": "Bu ne ya :) 'Here you are.'"
+                }
+              ]
+            },
+            {
+              "npc": "Great. Here is your card. Do you need anything else?",
+              "choices": [
+                {
+                  "text": "No, I am nice.",
+                  "correct": false,
+                  "feedback": "'Nice' burada anlamsız kaldı. 'No, thank you.'"
+                },
+                {
+                  "text": "Yes, bye bye book.",
+                  "correct": false,
+                  "feedback": "'Bye bye book' çocuksu oldu :) 'No, thank you.'"
+                },
+                {
+                  "text": "No, thank you. Have a nice day!",
+                  "correct": true,
+                  "feedback": "Nazik bir kapanış."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "library-borrow-a2",
+      "areaId": "library",
+      "level": "A2",
+      "title": "Kitap ödünç al",
+      "npc": {
+        "role": "librarian",
+        "name": "Tomasz Kowalski",
+        "persona": "Friendly Polish librarian who loves crime novels. Explains rules clearly and likes small jokes."
+      },
+      "goal": "Bir kitap ödünç al: süreyi öğren, iade tarihini sor ve süre uzatabilir misin diye sor.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You want to know how long you can keep a book. What do you ask?",
+          "options": [
+            "How long can I borrow this book?",
+            "How much I can borrow?",
+            "When I borrow long?"
+          ],
+          "answer": 0,
+          "explanation": "'How long can I ...?' süre sormak için kullanılır.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "The book is ___ on March 5th.",
+          "answer": [
+            "due"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "bookcase",
+          "answer": [
+            "bookcase",
+            "a bookcase",
+            "bookshelf",
+            "shelf",
+            "a shelf"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "You can borrow up to five books for three weeks. If you return them late, you pay a small fine.",
+          "question": "What happens if you return books late?",
+          "options": [
+            "You pay a fine",
+            "You lose your card",
+            "Nothing happens"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Tomasz stamps your book. Borrow it and ask about the due date.",
+          "successCriteria": [
+            "asks to borrow",
+            "asks about due date",
+            "asks about renewing"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hi there! Did you find a book you like?",
+              "choices": [
+                {
+                  "text": "Yes, I'd like to borrow this one, please.",
+                  "correct": true,
+                  "feedback": "Doğru: 'I'd like to borrow ...' çok doğal."
+                },
+                {
+                  "text": "Yes, I borrow you this book.",
+                  "correct": false,
+                  "feedback": "'Borrow you' olmaz. Kitabı sen alıyorsun: 'I'd like to borrow this one.'"
+                },
+                {
+                  "text": "Yes, I want lend this.",
+                  "correct": false,
+                  "feedback": "'Lend' vermek demek; alan sensin, 'borrow' kullan."
+                }
+              ]
+            },
+            {
+              "npc": "Okay. It's due on the 12th. Is that okay?",
+              "choices": [
+                {
+                  "text": "Yes, 12th I return the book to.",
+                  "correct": false,
+                  "feedback": "Cümle karışmış. 'That's fine' de."
+                },
+                {
+                  "text": "Yes, that's fine. Can I renew it later?",
+                  "correct": true,
+                  "feedback": "Süre uzatma sorusu çok pratik."
+                },
+                {
+                  "text": "No, I am due the book.",
+                  "correct": false,
+                  "feedback": "'Due' kitabın özelliği, senin değil :) 'That's fine.'"
+                }
+              ]
+            },
+            {
+              "npc": "Yes, you can renew it online if nobody has reserved it.",
+              "choices": [
+                {
+                  "text": "Great, I will renewing it online.",
+                  "correct": false,
+                  "feedback": "'Will + fiil' kullan: 'I'll renew it.'"
+                },
+                {
+                  "text": "Online is book renew me.",
+                  "correct": false,
+                  "feedback": "Ters oldu :) 'I'll renew it online.'"
+                },
+                {
+                  "text": "Great, I'll do that. Thanks!",
+                  "correct": true,
+                  "feedback": "Nezaket + net plan."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "library-study-b1",
+      "areaId": "library",
+      "level": "B1",
+      "title": "Sessiz çalışma ve kitap sohbeti",
+      "npc": {
+        "role": "study buddy",
+        "name": "Priya Raman",
+        "persona": "Friendly postgraduate student from Chennai. Speaks naturally, likes mystery novels, is polite but direct."
+      },
+      "goal": "Sessiz alanda yer iste, okuduğun kitabı anlat ve nazikçe öneri iste.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "A student next to you is talking loudly on the phone. What is the most polite thing to say?",
+          "options": [
+            "Shut up, this is a library!",
+            "Excuse me, would you mind keeping your voice down? People are studying.",
+            "You talk too much, go outside."
+          ],
+          "answer": 1,
+          "explanation": "'Would you mind ...ing?' + 'Excuse me' = çok nazik uyarı.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Would you mind ___ your voice down?",
+          "answer": [
+            "keeping",
+            "turning"
+          ],
+          "reward": {
+            "coin": 11,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "reading-lamp",
+          "answer": [
+            "reading lamp",
+            "a reading lamp",
+            "lamp",
+            "desk lamp"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "I finished half of the novel, but the ending is really slow. I'd recommend the author's earlier book instead.",
+          "question": "What does the speaker think?",
+          "options": [
+            "The ending is too fast",
+            "The ending is slow, the earlier book is better",
+            "They haven't started it"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Priya sits at your table. Chat about books in a polite, natural way.",
+          "successCriteria": [
+            "asks about the seat",
+            "describes the book",
+            "recommends something"
+          ],
+          "reward": {
+            "coin": 30,
+            "areaToken": 4
+          },
+          "script": [
+            {
+              "npc": "Hi! Is this seat taken?",
+              "choices": [
+                {
+                  "text": "No, go ahead. Please sit down.",
+                  "correct": true,
+                  "feedback": "Doğal ve sıcak bir cevap."
+                },
+                {
+                  "text": "No, it isn't a taken.",
+                  "correct": false,
+                  "feedback": "Kalıp: 'No, go ahead.'"
+                },
+                {
+                  "text": "Yes, I take it you sit.",
+                  "correct": false,
+                  "feedback": "Karışık. 'No, go ahead.'"
+                }
+              ]
+            },
+            {
+              "npc": "Thanks! What are you reading?",
+              "choices": [
+                {
+                  "text": "It is a novel mystery, I read half.",
+                  "correct": false,
+                  "feedback": "Sıfat sırası: 'a mystery novel'. Ayrıca 'I'm halfway through' daha doğal."
+                },
+                {
+                  "text": "It's a mystery novel. I'm halfway through, and it's really gripping.",
+                  "correct": true,
+                  "feedback": "'Halfway through' ve 'gripping' B1 seviyesinde güzel kelimeler."
+                },
+                {
+                  "text": "I am reading it yesterday.",
+                  "correct": false,
+                  "feedback": "Geçmiş zaman 'yesterday' ile 'am reading' olmaz."
+                }
+              ]
+            },
+            {
+              "npc": "Sounds great! Could you recommend something similar?",
+              "choices": [
+                {
+                  "text": "You must reading it.",
+                  "correct": false,
+                  "feedback": "'Must' sonrası düz fiil gelir: 'You must read it.'"
+                },
+                {
+                  "text": "I recommend you, buy it.",
+                  "correct": false,
+                  "feedback": "'I recommend that you buy it' ya da 'You should buy it' de."
+                },
+                {
+                  "text": "Sure! If you like it, you should try the author's first book.",
+                  "correct": true,
+                  "feedback": "'You should try ...' öneri vermenin kolay yolu."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,927 @@
+{
+  "id": "cafe",
+  "name": "Kafe",
+  "nameEn": "Café",
+  "timeOfDay": "16:00",
+  "tokenName": "Kahve Çekirdeği",
+  "baseModel": "/models/areas/cafe/base.glb",
+  "slots": [
+    {
+      "id": "table-center",
+      "position": [
+        0,
+        0.75,
+        -0.2
+      ],
+      "accepts": [
+        "tableware"
+      ]
+    },
+    {
+      "id": "table-left",
+      "position": [
+        -0.6,
+        0.75,
+        -0.1
+      ],
+      "accepts": [
+        "food",
+        "tableware"
+      ]
+    },
+    {
+      "id": "table-right",
+      "position": [
+        0.6,
+        0.75,
+        -0.1
+      ],
+      "accepts": [
+        "menu",
+        "plant"
+      ]
+    },
+    {
+      "id": "counter-back",
+      "position": [
+        0,
+        1.0,
+        -0.9
+      ],
+      "accepts": [
+        "appliance"
+      ]
+    },
+    {
+      "id": "seat-front",
+      "position": [
+        0,
+        0,
+        0.7
+      ],
+      "accepts": [
+        "seat"
+      ]
+    },
+    {
+      "id": "wall-back",
+      "position": [
+        0,
+        1.9,
+        -0.95
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "ceiling",
+      "position": [
+        0,
+        2.4,
+        -0.2
+      ],
+      "accepts": [
+        "lighting"
+      ]
+    },
+    {
+      "id": "floor-left",
+      "position": [
+        -1.3,
+        0,
+        -0.6
+      ],
+      "accepts": [
+        "gadget",
+        "plant"
+      ]
+    },
+    {
+      "id": "floor-right",
+      "position": [
+        1.3,
+        0,
+        -0.4
+      ],
+      "accepts": [
+        "seat",
+        "plant"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "cafe-chair",
+      "areaId": "cafe",
+      "nameEn": "café chair",
+      "nameTr": "kafe sandalyesi",
+      "category": "seat",
+      "model": "/models/items/cafe/cafe-chair.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "coffee-cup",
+      "areaId": "cafe",
+      "nameEn": "coffee cup",
+      "nameTr": "kahve fincanı",
+      "category": "tableware",
+      "model": "/models/items/cafe/coffee-cup.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "cafe-menu",
+      "areaId": "cafe",
+      "nameEn": "menu",
+      "nameTr": "menü",
+      "category": "menu",
+      "model": "/models/items/cafe/cafe-menu.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "cafe-plant",
+      "areaId": "cafe",
+      "nameEn": "plant",
+      "nameTr": "bitki",
+      "category": "plant",
+      "model": "/models/items/cafe/cafe-plant.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "pastry-plate",
+      "areaId": "cafe",
+      "nameEn": "pastry plate",
+      "nameTr": "pasta tabağı",
+      "category": "food",
+      "model": "/models/items/cafe/pastry-plate.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 8
+      },
+      "power": 13
+    },
+    {
+      "id": "pendant-lamp",
+      "areaId": "cafe",
+      "nameEn": "pendant lamp",
+      "nameTr": "sarkıt lamba",
+      "category": "lighting",
+      "model": "/models/items/cafe/pendant-lamp.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 85,
+        "areaToken": 9
+      },
+      "power": 14,
+      "effect": {
+        "type": "tokenBoost",
+        "value": 0.1
+      }
+    },
+    {
+      "id": "chalkboard-menu",
+      "areaId": "cafe",
+      "nameEn": "chalkboard menu",
+      "nameTr": "yazı tahtası menü",
+      "category": "wall-decor",
+      "model": "/models/items/cafe/chalkboard-menu.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 75,
+        "areaToken": 8
+      },
+      "power": 12,
+      "effect": {
+        "type": "extraTime",
+        "value": 5
+      }
+    },
+    {
+      "id": "french-press",
+      "areaId": "cafe",
+      "nameEn": "French press",
+      "nameTr": "French press (kahve presi)",
+      "category": "tableware",
+      "model": "/models/items/cafe/french-press.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 90,
+        "areaToken": 10
+      },
+      "power": 15,
+      "effect": {
+        "type": "dailyHint",
+        "value": 1
+      }
+    },
+    {
+      "id": "cafe-sofa",
+      "areaId": "cafe",
+      "nameEn": "sofa",
+      "nameTr": "kanepe",
+      "category": "seat",
+      "model": "/models/items/cafe/cafe-sofa.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 210,
+        "areaToken": 24
+      },
+      "power": 33
+    },
+    {
+      "id": "coffee-grinder",
+      "areaId": "cafe",
+      "nameEn": "coffee grinder",
+      "nameTr": "kahve değirmeni",
+      "category": "appliance",
+      "model": "/models/items/cafe/coffee-grinder.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 160,
+        "areaToken": 19
+      },
+      "power": 27
+    },
+    {
+      "id": "record-player",
+      "areaId": "cafe",
+      "nameEn": "record player",
+      "nameTr": "plak çalar",
+      "category": "gadget",
+      "model": "/models/items/cafe/record-player.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 150,
+        "areaToken": 18
+      },
+      "power": 26
+    },
+    {
+      "id": "vintage-espresso-machine",
+      "areaId": "cafe",
+      "nameEn": "vintage espresso machine",
+      "nameTr": "nostaljik espresso makinesi",
+      "category": "appliance",
+      "model": "/models/items/cafe/vintage-espresso-machine.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 300,
+        "areaToken": 40
+      },
+      "power": 60,
+      "unlock": {
+        "type": "streak",
+        "value": 7
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "en": "coffee cup",
+      "tr": "kahve fincanı",
+      "example": "I'd like a coffee cup for here, please.",
+      "itemId": "coffee-cup"
+    },
+    {
+      "en": "latte",
+      "tr": "latte (sütlü kahve)",
+      "example": "I'll have a small latte."
+    },
+    {
+      "en": "cappuccino",
+      "tr": "kapuçino",
+      "example": "A large cappuccino, please."
+    },
+    {
+      "en": "espresso",
+      "tr": "espresso",
+      "example": "He drinks an espresso every morning."
+    },
+    {
+      "en": "small / medium / large",
+      "tr": "küçük / orta / büyük boy",
+      "example": "Can I get a medium, please?"
+    },
+    {
+      "en": "oat milk",
+      "tr": "yulaf sütü",
+      "example": "Can I have oat milk instead?"
+    },
+    {
+      "en": "decaf",
+      "tr": "kafeinsiz kahve",
+      "example": "I'd like a decaf, please."
+    },
+    {
+      "en": "extra shot",
+      "tr": "ekstra shot (kahve)",
+      "example": "A latte with an extra shot, please."
+    },
+    {
+      "en": "iced",
+      "tr": "buzlu",
+      "example": "I'll have an iced tea."
+    },
+    {
+      "en": "to go",
+      "tr": "paket / yanımda götürmek için",
+      "example": "Coffee to go, please."
+    },
+    {
+      "en": "for here",
+      "tr": "burada içmek için",
+      "example": "Is it for here or to go?"
+    },
+    {
+      "en": "sugar",
+      "tr": "şeker",
+      "example": "No sugar, thanks."
+    },
+    {
+      "en": "menu",
+      "tr": "menü",
+      "example": "Can I see the menu, please?",
+      "itemId": "cafe-menu"
+    },
+    {
+      "en": "pastry",
+      "tr": "hamur işi / tatlı",
+      "example": "I'd like a pastry with my coffee.",
+      "itemId": "pastry-plate"
+    },
+    {
+      "en": "croissant",
+      "tr": "kruvasan",
+      "example": "One croissant, please."
+    },
+    {
+      "en": "French press",
+      "tr": "French press (kahve presi)",
+      "example": "We make coffee in a French press.",
+      "itemId": "french-press"
+    },
+    {
+      "en": "coffee grinder",
+      "tr": "kahve değirmeni",
+      "example": "The grinder is very loud.",
+      "itemId": "coffee-grinder"
+    },
+    {
+      "en": "chair",
+      "tr": "sandalye",
+      "example": "Let's take this chair by the window.",
+      "itemId": "cafe-chair"
+    },
+    {
+      "en": "sofa",
+      "tr": "kanepe",
+      "example": "We sat on the sofa and talked.",
+      "itemId": "cafe-sofa"
+    },
+    {
+      "en": "plant",
+      "tr": "bitki",
+      "example": "There is a small plant on every table.",
+      "itemId": "cafe-plant"
+    },
+    {
+      "en": "record player",
+      "tr": "plak çalar",
+      "example": "The café plays jazz on a record player.",
+      "itemId": "record-player"
+    },
+    {
+      "en": "chalkboard",
+      "tr": "yazı tahtası",
+      "example": "Today's special is on the chalkboard.",
+      "itemId": "chalkboard-menu"
+    },
+    {
+      "en": "pendant lamp",
+      "tr": "sarkıt lamba",
+      "example": "The pendant lamp makes the café cozy.",
+      "itemId": "pendant-lamp"
+    },
+    {
+      "en": "refill",
+      "tr": "yenileme / ikinci doldurma",
+      "example": "Can I get a refill, please?"
+    },
+    {
+      "en": "receipt",
+      "tr": "fiş",
+      "example": "Can I have the receipt, please?"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "Can I have a latte, please?",
+      "tr": "Bir latte alabilir miyim?",
+      "context": "sipariş verme"
+    },
+    {
+      "en": "What size would you like?",
+      "tr": "Hangi boyutta olsun?",
+      "context": "boy sorma"
+    },
+    {
+      "en": "Is it for here or to go?",
+      "tr": "Burada mı içeceksiniz, paket mi?",
+      "context": "servis türü"
+    },
+    {
+      "en": "Could I get that with oat milk?",
+      "tr": "Yulaf sütüyle yapabilir misiniz?",
+      "context": "süt seçeneği"
+    },
+    {
+      "en": "No sugar, please.",
+      "tr": "Şekersiz lütfen.",
+      "context": "tercih"
+    },
+    {
+      "en": "What do you recommend?",
+      "tr": "Ne önerirsiniz?",
+      "context": "öneri isteme"
+    },
+    {
+      "en": "Long time no see! How have you been?",
+      "tr": "Uzun zaman oldu! Nasılsın?",
+      "context": "arkadaşla buluşma"
+    },
+    {
+      "en": "Shall we sit by the window?",
+      "tr": "Pencere kenarına oturalım mı?",
+      "context": "yer seçme"
+    },
+    {
+      "en": "This one's on me.",
+      "tr": "Bu benden.",
+      "context": "hesabı ödeme"
+    },
+    {
+      "en": "Sorry, I think there's been a mistake.",
+      "tr": "Pardon, sanırım bir hata oldu.",
+      "context": "nazik şikayet"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cafe-order-a1",
+      "areaId": "cafe",
+      "level": "A1",
+      "title": "İlk kahve siparişin",
+      "npc": {
+        "role": "barista",
+        "name": "Yuki Tanaka",
+        "persona": "Cheerful barista from Osaka. Speaks slowly with simple sentences and smiles a lot."
+      },
+      "goal": "Kahve sipariş et: boyutunu, sütünü ve paket mi burada mı olduğunu söyle.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "How do you order a coffee politely?",
+          "options": [
+            "Can I have a latte, please?",
+            "Give me latte.",
+            "I am wanting latte."
+          ],
+          "answer": 0,
+          "explanation": "'Can I have ..., please?' en yaygın sipariş kalıbı.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I'd ___ a small coffee, please.",
+          "answer": [
+            "like"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "coffee-cup",
+          "answer": [
+            "cup",
+            "coffee cup",
+            "a cup",
+            "a coffee cup",
+            "mug"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "That's one large cappuccino with oat milk. It's four fifty.",
+          "question": "Which milk is in the cappuccino?",
+          "options": [
+            "Whole milk",
+            "Oat milk",
+            "Soy milk"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Yuki is ready to take your order. Order a coffee.",
+          "successCriteria": [
+            "orders a drink",
+            "chooses the milk",
+            "says to go or for here"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hi! What can I get for you?",
+              "choices": [
+                {
+                  "text": "Hi, can I have a small latte, please?",
+                  "correct": true,
+                  "feedback": "Net ve kibar: boyut + içecek."
+                },
+                {
+                  "text": "Hi, I am want a latte.",
+                  "correct": false,
+                  "feedback": "'I want' bile idare eder ama 'I am want' yanlış. 'Can I have...?'"
+                },
+                {
+                  "text": "Latte small give.",
+                  "correct": false,
+                  "feedback": "Kelime sırası karışık. 'Can I have a small latte?'"
+                }
+              ]
+            },
+            {
+              "npc": "Would you like regular milk or oat milk?",
+              "choices": [
+                {
+                  "text": "Oat milk, please.",
+                  "correct": true,
+                  "feedback": "Kısa ve doğru cevap."
+                },
+                {
+                  "text": "Yes, milk oat.",
+                  "correct": false,
+                  "feedback": "Seçenek sorulunca 'yes' denmez; seçeneği söyle."
+                },
+                {
+                  "text": "I like very much.",
+                  "correct": false,
+                  "feedback": "Çok sevdin ama soruya cevap değil :)"
+                }
+              ]
+            },
+            {
+              "npc": "Anything else? Is it for here or to go?",
+              "choices": [
+                {
+                  "text": "I go home to.",
+                  "correct": false,
+                  "feedback": "Cümle ters. 'To go, please.'"
+                },
+                {
+                  "text": "Yes, I am here go.",
+                  "correct": false,
+                  "feedback": "Karışmış. 'For here' ya da 'to go' de."
+                },
+                {
+                  "text": "To go, please.",
+                  "correct": true,
+                  "feedback": "'To go' = paket."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cafe-friend-a2",
+      "areaId": "cafe",
+      "level": "A2",
+      "title": "Arkadaşınla kafede buluş",
+      "npc": {
+        "role": "old friend",
+        "name": "Carlos Mendes",
+        "persona": "Easygoing friend from Lisbon, talkative and funny, asks follow-up questions."
+      },
+      "goal": "Eski bir arkadaşınla buluş: hal hatır sor, içecek seç ve oturacak yer belirle.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Your friend arrives ten minutes late. What do you say?",
+          "options": [
+            "You are late, I am angry.",
+            "I have waited you.",
+            "Don't worry, I just got here."
+          ],
+          "answer": 2,
+          "explanation": "'Don't worry, I just got here.' nazik ve doğal.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "How ___ you? Long time no see!",
+          "answer": [
+            "are"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "pastry-plate",
+          "answer": [
+            "pastry",
+            "pastries",
+            "pastry plate",
+            "a pastry",
+            "croissant",
+            "a croissant",
+            "cake"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "I'm free on Saturday afternoon. Let's meet at the café near the station at four.",
+          "question": "When and where do they meet?",
+          "options": [
+            "Saturday at four, café near the station",
+            "Sunday at four, café near the station",
+            "Saturday at two, at home"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Carlos just walked in. Catch up and decide what to drink.",
+          "successCriteria": [
+            "greets and asks back",
+            "orders a drink",
+            "agrees on a seat"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hey! Long time no see! How have you been?",
+              "choices": [
+                {
+                  "text": "I've been good, thanks. What about you?",
+                  "correct": true,
+                  "feedback": "Cevap + karşı soru: sohbeti canlı tutar."
+                },
+                {
+                  "text": "I am been good.",
+                  "correct": false,
+                  "feedback": "'I've been good' ya da 'I'm good.'"
+                },
+                {
+                  "text": "Yes, long time.",
+                  "correct": false,
+                  "feedback": "'How have you been?' evet-hayır sorusu değil."
+                }
+              ]
+            },
+            {
+              "npc": "Same here. What would you like to drink?",
+              "choices": [
+                {
+                  "text": "I will to have iced tea.",
+                  "correct": false,
+                  "feedback": "'Will' sonrası 'to' gelmez: 'I'll have'."
+                },
+                {
+                  "text": "I'll have an iced tea. What about you?",
+                  "correct": true,
+                  "feedback": "'I'll have ...' sipariş için çok doğal."
+                },
+                {
+                  "text": "Me iced tea, you?",
+                  "correct": false,
+                  "feedback": "Çok kırık kaldı :) tam cümle kur."
+                }
+              ]
+            },
+            {
+              "npc": "I'll get a flat white. Shall we sit by the window?",
+              "choices": [
+                {
+                  "text": "No sit, I stand window.",
+                  "correct": false,
+                  "feedback": "Ayakta kalmak zorunda değilsin :) 'Sounds good.'"
+                },
+                {
+                  "text": "Yes, I sit by you window.",
+                  "correct": false,
+                  "feedback": "'By the window' olmalı, 'you window' değil."
+                },
+                {
+                  "text": "Sounds good. Let's sit there.",
+                  "correct": true,
+                  "feedback": "'Sounds good' = olur, güzel fikir."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cafe-custom-b1",
+      "areaId": "cafe",
+      "level": "B1",
+      "title": "Özel sipariş ve düzeltme",
+      "npc": {
+        "role": "barista",
+        "name": "Hannah Reyes",
+        "persona": "Busy but kind barista in a trendy café. Speaks at natural speed and is happy to customize drinks."
+      },
+      "goal": "Özelleştirilmiş bir içecek sipariş et, yanlış gelen siparişi nazikçe düzelttir ve yiyecek seç.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Your latte came with regular milk, but you asked for oat milk. What do you say?",
+          "options": [
+            "This is wrong! Make again!",
+            "I didn't wanted this milk.",
+            "Excuse me, I think there's been a mistake. I asked for oat milk."
+          ],
+          "answer": 2,
+          "explanation": "'I think there's been a mistake' nazik şikayet kalıbı.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Could I have my latte ___ sugar, please?",
+          "answer": [
+            "without"
+          ],
+          "reward": {
+            "coin": 11,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "french-press",
+          "answer": [
+            "french press",
+            "a french press",
+            "press",
+            "coffee press"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "I'll have a medium cappuccino with an extra shot, but could you make it with oat milk and no sugar, please? Oh, and it's for here.",
+          "question": "Which is NOT part of the order?",
+          "options": [
+            "Extra shot",
+            "Whipped cream",
+            "Oat milk"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Hannah is taking orders at the counter. Customize your drink politely.",
+          "successCriteria": [
+            "orders with changes",
+            "asks about food",
+            "accepts a suggestion"
+          ],
+          "reward": {
+            "coin": 30,
+            "areaToken": 4
+          },
+          "script": [
+            {
+              "npc": "Hi there! What can I get started for you?",
+              "choices": [
+                {
+                  "text": "Hi! Could I get a medium flat white with oat milk, please?",
+                  "correct": true,
+                  "feedback": "'Could I get ...?' çok kibar."
+                },
+                {
+                  "text": "Hi! I want flat white medium oat.",
+                  "correct": false,
+                  "feedback": "Kelimeler var ama cümle yok. 'Could I get a medium flat white with oat milk?'"
+                },
+                {
+                  "text": "Hi! Give me one oat milk coffee.",
+                  "correct": false,
+                  "feedback": "Emir gibi duyulur. 'Could I get ...?'"
+                }
+              ]
+            },
+            {
+              "npc": "Sure. Would you like an extra shot, or something to eat?",
+              "choices": [
+                {
+                  "text": "Yes, extra shot and eat.",
+                  "correct": false,
+                  "feedback": "Soruya net cevap değil. 'An extra shot, please.'"
+                },
+                {
+                  "text": "An extra shot, please. And do you have anything gluten-free?",
+                  "correct": true,
+                  "feedback": "Hem seçim hem soru, güzel akış."
+                },
+                {
+                  "text": "No extra, I am not hungry shot.",
+                  "correct": false,
+                  "feedback": "Karışık. 'No, thanks, just the coffee.' derdin."
+                }
+              ]
+            },
+            {
+              "npc": "We have banana bread that's gluten-free. Want to try it?",
+              "choices": [
+                {
+                  "text": "Yes, I take a slice from it banana.",
+                  "correct": false,
+                  "feedback": "'I'll take a slice of banana bread' doğru."
+                },
+                {
+                  "text": "No, I'm not gluten.",
+                  "correct": false,
+                  "feedback": "'Ben gluten değilim' demiş oldun :) 'No, thanks.'"
+                },
+                {
+                  "text": "Yes, why not? I'll take a slice, please.",
+                  "correct": true,
+                  "feedback": "'Why not?' = neden olmasın."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

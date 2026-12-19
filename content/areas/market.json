@@ -1,0 +1,907 @@
+{
+  "id": "market",
+  "name": "Market",
+  "nameEn": "Supermarket",
+  "timeOfDay": "17:30",
+  "tokenName": "Fiş",
+  "baseModel": "/models/areas/market/base.glb",
+  "slots": [
+    {
+      "id": "shelf-left",
+      "position": [
+        -1.2,
+        1.0,
+        -0.8
+      ],
+      "accepts": [
+        "grocery"
+      ]
+    },
+    {
+      "id": "shelf-center",
+      "position": [
+        0,
+        1.0,
+        -0.85
+      ],
+      "accepts": [
+        "grocery",
+        "produce"
+      ]
+    },
+    {
+      "id": "shelf-right",
+      "position": [
+        1.2,
+        1.0,
+        -0.8
+      ],
+      "accepts": [
+        "produce",
+        "grocery"
+      ]
+    },
+    {
+      "id": "fridge-corner",
+      "position": [
+        1.25,
+        0,
+        -0.7
+      ],
+      "accepts": [
+        "appliance"
+      ]
+    },
+    {
+      "id": "counter-left",
+      "position": [
+        -0.6,
+        0.9,
+        0.2
+      ],
+      "accepts": [
+        "checkout"
+      ]
+    },
+    {
+      "id": "counter-right",
+      "position": [
+        0.1,
+        0.9,
+        0.2
+      ],
+      "accepts": [
+        "checkout",
+        "basket"
+      ]
+    },
+    {
+      "id": "floor-center",
+      "position": [
+        0.4,
+        0,
+        0.6
+      ],
+      "accepts": [
+        "cart",
+        "basket"
+      ]
+    },
+    {
+      "id": "floor-left",
+      "position": [
+        -1.2,
+        0,
+        0.3
+      ],
+      "accepts": [
+        "produce",
+        "cart"
+      ]
+    },
+    {
+      "id": "wall-sign",
+      "position": [
+        0,
+        2.1,
+        -0.95
+      ],
+      "accepts": [
+        "signage"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "shopping-basket",
+      "areaId": "market",
+      "nameEn": "shopping basket",
+      "nameTr": "alışveriş sepeti",
+      "category": "basket",
+      "model": "/models/items/market/shopping-basket.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "apples",
+      "areaId": "market",
+      "nameEn": "apples",
+      "nameTr": "elma",
+      "category": "produce",
+      "model": "/models/items/market/apples.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "loaf-of-bread",
+      "areaId": "market",
+      "nameEn": "loaf of bread",
+      "nameTr": "somun ekmek",
+      "category": "grocery",
+      "model": "/models/items/market/loaf-of-bread.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "milk-carton",
+      "areaId": "market",
+      "nameEn": "carton of milk",
+      "nameTr": "karton süt",
+      "category": "grocery",
+      "model": "/models/items/market/milk-carton.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "price-sign",
+      "areaId": "market",
+      "nameEn": "price sign",
+      "nameTr": "fiyat tabelası",
+      "category": "signage",
+      "model": "/models/items/market/price-sign.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 70,
+        "areaToken": 8
+      },
+      "power": 12,
+      "effect": {
+        "type": "extraTime",
+        "value": 5
+      }
+    },
+    {
+      "id": "weighing-scale",
+      "areaId": "market",
+      "nameEn": "weighing scale",
+      "nameTr": "market terazisi",
+      "category": "checkout",
+      "model": "/models/items/market/weighing-scale.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 9
+      },
+      "power": 13,
+      "effect": {
+        "type": "tokenBoost",
+        "value": 0.1
+      }
+    },
+    {
+      "id": "shopping-cart",
+      "areaId": "market",
+      "nameEn": "shopping cart",
+      "nameTr": "alışveriş arabası",
+      "category": "cart",
+      "model": "/models/items/market/shopping-cart.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 90,
+        "areaToken": 10
+      },
+      "power": 15
+    },
+    {
+      "id": "produce-stand",
+      "areaId": "market",
+      "nameEn": "produce stand",
+      "nameTr": "manav tezgâhı",
+      "category": "produce",
+      "model": "/models/items/market/produce-stand.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 150,
+        "areaToken": 18
+      },
+      "power": 26
+    },
+    {
+      "id": "cash-register",
+      "areaId": "market",
+      "nameEn": "cash register",
+      "nameTr": "yazar kasa",
+      "category": "checkout",
+      "model": "/models/items/market/cash-register.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 180,
+        "areaToken": 20
+      },
+      "power": 30
+    },
+    {
+      "id": "fridge-display",
+      "areaId": "market",
+      "nameEn": "refrigerator",
+      "nameTr": "buzdolabı (soğutucu reyon)",
+      "category": "appliance",
+      "model": "/models/items/market/fridge-display.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 220,
+        "areaToken": 25
+      },
+      "power": 35
+    },
+    {
+      "id": "neon-sale-sign",
+      "areaId": "market",
+      "nameEn": "neon SALE sign",
+      "nameTr": "neon indirim tabelası",
+      "category": "signage",
+      "model": "/models/items/market/neon-sale-sign.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 300,
+        "areaToken": 40
+      },
+      "power": 60,
+      "unlock": {
+        "type": "streak",
+        "value": 7
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "en": "shopping list",
+      "tr": "alışveriş listesi",
+      "example": "I wrote a shopping list before I left home."
+    },
+    {
+      "en": "aisle",
+      "tr": "market reyonu / koridor",
+      "example": "The milk is in aisle three."
+    },
+    {
+      "en": "basket",
+      "tr": "sepet",
+      "example": "I only need a few things, so I'll take a basket.",
+      "itemId": "shopping-basket"
+    },
+    {
+      "en": "cart",
+      "tr": "alışveriş arabası",
+      "example": "This cart has a wobbly wheel.",
+      "itemId": "shopping-cart"
+    },
+    {
+      "en": "loaf of bread",
+      "tr": "bir somun ekmek",
+      "example": "Could I have a loaf of bread, please?",
+      "itemId": "loaf-of-bread"
+    },
+    {
+      "en": "carton of milk",
+      "tr": "bir karton süt",
+      "example": "I need a carton of milk for breakfast.",
+      "itemId": "milk-carton"
+    },
+    {
+      "en": "apples",
+      "tr": "elma",
+      "example": "How much are the apples?",
+      "itemId": "apples"
+    },
+    {
+      "en": "scale",
+      "tr": "terazi",
+      "example": "Put the tomatoes on the scale, please.",
+      "itemId": "weighing-scale"
+    },
+    {
+      "en": "price sign",
+      "tr": "fiyat tabelası",
+      "example": "The price sign says two dollars.",
+      "itemId": "price-sign"
+    },
+    {
+      "en": "cash register",
+      "tr": "yazar kasa",
+      "example": "The cashier opens the cash register.",
+      "itemId": "cash-register"
+    },
+    {
+      "en": "refrigerator",
+      "tr": "buzdolabı / soğutucu reyon",
+      "example": "The yoghurt is in the refrigerator at the back.",
+      "itemId": "fridge-display"
+    },
+    {
+      "en": "produce stand",
+      "tr": "manav tezgâhı",
+      "example": "The produce stand has fresh vegetables.",
+      "itemId": "produce-stand"
+    },
+    {
+      "en": "sale",
+      "tr": "indirim",
+      "example": "Everything in this aisle is on sale.",
+      "itemId": "neon-sale-sign"
+    },
+    {
+      "en": "checkout",
+      "tr": "kasa",
+      "example": "Please go to the checkout when you're ready."
+    },
+    {
+      "en": "cashier",
+      "tr": "kasiyer",
+      "example": "The cashier was very friendly."
+    },
+    {
+      "en": "receipt",
+      "tr": "fiş",
+      "example": "Keep the receipt in case you need to return it."
+    },
+    {
+      "en": "change",
+      "tr": "para üstü",
+      "example": "Here's your change."
+    },
+    {
+      "en": "cash",
+      "tr": "nakit",
+      "example": "Do you pay in cash or by card?"
+    },
+    {
+      "en": "bag",
+      "tr": "poşet / torba",
+      "example": "Do you need a bag?"
+    },
+    {
+      "en": "kilo",
+      "tr": "kilo",
+      "example": "I'd like a kilo of oranges."
+    },
+    {
+      "en": "packet of",
+      "tr": "bir paket",
+      "example": "I'm buying a packet of rice."
+    },
+    {
+      "en": "fresh",
+      "tr": "taze",
+      "example": "Is the fish fresh today?"
+    },
+    {
+      "en": "expensive",
+      "tr": "pahalı",
+      "example": "This cheese is too expensive."
+    },
+    {
+      "en": "out of stock",
+      "tr": "stokta yok",
+      "example": "Sorry, the eggs are out of stock."
+    },
+    {
+      "en": "expiry date",
+      "tr": "son kullanma tarihi",
+      "example": "Always check the expiry date on the milk."
+    }
+  ],
+  "phrases": [
+    {
+      "en": "Where can I find the milk?",
+      "tr": "Sütü nerede bulabilirim?",
+      "context": "yer sorma"
+    },
+    {
+      "en": "Do you have any fresh bread?",
+      "tr": "Taze ekmeğiniz var mı?",
+      "context": "ürün sorma"
+    },
+    {
+      "en": "How much are the apples per kilo?",
+      "tr": "Elmaların kilosu ne kadar?",
+      "context": "fiyat sorma"
+    },
+    {
+      "en": "I'd like a kilo of tomatoes, please.",
+      "tr": "Bir kilo domates istiyorum, lütfen.",
+      "context": "miktar belirtme"
+    },
+    {
+      "en": "Is this on sale?",
+      "tr": "Bu indirimde mi?",
+      "context": "fiyat sorma"
+    },
+    {
+      "en": "Do you take cards?",
+      "tr": "Kart geçiyor mu?",
+      "context": "ödeme"
+    },
+    {
+      "en": "Could I have a bag, please?",
+      "tr": "Bir poşet alabilir miyim?",
+      "context": "kasada"
+    },
+    {
+      "en": "Keep the change.",
+      "tr": "Üstü kalsın.",
+      "context": "ödeme"
+    },
+    {
+      "en": "Sorry, we're out of stock.",
+      "tr": "Üzgünüm, stokta kalmadı.",
+      "context": "satıcıdan duyacağın"
+    },
+    {
+      "en": "Can I have the receipt, please?",
+      "tr": "Fişi alabilir miyim?",
+      "context": "kasada"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "market-fruit-a1",
+      "areaId": "market",
+      "level": "A1",
+      "title": "Meyve reyonunda",
+      "npc": {
+        "role": "shop assistant",
+        "name": "Priya",
+        "persona": "Friendly assistant at the fruit stand, speaks slowly and uses short, simple sentences."
+      },
+      "goal": "Meyve reyonunda ne istediğini söyle ve fiyatı sor.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Priya asks: 'Can I help you?' You want some apples. What do you say?",
+          "options": [
+            "Yes, I'd like some apples, please.",
+            "Yes, I want apples give me.",
+            "I am apples."
+          ],
+          "answer": 0,
+          "explanation": "'I'd like ..., please' nazik ve doğal bir isteme kalıbıdır.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "How ___ are the apples?",
+          "answer": [
+            "much"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "apples",
+          "answer": [
+            "apple",
+            "apples",
+            "an apple",
+            "some apples"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Apples are two dollars a kilo today, and bananas are one dollar fifty.",
+          "question": "How much are the apples per kilo?",
+          "options": [
+            "One dollar fifty",
+            "Two dollars",
+            "Three dollars"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Priya serves you at the fruit stand. Ask for what you need.",
+          "successCriteria": [
+            "asks politely",
+            "says quantity",
+            "asks about freshness"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hello! Can I help you?",
+              "choices": [
+                {
+                  "text": "I want kilo apple.",
+                  "correct": false,
+                  "feedback": "'a kilo of apples' demelisin; 'of' ve çoğul eki unutulmasın."
+                },
+                {
+                  "text": "Give me apples now.",
+                  "correct": false,
+                  "feedback": "Emir gibi duruyor :) 'I'd like ..., please.' daha kibar."
+                },
+                {
+                  "text": "Hi! I'd like a kilo of apples, please.",
+                  "correct": true,
+                  "feedback": "Miktar + please: 'a kilo of ...'. Çok net!"
+                }
+              ]
+            },
+            {
+              "npc": "Sure! Red or green apples?",
+              "choices": [
+                {
+                  "text": "Red, please. Are they fresh?",
+                  "correct": true,
+                  "feedback": "Seçimini yaptın ve tazeliği sordun, bravo."
+                },
+                {
+                  "text": "Red is please.",
+                  "correct": false,
+                  "feedback": "'Red, please.' yeter; araya 'is' girmez."
+                },
+                {
+                  "text": "I am red.",
+                  "correct": false,
+                  "feedback": "'I am red' = 'Ben kırmızıyım' :) Direkt söyle: 'Red, please.'"
+                }
+              ]
+            },
+            {
+              "npc": "Yes, they're very fresh! Anything else?",
+              "choices": [
+                {
+                  "text": "No, thanks. I finish.",
+                  "correct": false,
+                  "feedback": "'That's all.' ya da 'That's everything.' denir."
+                },
+                {
+                  "text": "No, thank you. That's all.",
+                  "correct": true,
+                  "feedback": "Alışverişi bitirmenin doğal yolu."
+                },
+                {
+                  "text": "Nothing else, goodbye yes.",
+                  "correct": false,
+                  "feedback": "Karıştı. 'No, thank you. That's all.' yeterli."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market-aisle-a2",
+      "areaId": "market",
+      "level": "A2",
+      "title": "Rafları bulma",
+      "npc": {
+        "role": "store clerk",
+        "name": "Tomás",
+        "persona": "Helpful clerk who stacks shelves and gives directions with aisle numbers, 'next to' and 'at the end of'."
+      },
+      "goal": "Alışveriş listendeki ürünlerin yerini sor ve miktarları doğru söyle.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You need milk. How do you ask where it is?",
+          "options": [
+            "Excuse me, where is finding milk?",
+            "Milk where you have?",
+            "Excuse me, where can I find the milk?"
+          ],
+          "answer": 2,
+          "explanation": "'Where can I find ...?' markette çok yaygın bir kalıp.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I'd like a ___ of bread, please.",
+          "answer": [
+            "loaf"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "milk-carton",
+          "answer": [
+            "milk",
+            "carton of milk",
+            "a carton of milk",
+            "milk carton",
+            "carton"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The milk is in aisle four, next to the cheese. The bread is at the end of aisle two.",
+          "question": "Where is the bread?",
+          "options": [
+            "At the end of aisle two",
+            "In aisle four, next to the cheese",
+            "Next to the checkout"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Tomás helps you find things on your shopping list.",
+          "successCriteria": [
+            "asks where something is",
+            "uses container words",
+            "thanks the clerk"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hi there, are you looking for something?",
+              "choices": [
+                {
+                  "text": "Yes, where milk is?",
+                  "correct": false,
+                  "feedback": "Soru kalıbı eksik: 'Where is the milk?' ya da 'Where can I find ...?'"
+                },
+                {
+                  "text": "Yes, where can I find the milk, please?",
+                  "correct": true,
+                  "feedback": "Doğal ve kibar yer sorma kalıbı."
+                },
+                {
+                  "text": "Yes, I find milk.",
+                  "correct": false,
+                  "feedback": "Bu bir cümle değil soru olmalı: 'Where can I find the milk?'"
+                }
+              ]
+            },
+            {
+              "npc": "Milk is in aisle four, at the back. Anything else?",
+              "choices": [
+                {
+                  "text": "Yes, a bread and a rice.",
+                  "correct": false,
+                  "feedback": "Sayılamayan şeylerde 'a loaf of / a packet of' gerekir."
+                },
+                {
+                  "text": "Yes, one piece bread.",
+                  "correct": false,
+                  "feedback": "'piece' yerine 'a loaf of bread' denir."
+                },
+                {
+                  "text": "Yes, a loaf of bread and a packet of rice, please.",
+                  "correct": true,
+                  "feedback": "'a loaf of', 'a packet of' ölçü kalıpları tam yerinde."
+                }
+              ]
+            },
+            {
+              "npc": "The rice is next to the pasta. Is that everything?",
+              "choices": [
+                {
+                  "text": "Yes, thank you for your help!",
+                  "correct": true,
+                  "feedback": "Teşekkürle bitirmek hep iyi."
+                },
+                {
+                  "text": "Yes, thank you for help me.",
+                  "correct": false,
+                  "feedback": "'for your help' ya da 'for helping me' olmalı."
+                },
+                {
+                  "text": "Yes, I am thanking.",
+                  "correct": false,
+                  "feedback": "'Thank you!' demek yeterli; 'I am thanking' kullanılmaz."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market-checkout-b1",
+      "areaId": "market",
+      "level": "B1",
+      "title": "Kasada ödeme",
+      "npc": {
+        "role": "cashier",
+        "name": "Aisha",
+        "persona": "Fast but kind cashier at a busy checkout; uses natural phrases like 'Do you have a loyalty card?' and 'Would you like a bag?'"
+      },
+      "goal": "Kasada indirim sor, kartla öde, poşet ve fiş iste.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "The cashier says: 'That's $24.50.' You don't have cash. What do you say?",
+          "options": [
+            "Do you take cards? I have not cash.",
+            "Do you take cards? I don't have any cash on me.",
+            "You can take my card from me."
+          ],
+          "answer": 1,
+          "explanation": "'Do you take cards?' ve 'I don't have any cash on me' doğal kalıplardır.",
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Excuse me, is this ___ sale?",
+          "answer": [
+            "on"
+          ],
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "cash-register",
+          "answer": [
+            "cash register",
+            "register",
+            "till",
+            "a cash register"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Your total is thirty-two fifty. With the loyalty card, you save four dollars, so it's twenty-eight fifty.",
+          "question": "How much does the customer pay?",
+          "options": [
+            "$32.50",
+            "$36.50",
+            "$28.50"
+          ],
+          "answer": 2,
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Aisha rings up your groceries. Handle the payment politely.",
+          "successCriteria": [
+            "asks about a discount",
+            "chooses payment",
+            "asks for a bag and receipt"
+          ],
+          "reward": {
+            "coin": 30,
+            "areaToken": 4
+          },
+          "script": [
+            {
+              "npc": "Hi! Did you find everything you were looking for?",
+              "choices": [
+                {
+                  "text": "Yes, thanks. Is the cheese on sale today?",
+                  "correct": true,
+                  "feedback": "Soruyu cevapladın ve 'on sale' ile indirimi sordun."
+                },
+                {
+                  "text": "Yes. The cheese is discount?",
+                  "correct": false,
+                  "feedback": "'Is the cheese on sale?' demelisin; 'discount' isimdir."
+                },
+                {
+                  "text": "Yes, I find all, cheap cheese have?",
+                  "correct": false,
+                  "feedback": "Cümleyi kur: 'Is the cheese on sale?'"
+                }
+              ]
+            },
+            {
+              "npc": "Yes, it's two for one. Your total is $18.75. Cash or card?",
+              "choices": [
+                {
+                  "text": "I will pay with card, and bag where?",
+                  "correct": false,
+                  "feedback": "'Could I have a bag, please?' demek çok daha doğal."
+                },
+                {
+                  "text": "Card, please. Could I have a bag too?",
+                  "correct": true,
+                  "feedback": "'Could I have ...?' kibar ve doğal."
+                },
+                {
+                  "text": "Card. Bag give.",
+                  "correct": false,
+                  "feedback": "Kısa kesmişsin :) 'Could I have a bag, please?' ekle."
+                }
+              ]
+            },
+            {
+              "npc": "Here's your card back. Would you like the receipt?",
+              "choices": [
+                {
+                  "text": "Yes, I want the receipt bill.",
+                  "correct": false,
+                  "feedback": "'bill' restoran hesabı; markette 'receipt' (fiş)."
+                },
+                {
+                  "text": "No receipt is not need.",
+                  "correct": false,
+                  "feedback": "'No, thanks, I don't need it.' denir."
+                },
+                {
+                  "text": "Yes, please. I might need it for a return.",
+                  "correct": true,
+                  "feedback": "İade ihtimalini söylemek çok doğal bir cevap."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@
 
 ## Görevler
 - [ ] **T-01:** (sametcodex T-01'i bekle.) `<AreaScene areaId />`: `AreaDef`'i alır, `baseModel`'i ve `placed` eşyalarını `slots` konumlarına yükler (`useGLTF`, `Suspense`). Model yoksa yer tutucu kutu göster. Gerçekçi ışık: `Environment` (HDRI), yumuşak gölge (`ContactShadows`/`AccumulativeShadows`), ACES tone mapping.
+  > Model: Gemini 4 Hydrogen (High) — R3F alan motoru ve sahne bileşenleri için hızlı ve tutarlı geliştirme dengesi.
 - [ ] **T-02:** `<RoomScene seats={5} />`: aynı alanın 5 kopyasını yan yana (x ekseninde aralıklı) diz; her koltuk `useRoom`'dan gelen oyuncunun `placed` verisiyle çizilir. Boş koltuk = soluk boş alan.
 - [ ] **T-03:** Kamera 3 mod (PROJE.md *Kamera*): 1P (oturur bakış, ±60° sınırlı baş çevirme, hareket yok), 3P (avatarın arkası/çaprazı), Oda görünümü (←/→ ile koltuklar arası yumuşak kayma, gsap veya drei `CameraControls`). Dışa aktar: `useCameraMode()` + `setCameraMode`, `focusSeat(i)`.
 - [ ] **T-04:** Avatar: rig'li bir `.glb` (Ready Player Me / Mixamo tarzı, yunusclaude sağlar; yoksa drei ile basit insan) koltukta oturur pozda; idle animasyonu; `status==='solving'` iken yazma animasyonu. Kıyafet: `outfitIds`'e göre mesh görünürlüğü/materyal değişimi.

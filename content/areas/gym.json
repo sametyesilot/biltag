@@ -1,0 +1,895 @@
+{
+  "id": "gym",
+  "name": "Spor Salonu / Park",
+  "nameEn": "Gym & Park",
+  "timeOfDay": "18:30",
+  "tokenName": "Enerji",
+  "baseModel": "/models/areas/gym/base.glb",
+  "slots": [
+    {
+      "id": "treadmill-spot",
+      "position": [
+        -1.0,
+        0,
+        -0.4
+      ],
+      "accepts": [
+        "cardio"
+      ]
+    },
+    {
+      "id": "rack-floor",
+      "position": [
+        1.1,
+        0,
+        -0.8
+      ],
+      "accepts": [
+        "weights"
+      ]
+    },
+    {
+      "id": "floor-mat",
+      "position": [
+        0,
+        0,
+        0.4
+      ],
+      "accepts": [
+        "mat"
+      ]
+    },
+    {
+      "id": "bench-spot",
+      "position": [
+        1.0,
+        0,
+        0.3
+      ],
+      "accepts": [
+        "bench"
+      ]
+    },
+    {
+      "id": "wall-mirror",
+      "position": [
+        0,
+        1.5,
+        -0.95
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "wall-side",
+      "position": [
+        -1.4,
+        2.0,
+        -0.3
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "shelf-right",
+      "position": [
+        1.3,
+        1.0,
+        -0.9
+      ],
+      "accepts": [
+        "accessory",
+        "weights"
+      ]
+    },
+    {
+      "id": "floor-left",
+      "position": [
+        -1.3,
+        0,
+        0.6
+      ],
+      "accepts": [
+        "weights",
+        "accessory"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "yoga-mat",
+      "areaId": "gym",
+      "nameEn": "yoga mat",
+      "nameTr": "yoga matı",
+      "category": "mat",
+      "model": "/models/items/gym/yoga-mat.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "dumbbells",
+      "areaId": "gym",
+      "nameEn": "dumbbells",
+      "nameTr": "dambıllar",
+      "category": "weights",
+      "model": "/models/items/gym/dumbbells.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "water-bottle",
+      "areaId": "gym",
+      "nameEn": "water bottle",
+      "nameTr": "su şişesi",
+      "category": "accessory",
+      "model": "/models/items/gym/water-bottle.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "towel",
+      "areaId": "gym",
+      "nameEn": "gym towel",
+      "nameTr": "spor havlusu",
+      "category": "accessory",
+      "model": "/models/items/gym/towel.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "jump-rope",
+      "areaId": "gym",
+      "nameEn": "jump rope",
+      "nameTr": "atlama ipi",
+      "category": "accessory",
+      "model": "/models/items/gym/jump-rope.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 70,
+        "areaToken": 8
+      },
+      "power": 12
+    },
+    {
+      "id": "stopwatch",
+      "areaId": "gym",
+      "nameEn": "stopwatch",
+      "nameTr": "kronometre",
+      "category": "accessory",
+      "model": "/models/items/gym/stopwatch.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 9
+      },
+      "power": 13,
+      "effect": {
+        "type": "extraTime",
+        "value": 5
+      }
+    },
+    {
+      "id": "kettlebell",
+      "areaId": "gym",
+      "nameEn": "kettlebell",
+      "nameTr": "kettlebell (top ağırlık)",
+      "category": "weights",
+      "model": "/models/items/gym/kettlebell.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 90,
+        "areaToken": 10
+      },
+      "power": 15,
+      "effect": {
+        "type": "tokenBoost",
+        "value": 0.1
+      }
+    },
+    {
+      "id": "treadmill",
+      "areaId": "gym",
+      "nameEn": "treadmill",
+      "nameTr": "koşu bandı",
+      "category": "cardio",
+      "model": "/models/items/gym/treadmill.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 220,
+        "areaToken": 25
+      },
+      "power": 35
+    },
+    {
+      "id": "weight-bench",
+      "areaId": "gym",
+      "nameEn": "weight bench",
+      "nameTr": "ağırlık sehpası",
+      "category": "bench",
+      "model": "/models/items/gym/weight-bench.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 170,
+        "areaToken": 20
+      },
+      "power": 28
+    },
+    {
+      "id": "wall-mirror",
+      "areaId": "gym",
+      "nameEn": "wall mirror",
+      "nameTr": "duvar aynası",
+      "category": "wall-decor",
+      "model": "/models/items/gym/wall-mirror.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 150,
+        "areaToken": 18
+      },
+      "power": 26,
+      "effect": {
+        "type": "dailyHint",
+        "value": 1
+      }
+    },
+    {
+      "id": "gold-trophy",
+      "areaId": "gym",
+      "nameEn": "golden trophy",
+      "nameTr": "altın kupa",
+      "category": "accessory",
+      "model": "/models/items/gym/gold-trophy.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 300,
+        "areaToken": 40
+      },
+      "power": 60,
+      "unlock": {
+        "type": "areaComplete",
+        "value": 1
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "en": "dumbbells",
+      "tr": "dambıllar",
+      "example": "I lift dumbbells on Mondays.",
+      "itemId": "dumbbells"
+    },
+    {
+      "en": "treadmill",
+      "tr": "koşu bandı",
+      "example": "I run on the treadmill for twenty minutes.",
+      "itemId": "treadmill"
+    },
+    {
+      "en": "yoga mat",
+      "tr": "yoga matı",
+      "example": "Put your yoga mat on the floor.",
+      "itemId": "yoga-mat"
+    },
+    {
+      "en": "water bottle",
+      "tr": "su şişesi",
+      "example": "Don't forget your water bottle.",
+      "itemId": "water-bottle"
+    },
+    {
+      "en": "towel",
+      "tr": "havlu",
+      "example": "I always bring a towel to the gym.",
+      "itemId": "towel"
+    },
+    {
+      "en": "jump rope",
+      "tr": "atlama ipi",
+      "example": "A jump rope is great for cardio.",
+      "itemId": "jump-rope"
+    },
+    {
+      "en": "kettlebell",
+      "tr": "kettlebell (top ağırlık)",
+      "example": "This kettlebell is ten kilos.",
+      "itemId": "kettlebell"
+    },
+    {
+      "en": "stopwatch",
+      "tr": "kronometre",
+      "example": "Use the stopwatch to time your rest.",
+      "itemId": "stopwatch"
+    },
+    {
+      "en": "weight bench",
+      "tr": "ağırlık sehpası",
+      "example": "Lie down on the weight bench.",
+      "itemId": "weight-bench"
+    },
+    {
+      "en": "mirror",
+      "tr": "ayna",
+      "example": "I check my form in the mirror.",
+      "itemId": "wall-mirror"
+    },
+    {
+      "en": "trophy",
+      "tr": "kupa",
+      "example": "She won a trophy at the park race.",
+      "itemId": "gold-trophy"
+    },
+    {
+      "en": "warm up",
+      "tr": "ısınmak",
+      "example": "Always warm up before you exercise."
+    },
+    {
+      "en": "stretch",
+      "tr": "esnemek / germe hareketi yapmak",
+      "example": "Let's stretch our arms and legs."
+    },
+    {
+      "en": "lift",
+      "tr": "kaldırmak",
+      "example": "I can lift twenty kilos."
+    },
+    {
+      "en": "set",
+      "tr": "set (seri)",
+      "example": "Do three sets of ten."
+    },
+    {
+      "en": "rep",
+      "tr": "tekrar",
+      "example": "Ten reps, then a short break."
+    },
+    {
+      "en": "push-up",
+      "tr": "şınav",
+      "example": "I can do fifteen push-ups."
+    },
+    {
+      "en": "squat",
+      "tr": "squat (çömelme hareketi)",
+      "example": "Keep your back straight when you squat."
+    },
+    {
+      "en": "trainer",
+      "tr": "antrenör / eğitmen",
+      "example": "My trainer is very strict."
+    },
+    {
+      "en": "arm",
+      "tr": "kol",
+      "example": "My right arm is stronger than my left."
+    },
+    {
+      "en": "leg",
+      "tr": "bacak",
+      "example": "My legs are tired after the run."
+    },
+    {
+      "en": "shoulder",
+      "tr": "omuz",
+      "example": "My shoulder hurts when I lift."
+    },
+    {
+      "en": "sore",
+      "tr": "(kas) ağrıyan",
+      "example": "I'm sore after yesterday's workout."
+    },
+    {
+      "en": "tired",
+      "tr": "yorgun",
+      "example": "I feel tired but happy."
+    },
+    {
+      "en": "breathe",
+      "tr": "nefes almak",
+      "example": "Breathe in, breathe out."
+    }
+  ],
+  "phrases": [
+    {
+      "en": "How many reps should I do?",
+      "tr": "Kaç tekrar yapmalıyım?",
+      "context": "eğitmene soru"
+    },
+    {
+      "en": "Let's do three sets of ten.",
+      "tr": "Üç set, on tekrar yapalım.",
+      "context": "antrenman"
+    },
+    {
+      "en": "Can you show me how to use this machine?",
+      "tr": "Bu aleti nasıl kullanacağımı gösterir misin?",
+      "context": "yardım isteme"
+    },
+    {
+      "en": "Is this machine free?",
+      "tr": "Bu alet boş mu?",
+      "context": "salonda"
+    },
+    {
+      "en": "My legs are sore.",
+      "tr": "Bacaklarım ağrıyor (kas ağrısı).",
+      "context": "nasıl hissettiğini söyleme"
+    },
+    {
+      "en": "Don't forget to warm up.",
+      "tr": "Isınmayı unutma.",
+      "context": "tavsiye"
+    },
+    {
+      "en": "Take a short break.",
+      "tr": "Kısa bir mola ver.",
+      "context": "antrenman"
+    },
+    {
+      "en": "Keep going, you're almost there!",
+      "tr": "Devam et, neredeyse bitti!",
+      "context": "motivasyon"
+    },
+    {
+      "en": "How often do you work out?",
+      "tr": "Ne sıklıkla spor yapıyorsun?",
+      "context": "sohbet"
+    },
+    {
+      "en": "I'm out of breath.",
+      "tr": "Nefesim kesildi.",
+      "context": "nasıl hissettiğini söyleme"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "gym-welcome-a1",
+      "areaId": "gym",
+      "level": "A1",
+      "title": "Spor salonunda ilk gün",
+      "npc": {
+        "role": "gym receptionist",
+        "name": "Kenji",
+        "persona": "Calm receptionist who welcomes new members and speaks in simple, slow sentences."
+      },
+      "goal": "Salonda kendini tanıt, ne yapmak istediğini söyle ve bir şey sor.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Kenji asks: 'Is this your first time here?' What do you say?",
+          "options": [
+            "Yes, it's my first time. I'm new.",
+            "Yes, I am first time here.",
+            "No, I am new first."
+          ],
+          "answer": 0,
+          "explanation": "'It's my first time' doğal bir kalıptır; 'I am first time' kullanılmaz.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I want ___ exercise today.",
+          "answer": [
+            "to"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "dumbbells",
+          "answer": [
+            "dumbbell",
+            "dumbbells",
+            "a dumbbell"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The gym opens at six in the morning and closes at ten at night.",
+          "question": "When does the gym close?",
+          "options": [
+            "At 6 am",
+            "At 10 pm",
+            "At 8 pm"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Kenji welcomes you on your first day. Answer simply.",
+          "successCriteria": [
+            "says it's your first time",
+            "says your goal",
+            "asks a question"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Welcome to FitZone! Is this your first time here?",
+              "choices": [
+                {
+                  "text": "Yes, I am first time here.",
+                  "correct": false,
+                  "feedback": "'It's my first time here.' demelisin."
+                },
+                {
+                  "text": "First yes, welcome me.",
+                  "correct": false,
+                  "feedback": "Karıştı :) 'Yes, it's my first time.'"
+                },
+                {
+                  "text": "Yes, it's my first time. Nice to meet you!",
+                  "correct": true,
+                  "feedback": "Kısa, net ve kibar."
+                }
+              ]
+            },
+            {
+              "npc": "Great! What do you want to do today?",
+              "choices": [
+                {
+                  "text": "I want to run and lift some weights.",
+                  "correct": true,
+                  "feedback": "'want to + fiil' kalıbı tam yerinde."
+                },
+                {
+                  "text": "I want run and weight.",
+                  "correct": false,
+                  "feedback": "'want to run' — 'to' unutulmasın; 'lift weights' denir."
+                },
+                {
+                  "text": "I like to today run.",
+                  "correct": false,
+                  "feedback": "Kelime sırası karıştı: 'I want to run today.'"
+                }
+              ]
+            },
+            {
+              "npc": "Nice! Do you have any questions?",
+              "choices": [
+                {
+                  "text": "Yes, treadmill where is it?",
+                  "correct": false,
+                  "feedback": "Sıra: Where + is + the treadmill?"
+                },
+                {
+                  "text": "Yes, where is the treadmill, please?",
+                  "correct": true,
+                  "feedback": "Güzel soru; 'Where is ...?' doğru kuruldu."
+                },
+                {
+                  "text": "Yes, I have treadmill question.",
+                  "correct": false,
+                  "feedback": "Direkt sor: 'Where is the treadmill?'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gym-workout-a2",
+      "areaId": "gym",
+      "level": "A2",
+      "title": "Antrenman planı",
+      "npc": {
+        "role": "personal trainer",
+        "name": "Fatou",
+        "persona": "Energetic personal trainer who counts reps out loud and gives short instructions."
+      },
+      "goal": "Eğitmenle set ve tekrarları konuş, vücudunun nasıl hissettiğini anlat.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "The trainer says: 'Three sets of ten.' What does it mean?",
+          "options": [
+            "Do three exercises for ten minutes.",
+            "Do ten sets, then three reps.",
+            "Do ten repetitions, three times."
+          ],
+          "answer": 2,
+          "explanation": "'Set' seri, 'rep' tekrardır: 3 set × 10 tekrar.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Let's do three ___ of ten push-ups.",
+          "answer": [
+            "sets"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "yoga-mat",
+          "answer": [
+            "yoga mat",
+            "mat",
+            "a mat",
+            "a yoga mat",
+            "exercise mat"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Warm up for five minutes, then do twelve squats. After that, take a short break.",
+          "question": "What should you do first?",
+          "options": [
+            "Warm up for five minutes",
+            "Do twelve squats",
+            "Take a short break"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Fatou starts your training session. Respond and talk about your body.",
+          "successCriteria": [
+            "describes how you feel",
+            "names a body part",
+            "asks for help"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Ready? First, warm up! How do your legs feel today?",
+              "choices": [
+                {
+                  "text": "My legs are pain from yesterday.",
+                  "correct": false,
+                  "feedback": "'pain' isimdir. 'are sore' ya da 'hurt' kullan."
+                },
+                {
+                  "text": "My legs are a little sore from yesterday.",
+                  "correct": true,
+                  "feedback": "'sore' kas ağrısı için tam doğru kelime."
+                },
+                {
+                  "text": "Legs me sore yesterday.",
+                  "correct": false,
+                  "feedback": "'My legs are sore.' diye başla."
+                }
+              ]
+            },
+            {
+              "npc": "OK! Do ten squats. Keep your back straight!",
+              "choices": [
+                {
+                  "text": "Like this? You show me again?",
+                  "correct": false,
+                  "feedback": "'Can you show me again?' ile kibar sor."
+                },
+                {
+                  "text": "Yes, I am straighting my back.",
+                  "correct": false,
+                  "feedback": "Önce onayla: 'Like this?' Fiil de 'straighten' olurdu."
+                },
+                {
+                  "text": "Like this? Can you show me again?",
+                  "correct": true,
+                  "feedback": "Teyit sorusu + kibar yardım isteği, harika."
+                }
+              ]
+            },
+            {
+              "npc": "Great job! Three sets of ten. How was it?",
+              "choices": [
+                {
+                  "text": "It was hard, but I feel good. I need some water.",
+                  "correct": true,
+                  "feedback": "Durumu ve ihtiyacı net söyledin."
+                },
+                {
+                  "text": "It was hardly, but I feel goodly.",
+                  "correct": false,
+                  "feedback": "'hardly' neredeyse hiç demek :) 'hard' ve 'feel good' olmalı."
+                },
+                {
+                  "text": "I am finish, give water.",
+                  "correct": false,
+                  "feedback": "'I need some water' ya da 'Can I have some water?'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gym-goals-b1",
+      "areaId": "gym",
+      "level": "B1",
+      "title": "Hedef belirleme",
+      "npc": {
+        "role": "gym trainer",
+        "name": "Rafael",
+        "persona": "Experienced trainer talking with a member about goals; uses phrases like 'work out', 'build muscle' and 'stay consistent'."
+      },
+      "goal": "Eğitmene hedefini, haftada kaç gün çalışabileceğini ve bir sağlık sınırını anlat.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Rafael asks: 'How often do you work out?' You go three times a week. Choose the best answer.",
+          "options": [
+            "I am working out three times in week.",
+            "I work out about three times a week.",
+            "I work out three time weeks."
+          ],
+          "answer": 1,
+          "explanation": "'three times a week' sıklık için kalıptır; 'a week' (in week değil).",
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "I want to ___ muscle and get stronger.",
+          "answer": [
+            "build",
+            "gain"
+          ],
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "kettlebell",
+          "answer": [
+            "kettlebell",
+            "a kettlebell"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "If you want to see results, you have to stay consistent. Try to work out at least three times a week, and don't skip your rest days.",
+          "question": "What does the trainer advise?",
+          "options": [
+            "Work out every day without rest",
+            "Only work out on weekends",
+            "Work out regularly and take rest days"
+          ],
+          "answer": 2,
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Rafael wants to plan your goals. Explain what you want and your limits.",
+          "successCriteria": [
+            "states a goal",
+            "says how often",
+            "mentions a limit politely"
+          ],
+          "reward": {
+            "coin": 30,
+            "areaToken": 4
+          },
+          "script": [
+            {
+              "npc": "So, what are your fitness goals?",
+              "choices": [
+                {
+                  "text": "I'd like to lose some weight and build muscle.",
+                  "correct": true,
+                  "feedback": "'I'd like to ...' hedef söylemenin kibar yolu."
+                },
+                {
+                  "text": "I want to be lose weight and muscles.",
+                  "correct": false,
+                  "feedback": "'want to lose weight' — 'be' fazla; 'build muscle'."
+                },
+                {
+                  "text": "My goal is to losing weight.",
+                  "correct": false,
+                  "feedback": "'My goal is to lose weight.' (to + yalın fiil)"
+                }
+              ]
+            },
+            {
+              "npc": "Good. How many days a week can you train?",
+              "choices": [
+                {
+                  "text": "I can train four day in week, Sunday not can.",
+                  "correct": false,
+                  "feedback": "'four days a week' ve 'I can't' olmalı."
+                },
+                {
+                  "text": "Probably four days, but I can't train on Sundays.",
+                  "correct": true,
+                  "feedback": "'but' ile sınırı da eklemişsin, çok doğal."
+                },
+                {
+                  "text": "Four days I am able Sundays no.",
+                  "correct": false,
+                  "feedback": "Tam cümle kur: 'I can train four days a week.'"
+                }
+              ]
+            },
+            {
+              "npc": "Any injuries I should know about?",
+              "choices": [
+                {
+                  "text": "My knee is pain, I avoid to jump.",
+                  "correct": false,
+                  "feedback": "'My knee hurts' ve 'avoid jumping' (avoid + -ing)."
+                },
+                {
+                  "text": "My knee is broken maybe.",
+                  "correct": false,
+                  "feedback": "'broken' kırık demek, korkuttun :) 'hurts' çok daha uygun."
+                },
+                {
+                  "text": "My left knee hurts sometimes, so I should avoid jumping.",
+                  "correct": true,
+                  "feedback": "'should avoid + -ing' ile sınırı güzel anlattın."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
