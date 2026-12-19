@@ -21,16 +21,16 @@
 - [x] **T-03:** Firebase: `src/firebase/` init (Auth, Firestore, Realtime DB, AI Logic). Auth: Google ile giriş + misafir (anonim) giriş. İlk girişte `users/{uid}` dokümanı oluştur (coin: 100, level: null).
   > Model: GPT-6 Codex — Oturum ve profil işlemleri için orta düzey yeterli.
   - Firebase projesini Samet ile birlikte oluştur; config'i `.env.local`'a Samet koyar.
-- [ ] **T-04:** Çok oyunculu oda servisi `src/multiplayer/`:
+- [x] **T-04:** Çok oyunculu oda servisi `src/multiplayer/`:
   > Model: GPT-6 Codex — Oda ve koltuk tahsisi için orta düzey yeterli.
   - `joinRoom(areaId)`: o alanda dolu koltuğu < 5 olan odayı bul, yoksa yeni oda aç; boş `seat` (0-4) ata. `onDisconnect` ile çıkışta koltuğu temizle.
   - `useRoom(areaId)` hook'u: 5 oyuncunun anlık durumu (avatar, power, placed, status).
   - `updateMyPresence(partial)`: eşya yerleştirme / status / avatar değişince yayınla.
-- [ ] **T-05:** Sohbet ve tepkiler: `sendChat(text)` (gönderilmeden önce yunuscodex'in `moderate()` fonksiyonundan geçer; hazır değilse mock), `sendReaction(toUid, emoji)`, `useChat`, `useReactions`. Mesaj 200 karakter sınırı, kullanıcı başına 1 mesaj/sn.
+- [x] **T-05:** Sohbet ve tepkiler: `sendChat(text)` (gönderilmeden önce yunuscodex'in `moderate()` fonksiyonundan geçer; hazır değilse mock), `sendReaction(toUid, emoji)`, `useChat`, `useReactions`. Mesaj 200 karakter sınırı, kullanıcı başına 1 mesaj/sn.
   > Model: GPT-6 Codex — Mesaj doğrulama ve abonelikler için orta düzey yeterli.
-- [ ] **T-06:** Liderlik tablosu: `leaderboard/{areaId}/entries` ve `global` yazma/okuma; `useLeaderboard(areaId)` anlık (onSnapshot), ilk 50.
+- [x] **T-06:** Liderlik tablosu: `leaderboard/{areaId}/entries` ve `global` yazma/okuma; `useLeaderboard(areaId)` anlık (onSnapshot), ilk 50.
   > Model: GPT-6 Codex — Atomik puan güncellemesi için orta düzey yeterli.
-- [ ] **T-07:** Güvenlik kuralları (Firestore + Realtime DB): kullanıcı sadece kendi dokümanını/oyuncu kaydını yazabilir. (Firestore kuralları için `firebase:firestore-rules-author` alt ajanı varsa onu kullan.)
+- [x] **T-07:** Güvenlik kuralları (Firestore + Realtime DB): kullanıcı sadece kendi dokümanını/oyuncu kaydını yazabilir. (Firestore kuralları için `firebase:firestore-rules-author` alt ajanı varsa onu kullan.)
   > Model: GPT-6 Codex — Erişim kuralları ve emülatör testleri için orta düzey yeterli.
 - [ ] **T-08:** Firebase Hosting'e deploy ve demo linki ILERLEME'ye.
   > Model: GPT-6 Codex — Hosting yapılandırması ve dağıtım için orta düzey yeterli.

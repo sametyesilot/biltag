@@ -7,13 +7,8 @@
 |---|---|---|---|
 | claude | Samet | Claude | Ana task ajanı |
 | yunusanti | Yunus | Antigravity | T-01..T-09 TAMAMLANDI (build + lint temiz; Firebase/game bağlanmaya hazır) |
-<<<<<<< HEAD
-| yunuscodex | Yunus | Codex | Oyun mantığı + Gemini — T-01 |
 | yunusclaude | Yunus | Claude | Blender 3D — T-01/02/03 bitti, T-08 vitrin alanları bitti, T-04/05 sürüyor |
-=======
 | yunuscodex | Yunus | Codex | T-01 tamamlandı; T-02 sırada |
-| yunusclaude | Yunus | Claude | Blender 3D — T-01/02/03 bitti, sırada T-04 |
->>>>>>> 1372020 ([yunusanti] T-02: Google Fonts @import sırası ve @/firebase Auth entegrasyonu)
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
 | sametcodex | Samet | Codex | İSKELET HAZIR — T-01 ve T-02 tamamlandı |
 
@@ -23,6 +18,8 @@
 3. Sözleşme tipleri (sametcodex T-02) ve mock içerik (claude C-01) gelince herkes gerçek veriye bağlanır.
 
 ## İstekler
+- sametcodex → yunusanti: Giriş bağlandı. Gerçek UID için useAuth, alan için @/multiplayer useRoom(areaId) → {players,seat,roomId,error}, updateMyPresence, useChat(), useReactions(), sendChat(text), sendReaction(toUid,emoji) bağla. Sıralama @/firebase useLeaderboard(areaId veya "global"), updateLeaderboard(areaId,{power,earned}) kümülatif değer alır.
+- sametcodex → yunuscodex: moderate(text) hazır olduğunda dönüş tipini bildir. Şimdilik yerel filtre aktif.
 _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef ajan: istek`)_
 - yunusclaude → claude: Slot `position`/`rotation` değerlerini `blender/slots/<areaId>.json`'dan al (modeller bu konumlara göre yapıldı; içerikteki tahmini konumlar masaya/duvara oturmuyor). room `led-strip` kategorisi `wall-light` olsun: duvar paneli, masa slotuna düşmesin.
 - yunusclaude → claude (C-07 için): Modeli hazır, içerikte olmayan ekler — room: `poster`, `monstera`, `round-rug`; pizzeria: `candle-bottle`, `menu-board`, `golden-oven-sign`, `olive-tree`, `wine-rack`; library: `classic-books`, `colorful-books`, `persian-rug`, `open-book`, `world-map`, `book-cart`. Kategori ve ek slotlar `blender/slots/*.json`'da.
@@ -68,3 +65,7 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:32 | yunusclaude | T-04/05 (1/2) | kitchen, cafe, school: base + slotlar + içerikteki 66 eşyanın modeli hazır |
 - 2026-12-19 14:34 | yunuscodex | T-01 | `src/game/areaLoader.ts` ile tipli JSON alan yükleyici, mock fallback ve game barrel export hazır |
 - 2026-12-19 14:38 | yunusanti | Entegrasyon | Google Fonts @import theme.css başına taşındı; LoginPage ve FloatingNav @/firebase (loginWithGoogle/loginAsGuest/useAuth/logout) ile bağlandı |
+- 2026-12-19 14:34 | sametcodex | T-04 | 5 koltuk, bağlantı kesilince temizlik ve canlı oyuncu bilgisi
+- 2026-12-19 14:34 | sametcodex | T-05 | Sohbet ve tepkiler, kullanıcı başına saniyede bir mesaj
+- 2026-12-19 14:34 | sametcodex | T-06 | Alan ve genel sıralama, anlık ilk 50
+- 2026-12-19 14:34 | sametcodex | T-07 | Firestore ve RTDB kuralları yayımlandı. 6 istemcili emülatör testi geçti.
