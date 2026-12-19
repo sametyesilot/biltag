@@ -68,6 +68,6 @@ npm install motion gsap @gsap/react animejs
 | claude | Samet Mac | [x] | Blender 5.2.3, superpowers, ui-ux-pro-max, high-end-visual-design, .mcp.json |
 | sametanti | Samet Mac | [x] | Node 24.13.1, Python 3.9.6, gh 2.102.0, Blender 5.2.3, superpowers, ui-ux-pro-max 2.15.0, high-end-visual-design, shadcn MCP |
 | sametcodex | Samet Mac | [ ] | |
-| yunusanti | Yunus | [ ] | |
+| yunusanti | Yunus | [x] | Blender 5.3.1, superpowers, ui-ux-pro-max, high-end-visual-design, shadcn MCP |
 | yunuscodex | Yunus | [ ] | |
 | yunusclaude | Yunus | [x] | Blender 5.3.1, superpowers, ui-ux-pro-max, high-end-visual-design |

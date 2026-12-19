@@ -1,0 +1,149 @@
+/* ==========================================================================
+   BilTAG Tailwind CSS v4 Theme Entry Point
+   Import this file once in src/main.tsx: `import './styles/theme.css';`
+   (If Tailwind v3 is used instead, import './styles/tokens.css' and spread
+    `biltagTailwindTheme` from './styles/tailwind-theme.ts' into tailwind.config.)
+   ========================================================================== */
+
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  /* Fonts */
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  /* Surfaces & Text */
+  --color-bg: var(--color-bg);
+  --color-bg-subtle: var(--color-bg-subtle);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-interactive: var(--color-surface-interactive);
+  --color-hud: var(--color-hud-bg);
+  --color-hud-strong: var(--color-hud-bg-strong);
+  --color-hud-light: var(--color-hud-bg-light);
+  --color-scrim: var(--color-scrim);
+
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-hud: var(--color-border-hud);
+  --color-divider: var(--color-divider);
+
+  --color-text: var(--color-text);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-inverse: var(--color-text-inverse);
+
+  /* Brand & Semantics */
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-active: var(--color-primary-active);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-on-primary: var(--color-on-primary);
+  --color-ring: var(--color-ring);
+
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-danger: var(--color-danger);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-info: var(--color-info);
+  --color-info-soft: var(--color-info-soft);
+
+  /* Economy & Progression */
+  --color-coin: var(--color-coin);
+  --color-coin-strong: var(--color-coin-strong);
+  --color-coin-soft: var(--color-coin-soft);
+  --color-token: var(--color-token);
+  --color-token-strong: var(--color-token-strong);
+  --color-token-soft: var(--color-token-soft);
+  --color-power: var(--color-power);
+  --color-power-soft: var(--color-power-soft);
+  --color-streak: var(--color-streak);
+  --color-streak-soft: var(--color-streak-soft);
+
+  /* Rarity Colors */
+  --color-rarity-common: var(--rarity-common);
+  --color-rarity-common-text: var(--rarity-common-text);
+  --color-rarity-common-bg: var(--rarity-common-bg);
+  --color-rarity-common-border: var(--rarity-common-border);
+
+  --color-rarity-rare: var(--rarity-rare);
+  --color-rarity-rare-text: var(--rarity-rare-text);
+  --color-rarity-rare-bg: var(--rarity-rare-bg);
+  --color-rarity-rare-border: var(--rarity-rare-border);
+
+  --color-rarity-epic: var(--rarity-epic);
+  --color-rarity-epic-text: var(--rarity-epic-text);
+  --color-rarity-epic-bg: var(--rarity-epic-bg);
+  --color-rarity-epic-border: var(--rarity-epic-border);
+
+  --color-rarity-legendary: var(--rarity-legendary);
+  --color-rarity-legendary-highlight: var(--rarity-legendary-highlight);
+  --color-rarity-legendary-text: var(--rarity-legendary-text);
+  --color-rarity-legendary-bg: var(--rarity-legendary-bg);
+  --color-rarity-legendary-border: var(--rarity-legendary-border);
+
+  /* Time-of-Day Accents */
+  --color-time-morning: var(--color-time-morning);
+  --color-time-midday: var(--color-time-midday);
+  --color-time-afternoon: var(--color-time-afternoon);
+  --color-time-evening: var(--color-time-evening);
+
+  /* Radii & Shadows */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+
+  --shadow-hud: var(--shadow-hud);
+  --shadow-card: var(--shadow-card);
+  --shadow-modal: var(--shadow-modal);
+
+  /* Motion Curves & Durations */
+  --ease-out-expo: var(--ease-out);
+  --ease-spring: var(--ease-spring);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-soft);
+    color: var(--color-text);
+  }
+}

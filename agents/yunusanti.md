@@ -9,7 +9,8 @@
 > Biten görevi `[x]` yap, `ILERLEME.md` log’una satır ekle, commit mesajı `[ajan] T-xx: ...`.
 
 ## Görevler
-- [ ] **T-01 (iskelet beklenirken başla):** Tasarım sistemi: `ui-ux-pro-max` ile oyunlaştırılmış, gerçekçi 3D'yi bastırmayan bir palet/tipografi seç; `src/styles/tokens.css` + Tailwind teması. Nadirlik renkleri (common/rare/epic/legendary) tanımla.
+- [x] **T-01 (iskelet beklenirken başla):** Tasarım sistemi: `ui-ux-pro-max` ile oyunlaştırılmış, gerçekçi 3D'yi bastırmayan bir palet/tipografi seç; `src/styles/tokens.css` + Tailwind teması. Nadirlik renkleri (common/rare/epic/legendary) tanımla.
+  > Model: Gemini Pro (düşük düşünme) — Tasarım sistemi token'ları, nadirlik paleti ve Tailwind tema kurulumu standart geliştirme kademesinde.
 - [ ] **T-02:** Giriş sayfası (`/`): ürünün tek cümlesi, "Google ile gir / Misafir", kısa seviye testi akışı (Faz 1: `content/placement.json` statik sorular).
 - [ ] **T-03:** Günün Rotası haritası (`/map`): 10 alan sabahtan akşama bir rota/zaman çizelgesi gibi; her kartta alan adı, saat, Güç Skorun, odada kaç kişi var. Hepsi açık (kilit yok).
 - [ ] **T-04:** Alan HUD'u (`/area/:areaId`, 3D sahnenin üstünde): üstte coin + alan jetonu + Güç Skoru + streak; kamera modu düğmesi (1P/3P/Oda); ←/→ koltuk geçişi; sağda görev paneli.

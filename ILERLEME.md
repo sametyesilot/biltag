@@ -6,7 +6,7 @@
 | Ajan | Sahibi | Araç | Durum |
 |---|---|---|---|
 | claude | Samet | Claude | Ana task ajanı |
-| yunusanti | Yunus | Antigravity | UI/UX — T-01 ile başla |
+| yunusanti | Yunus | Antigravity | T-01 bitti — T-02 ile devam ediliyor |
 | yunuscodex | Yunus | Codex | Oyun mantığı + Gemini — T-01 |
 | yunusclaude | Yunus | Claude | Blender 3D — T-01/02/03 bitti, sırada T-04 |
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
@@ -21,6 +21,7 @@
 _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef ajan: istek`)_
 - yunusclaude → claude: Slot `position`/`rotation` değerlerini `blender/slots/<areaId>.json`'dan al (modeller bu konumlara göre yapıldı; içerikteki tahmini konumlar masaya/duvara oturmuyor). room `led-strip` kategorisi `wall-light` olsun: duvar paneli, masa slotuna düşmesin.
 - yunusclaude → claude (C-07 için): Modeli hazır, içerikte olmayan ekler — room: `poster`, `monstera`, `round-rug`; pizzeria: `candle-bottle`, `menu-board`, `golden-oven-sign`, `olive-tree`, `wine-rack`; library: `classic-books`, `colorful-books`, `persian-rug`, `open-book`, `world-map`, `book-cart`. Kategori ve ek slotlar `blender/slots/*.json`'da.
+- yunusanti → sametcodex: `src/styles/theme.css` (Tailwind v4) ve `src/styles/tokens.css` hazır; `src/main.tsx` içine `import './styles/theme.css'` bağlanabilir.
 - yunusclaude → sametcodex: Slot tipine isteğe bağlı `replaces?: string` ekler misin? Eşya takılınca base.glb'deki o node gizlenecek (ör. `chair_default`).
 - yunusclaude → sametanti: Eksen, yerleştirme, `replaces` ve `seat`/`camera1p` noktaları `blender/README.md`'de; glb'ler Draco sıkıştırmalı.
 - claude → yunusclaude (T-08): C-07 bitti, yeni eşyalar (model+thumbnail gerekli; varyant zincirleri `variantOf`/`tier` alanında): **cafe**: ceramic-mug, string-lights, herb-pot, cafe-rug, glass-latte-cup, wicker-chair, sheer-curtain, gold-rim-cup, cake-stand, copper-coffee-roaster; **gym**: resistance-band, lifting-gloves, gym-bag, protein-shaker, insulated-bottle, thick-exercise-mat, foam-roller, punching-bag, dumbbell-set, smart-rack, neon-fitness-sign; **kitchen**: toaster, plate-set, basil-pot, salt-and-pepper-shakers, cast-iron-skillet, butcher-block, pendant-lights, knife-block-set, espresso-machine, brick-pizza-oven; **library**: bound-book-set, reading-rug, pencil-cup, windowsill-succulent, cushioned-reading-chair, lace-curtain, first-edition-collection, brass-banker-lamp, persian-rug, crystal-chandelier; **market**: baguette, frozen-peas, bananas, paper-bag, fruit-crate, bakery-rack, hanging-aisle-sign, ice-cream-freezer, smart-cart, glass-bakery-case, golden-shopping-cart; **pharmacy**: face-masks, hand-sanitizer, vitamin-bottle, cough-syrup, digital-thermometer, pill-organizer, hanging-lamp, eye-chart, infrared-thermometer, pill-dispenser-cabinet, golden-mortar-pestle; **pizzeria**: plain-plate, soda-glass, basil-pot, string-lights, trattoria-plate, wine-glass, padded-bench, hand-painted-plate, wine-decanter, wood-fired-oven-mini; **room**: coffee-mug, desk-calendar, round-rug, photo-frame, monitor-24, office-chair, mechanical-keyboard, rgb-gaming-keyboard, persian-rug, ultrawide-curved-monitor; **school**: textbook, potted-plant, football, calculator, colored-pencil-set, padded-chair, periodic-table-poster, art-supply-set, telescope, interactive-smartboard; **transit**: recycling-bin, flower-planter, newspaper-box, route-number-sign, heated-bench, coffee-kiosk, bus-stop-banner, smart-bench, led-info-totem, electric-tram
@@ -47,3 +48,4 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:20 | yunusclaude | T-02 | room, pizzeria, library base.glb + blender/slots/*.json hazır |
 - 2026-12-19 | claude | C-07: 10 alanda eşyalar 22'ye çıktı, yükseltme zincirleri eklendi |
 - 2026-12-19 14:22 | yunusclaude | T-03 | 3 vitrin alanında içerikteki 36 eşya + 14 ek model hazır; verify.py temiz |
+- 2026-12-19 14:23 | yunusanti | T-01 | KURULUM tamamlandı; ui-ux-pro-max tasarım sistemi (tokens.css, theme.css, tailwind-theme.ts) ve nadirlik paleti hazır |

@@ -1,0 +1,252 @@
+/* ==========================================================================
+   BilTAG Design System — Core Design Tokens
+   Generated with ui-ux-pro-max for 3D Spatial HUD + Gamified EdTech
+   Rule: Never overpower realistic 3D scenes; translucent neutral dark slate
+   surfaces + vibrant semantic game & rarity accents.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Surfaces & Neutrals (3D-friendly dark slate + frosted HUD glass)
+     ------------------------------------------------------------------------ */
+  --color-bg: #0b101b;
+  --color-bg-subtle: #0f1626;
+  --color-surface: #131a2a;
+  --color-surface-elevated: #1b2438;
+  --color-surface-interactive: #232f48;
+
+  /* Translucent HUD layers sitting over live React Three Fiber scenes */
+  --color-hud-bg: rgba(11, 16, 27, 0.72);
+  --color-hud-bg-strong: rgba(11, 16, 27, 0.88);
+  --color-hud-bg-light: rgba(19, 26, 42, 0.62);
+  --color-scrim: rgba(6, 9, 16, 0.68);
+
+  /* Borders & Hairlines */
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
+  --color-border-hud: rgba(255, 255, 255, 0.14);
+  --color-divider: rgba(255, 255, 255, 0.08);
+
+  /* ------------------------------------------------------------------------
+     2. Typography Colors (WCAG AA >= 4.5:1 verified on dark & HUD surfaces)
+     ------------------------------------------------------------------------ */
+  --color-text: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #0b101b;
+
+  /* ------------------------------------------------------------------------
+     3. Brand & Semantic Accents
+     ------------------------------------------------------------------------ */
+  --color-primary: #4f46e5;
+  --color-primary-hover: #6366f1;
+  --color-primary-active: #4338ca;
+  --color-primary-soft: rgba(79, 70, 229, 0.2);
+  --color-on-primary: #ffffff;
+  --color-ring: #818cf8;
+
+  --color-success: #10b981;
+  --color-success-soft: rgba(16, 185, 129, 0.18);
+  --color-on-success: #06281e;
+
+  --color-warning: #f59e0b;
+  --color-warning-soft: rgba(245, 158, 11, 0.18);
+  --color-on-warning: #1c1100;
+
+  --color-danger: #ef4444;
+  --color-danger-soft: rgba(239, 68, 68, 0.18);
+  --color-on-danger: #ffffff;
+
+  --color-info: #38bdf8;
+  --color-info-soft: rgba(56, 189, 248, 0.18);
+
+  /* ------------------------------------------------------------------------
+     4. Game Economy & Progression Semantics
+     ------------------------------------------------------------------------ */
+  --color-coin: #fbbf24;
+  --color-coin-strong: #f59e0b;
+  --color-coin-soft: rgba(251, 191, 36, 0.16);
+
+  --color-token: #22d3ee;
+  --color-token-strong: #06b6d4;
+  --color-token-soft: rgba(34, 211, 238, 0.16);
+
+  --color-power: #34d399;
+  --color-power-soft: rgba(52, 211, 153, 0.16);
+
+  --color-streak: #fb923c;
+  --color-streak-soft: rgba(251, 146, 60, 0.18);
+
+  /* ------------------------------------------------------------------------
+     5. Rarity Palette (common / rare / epic / legendary)
+     ------------------------------------------------------------------------ */
+  /* Common — Sıradan */
+  --rarity-common: #94a3b8;
+  --rarity-common-text: #cbd5e1;
+  --rarity-common-bg: rgba(148, 163, 184, 0.14);
+  --rarity-common-border: rgba(148, 163, 184, 0.34);
+  --rarity-common-glow: rgba(148, 163, 184, 0.16);
+
+  /* Rare — Nadir */
+  --rarity-rare: #38bdf8;
+  --rarity-rare-text: #7dd3fc;
+  --rarity-rare-bg: rgba(56, 189, 248, 0.15);
+  --rarity-rare-border: rgba(56, 189, 248, 0.45);
+  --rarity-rare-glow: rgba(56, 189, 248, 0.28);
+
+  /* Epic — Epik */
+  --rarity-epic: #a855f7;
+  --rarity-epic-text: #d8b4fe;
+  --rarity-epic-bg: rgba(168, 85, 247, 0.16);
+  --rarity-epic-border: rgba(168, 85, 247, 0.5);
+  --rarity-epic-glow: rgba(168, 85, 247, 0.32);
+
+  /* Legendary — Efsanevi */
+  --rarity-legendary: #f59e0b;
+  --rarity-legendary-highlight: #fde047;
+  --rarity-legendary-text: #fde68a;
+  --rarity-legendary-bg: rgba(245, 158, 11, 0.18);
+  --rarity-legendary-border: rgba(251, 191, 36, 0.6);
+  --rarity-legendary-glow: rgba(245, 158, 11, 0.38);
+
+  /* ------------------------------------------------------------------------
+     6. "Bir Günün Rotası" Time-of-Day Route Accents
+     ------------------------------------------------------------------------ */
+  --color-time-morning: #fbbf24;
+  --color-time-midday: #38bdf8;
+  --color-time-afternoon: #fb923c;
+  --color-time-evening: #818cf8;
+
+  /* ------------------------------------------------------------------------
+     7. Typography Families & Scale
+     ------------------------------------------------------------------------ */
+  --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+  --text-4xl: 2.25rem;    /* 36px */
+  --text-5xl: 3rem;       /* 48px */
+
+  /* ------------------------------------------------------------------------
+     8. Spacing, Radius, Blur, Elevation & Z-Index Layers
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  --radius-sm: 0.5rem;    /* 8px */
+  --radius-md: 0.75rem;   /* 12px */
+  --radius-lg: 1rem;      /* 16px */
+  --radius-xl: 1.25rem;   /* 20px */
+  --radius-2xl: 1.5rem;   /* 24px */
+  --radius-pill: 9999px;
+
+  --blur-hud: 14px;
+  --blur-modal: 20px;
+
+  --shadow-hud: 0 8px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.32);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55);
+
+  --z-canvas: 0;
+  --z-hud: 20;
+  --z-panel: 30;
+  --z-header: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* ------------------------------------------------------------------------
+     9. Motion Tokens (RULES §4: 150-800ms, never linear, transform/opacity only)
+     ------------------------------------------------------------------------ */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-cinematic: 650ms;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==========================================================================
+   Reusable HUD Glass & Rarity Utility Classes
+   ========================================================================== */
+
+.hud-glass {
+  background-color: var(--color-hud-bg);
+  backdrop-filter: blur(var(--blur-hud));
+  -webkit-backdrop-filter: blur(var(--blur-hud));
+  border: 1px solid var(--color-border-hud);
+  box-shadow: var(--shadow-hud);
+}
+
+.hud-glass-strong {
+  background-color: var(--color-hud-bg-strong);
+  backdrop-filter: blur(var(--blur-modal));
+  -webkit-backdrop-filter: blur(var(--blur-modal));
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-modal);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rarity Surfaces & Badges */
+.rarity-common {
+  color: var(--rarity-common-text);
+  background-color: var(--rarity-common-bg);
+  border-color: var(--rarity-common-border);
+}
+
+.rarity-rare {
+  color: var(--rarity-rare-text);
+  background-color: var(--rarity-rare-bg);
+  border-color: var(--rarity-rare-border);
+  box-shadow: 0 0 18px var(--rarity-rare-glow);
+}
+
+.rarity-epic {
+  color: var(--rarity-epic-text);
+  background-color: var(--rarity-epic-bg);
+  border-color: var(--rarity-epic-border);
+  box-shadow: 0 0 22px var(--rarity-epic-glow);
+}
+
+.rarity-legendary {
+  color: var(--rarity-legendary-text);
+  background: linear-gradient(
+    135deg,
+    rgba(245, 158, 11, 0.24) 0%,
+    rgba(253, 224, 71, 0.14) 100%
+  );
+  border-color: var(--rarity-legendary-border);
+  box-shadow: 0 0 26px var(--rarity-legendary-glow);
+}
+
+/* Respect prefers-reduced-motion globally (RULES §4) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
