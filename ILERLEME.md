@@ -74,3 +74,4 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:36 | sametcodex | T-08 | Hosting https://biltag-sametyesilot.web.app — 5 rota ve misafir girişi doğrulandı. Oda, sohbet ve sıralama arayüz bağlantısı yunusanti tarafında bekliyor.
 - 2026-12-19 14:39 | yunusclaude | T-04/05 | transit, market, gym, pharmacy: base + slotlar + 88 eşya hazır; 10 alanın hepsi tamam, verify.py temiz |
 - 2026-12-19 14:42 | yunusclaude | T-07, T-08 | 233 eşyanın 256px thumbnail'ı public/models/thumbs/<alan>/<itemId>.png; T-08 böylece tamam |
+- 2026-12-19 14:39 | sametcodex | T-03 | Firebase Google hesap seçimi, ilk profil ve tekrar giriş testi geçti. Yalnızca yerel.

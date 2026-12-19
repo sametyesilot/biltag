@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { initializeApp, deleteApp } from 'firebase/app'
-import { getAuth, connectAuthEmulator, signInAnonymously } from 'firebase/auth'
+import { getAuth, connectAuthEmulator, signInAnonymously, GoogleAuthProvider, signInWithCredential, signOut } from 'firebase/auth'
 import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, updateDoc } from 'firebase/firestore'
 import { getDatabase, connectDatabaseEmulator, get, ref, set, update, serverTimestamp, goOffline } from 'firebase/database'
 import { loginAsGuest, ensureProfile, updateLeaderboard } from '../index.ts'
@@ -56,4 +56,22 @@ test('Firebase ownership, concurrent seats, disconnect, chat and totals', {skip:
   await sendReaction(user.uid,'👍')
   await assert.rejects(set(ref(a.rt,session.path+'/chat/forged'),{uid:user.uid,text:'test',ts:1}))
   await leaveRoom()
+
+  // Only the local Auth emulator accepts this synthetic Google identity.
+  await signOut(a.auth)
+  const credential = GoogleAuthProvider.credential(JSON.stringify({
+    sub: 'google-demo', email: 'ada@example.test', name: 'Ada', email_verified: true,
+  }))
+  const google = await signInWithCredential(a.auth, credential)
+  assert.equal(google.providerId, 'google.com')
+  await ensureProfile(google.user)
+  const account = doc(a.db, 'users', google.user.uid)
+  assert.equal((await getDoc(account)).get('displayName'), 'Ada')
+  assert.equal((await getDoc(account)).get('coin'), 100)
+  await updateDoc(account, {coin: 80})
+  await signOut(a.auth)
+  const again = await signInWithCredential(a.auth, credential)
+  await ensureProfile(again.user)
+  assert.equal(again.user.uid, google.user.uid)
+  assert.equal((await getDoc(account)).get('coin'), 80)
 })

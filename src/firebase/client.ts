@@ -45,7 +45,10 @@ export async function ensureProfile(user: User) {
 }
 
 export async function loginWithGoogle() {
-  return ensureProfile((await signInWithPopup(services().auth, new GoogleAuthProvider())).user)
+  const provider = new GoogleAuthProvider()
+  provider.setCustomParameters({ prompt: 'select_account' })
+  const { user } = await signInWithPopup(services().auth, provider)
+  return ensureProfile(user)
 }
 export async function loginAsGuest() {
   return ensureProfile((await signInAnonymously(services().auth)).user)
