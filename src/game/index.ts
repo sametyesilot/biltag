@@ -1,1 +1,1 @@
-export {}
+export { loadArea } from './areaLoader.ts'

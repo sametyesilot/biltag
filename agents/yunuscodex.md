@@ -8,7 +8,8 @@
 > Biten görevi `[x]` yap, `ILERLEME.md` log’una satır ekle, commit mesajı `[ajan] T-xx: ...`.
 
 ## Görevler
-- [ ] **T-01:** (sametcodex T-01 iskeleti bekle; o sırada saf TS olarak taslak yazabilirsin.) Alan verisi yükleyici: `loadArea(areaId): AreaDef` → `content/areas/<id>.json`. İçerik hazır değilse `content/areas/_mock.json` ile çalış.
+- [x] **T-01:** Alan verisi yükleyici: `loadArea(areaId): AreaDef` → `content/areas/<id>.json`. İçerik hazır değilse `content/areas/_mock.json` ile çalış.
+  > Model: GPT-6 (orta reasoning) — tipli veri yükleyici orta kapsamlı saf TypeScript işidir.
 - [ ] **T-02:** Ekonomi `src/game/economy.ts` (birim testli):
   - `buyItem(user, areaState, item)`: coin + areaToken kontrolü, unlock kontrolü, sahipliğe ekle.
   - `placeItem(areaState, slotId, itemId)`: slot `accepts` kategorisine uyuyor mu.
