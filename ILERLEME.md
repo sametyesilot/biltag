@@ -241,7 +241,8 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 
 **Kalanlar:**
 1. ~~`duelChat` kurallarını emülatörde doğrula~~ ✅ YAPILDI: @firebase/rules-unit-testing ile 12/12 (sıra, atlama, değiştirme, puan sınırı, yabancı okuma/yazma, başkası adına yazma hepsi reddediliyor). Not: emülatör 19000 portu başka bir süreçte; testi 19500 portunda ayrı klasörde çalıştır (Java 25 gerekir).
-2. Yan duvar kapılarına (`src/three/door/SideDoor.tsx`) tıklayınca kapı çalma → komşuya davet: `RoomScene`'de `onDoorKnock(komşuKoltuk)`; `AreaPage`/`DuelPanel` davet akışına bağla (eski turuncu `SeatDoor` kaldırıldı, kapı çalma butonu onunla gitti). Davette hızlı/sohbet modu seçimi.
-3. Kuralları canlıya yayınla (`firebase deploy --only database`) — **Samet'in onayı gerekli.**
-4. İki tarayıcıyla uçtan uca canlı test: davet → kabul → host ilk cümle → sırayla 10 mesaj → sonuç.
-5. Test verilerini silme (4 Auth kullanıcısı, RTDB tamamı, Firestore koleksiyonları) — **geri alınamaz, Samet'in açık onayı gerekli.**
+2. ~~Yan kapıya kapı çalma~~ ✅ YAPILDI: kendi odandaki sol/sağ kapıya tıkla → o kapının arkasındaki komşuya DuelPanel açılır (hızlı/sohbet seçimi panelde).
+3. ~~Kuralları canlıya yayınla~~ ✅ YAPILDI (Samet onayıyla, 2026-12-19).
+4. ⏳ YAPILMADI: İki tarayıcıyla uçtan uca canlı test (iki Google hesabı gerekiyor): davet → kabul → host ilk cümle → sırayla 10 mesaj → sonuç.
+5. Test verisi silme: ✅ RTDB tamamı ve Firestore (`users`, `leaderboard`) silindi. ⏳ 4 Auth kullanıcısı duruyor (CLI'da toplu silme yok): Firebase Console → Authentication → Users'dan elle silinebilir; silinmese de yeniden girişte profil sıfırdan oluşur.
+6. Not: Önceki bir stash çakışması `DuelPanel.tsx`'e çakışma işareti sokmuştu (91cea5f); a42875e ile temizlendi. `git stash list`'te eski autostash'ler duruyor, gerekmiyorsa temizlenebilir.
