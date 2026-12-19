@@ -1,6 +1,6 @@
 # BilTAG Tasarım Sistemi (`src/styles/`)
 
-`ui-ux-pro-max` ile oluşturulmuş, gerçekçi 3D sahneleri bastırmayan **Koyu Yarı-Saydam Spatial HUD + Oyunlaştırılmış EdTech** tasarım sistemi.
+Giriş sayfasının (`src/pages/landing/`) dili uygulamanın içinde de geçerlidir: düz koyu zemin, büyük sıkı yazı, beyaz ana düğme, çerçevesiz sayılar, odaların kendi görüntüleri.
 
 ## Dosyalar
 - `src/styles/tokens.css` — Tüm CSS değişkenleri, Google Fonts importları, `.hud-glass` / `.hud-glass-strong` ve `.rarity-*` sınıfları, `prefers-reduced-motion` koruması.
@@ -8,12 +8,12 @@
 - `src/styles/tailwind-theme.ts` — Tailwind v3 `theme.extend` yedeği, `RARITY_META` ve `MOTION_TOKENS` sabitleri.
 
 ## Tasarım Kararları
-- **Yüzeyler:** Düşük doygunluklu koyu slate (`#0B101B` zemin, `#131A2A` kart) ve 3D sahne üstü için buzlu cam HUD (`rgba(11, 16, 27, 0.72)` + `14px` blur). Gerçekçi 3D mekânların (Pizzacı, Kafe, Kütüphane, Oda) renk ve ışığını boğmaz.
-- **Tipografi (Türkçe karakter tam destekli):**
-  - Başlık: `Space Grotesk` (500–700)
-  - Gövde / Diyalog / UI: `DM Sans` (400–700)
-  - Sayaç / Skor / Zamanlayıcı: `JetBrains Mono` (`tabular-nums`)
-- **Ekonomi Renkleri:** Coin `#FBBF24` (altın), Alan Jetonu `#22D3EE` (camgöbeği), Güç Skoru `#34D399` (zümrüt), Seri `#FB923C` (kor turuncu), Ana Aksiyon `#4F46E5` (indigo).
+- **Zemin:** `.bg-day` (`#06060d`, altta günün saatinin rengi; `--sky` değerini `FloatingNav` yazar). Bulanık renk lekesi, mor düğme, başlık üstü büyük harfli etiket ve yıldız simgesi kullanılmaz.
+- **Ortak parçalar:** `src/ui/PageHeader.tsx` (`PageHeader`, `Stat`, `chip`, `cta`). Yeni sayfa bunlarla başlar.
+- **Ana düğme:** beyaz zemin, `#14102a` yazı. İkincil: `bg-white/10`. Seçili süzgeç de beyazdır.
+- **Liste:** iç içe kart yerine ince çizgiyle ayrılmış satırlar.
+- **Tipografi:** tek aile, `Geist Variable`; büyük başlık `.display`; sayılar `tabular-nums`. Disleksi modunda Atkinson Hyperlegible.
+- **Ekonomi Renkleri:** Coin `#FBBF24` (altın), Alan Jetonu `#22D3EE` (camgöbeği), Güç Skoru `#34D399` (zümrüt), Seri `#FB923C` (kor turuncu).
 - **Nadirlik Paleti (`Rarity`):**
   - `common` (Sıradan): `#94A3B8`
   - `rare` (Nadir): `#38BDF8`

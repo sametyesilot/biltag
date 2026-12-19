@@ -182,7 +182,7 @@ export function RoomSocialPanel({
     <div className="flex flex-col items-start gap-2">
       {/* Live Reaction Pill */}
       {lastReaction && (
-        <div className="hud-glass rounded-full px-3 py-1 text-[11px] text-slate-200">
+        <div className="hud-glass rounded-full px-3 py-1 text-xs text-slate-200">
           <span className="mr-1">{lastReaction.emoji}</span>
           <strong>{nameByUid.get(lastReaction.from) ?? lastReaction.from}</strong> →{' '}
           {nameByUid.get(lastReaction.to) ?? lastReaction.to}
@@ -193,10 +193,10 @@ export function RoomSocialPanel({
       {isNeighbor && focusedPlayer && (
         <div className="hud-glass-strong flex flex-wrap items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs">
           <div className="mr-1">
-            <p className="font-semibold text-white font-[var(--font-heading)]">
+            <p className="font-semibold text-white">
               {focusedPlayer.displayName}
             </p>
-            <p className="text-[10px] text-emerald-300 font-[var(--font-mono)]">
+            <p className="text-xs text-emerald-300">
               Güç: {focusedPlayer.power} ·{' '}
               {focusedPlayer.status === 'solving' ? 'Görev çözüyor' : 'Çevrimiçi'}
             </p>
@@ -205,7 +205,7 @@ export function RoomSocialPanel({
           <button
             type="button"
             onClick={() => appActions.toggleLikeSeat(areaId, focusedPlayer.seat)}
-            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
+            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium cursor-pointer ${
               likedFocused
                 ? 'border-rose-400/50 bg-rose-500/25 text-rose-200'
                 : 'border-white/12 bg-white/[0.06] text-slate-200 hover:bg-white/12'
@@ -215,7 +215,7 @@ export function RoomSocialPanel({
               className={`h-3.5 w-3.5 ${likedFocused ? 'fill-rose-400 text-rose-400' : ''}`}
               strokeWidth={1.5}
             />
-            <span className="font-[var(--font-mono)]">
+            <span className="">
               {localRoom.likes[focusedPlayer.seat] ?? 0}
             </span>
           </button>
@@ -223,7 +223,7 @@ export function RoomSocialPanel({
           <button
             type="button"
             onClick={() => onCompareNeighbor(focusedPlayer)}
-            className="inline-flex items-center gap-1 rounded-full bg-indigo-600 px-3 py-1 text-[11px] font-semibold text-white hover:bg-indigo-500 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#14102a] hover:bg-white/85 cursor-pointer"
           >
             <Scale className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>Kıyasla</span>
@@ -233,7 +233,7 @@ export function RoomSocialPanel({
             <button
               type="button"
               onClick={() => onChallengeNeighbor(focusedPlayer)}
-              className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-3 py-1 text-[11px] font-bold text-[#1c1100] hover:bg-amber-400 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-[#1c1100] hover:bg-amber-400 cursor-pointer"
             >
               <DoorOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span>Kapıyı Çal · Düello</span>
@@ -245,7 +245,7 @@ export function RoomSocialPanel({
               type="button"
               onClick={() => void handleToggleBlock(focusedPlayer)}
               title={focusedIsBlocked ? 'Engeli kaldır' : 'Oyuncuyu engelle'}
-              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] cursor-pointer ${
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs cursor-pointer ${
                 focusedIsBlocked
                   ? 'border-rose-400/50 bg-rose-500/20 text-rose-200'
                   : 'border-white/12 bg-white/[0.05] text-slate-300 hover:bg-white/12'
@@ -282,12 +282,12 @@ export function RoomSocialPanel({
                 value={hintText}
                 onChange={(e) => setHintText(e.target.value)}
                 placeholder="A1 arkadaşına ipucu yaz (+2 Coin)..."
-                className="flex-1 rounded-lg border border-white/12 bg-white/[0.05] px-2.5 py-1 text-[11px] text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+                className="flex-1 rounded-lg border border-white/12 bg-white/[0.05] px-2.5 py-1 text-xs text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={!hintText.trim()}
-                className="rounded-lg bg-amber-500 px-2.5 py-1 text-[10px] font-bold text-[#1c1100] hover:bg-amber-400 disabled:opacity-40 cursor-pointer"
+                className="rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-bold text-[#1c1100] hover:bg-amber-400 disabled:opacity-40 cursor-pointer"
               >
                 Gönder
               </button>
@@ -304,8 +304,8 @@ export function RoomSocialPanel({
               <button
                 type="button"
                 onClick={() => setTab('room')}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
-                  tab === 'room' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-white/8'
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium cursor-pointer ${
+                  tab === 'room' ? 'bg-white text-[#14102a]' : 'text-slate-300 hover:bg-white/8'
                 }`}
               >
                 <Users className="h-3 w-3" strokeWidth={1.5} />
@@ -314,8 +314,8 @@ export function RoomSocialPanel({
               <button
                 type="button"
                 onClick={() => setTab('chat')}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
-                  tab === 'chat' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-white/8'
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium cursor-pointer ${
+                  tab === 'chat' ? 'bg-white text-[#14102a]' : 'text-slate-300 hover:bg-white/8'
                 }`}
               >
                 <MessageCircle className="h-3 w-3" strokeWidth={1.5} />
@@ -324,8 +324,8 @@ export function RoomSocialPanel({
               <button
                 type="button"
                 onClick={() => setTab('safe')}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
-                  tab === 'safe' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-white/8'
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium cursor-pointer ${
+                  tab === 'safe' ? 'bg-white text-[#14102a]' : 'text-slate-300 hover:bg-white/8'
                 }`}
               >
                 <ShieldCheck className="h-3 w-3" strokeWidth={1.5} />
@@ -343,7 +343,7 @@ export function RoomSocialPanel({
 
           {notice && (
             <p
-              className={`border-b border-white/8 px-3 py-1.5 text-[11px] ${
+              className={`border-b border-white/8 px-3 py-1.5 text-xs ${
                 notice.ok ? 'text-emerald-300' : 'text-rose-300'
               }`}
             >
@@ -354,7 +354,7 @@ export function RoomSocialPanel({
           {tab === 'room' && (
             <div className="flex flex-col gap-1.5 p-3">
               {liveRoomId && (
-                <p className="px-1 text-[10px] font-[var(--font-mono)] text-emerald-300">
+                <p className="px-1 text-xs text-emerald-300">
                   Canlı Sunucu: {liveRoomId}
                 </p>
               )}
@@ -366,7 +366,7 @@ export function RoomSocialPanel({
                     key={player.uid ?? player.seat}
                     className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs transition-colors ${
                       isFocused
-                        ? 'border-indigo-400/55 bg-indigo-500/18'
+                        ? 'border-white/20 bg-white/10'
                         : 'border-white/8 bg-white/[0.03] hover:bg-white/[0.07]'
                     }`}
                   >
@@ -375,22 +375,22 @@ export function RoomSocialPanel({
                       onClick={() => onSelectSeat(player.seat)}
                       className="flex flex-1 items-center gap-2 text-left cursor-pointer"
                     >
-                      <span className="font-[var(--font-mono)] text-[11px] text-slate-400">
+                      <span className=" text-xs text-slate-400">
                         #{idx + 1}
                       </span>
                       <div>
                         <p className="font-semibold text-white">
                           {player.displayName}{' '}
-                          {isSelf && <span className="text-indigo-300">(Sen)</span>}
+                          {isSelf && <span className="text-white/80">(Sen)</span>}
                         </p>
-                        <p className="text-[10px] text-slate-400">
+                        <p className="text-xs text-slate-400">
                           Koltuk {player.seat + 1} ·{' '}
                           {player.status === 'solving' ? 'Çözüyor' : 'Hazır'}
                         </p>
                       </div>
                     </button>
                     <div className="flex items-center gap-2">
-                      <span className="font-[var(--font-mono)] font-bold text-emerald-300">
+                      <span className=" font-bold text-emerald-300">
                         {player.power}
                       </span>
                       {!isSelf && (
@@ -398,7 +398,7 @@ export function RoomSocialPanel({
                           type="button"
                           onClick={() => onCompareNeighbor(player)}
                           aria-label={`${player.displayName} ile kıyasla`}
-                          className="rounded-lg border border-white/12 bg-white/[0.06] p-1 text-indigo-200 hover:bg-indigo-600 hover:text-white cursor-pointer"
+                          className="rounded-lg border border-white/12 bg-white/[0.06] p-1 text-white/80 hover:bg-white/15 hover:text-white cursor-pointer"
                         >
                           <Scale className="h-3.5 w-3.5" strokeWidth={1.5} />
                         </button>
@@ -426,7 +426,7 @@ export function RoomSocialPanel({
                         className="flex items-start justify-between gap-2 rounded-xl bg-white/[0.05] px-3 py-2"
                       >
                         <div>
-                          <span className="font-semibold text-indigo-300">
+                          <span className="font-semibold text-white/80">
                             {nameByUid.get(msg.uid) ?? msg.uid}:{' '}
                           </span>
                           <span className="text-slate-200">{msg.text}</span>
@@ -455,13 +455,13 @@ export function RoomSocialPanel({
                   onChange={(e) => setInput(e.target.value)}
                   disabled={sending}
                   placeholder="Odaya mesaj yaz..."
-                  className="flex-1 rounded-xl border border-white/12 bg-white/[0.05] px-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
+                  className="flex-1 rounded-xl border border-white/12 bg-white/[0.05] px-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-white/20 focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={sending || !input.trim()}
                   aria-label="Mesaj gönder"
-                  className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-white hover:bg-indigo-500 disabled:opacity-40 cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[#14102a] hover:bg-white/85 disabled:opacity-40 cursor-pointer"
                 >
                   <Send className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </button>
@@ -477,7 +477,7 @@ export function RoomSocialPanel({
               <button
                 type="button"
                 onClick={handleCreatePrivateCode}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 font-semibold text-white hover:bg-indigo-500 cursor-pointer"
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 font-semibold text-[#14102a] hover:bg-white/85 cursor-pointer"
               >
                 <KeyRound className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span>Özel Oda Kodu Oluştur</span>
@@ -500,7 +500,7 @@ export function RoomSocialPanel({
                   value={codeInput}
                   onChange={(e) => setCodeInput(e.target.value)}
                   placeholder="16 haneli davet kodu..."
-                  className="flex-1 rounded-xl border border-white/12 bg-white/[0.05] px-2.5 py-1.5 font-[var(--font-mono)] text-[11px] uppercase text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
+                  className="flex-1 rounded-xl border border-white/12 bg-white/[0.05] px-2.5 py-1.5 text-xs uppercase text-white placeholder:text-slate-500 focus:border-white/20 focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -518,7 +518,7 @@ export function RoomSocialPanel({
                     onChangeInviteCode?.(undefined)
                     setNotice({ ok: true, text: 'Genel odaya dönüldü.' })
                   }}
-                  className="text-[11px] text-amber-300 hover:underline cursor-pointer"
+                  className="text-xs text-amber-300 hover:underline cursor-pointer"
                 >
                   Özel odadan çık (Genel odaya dön)
                 </button>
@@ -533,11 +533,12 @@ export function RoomSocialPanel({
           className="hud-glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-slate-100 transition-colors hover:bg-white/12 cursor-pointer"
         >
           <span
-            className={`h-2 w-2 rounded-full ${liveRoomId ? 'bg-emerald-400' : 'bg-indigo-400'}`}
+            className={`h-2 w-2 rounded-full ${liveRoomId ? 'bg-emerald-400' : 'bg-white/40'}`}
           />
           <Users className="h-3.5 w-3.5 text-emerald-300" strokeWidth={1.5} />
           <span>
-            Oda ({players.length}/5){liveRoomId ? ' · Canlı' : ''} &amp; Sohbet
+            Oda ({players.length}/5){liveRoomId ? ' · Canlı' : ''}{' '}
+            <span className="hidden sm:inline">&amp; Sohbet</span>
           </span>
         </button>
       )}

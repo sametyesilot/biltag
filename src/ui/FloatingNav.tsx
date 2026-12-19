@@ -1,17 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import {
-  Accessibility,
-  Award,
-  Coins,
-  Compass,
-  Flame,
-  LogOut,
-  Shirt,
-  Trophy,
-  WifiOff,
-} from 'lucide-react'
+import { Accessibility, LogOut } from 'lucide-react'
 import { logout, useAuth } from '@/firebase'
 import { useOnlineStatus } from '@/offline'
 import { useAppStore } from './appStore'
@@ -21,11 +11,19 @@ import { SettingsPanel } from './SettingsPanel'
 import { SubtitleBar } from './SubtitleBar'
 
 const NAV_ITEMS = [
-  { to: '/map', key: 'nav.map' as const, icon: Compass },
-  { to: '/wardrobe', key: 'nav.wardrobe' as const, icon: Shirt },
-  { to: '/leaderboard', key: 'nav.leaderboard' as const, icon: Trophy },
-  { to: '/profil', key: 'nav.profile' as const, icon: Award },
+  { to: '/map', key: 'nav.map' as const },
+  { to: '/wardrobe', key: 'nav.wardrobe' as const },
+  { to: '/leaderboard', key: 'nav.leaderboard' as const },
+  { to: '/profil', key: 'nav.profile' as const },
 ] as const
+
+/** Giriş sayfasındaki gökyüzü renkleri: zemin, oyuncunun gerçek saatine göre hafifçe renklenir. */
+function skyForHour(hour: number) {
+  if (hour >= 6 && hour < 11) return '#2a1a3e'
+  if (hour >= 11 && hour < 15) return '#1b3a8f'
+  if (hour >= 15 && hour < 18) return '#163c7a'
+  return hour >= 18 && hour < 22 ? '#2b1259' : '#120a2e'
+}
 
 export function FloatingNav() {
   const location = useLocation()
@@ -36,6 +34,10 @@ export function FloatingNav() {
   const { reducedMotion } = useAccessibility()
   const { lang, t } = useI18n()
   const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    document.documentElement.style.setProperty('--sky', skyForHour(new Date().getHours()))
+  }, [])
 
   async function handleLogout() {
     try {
@@ -48,98 +50,64 @@ export function FloatingNav() {
   return (
     <>
       <header
-        className="pointer-events-none fixed inset-x-0 top-0 flex justify-center px-3 pt-4 sm:px-4 sm:pt-5"
+        className="fixed inset-x-0 top-0 border-b border-white/[0.07] bg-[#06060d]/85 backdrop-blur-xl"
         style={{ zIndex: 'var(--z-header)' }}
       >
-        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 rounded-full border border-white/12 bg-[rgba(11,16,27,0.82)] px-2.5 py-2 backdrop-blur-2xl shadow-[0_12px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.1)]">
-          {/* Brand */}
-          <Link
-            to="/"
-            className="flex items-center gap-2 rounded-full pl-1.5 pr-2.5 py-1 transition-opacity duration-200 hover:opacity-90"
-          >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-indigo-400/40 bg-indigo-500/25 text-xs font-bold tracking-tight text-indigo-200 font-[var(--font-heading)]">
-              BT
-            </span>
-            <span className="text-sm font-semibold tracking-tight text-slate-50 font-[var(--font-heading)]">
-              EduLife
-            </span>
+        <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-4 px-5 md:px-10">
+          <Link to="/" className="text-lg font-semibold tracking-tight text-white">
+            EduLife
           </Link>
 
-          {/* Desktop Links */}
-          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Ana gezinme">
-            {NAV_ITEMS.map(({ to, key, icon: Icon }) => {
+          <nav className="ms-6 hidden items-center gap-1 lg:flex" aria-label="Ana gezinme">
+            {NAV_ITEMS.map(({ to, key }) => {
               const active = location.pathname === to
               return (
                 <Link
                   key={to}
                   to={to}
-                  className={`relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
-                    active ? 'text-white' : 'text-slate-300 hover:text-white'
+                  aria-current={active ? 'page' : undefined}
+                  className={`rounded-full px-3.5 py-2 text-sm transition-colors ${
+                    active ? 'font-semibold text-white' : 'text-white/60 hover:text-white'
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{
-                        duration: reducedMotion ? 0 : 0.3,
-                        ease: [0.16, 1, 0.3, 1],
-                      }}
-                      className="absolute inset-0 rounded-full border border-white/15 bg-white/12"
-                    />
-                  )}
-                  <Icon className="relative z-10 h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                  <span className="relative z-10">{t(key)}</span>
+                  {t(key)}
                 </Link>
               )
             })}
           </nav>
 
-          {/* Economy & Controls */}
-          <div className="flex items-center gap-2 border-l border-white/10 pl-2.5 pr-1">
+          <div className="ms-auto flex items-center gap-3 text-sm sm:gap-5">
             {!isOnline && (
-              <span
-                role="status"
-                className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200"
-              >
-                <WifiOff className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
-                <span>Çevrimdışı</span>
+              <span role="status" className="text-amber-200">
+                Çevrimdışı
               </span>
             )}
-            {user.level && (
-              <span className="hidden sm:inline-block rounded-full border border-indigo-400/35 bg-indigo-500/20 px-2 py-0.5 text-[11px] font-semibold text-indigo-200 font-[var(--font-mono)]">
-                {user.level}
-              </span>
-            )}
-            <span className="hidden sm:flex items-center gap-1 text-xs font-semibold text-amber-300 font-[var(--font-mono)] tabular-nums">
-              <Coins className="h-3.5 w-3.5 text-amber-400" strokeWidth={1.5} aria-hidden="true" />
-              {user.coin}
+            {user.level && <span className="hidden font-semibold text-white sm:inline">{user.level}</span>}
+            <span className="hidden tabular-nums text-white/60 sm:inline">
+              <span className="font-semibold text-white">{user.coin}</span> coin
             </span>
-            <span className="hidden md:flex items-center gap-1 text-xs font-semibold text-orange-300 font-[var(--font-mono)] tabular-nums">
-              <Flame className="h-3.5 w-3.5 text-orange-400" strokeWidth={1.5} aria-hidden="true" />
-              {user.streak}
+            <span className="hidden tabular-nums text-white/60 md:inline">
+              <span className="font-semibold text-white">{user.streak}</span> {t('leaderboard.streak').toLocaleLowerCase(lang)}
             </span>
-
-            {/* Accessibility & Language Settings Button (T-11 / T-12) */}
             <button
               type="button"
               onClick={() => accessibilityActions.setPanelOpen(true)}
               aria-label={t('nav.settings')}
               title={t('nav.settings')}
-              className="inline-flex h-8 items-center gap-1 rounded-full border border-white/12 bg-white/[0.06] px-2.5 text-[11px] font-semibold text-slate-200 hover:bg-white/14 cursor-pointer"
+              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-3 text-white/70 hover:bg-white/10 hover:text-white"
             >
-              <Accessibility className="h-3.5 w-3.5 text-indigo-300" strokeWidth={1.5} aria-hidden="true" />
-              <span className="font-[var(--font-mono)] uppercase">{lang}</span>
+              <Accessibility className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              {lang.toUpperCase()}
             </button>
-
             {firebaseUser && (
               <button
                 type="button"
                 onClick={() => void handleLogout()}
                 aria-label="Çıkış yap"
                 title="Çıkış yap"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-slate-300 hover:bg-white/12 hover:text-white cursor-pointer"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white"
               >
-                <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -150,7 +118,7 @@ export function FloatingNav() {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'}
             aria-expanded={menuOpen}
-            className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/8 lg:hidden cursor-pointer"
+            className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full hover:bg-white/10 lg:hidden"
           >
             <span
               className={`absolute h-[1.5px] w-4 rounded-full bg-slate-100 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
@@ -179,11 +147,11 @@ export function FloatingNav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reducedMotion ? 0 : 0.22 }}
-            className="fixed inset-0 flex flex-col items-center justify-center gap-5 bg-black/88 backdrop-blur-3xl lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 flex flex-col justify-center gap-6 bg-[#06060d] px-6 lg:hidden"
             style={{ zIndex: 'var(--z-modal)' }}
             onClick={() => setMenuOpen(false)}
           >
-            {NAV_ITEMS.map(({ to, key, icon: Icon }, i) => (
+            {NAV_ITEMS.map(({ to, key }, i) => (
               <motion.div
                 key={to}
                 initial={{ opacity: 0, y: reducedMotion ? 0 : 20 }}
@@ -198,9 +166,8 @@ export function FloatingNav() {
                 <Link
                   to={to}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 text-2xl font-semibold text-slate-100 font-[var(--font-heading)]"
+                  className="display text-4xl text-white"
                 >
-                  <Icon className="h-6 w-6 text-indigo-400" strokeWidth={1.5} aria-hidden="true" />
                   {t(key)}
                 </Link>
               </motion.div>

@@ -453,13 +453,13 @@ export function AvatarPreview({
       <Canvas
         shadows
         dpr={[1, 2]}
-        camera={{ position: [0.4, 1.2, -1.6], fov: 42 }}
+        camera={{ position: [0.5, 0.95, -2.3], fov: 42 }}
         gl={{
           antialias: true,
           toneMapping: THREE.ACESFilmicToneMapping,
         }}
       >
-        <color attach="background" args={['#0f172a']} />
+        <color attach="background" args={['#1b152c']} />
         <ambientLight intensity={0.25} />
         <directionalLight position={[2, 4, -3]} intensity={0.7} castShadow />
         <Suspense fallback={null}>
@@ -475,7 +475,7 @@ export function AvatarPreview({
           enablePan={false}
           minDistance={1.1}
           maxDistance={2.8}
-          target={[0, 0.4, 0]}
+          target={[0, 0.18, 0]}
         />
       </Canvas>
     </div>

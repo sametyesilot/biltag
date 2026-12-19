@@ -13,7 +13,7 @@ export function SubtitleBar() {
       style={{ zIndex: 'var(--z-toast)' }}
     >
       <div className="pointer-events-auto flex max-w-xl items-center gap-3 rounded-2xl border border-white/20 bg-black/90 px-4 py-2.5 text-sm text-white shadow-2xl">
-        <Volume2 className="h-4 w-4 shrink-0 text-indigo-300" strokeWidth={1.5} aria-hidden="true" />
+        <Volume2 className="h-4 w-4 shrink-0 text-white/80" strokeWidth={1.5} aria-hidden="true" />
         <p className="leading-snug">{activeSubtitle}</p>
         <button
           type="button"

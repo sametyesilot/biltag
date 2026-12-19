@@ -81,7 +81,7 @@ export function CoinFlyAnimation({ burst }: CoinFlyAnimationProps) {
         </span>
       ))}
 
-      <div className="coin-burst-badge flex items-center gap-2 rounded-full border border-amber-400/40 bg-[rgba(11,16,27,0.92)] px-4 py-2 text-xs font-bold shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
+      <div className="coin-burst-badge flex items-center gap-2 rounded-full border border-amber-400/40 bg-[rgba(14,10,26,0.94)] px-4 py-2 text-xs font-bold shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
         <span className="text-amber-300 font-[var(--font-mono)]">+{burst.coin} Coin</span>
         {burst.areaToken > 0 && (
           <>

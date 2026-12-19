@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { MessageSquare, Mic, Send, Sparkles, Volume2 } from 'lucide-react'
+import { MessageSquare, Mic, Send, Volume2 } from 'lucide-react'
 import type { Reward, ScenarioDef, TaskDef } from '@/types'
 import { useFreeDialogue } from '@/ai'
 import { accessibilityActions } from './accessibility'
@@ -105,19 +105,18 @@ export function FreeDialogueBox({
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-500/25 border border-indigo-400/40 text-xs font-bold text-indigo-200">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 border border-white/20 text-xs font-bold text-white/80">
             {scenario.npc.name[0]}
           </span>
           <div>
             <p className="text-xs font-semibold text-white">{scenario.npc.name}</p>
-            <p className="text-[10px] capitalize text-slate-400">{scenario.npc.role}</p>
+            <p className="text-xs capitalize text-slate-400">{scenario.npc.role}</p>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5">
           {ai.mode === 'ai' && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-200">
-              <Sparkles className="h-2.5 w-2.5" strokeWidth={1.75} />
+            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-200">
               AI
             </span>
           )}
@@ -125,7 +124,7 @@ export function FreeDialogueBox({
             <button
               type="button"
               onClick={() => setPreferScripted((prev) => !prev)}
-              className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-1 text-[10px] font-medium text-slate-300 hover:bg-white/10 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-1 text-xs font-medium text-slate-300 hover:bg-white/10 cursor-pointer"
             >
               <MessageSquare className="h-3 w-3" strokeWidth={1.5} />
               <span>{preferScripted ? 'Serbest Yaz (AI)' : 'Seçenekli Mod'}</span>
@@ -135,7 +134,7 @@ export function FreeDialogueBox({
       </div>
 
       {/* Chat Bubble Stream */}
-      <div className="flex max-h-52 flex-col gap-2.5 overflow-y-auto rounded-2xl border border-white/8 bg-[#0b101b]/90 p-3">
+      <div className="flex max-h-52 flex-col gap-2.5 overflow-y-auto rounded-2xl border border-white/8 bg-black/25/90 p-3">
         {ai.history.map((entry, idx) => (
           <div
             key={idx}
@@ -147,7 +146,7 @@ export function FreeDialogueBox({
               <div
                 className={`rounded-2xl px-3.5 py-2 text-xs leading-relaxed ${
                   entry.role === 'user'
-                    ? 'bg-indigo-600 text-white rounded-br-sm'
+                    ? 'bg-white text-[#14102a] rounded-br-sm'
                     : 'bg-white/[0.08] border border-white/10 text-slate-100 rounded-bl-sm'
                 }`}
               >
@@ -158,7 +157,7 @@ export function FreeDialogueBox({
                   type="button"
                   onClick={() => accessibilityActions.speak(entry.text, { force: true })}
                   aria-label="NPC repliğini dinle"
-                  className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
+                  className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
                 >
                   <Volume2 className="h-3 w-3" strokeWidth={1.5} />
                 </button>
@@ -170,14 +169,14 @@ export function FreeDialogueBox({
 
       {/* AI Error / Automatic Safe Fallback Banner */}
       {ai.error && (
-        <p className="rounded-xl border border-amber-400/35 bg-amber-500/12 px-3 py-2 text-[11px] text-amber-100">
+        <p className="rounded-xl border border-amber-400/35 bg-amber-500/12 px-3 py-2 text-xs text-amber-100">
           {ai.error}
         </p>
       )}
 
       {/* AI Grade & Corrections */}
       {ai.grade && (
-        <div className="rounded-xl border border-indigo-400/35 bg-indigo-500/12 px-3 py-2 text-[11px] text-indigo-100 space-y-1">
+        <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs text-white/80 space-y-1">
           <p className="font-semibold">
             {ai.grade.success ? '✓ Hedefe ulaştın!' : 'Biraz daha devam et!'} ({ai.grade.score0to100}/100)
           </p>
@@ -192,7 +191,7 @@ export function FreeDialogueBox({
       {/* Last Scripted Choice Feedback */}
       {lastChoiceFeedback && (
         <p
-          className={`rounded-xl border px-3 py-2 text-[11px] ${
+          className={`rounded-xl border px-3 py-2 text-xs ${
             lastChoiceFeedback.ok
               ? 'border-emerald-400/35 bg-emerald-500/12 text-emerald-100'
               : 'border-amber-400/35 bg-amber-500/12 text-amber-100'
@@ -211,7 +210,7 @@ export function FreeDialogueBox({
             disabled={ai.pending}
             onChange={(e) => setInput(e.target.value)}
             placeholder="İngilizce yanıtını yaz..."
-            className="flex-1 rounded-xl border border-white/15 bg-[#0b101b] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none disabled:opacity-60"
+            className="flex-1 rounded-xl border border-white/15 bg-black/25 px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-white/20 focus:outline-none disabled:opacity-60"
           />
           <button
             type="button"
@@ -229,7 +228,7 @@ export function FreeDialogueBox({
             type="submit"
             disabled={ai.pending || !input.trim()}
             aria-label="Gönder"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white hover:bg-indigo-500 disabled:opacity-50 cursor-pointer"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#14102a] hover:bg-white/85 disabled:opacity-50 cursor-pointer"
           >
             <Send className="h-3.5 w-3.5" strokeWidth={1.5} />
           </button>
@@ -244,7 +243,7 @@ export function FreeDialogueBox({
               <button
                 type="button"
                 onClick={() => handleChoose(idx)}
-                className="flex-1 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-left text-xs text-slate-100 transition-colors hover:border-indigo-400/55 hover:bg-indigo-500/15 cursor-pointer"
+                className="flex-1 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-left text-xs text-slate-100 transition-colors hover:border-white/20 hover:bg-white/15 cursor-pointer"
               >
                 {choice.text}
               </button>

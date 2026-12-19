@@ -1,21 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
-import {
-  ArrowUpRight,
-  Baby,
-  Compass,
-  Download,
-  Gauge,
-  HeartHandshake,
-  Scale,
-  ShieldCheck,
-  SlidersHorizontal,
-  Sparkles,
-} from 'lucide-react'
 import { useKidsMode } from '@/three/kidsMode'
 import { useLiteMode } from '@/three/lite/useLiteMode'
 import { FloatingNav } from '@/ui/FloatingNav'
+import { PageHeader, chip } from '@/ui/PageHeader'
 import { OpenLicenseFooter, downloadOpenContentBundle } from '@/ui/OpenLicenseFooter'
 import { accessibilityActions } from '@/ui/accessibility'
 
@@ -254,6 +242,9 @@ const SUB_THEMES: SubThemeCard[] = [
   },
 ]
 
+const ACTION =
+  'inline-flex min-h-11 w-fit shrink-0 cursor-pointer items-center rounded-full bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/20'
+
 export function ThemesPage() {
   const [filter, setFilter] = useState<ThemeGroupId>('all')
   const { enabled: liteEnabled, toggleLiteMode } = useLiteMode()
@@ -265,154 +256,86 @@ export function ThemesPage() {
   )
 
   return (
-    <div className="relative min-h-[100dvh] bg-[#070a12] text-slate-50">
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute left-0 top-12 h-[28rem] w-[28rem] rounded-full bg-indigo-600/14 blur-[140px]" />
-        <div className="absolute right-0 bottom-0 h-[26rem] w-[26rem] rounded-full bg-emerald-500/12 blur-[140px]" />
-      </div>
+    <div className="relative min-h-[100dvh] bg-day text-slate-50">
 
       <FloatingNav />
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-28 md:px-8">
-        <header className="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-emerald-200">
-              <Compass className="h-3.5 w-3.5" />
-              <span>Jüri Turu · 20 Alt Başlık</span>
-            </div>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl font-[var(--font-heading)]">
-              Hackathon Tema Eşleme Haritası
-            </h1>
-            <p className="max-w-2xl text-sm text-slate-300">
-              Eğitimde eşitlik temasının 3 ana eksenindeki 20 alt başlığın tamamı ürün
-              içinde canlı özelliklere bağlıdır.
-            </p>
-          </div>
+      <main className="relative z-10 mx-auto max-w-[1200px] px-5 pb-28 pt-28 md:px-10 md:pt-36">
+        <PageHeader
+          title="20 alt başlık, 20 çalışan özellik"
+          lead="Eğitimde eşitlik temasının üç eksenindeki her alt başlık, uygulamada açıp deneyebileceğin bir özelliğe bağlı."
+        >
+          <button type="button" aria-pressed={liteEnabled} onClick={toggleLiteMode} className={chip(liteEnabled)}>
+            Hafif mod: {liteEnabled ? 'açık' : 'kapalı'}
+          </button>
+          <button type="button" aria-pressed={kidsMode} onClick={toggleKidsMode} className={chip(kidsMode)}>
+            Çocuk modu: {kidsMode ? 'açık' : 'kapalı'}
+          </button>
+        </PageHeader>
 
-          {/* Quick Demo Toggles for Jury */}
-          <div className="hud-glass flex flex-wrap items-center gap-2.5 rounded-2xl p-3 text-xs">
-            <button
-              type="button"
-              onClick={toggleLiteMode}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-medium transition cursor-pointer ${
-                liteEnabled
-                  ? 'border-sky-400 bg-sky-500/20 text-sky-200'
-                  : 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
-              }`}
-            >
-              <Gauge className="h-3.5 w-3.5" />
-              Hafif Mod (2D): {liteEnabled ? 'AÇIK' : 'KAPALI'}
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleKidsMode}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-medium transition cursor-pointer ${
-                kidsMode
-                  ? 'border-amber-400 bg-amber-500/20 text-amber-200'
-                  : 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
-              }`}
-            >
-              <Baby className="h-3.5 w-3.5" />
-              Çocuk Modu: {kidsMode ? 'AÇIK' : 'KAPALI'}
-            </button>
-          </div>
-        </header>
-
-        {/* Filter Tabs */}
-        <div className="mb-8 flex flex-wrap gap-2">
+        <div className="-mx-5 mb-14 flex gap-1 overflow-x-auto px-5 md:mx-0 md:px-0">
           {[
-            { id: 'all' as const, label: 'Tümü (20)', icon: Sparkles },
-            { id: '1' as const, label: '1 · Engelsiz Erişim (8)', icon: ShieldCheck },
-            { id: '2' as const, label: '2 · Her Öğrenciye Kendi Yolu (8)', icon: HeartHandshake },
-            { id: '3' as const, label: '3 · Adil Ekosistem (4)', icon: Scale },
-          ].map(({ id, label, icon: Icon }) => (
+            { id: 'all' as const, label: 'Tümü' },
+            { id: '1' as const, label: 'Engelsiz Erişim' },
+            { id: '2' as const, label: 'Her Öğrenciye Kendi Yolu' },
+            { id: '3' as const, label: 'Adil Ekosistem' },
+          ].map(({ id, label }) => (
             <button
               key={id}
               type="button"
+              aria-pressed={filter === id}
               onClick={() => setFilter(id)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
-                filter === id
-                  ? 'border-indigo-400 bg-indigo-500/25 text-white'
-                  : 'border-white/12 bg-white/5 text-slate-300 hover:bg-white/10'
-              }`}
+              className={chip(filter === id)}
             >
-              <Icon className="h-3.5 w-3.5" />
               {label}
             </button>
           ))}
         </div>
 
-        <div className="space-y-10">
-          {visibleGroups.map((group) => {
-            const cards = SUB_THEMES.filter((c) => c.group === group.id)
-            return (
-              <section key={group.id}>
-                <div className="mb-4">
-                  <h2 className="text-xl font-bold text-white font-[var(--font-heading)]">
-                    {group.title}
-                  </h2>
-                  <p className="text-xs text-slate-400">{group.subtitle}</p>
+        <div className="space-y-20">
+          {visibleGroups.map((group) => (
+            <section key={group.id} className="grid gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <div className="lg:sticky lg:top-28">
+                  <h2 className="text-3xl font-semibold leading-tight tracking-tight">{group.title}</h2>
+                  <p className="mt-3 text-base text-white/65">{group.subtitle}</p>
                 </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {cards.map((card, i) => (
-                    <motion.article
-                      key={card.code}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.02 * i, duration: 0.25 }}
-                      className="hud-glass flex flex-col justify-between rounded-2xl p-4"
-                    >
-                      <div>
-                        <div className="mb-2 flex items-center justify-between gap-2 text-[11px]">
-                          <span className="rounded-md border border-indigo-400/35 bg-indigo-500/15 px-2 py-0.5 font-mono font-bold text-indigo-200">
-                            {card.code}
-                          </span>
-                          <span className="text-slate-400 truncate">{card.owner}</span>
-                        </div>
-                        <h3 className="text-sm font-bold text-white">{card.title}</h3>
-                        <p className="mt-0.5 text-xs font-medium text-emerald-300">
-                          {card.feature}
-                        </p>
-                        <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                          {card.description}
-                        </p>
-                      </div>
-
-                      {card.actionType === 'settings' ? (
-                        <button
-                          type="button"
-                          onClick={() => accessibilityActions.setPanelOpen(true)}
-                          className="mt-4 inline-flex items-center justify-between rounded-xl border border-white/12 bg-white/6 px-3 py-2 text-xs font-semibold text-white transition hover:border-indigo-400/50 hover:bg-indigo-500/20 cursor-pointer"
-                        >
-                          <span>{card.cta}</span>
-                          <SlidersHorizontal className="h-3.5 w-3.5" />
-                        </button>
-                      ) : card.actionType === 'download' ? (
-                        <button
-                          type="button"
-                          onClick={() => downloadOpenContentBundle()}
-                          className="mt-4 inline-flex items-center justify-between rounded-xl border border-white/12 bg-white/6 px-3 py-2 text-xs font-semibold text-white transition hover:border-emerald-400/50 hover:bg-emerald-500/20 cursor-pointer"
-                        >
-                          <span>{card.cta}</span>
-                          <Download className="h-3.5 w-3.5" />
-                        </button>
-                      ) : (
-                        <Link
-                          to={card.to ?? '/'}
-                          className="mt-4 inline-flex items-center justify-between rounded-xl border border-white/12 bg-white/6 px-3 py-2 text-xs font-semibold text-white transition hover:border-indigo-400/50 hover:bg-indigo-500/20"
-                        >
-                          <span>{card.cta}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
-                      )}
-                    </motion.article>
-                  ))}
-                </div>
-              </section>
-            )
-          })}
+              </div>
+              <ul className="border-t border-white/10 lg:col-span-8">
+                {SUB_THEMES.filter((c) => c.group === group.id).map((card) => (
+                  <li
+                    key={card.code}
+                    className="flex flex-col gap-4 border-b border-white/10 py-6 sm:flex-row sm:items-start sm:justify-between sm:gap-10"
+                  >
+                    <div>
+                      <h3 className="text-xl font-semibold tracking-tight">{card.feature}</h3>
+                      <p className="mt-1 text-sm tabular-nums text-white/60">
+                        {card.code} {card.title}
+                      </p>
+                      <p className="mt-2 max-w-[56ch] text-base text-white/75">{card.description}</p>
+                    </div>
+                    {card.actionType === 'settings' ? (
+                      <button
+                        type="button"
+                        onClick={() => accessibilityActions.setPanelOpen(true)}
+                        className={ACTION}
+                      >
+                        {card.cta}
+                      </button>
+                    ) : card.actionType === 'download' ? (
+                      <button type="button" onClick={() => downloadOpenContentBundle()} className={ACTION}>
+                        {card.cta}
+                      </button>
+                    ) : (
+                      <Link to={card.to ?? '/'} className={ACTION}>
+                        {card.cta}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
       </main>
 

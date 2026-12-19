@@ -1,23 +1,14 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
-import {
-  Award,
-  Check,
-  Copy,
-  Ear,
-  BookOpen,
-  MessageCircle,
-  Share2,
-  Sparkles,
-  UserCheck,
-} from 'lucide-react'
+import { Check, Copy } from 'lucide-react'
 import { useUserStats } from '@/firebase'
 import { calculateSkillProfile } from '@/game'
 import type { SkillStats } from '@/game'
 import { shareWeeklyReport } from '@/teacher'
 import { useAppStore } from '@/ui/appStore'
 import { FloatingNav } from '@/ui/FloatingNav'
+import { PageHeader, cta } from '@/ui/PageHeader'
 
 interface SkillAxis {
   key: 'listening' | 'vocabulary' | 'dialogue' | 'reading'
@@ -203,39 +194,19 @@ export function SkillsPage() {
   const polygonPoints = buildRadarPoints(axes, radius, cx, cy)
 
   return (
-    <div className="relative min-h-[100dvh] bg-[#070a12] text-slate-50">
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute left-0 top-16 h-[28rem] w-[28rem] rounded-full bg-indigo-600/16 blur-[140px]" />
-        <div className="absolute right-0 bottom-0 h-[24rem] w-[24rem] rounded-full bg-emerald-500/12 blur-[140px]" />
-      </div>
+    <div className="relative min-h-[100dvh] bg-day text-slate-50">
 
       <FloatingNav />
 
-      <main className="relative z-10 mx-auto max-w-5xl px-4 pb-24 pt-28 md:px-8">
-        <header className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-indigo-200">
-              <UserCheck className="h-3.5 w-3.5" />
-              <span>Yetenek Profili</span>
-            </div>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl font-[var(--font-heading)]">
-              {state.user.displayName} — Güçlü Yönler
-            </h1>
-            <p className="text-sm text-slate-300">
-              Görünmeyen yeteneklerin: Dinleme, Kelime, Diyalog ve Okuma dengen.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            disabled={sharing}
-            onClick={() => void handleShareReport()}
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow transition hover:bg-emerald-500 disabled:opacity-60 cursor-pointer"
-          >
-            <Share2 className="h-4 w-4" />
-            {sharing ? 'Oluşturuluyor...' : 'Veli ile Paylaş'}
+      <main className="relative z-10 mx-auto max-w-[1200px] px-5 pb-28 pt-28 md:px-10 md:pt-36">
+        <PageHeader
+          title={state.user.displayName}
+          lead="Dinleme, kelime, diyalog ve okuma becerilerinin dengesi."
+        >
+          <button type="button" disabled={sharing} onClick={() => void handleShareReport()} className={cta}>
+            {sharing ? 'Oluşturuluyor' : 'Veli ile paylaş'}
           </button>
-        </header>
+        </PageHeader>
 
         {shareToken && (
           <motion.div
@@ -245,7 +216,7 @@ export function SkillsPage() {
           >
             <div>
               <p className="font-semibold text-emerald-200">{shareNote}</p>
-              <p className="mt-0.5 font-mono text-slate-200">/rapor/{shareToken}</p>
+              <p className="mt-0.5 tabular-nums text-slate-200">/rapor/{shareToken}</p>
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -266,13 +237,10 @@ export function SkillsPage() {
           </motion.div>
         )}
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           {/* 4-Axis Radar Chart */}
-          <section className="lg:col-span-6 hud-glass rounded-2xl p-6 flex flex-col items-center">
-            <h2 className="mb-2 self-start text-base font-bold text-white font-[var(--font-heading)]">
-              Yetenek Radar Grafiği
-            </h2>
-            <svg viewBox="0 0 260 260" className="h-64 w-64">
+          <section className="lg:col-span-6">
+            <svg viewBox="-45 0 350 260" className="w-full max-w-[34rem]" role="img" aria-label="Beceri dengesi grafiği">
               {[25, 50, 75, 100].map((pct) => {
                 const r = (pct / 100) * radius
                 return (
@@ -290,8 +258,8 @@ export function SkillsPage() {
 
               <polygon
                 points={polygonPoints}
-                fill="rgba(99, 102, 241, 0.34)"
-                stroke="#818cf8"
+                fill="rgba(255, 255, 255, 0.16)"
+                stroke="#ffffff"
                 strokeWidth="2.5"
               />
 
@@ -304,7 +272,7 @@ export function SkillsPage() {
                 const ly = cy + Math.sin(angle) * (radius + 18)
                 return (
                   <g key={axis.key}>
-                    <circle cx={px} cy={py} r="4.5" fill="#34d399" />
+                    <circle cx={px} cy={py} r="4" fill="#ffffff" />
                     <text
                       x={lx}
                       y={ly}
@@ -314,68 +282,34 @@ export function SkillsPage() {
                       fontSize="11"
                       fontWeight="600"
                     >
-                      {axis.label} ({axis.score})
+                      {axis.label} {axis.score}
                     </text>
                   </g>
                 )
               })}
             </svg>
 
-            <div className="mt-2 grid w-full grid-cols-2 gap-2.5 text-xs">
-              {[
-                { icon: Ear, axis: axes[0]! },
-                { icon: Sparkles, axis: axes[1]! },
-                { icon: MessageCircle, axis: axes[2]! },
-                { icon: BookOpen, axis: axes[3]! },
-              ].map(({ icon: Icon, axis }) => (
-                <div
-                  key={axis.key}
-                  className="flex items-center justify-between rounded-xl border border-white/10 bg-slate-900/60 px-3 py-2"
-                >
-                  <span className="inline-flex items-center gap-1.5 text-slate-200">
-                    <Icon className="h-3.5 w-3.5 text-indigo-400" />
-                    {axis.label}
-                  </span>
-                  <span className="font-mono font-bold text-emerald-300">
-                    %{axis.score}
-                  </span>
-                </div>
-              ))}
-            </div>
           </section>
 
           {/* Badges */}
-          <section className="lg:col-span-6 hud-glass rounded-2xl p-6">
-            <h2 className="mb-4 flex items-center gap-2 text-base font-bold text-white font-[var(--font-heading)]">
-              <Award className="h-4 w-4 text-amber-400" />
-              Kazanılan Rozetler
-            </h2>
-            <div className="space-y-3">
+          <section className="lg:col-span-6">
+            <h2 className="mb-4 text-3xl font-semibold tracking-tight">Rozetler</h2>
+            <ul className="border-t border-white/10">
               {badges.map((badge) => (
-                <div
+                <li
                   key={badge.id}
-                  className={`flex items-center justify-between rounded-xl border p-3.5 ${
-                    badge.earned
-                      ? 'border-amber-400/40 bg-amber-500/12'
-                      : 'border-white/10 bg-slate-900/50 opacity-55'
-                  }`}
+                  className="flex items-baseline justify-between gap-6 border-b border-white/10 py-5"
                 >
-                  <div>
-                    <p className="text-sm font-semibold text-white">{badge.title}</p>
-                    <p className="text-xs text-slate-300">{badge.description}</p>
+                  <div className={badge.earned ? '' : 'text-white/60'}>
+                    <p className="text-xl font-semibold tracking-tight">{badge.title}</p>
+                    <p className="mt-1 text-base text-white/65">{badge.description}</p>
                   </div>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                      badge.earned
-                        ? 'bg-amber-400/20 text-amber-200 border border-amber-400/40'
-                        : 'bg-white/10 text-slate-400'
-                    }`}
-                  >
-                    {badge.earned ? 'Açık' : 'Kilitli'}
+                  <span className={`shrink-0 text-sm ${badge.earned ? 'text-emerald-300' : 'text-white/60'}`}>
+                    {badge.earned ? 'Kazanıldı' : 'Henüz değil'}
                   </span>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         </div>
       </main>

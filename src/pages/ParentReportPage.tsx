@@ -1,16 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'motion/react'
-import {
-  Award,
-  BookOpen,
-  Calendar,
-  CheckCircle2,
-  Flame,
-  GraduationCap,
-  Sparkles,
-  Zap,
-} from 'lucide-react'
+import { CheckCircle2, GraduationCap } from 'lucide-react'
 import { firebaseConfigured } from '@/firebase'
 import { getParentReport } from '@/teacher'
 import { getStoredParentReports } from './TeacherPage'
@@ -91,38 +82,31 @@ export function ParentReportPage() {
   const isKnownDemo = Boolean(!token || reports[token] || liveReport)
 
   return (
-    <div className="relative min-h-[100dvh] bg-[#070a12] px-4 py-12 text-slate-50 sm:px-8">
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute left-10 top-10 h-[26rem] w-[26rem] rounded-full bg-indigo-600/16 blur-[140px]" />
-        <div className="absolute right-0 bottom-0 h-[24rem] w-[24rem] rounded-full bg-emerald-500/12 blur-[140px]" />
-      </div>
+    <div className="relative min-h-[100dvh] bg-day px-4 py-12 text-slate-50 sm:px-8">
 
       <main className="relative z-10 mx-auto max-w-2xl">
         <div className="mb-6 flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-slate-900/80 px-3.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800"
+            className="text-lg font-semibold tracking-tight text-white"
           >
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-indigo-500/30 text-[10px] font-bold text-indigo-200">
-              BT
-            </span>
             EduLife Veli Raporu
           </Link>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/12 px-3 py-1 text-[11px] text-emerald-200">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/12 px-3 py-1 text-xs text-emerald-200">
             <CheckCircle2 className="h-3.5 w-3.5" />
             {liveReport ? 'Canlı 7 Günlük Rapor' : 'Giriş gerektirmez'}
           </span>
         </div>
 
         {loadingLive && (
-          <div className="mb-4 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-4 py-2.5 text-xs text-indigo-200">
+          <div className="mb-4 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs text-white/80">
             Canlı haftalık rapor yükleniyor...
           </div>
         )}
 
         {(!isKnownDemo || liveNotFound) && !loadingLive && (
           <div className="mb-4 rounded-xl border border-amber-400/35 bg-amber-500/15 px-4 py-2.5 text-xs text-amber-200">
-            Paylaşılan rapor kodu (<span className="font-mono">{token}</span>) bulunamadı
+            Paylaşılan rapor kodu (<span className="tabular-nums">{token}</span>) bulunamadı
             veya süresi dolmuş; örnek haftalık özet gösteriliyor.
           </div>
         )}
@@ -135,13 +119,12 @@ export function ParentReportPage() {
         >
           <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center">
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-2 text-xs text-indigo-300">
-                <Calendar className="h-3.5 w-3.5" />
+              <div className="inline-flex items-center gap-2 text-xs text-white/80">
                 <span>{report.weekRange}</span>
                 <span>·</span>
                 <span>{report.className}</span>
               </div>
-              <h1 className="text-2xl font-bold text-white sm:text-3xl font-[var(--font-heading)]">
+              <h1 className="display text-4xl text-white sm:text-5xl">
                 {report.studentName}
               </h1>
               <p className="text-xs text-slate-300">
@@ -149,44 +132,40 @@ export function ParentReportPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-2 self-start rounded-2xl border border-indigo-400/35 bg-indigo-500/15 px-4 py-2.5">
-              <GraduationCap className="h-5 w-5 text-indigo-300" />
+            <div className="flex items-center gap-2 self-start rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5">
+              <GraduationCap className="h-5 w-5 text-white/80" />
               <div>
-                <p className="text-[10px] uppercase tracking-wider text-indigo-200/80">
+                <p className="text-xs text-white/80">
                   Seviye
                 </p>
-                <p className="text-lg font-bold text-white font-mono">{report.level}</p>
+                <p className="text-lg font-bold text-white tabular-nums">{report.level}</p>
               </div>
             </div>
           </div>
 
           <div className="my-6 grid grid-cols-3 gap-3">
-            <div className="rounded-2xl border border-white/10 bg-slate-900/65 p-3.5 text-center">
-              <Award className="mx-auto h-4 w-4 text-sky-400" />
-              <p className="mt-1.5 text-xl font-bold text-white font-mono">
+            <div>
+              <p className="text-3xl font-semibold tracking-tight text-white tabular-nums">
                 {report.tasksCompleted}
               </p>
-              <p className="text-[11px] text-slate-400">Haftalık Görev</p>
+              <p className="text-xs text-slate-400">Haftalık Görev</p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-slate-900/65 p-3.5 text-center">
-              <Flame className="mx-auto h-4 w-4 text-orange-400" />
-              <p className="mt-1.5 text-xl font-bold text-orange-300 font-mono">
+            <div>
+              <p className="text-3xl font-semibold tracking-tight text-white tabular-nums">
                 {report.streak} gün
               </p>
-              <p className="text-[11px] text-slate-400">Günlük Seri</p>
+              <p className="text-xs text-slate-400">Günlük Seri</p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-slate-900/65 p-3.5 text-center">
-              <Zap className="mx-auto h-4 w-4 text-emerald-400" />
-              <p className="mt-1.5 text-xl font-bold text-emerald-300 font-mono">
+            <div>
+              <p className="text-3xl font-semibold tracking-tight text-white tabular-nums">
                 {report.power}
               </p>
-              <p className="text-[11px] text-slate-400">Güç Skoru</p>
+              <p className="text-xs text-slate-400">Güç Skoru</p>
             </div>
           </div>
 
           <section className="mb-6">
             <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
-              <BookOpen className="h-4 w-4 text-amber-400" />
               Bu Hafta Öğrenilen Kelimeler
             </h2>
             {report.learnedWords.length > 0 ? (
@@ -194,20 +173,20 @@ export function ParentReportPage() {
                 {report.learnedWords.map((w) => (
                   <div
                     key={w.en}
-                    className="flex items-center justify-between rounded-xl border border-white/10 bg-slate-900/55 px-3.5 py-2.5 text-xs"
+                    className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5 text-xs"
                   >
                     <div>
                       <p className="font-semibold text-white">{w.en}</p>
                       <p className="text-slate-400">{w.tr}</p>
                     </div>
-                    <span className="rounded-full bg-white/8 px-2 py-0.5 text-[10px] text-slate-300">
+                    <span className="rounded-full bg-white/8 px-2 py-0.5 text-xs text-slate-300">
                       {w.area}
                     </span>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="rounded-xl border border-white/10 bg-slate-900/45 px-4 py-3 text-xs text-slate-400">
+              <p className="rounded-xl border border-white/10 bg-black/25 px-4 py-3 text-xs text-slate-400">
                 Bu hafta henüz kelime kaydı oluşmadı.
               </p>
             )}
@@ -221,7 +200,6 @@ export function ParentReportPage() {
             }`}
           >
             <div className="mb-1 flex items-center gap-1.5 font-semibold">
-              <Sparkles className="h-3.5 w-3.5" />
               Haftalık Öneri
             </div>
             <p>{report.focusNote}</p>

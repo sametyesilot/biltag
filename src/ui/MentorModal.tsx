@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { BookOpen, GraduationCap, Lightbulb, Volume2, X } from 'lucide-react'
+import { Volume2, X } from 'lucide-react'
 import type { AreaDef } from '@/types'
 import { accessibilityActions } from './accessibility'
 import { LevelWords } from './mentor/LevelWords'
@@ -37,12 +37,9 @@ export function MentorModal({ open, areaDef, onClose }: MentorModalProps) {
           >
             <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/35 bg-amber-500/15 text-amber-300">
-                  <GraduationCap className="h-5 w-5" strokeWidth={1.5} />
-                </span>
                 <div>
-                  <h2 className="text-base font-bold text-white font-[var(--font-heading)]">
-                    Mentor — {areaDef.name}
+                  <h2 className="text-2xl font-semibold tracking-tight text-white">
+                    {areaDef.name}
                   </h2>
                   <p className="text-xs text-slate-400">
                     Takıldığında kalıpları dinle, anlamını gör ve güvenle dene
@@ -65,11 +62,10 @@ export function MentorModal({ open, areaDef, onClose }: MentorModalProps) {
                 onClick={() => setTab('phrases')}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
                   tab === 'phrases'
-                    ? 'bg-indigo-600 text-white'
+                    ? 'bg-white text-[#14102a]'
                     : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
                 }`}
               >
-                <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span>Günlük Kalıplar ({areaDef.phrases.length})</span>
               </button>
               <button
@@ -77,11 +73,10 @@ export function MentorModal({ open, areaDef, onClose }: MentorModalProps) {
                 onClick={() => setTab('vocab')}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
                   tab === 'vocab'
-                    ? 'bg-indigo-600 text-white'
+                    ? 'bg-white text-[#14102a]'
                     : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
                 }`}
               >
-                <BookOpen className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span>Anahtar Kelimeler</span>
               </button>
             </div>
@@ -91,20 +86,20 @@ export function MentorModal({ open, areaDef, onClose }: MentorModalProps) {
                 ? areaDef.phrases.map((phrase, i) => (
                     <div
                       key={`${phrase.en}-${i}`}
-                      className="flex items-start justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3.5"
+                      className="flex items-start justify-between gap-3 border-b border-white/10 py-4"
                     >
                       <div className="space-y-1">
-                        <span className="inline-block rounded-full border border-indigo-400/30 bg-indigo-500/12 px-2 py-0.5 text-[10px] font-medium text-indigo-200">
+                        <span className="block text-xs text-white/60">
                           {phrase.context}
                         </span>
-                        <p className="text-sm font-semibold text-white">{phrase.en}</p>
+                        <p className="text-lg font-semibold tracking-tight text-white">{phrase.en}</p>
                         <p className="text-xs text-slate-300">{phrase.tr}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => accessibilityActions.speak(phrase.en, { force: true })}
                         aria-label={`${phrase.en} kalıbını sesli dinle`}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
                       >
                         <Volume2 className="h-4 w-4" strokeWidth={1.5} />
                       </button>

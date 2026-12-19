@@ -69,7 +69,7 @@ export class AreaErrorBoundary extends Component<
             <AlertTriangle className="h-5 w-5" strokeWidth={1.5} />
           </span>
           <div>
-            <p className="text-sm font-bold text-white font-[var(--font-heading)]">
+            <p className="text-sm font-bold text-white">
               {this.props.label} geçici olarak yüklenemedi
             </p>
             <p className="mt-1 text-xs text-slate-300">{this.state.message}</p>
@@ -78,7 +78,7 @@ export class AreaErrorBoundary extends Component<
             <button
               type="button"
               onClick={this.handleReset}
-              className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#14102a] hover:bg-white/85 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               <span>Yeniden Dene</span>

@@ -3,24 +3,20 @@ import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import {
   AlertTriangle,
-  BookOpen,
   Check,
   Copy,
   Flame,
-  GraduationCap,
   KeyRound,
   Plus,
   RefreshCw,
   Share2,
-  ShieldAlert,
   UserPlus,
-  Users,
-  Zap,
 } from 'lucide-react'
 import type { ScenarioDef } from '@/types'
 import { firebaseConfigured, useAuth } from '@/firebase'
 import { createClass, getClassSummary, joinClass } from '@/teacher'
 import { FloatingNav } from '@/ui/FloatingNav'
+import { Stat } from '@/ui/PageHeader'
 
 export interface TeacherStudent {
   uid: string
@@ -399,52 +395,31 @@ export function TeacherPage() {
   }
 
   return (
-    <div className="relative min-h-[100dvh] bg-[#070a12] text-slate-50">
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute right-0 top-12 h-[28rem] w-[28rem] rounded-full bg-indigo-600/14 blur-[140px]" />
-        <div className="absolute left-0 bottom-0 h-[24rem] w-[24rem] rounded-full bg-rose-600/12 blur-[140px]" />
-      </div>
+    <div className="relative min-h-[100dvh] bg-day text-slate-50">
 
       <FloatingNav />
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-28 md:px-8">
+      <main className="relative z-10 mx-auto max-w-[1200px] px-5 pb-28 pt-28 md:px-10 md:pt-36">
         <header className="mb-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-indigo-200">
-                <GraduationCap className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>Öğretmen Paneli</span>
-              </div>
-              <span
-                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-                  usingLive
-                    ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
-                    : 'border-white/15 bg-white/5 text-slate-300'
-                }`}
-              >
-                {usingLive ? 'Canlı Sınıf Verisi' : 'Demo Modu'}
-              </span>
-            </div>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl font-[var(--font-heading)]">
-              Sınıf Takibi & Risk Analizi
-            </h1>
-            <p className="text-sm text-slate-300 max-w-2xl">
-              Öğrencilerinin ilerlemesini, en çok zorlanılan kelimeleri ve okul terki riski
-              taşıyan öğrencileri anlık takip et.
+          <div>
+            <h1 className="display text-[clamp(2.4rem,5.4vw,4.5rem)]">Sınıfın</h1>
+            <p className="mt-4 max-w-[46ch] text-base text-white/70 sm:text-lg">
+              Kim ilerliyor, hangi kelimeler zorluyor, kim derslerden uzaklaşıyor.{' '}
+              <span className="text-white/50">{usingLive ? 'Canlı sınıf verisi' : 'Demo verisi'}</span>
             </p>
           </div>
 
-          <div className="hud-glass flex flex-wrap items-center gap-2.5 rounded-2xl p-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <input
               type="text"
               value={className}
               onChange={(e) => setClassName(e.target.value)}
               aria-label="Sınıf adı"
-              className="w-32 rounded-xl border border-white/15 bg-slate-900/80 px-3 py-2 text-xs font-medium text-white outline-none focus:border-indigo-400"
+              className="w-32 rounded-xl border border-white/15 bg-black/25 px-3 py-2 text-xs font-medium text-white outline-none focus:border-white/20"
             />
             <div className="flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-3 py-2">
               <KeyRound className="h-4 w-4 text-emerald-300" />
-              <span className="font-mono text-xs font-bold tracking-wider text-emerald-200">
+              <span className="tabular-nums text-xs font-bold tracking-wider text-emerald-200">
                 {classCode}
               </span>
               <button
@@ -463,7 +438,7 @@ export function TeacherPage() {
             <button
               type="button"
               onClick={() => void handleCreateCode()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-[#14102a] transition hover:bg-white/85 cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               Yeni Sınıf Kodu
@@ -483,7 +458,7 @@ export function TeacherPage() {
         </header>
 
         {/* Student Join Class Bar */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-900/60 px-4 py-3 text-xs">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/25 px-4 py-3 text-xs">
           <div className="flex flex-wrap items-center gap-2">
             <UserPlus className="h-4 w-4 text-sky-400" />
             <span className="text-slate-300">Öğrenci misin? Sınıf koduyla katıl:</span>
@@ -492,12 +467,12 @@ export function TeacherPage() {
               value={joinCodeInput}
               onChange={(e) => setJoinCodeInput(e.target.value)}
               placeholder="10 haneli sınıf kodu"
-              className="w-44 rounded-lg border border-white/15 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-white uppercase outline-none focus:border-sky-400"
+              className="w-44 rounded-lg border border-white/15 bg-black/25 px-2.5 py-1.5 tabular-nums text-xs text-white uppercase outline-none focus:border-sky-400"
             />
             <button
               type="button"
               onClick={() => void handleJoinClass()}
-              className="rounded-lg bg-sky-600 px-3 py-1.5 font-semibold text-white hover:bg-sky-500 cursor-pointer"
+              className="rounded-lg bg-white/10 px-3 py-1.5 font-semibold text-white hover:bg-white/20 cursor-pointer"
             >
               Sınıfa Katıl
             </button>
@@ -508,48 +483,20 @@ export function TeacherPage() {
         </div>
 
         {/* Summary KPI Strip */}
-        <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="hud-glass rounded-2xl p-4">
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <span>Kayıtlı Öğrenci</span>
-              <Users className="h-4 w-4 text-indigo-400" />
-            </div>
-            <p className="mt-2 text-2xl font-bold text-white font-[var(--font-mono)]">
-              {students.length}
-            </p>
-            <p className="mt-1 text-xs text-slate-400">{className}</p>
-          </div>
-
-          <div className="hud-glass rounded-2xl p-4">
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <span>Ortalama Güç Skoru</span>
-              <Zap className="h-4 w-4 text-emerald-400" />
-            </div>
-            <p className="mt-2 text-2xl font-bold text-emerald-300 font-[var(--font-mono)]">
-              {avgPower}
-            </p>
-            <p className="mt-1 text-xs text-slate-400">Haftalık sınıf ortalaması</p>
-          </div>
-
-          <div className="rounded-2xl border border-red-500/40 bg-red-500/12 p-4 shadow-lg">
-            <div className="flex items-center justify-between text-xs text-red-200">
-              <span>Riskli Öğrenci (3+ gün yok)</span>
-              <ShieldAlert className="h-4 w-4 text-red-400" />
-            </div>
-            <p className="mt-2 text-2xl font-bold text-red-300 font-[var(--font-mono)]">
-              {atRiskCount}
-            </p>
-            <p className="mt-1 text-xs text-red-200/80">
-              Takip ve geri dönüş desteği önerilir
-            </p>
-          </div>
+        <section className="mb-14 flex flex-wrap gap-x-14 gap-y-6">
+          <Stat value={students.length} label={`${className}, kayıtlı öğrenci`} />
+          <Stat value={avgPower} label="Ortalama güç skoru" />
+          <Stat
+            value={<span className="text-red-300">{atRiskCount}</span>}
+            label="Riskli öğrenci (3 gündür girmeyen)"
+          />
         </section>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Student List */}
-          <section className="lg:col-span-7 hud-glass rounded-2xl p-5">
+          <section className="lg:col-span-7">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-lg font-bold text-white font-[var(--font-heading)]">
+              <h2 className="text-2xl font-semibold tracking-tight text-white">
                 Öğrenci Listesi
               </h2>
               <button
@@ -578,7 +525,7 @@ export function TeacherPage() {
                     className={`flex flex-col justify-between gap-3 rounded-xl border p-3.5 sm:flex-row sm:items-center ${
                       isAtRisk
                         ? 'border-red-500/55 bg-red-500/14'
-                        : 'border-white/10 bg-slate-900/60'
+                        : 'border-white/10 bg-black/25'
                     }`}
                   >
                     <div className="space-y-1">
@@ -590,11 +537,11 @@ export function TeacherPage() {
                         >
                           {student.displayName}
                         </span>
-                        <span className="rounded-md border border-indigo-400/35 bg-indigo-500/15 px-2 py-0.5 text-[11px] font-bold text-indigo-200 font-mono">
+                        <span className="rounded-md border border-white/20 bg-white/10 px-2 py-0.5 text-xs font-bold text-white/80 tabular-nums">
                           {student.level}
                         </span>
                         {isAtRisk && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2 py-0.5 text-[11px] font-bold text-white">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">
                             <AlertTriangle className="h-3 w-3" />
                             Riskli ({student.daysInactive} gün)
                           </span>
@@ -612,8 +559,8 @@ export function TeacherPage() {
                         >
                           Son giriş: {student.lastSeenLabel}
                         </span>
-                        <span className="font-mono text-emerald-300">
-                          ⚡ {student.power} Güç
+                        <span className="tabular-nums text-emerald-300">
+                          {student.power} Güç
                         </span>
                       </div>
                     </div>
@@ -633,7 +580,7 @@ export function TeacherPage() {
                       </button>
                       <Link
                         to={`/rapor/${student.reportToken}`}
-                        className="rounded-lg bg-indigo-500/20 border border-indigo-400/35 px-2.5 py-1.5 text-xs font-medium text-indigo-200 hover:bg-indigo-500/30"
+                        className="rounded-lg bg-white/10 border border-white/20 px-2.5 py-1.5 text-xs font-medium text-white/80 hover:bg-white/15"
                       >
                         Rapor
                       </Link>
@@ -645,26 +592,25 @@ export function TeacherPage() {
           </section>
 
           {/* Top 10 Mistake Words */}
-          <section className="lg:col-span-5 hud-glass rounded-2xl p-5">
+          <section className="lg:col-span-5">
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-amber-400" />
-                <h2 className="text-lg font-bold text-white font-[var(--font-heading)]">
+                <h2 className="text-2xl font-semibold tracking-tight text-white">
                   En Çok Hata Yapılan 10 Kelime
                 </h2>
               </div>
-              <span className="text-xs text-slate-400 font-mono">Top 10</span>
+              
             </div>
 
             <div className="space-y-2.5">
               {mistakes.map((item, idx) => (
                 <div
                   key={item.word}
-                  className="rounded-xl border border-white/10 bg-slate-900/60 px-3 py-2.5"
+                  className="rounded-xl border border-white/10 bg-black/25 px-3 py-2.5"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/10 font-mono text-[11px] font-bold text-slate-200">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/10 tabular-nums text-xs font-bold text-slate-200">
                         {idx + 1}
                       </span>
                       <span className="font-semibold text-white truncate">
@@ -672,15 +618,15 @@ export function TeacherPage() {
                       </span>
                       <span className="text-slate-400 truncate">— {item.meaningTr}</span>
                     </div>
-                    <span className="shrink-0 font-mono text-rose-300 font-semibold">
+                    <span className="shrink-0 tabular-nums text-rose-300 font-semibold">
                       {item.mistakes} hata
                     </span>
                   </div>
-                  <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                  <div className="mt-1.5 flex items-center justify-between gap-2 text-xs text-slate-400">
                     <span>{item.areaName}</span>
                     <div className="h-1.5 w-28 overflow-hidden rounded-full bg-slate-800">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-rose-500 to-amber-400"
+                        className="h-full rounded-full bg-rose-400"
                         style={{ width: `${100 - item.accuracyPct}%` }}
                       />
                     </div>

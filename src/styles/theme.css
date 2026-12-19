@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap');
 @import "tailwindcss";
 @import "./tokens.css";
 
@@ -149,12 +149,27 @@
   }
 }
 
+/* Giriş sayfasıyla aynı zemin: düz koyu, altta günün saatinin rengi hafifçe sızar (--sky: FloatingNav). */
+.bg-day {
+  background: linear-gradient(180deg, #06060d 0%, color-mix(in oklab, var(--sky, #2a1a3e) 38%, #06060d) 100%) fixed;
+}
+:root[data-contrast='high'] .bg-day {
+  background: #000;
+}
+
+/* Büyük, sıkı başlık yazısı. */
+.display {
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+:root[data-font='dyslexic'] .display {
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
 /* Eşya/kıyafet küçük resminin zemini: koyu modeller (saç, siyah koltuk) kaybolmasın diye ortası aydınlık. */
 .item-stage {
-  background: radial-gradient(
-    circle at 50% 44%,
-    color-mix(in srgb, var(--stage, #94a3b8) 30%, #64748b) 0%,
-    #334155 48%,
-    #172033 100%
-  );
+  background: radial-gradient(circle at 50% 44%, #77727f 0%, #423d4d 52%, #241f30 100%);
 }

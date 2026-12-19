@@ -57,7 +57,7 @@ export function LevelWords({ areaDef }: { areaDef: AreaDef }) {
             onClick={() => setPicked(id)}
             className={`min-h-9 rounded-full px-3.5 text-xs font-semibold cursor-pointer ${
               tab === id
-                ? 'bg-indigo-600 text-white'
+                ? 'bg-white text-[#14102a]'
                 : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
             }`}
           >
@@ -161,7 +161,7 @@ function WordCard({
         type="button"
         onClick={() => accessibilityActions.speak(`${en}. ${example}`, { force: true })}
         aria-label={`${en} kelimesini dinle`}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
       >
         <Volume2 className="h-4 w-4" strokeWidth={1.5} />
       </button>

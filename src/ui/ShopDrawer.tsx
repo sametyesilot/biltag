@@ -5,13 +5,10 @@ import {
   ArrowUpCircle,
   BookOpen,
   Check,
-  Coins,
   Eye,
   Lock,
   MapPin,
   ShieldCheck,
-  ShoppingBag,
-  Sparkles,
   X,
 } from 'lucide-react'
 import type { AreaDef, ItemDef, Rarity, UserArea } from '@/types'
@@ -62,28 +59,23 @@ function slotLabel(id: string): string {
 function PriceTag({
   item,
   tokenName,
-  showUnits = false,
 }: {
   item: ItemDef
   tokenName: string
-  showUnits?: boolean
 }) {
-  const unitClass = showUnits ? '' : 'sr-only'
   if (item.price.coin === 0 && item.price.areaToken === 0) {
     return <span className="font-semibold text-emerald-300">Ücretsiz</span>
   }
   return (
-    <span className="inline-flex items-center gap-2 font-semibold tabular-nums">
-      <span className="inline-flex items-center gap-1 text-amber-300">
-        <Coins className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+    <span className="inline-flex flex-wrap items-center gap-x-2 font-semibold tabular-nums">
+      <span className="inline-flex items-center gap-1 text-white">
         {item.price.coin}
-        <span className={unitClass}>Coin</span>
+        <span className="font-normal text-white/60">coin</span>
       </span>
       {item.price.areaToken > 0 && (
-        <span className="inline-flex items-center gap-1 text-cyan-300">
-          <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+        <span className="inline-flex items-center gap-1 text-white/75">
           {item.price.areaToken}
-          <span className={unitClass}>{tokenName}</span>
+          <span className="font-normal text-white/60">{tokenName}</span>
         </span>
       )}
     </span>
@@ -313,21 +305,16 @@ export function ShopDrawer({
             {/* Başlık + bakiye */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-white/10 px-4 py-3.5 sm:px-6">
               <div className="flex min-w-0 flex-1 items-center gap-3">
-                <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-indigo-500/20 text-indigo-200 sm:flex">
-                  <ShoppingBag className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                </span>
-                <h2 id="shop-title" className="truncate text-lg font-bold text-white sm:text-xl">
+                <h2 id="shop-title" className="truncate text-2xl font-semibold tracking-tight text-white">
                   {areaDef.name} · {t('shop.title')}
                 </h2>
               </div>
 
-              <div className="flex items-center gap-2 max-sm:order-last max-sm:w-full">
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-500/15 px-3 py-1.5 text-sm font-bold tabular-nums text-amber-200">
-                  <Coins className="h-4 w-4 text-amber-400" strokeWidth={1.5} aria-hidden="true" />
+              <div className="flex items-center gap-5 max-sm:order-last max-sm:w-full">
+                <span className="whitespace-nowrap text-base font-semibold tabular-nums text-white">
                   {coinBalance} Coin
                 </span>
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-cyan-500/15 px-3 py-1.5 text-sm font-bold tabular-nums text-cyan-200">
-                  <Sparkles className="h-4 w-4 text-cyan-300" strokeWidth={1.5} aria-hidden="true" />
+                <span className="whitespace-nowrap text-base font-semibold tabular-nums text-white">
                   {userArea.tokens} {areaDef.tokenName}
                 </span>
               </div>
@@ -366,12 +353,12 @@ export function ShopDrawer({
                         onClick={() => setRarityFilter(f.id)}
                         className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors ${
                           active
-                            ? 'bg-indigo-600 text-white'
+                            ? 'bg-white text-[#14102a]'
                             : 'bg-white/[0.07] text-slate-200 hover:bg-white/15'
                         }`}
                       >
                         {t(f.key)}
-                        <span className={`tabular-nums ${active ? 'text-indigo-100' : 'text-slate-400'}`}>
+                        <span className={`tabular-nums ${active ? 'opacity-60' : 'text-slate-400'}`}>
                           {count}
                         </span>
                       </button>
@@ -393,7 +380,7 @@ export function ShopDrawer({
                         aria-pressed={isSelected}
                         onClick={() => selectItem(item.id)}
                         className={`group flex cursor-pointer flex-col gap-2.5 rounded-2xl border bg-white/[0.04] p-2.5 text-start transition-colors duration-200 hover:bg-white/[0.09] ${
-                          isSelected ? 'lg:ring-2 lg:ring-indigo-400' : ''
+                          isSelected ? 'lg:ring-2 lg:ring-white/70' : ''
                         }`}
                         style={{ borderColor: `${rarity.color}66` }}
                       >
@@ -422,7 +409,7 @@ export function ShopDrawer({
                               Takılı
                             </span>
                           ) : ownedSet.has(item.id) ? (
-                            <span className="font-medium text-indigo-200">Sende var</span>
+                            <span className="font-medium text-white/80">Sende var</span>
                           ) : (
                             <PriceTag item={item} tokenName={areaDef.tokenName} />
                           )}
@@ -441,7 +428,7 @@ export function ShopDrawer({
 
               {/* Ayrıntı: kaydırılan içerik + altta sabit eylem çubuğu */}
               <div
-                className={`min-h-0 flex-col border-white/10 bg-[#0d1424] lg:col-span-5 lg:flex lg:border-s ${
+                className={`min-h-0 flex-col border-white/10 bg-black/25 lg:col-span-5 lg:flex lg:border-s ${
                   detailOpen ? 'flex' : 'hidden'
                 }`}
               >
@@ -464,7 +451,7 @@ export function ShopDrawer({
                           <h3 className="text-xl font-bold capitalize text-white">
                             {selectedItem.nameTr}
                           </h3>
-                          <p className="text-base text-indigo-200">{selectedItem.nameEn}</p>
+                          <p className="text-base text-white/80">{selectedItem.nameEn}</p>
                         </div>
                         <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-3 py-1 text-sm font-bold tabular-nums text-emerald-200">
                           <ShieldCheck className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -490,7 +477,7 @@ export function ShopDrawer({
 
                       <div className="space-y-1 rounded-2xl bg-white/[0.05] p-4">
                         <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-                          <BookOpen className="h-4 w-4 text-indigo-300" strokeWidth={1.5} aria-hidden="true" />
+                          <BookOpen className="h-4 w-4 text-white/80" strokeWidth={1.5} aria-hidden="true" />
                           Örnek cümle
                         </p>
                         <p lang="en" dir="ltr" className="text-base leading-relaxed text-white">
@@ -533,7 +520,7 @@ export function ShopDrawer({
                         <div>
                           <div className="mb-2 flex items-center justify-between gap-2">
                             <p className="flex items-center gap-1.5 text-sm font-semibold text-white">
-                              <MapPin className="h-4 w-4 text-indigo-300" strokeWidth={1.5} aria-hidden="true" />
+                              <MapPin className="h-4 w-4 text-white/80" strokeWidth={1.5} aria-hidden="true" />
                               Nereye koyalım?
                             </p>
                             <button
@@ -555,7 +542,7 @@ export function ShopDrawer({
                                   type="button"
                                   data-slot={slot.id}
                                   onClick={() => void handlePlaceInSlot(placingItem, slot.id)}
-                                  className="min-h-11 cursor-pointer rounded-xl bg-indigo-500/25 px-4 py-1.5 text-start text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
+                                  className="min-h-11 cursor-pointer rounded-xl bg-white/10 px-4 py-1.5 text-start text-sm font-semibold text-white transition-colors hover:bg-white/15"
                                 >
                                   {slotLabel(slot.id)}
                                   {occupiedItem && (
@@ -574,7 +561,7 @@ export function ShopDrawer({
                         <>
                           {!selectedOwned && (
                             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-base">
-                              <PriceTag item={selectedItem} tokenName={areaDef.tokenName} showUnits />
+                              <PriceTag item={selectedItem} tokenName={areaDef.tokenName} />
                               {selectedLock?.unlocked && !selectedCanAfford && (
                                 <span className="text-sm text-rose-300">
                                   {[
@@ -605,7 +592,7 @@ export function ShopDrawer({
                                   setNotice(null)
                                   setPlacingItem(selectedItem)
                                 }}
-                                className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"
+                                className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-full bg-white px-4 text-sm font-semibold text-[#14102a] transition-colors hover:bg-white/85"
                               >
                                 {selectedPlaced ? t('shop.placed') : t('shop.place')}
                               </button>
@@ -614,7 +601,7 @@ export function ShopDrawer({
                                 type="button"
                                 disabled={!selectedLock?.unlocked || !selectedCanAfford}
                                 onClick={() => void handleBuy(selectedItem)}
-                                className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-full bg-white px-4 text-sm font-bold text-[#0b101b] transition-colors hover:bg-slate-200 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-slate-300"
+                                className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-full bg-white px-4 text-sm font-bold text-[#14102a] transition-colors hover:bg-slate-200 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-slate-300"
                               >
                                 {!selectedLock?.unlocked
                                   ? '🔒'

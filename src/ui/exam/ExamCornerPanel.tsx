@@ -87,16 +87,16 @@ export function ExamCornerPanel({ onComplete, onClose }: ExamCornerPanelProps) {
         <div className="flex items-center gap-2">
           <BookOpenCheck className="h-4 w-4 text-sky-400" />
           <div>
-            <h3 className="text-sm font-bold text-white font-[var(--font-heading)]">
+            <h3 className="text-sm font-bold text-white">
               Sınav Köşesi (YDS / YKS-Dil)
             </h3>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               Ücretsiz deneme · konu bazlı analiz
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/35 bg-sky-500/15 px-2.5 py-1 text-xs font-mono text-sky-200">
+          <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/35 bg-sky-500/15 px-2.5 py-1 text-xs tabular-nums text-sky-200">
             <Clock className="h-3.5 w-3.5" />
             {formatExamDuration(elapsedSec)}
           </span>
@@ -121,10 +121,10 @@ export function ExamCornerPanel({ onComplete, onClose }: ExamCornerPanelProps) {
           className="space-y-4"
         >
           <div className="flex items-center justify-between text-xs text-slate-400">
-            <span className="rounded-full bg-indigo-500/20 border border-indigo-400/35 px-2.5 py-0.5 text-[11px] font-medium text-indigo-200">
+            <span className="rounded-full bg-white/10 border border-white/20 px-2.5 py-0.5 text-xs font-medium text-white/80">
               Konu: {current.topic}
             </span>
-            <span className="font-mono">
+            <span className="tabular-nums">
               Soru {index + 1} / {questions.length}
             </span>
           </div>
@@ -139,9 +139,9 @@ export function ExamCornerPanel({ onComplete, onClose }: ExamCornerPanelProps) {
                 key={opt}
                 type="button"
                 onClick={() => handleAnswer(optIdx)}
-                className="w-full rounded-xl border border-white/12 bg-slate-900/75 px-3.5 py-2.5 text-left text-xs font-medium text-slate-100 transition hover:border-sky-400/60 hover:bg-sky-500/15 cursor-pointer"
+                className="w-full rounded-xl border border-white/12 bg-black/25 px-3.5 py-2.5 text-left text-xs font-medium text-slate-100 transition hover:border-sky-400/60 hover:bg-sky-500/15 cursor-pointer"
               >
-                <span className="mr-2 font-mono text-sky-300">
+                <span className="mr-2 tabular-nums text-sky-300">
                   {String.fromCharCode(65 + optIdx)}.
                 </span>
                 {opt}
@@ -182,11 +182,11 @@ export function ExamCornerPanel({ onComplete, onClose }: ExamCornerPanelProps) {
               {analysis.byTopic.map((row) => (
                 <div
                   key={row.topic}
-                  className="rounded-lg border border-white/10 bg-slate-900/60 px-3 py-2 text-xs"
+                  className="rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-xs"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-medium text-white">{row.topic}</span>
-                    <span className="font-mono text-slate-300">
+                    <span className="tabular-nums text-slate-300">
                       {row.correct}/{row.total} (%{row.pct})
                     </span>
                   </div>
@@ -209,7 +209,7 @@ export function ExamCornerPanel({ onComplete, onClose }: ExamCornerPanelProps) {
               return (
                 <div
                   key={q.id}
-                  className="flex items-start gap-2 rounded-lg border border-white/8 bg-slate-900/50 p-2 text-[11px]"
+                  className="flex items-start gap-2 rounded-lg border border-white/8 bg-black/25 p-2 text-xs"
                 >
                   {ok ? (
                     <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />

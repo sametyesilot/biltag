@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { HeartHandshake, Sparkles } from 'lucide-react'
+import { HeartHandshake } from 'lucide-react'
 import { appActions, useAppStore } from './appStore'
 import type { MoodKey } from './appStore'
 import { useI18n } from './i18n'
@@ -62,7 +62,7 @@ export function MoodCheckIn() {
           <span>{t('mood.title')}</span>
         </p>
         {selected && (
-          <span className="text-[11px] text-slate-400">
+          <span className="text-xs text-slate-400">
             {selected.emoji} {selected.label}
           </span>
         )}
@@ -79,14 +79,14 @@ export function MoodCheckIn() {
               aria-pressed={active}
               className={`flex flex-col items-center gap-1 rounded-xl border py-2 px-1 text-center transition-colors cursor-pointer ${
                 active
-                  ? 'border-indigo-400/70 bg-indigo-500/20 text-white'
+                  ? 'border-white/20 bg-white/10 text-white'
                   : 'border-white/8 bg-white/[0.03] text-slate-300 hover:bg-white/10'
               }`}
             >
               <span className="text-lg leading-none" aria-hidden="true">
                 {item.emoji}
               </span>
-              <span className="text-[10px] font-medium">{item.label}</span>
+              <span className="text-xs font-medium">{item.label}</span>
             </button>
           )
         })}
@@ -105,9 +105,8 @@ export function MoodCheckIn() {
             <button
               type="button"
               onClick={() => navigate('/area/room?easy=1')}
-              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald-500 px-3.5 py-1.5 text-[11px] font-bold text-[#06281e] hover:bg-emerald-400 cursor-pointer"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald-500 px-3.5 py-1.5 text-xs font-bold text-[#06281e] hover:bg-emerald-400 cursor-pointer"
             >
-              <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
               <span>{t('mood.easyCta')}</span>
             </button>
           )}

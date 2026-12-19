@@ -7,18 +7,14 @@ import {
   Camera,
   ChevronLeft,
   ChevronRight,
-  Coins,
   DoorOpen,
   Eye,
-  Flame,
   GraduationCap,
   Lightbulb,
   PanelRightClose,
   PanelRightOpen,
-  ShieldCheck,
   Shirt,
   ShoppingBag,
-  Sparkles,
   Swords,
   Trophy,
   Users,
@@ -474,7 +470,7 @@ export function AreaPage() {
   }, [areaDef.slots, tryOnPreview])
 
   return (
-    <div className="relative h-[100dvh] w-full overflow-hidden bg-[#0b101b] text-slate-50">
+    <div className="relative h-[100dvh] w-full overflow-hidden bg-black/25 text-slate-50">
       {/* Live 3D or Lite 2D Multi-Seat Room Canvas (T-31 ErrorBoundary + WebGL fallback) */}
       <div className="absolute inset-0" style={{ zIndex: 'var(--z-canvas)' }}>
         {shouldUseLiteScene ? (
@@ -544,10 +540,10 @@ export function AreaPage() {
             <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
           </button>
           <div>
-            <h1 className="text-xs font-bold leading-tight text-white sm:text-sm font-[var(--font-heading)]">
+            <h1 className="text-xs font-bold leading-tight text-white sm:text-sm">
               {areaDef.name}
             </h1>
-            <p className="text-[10px] text-slate-400 font-[var(--font-mono)]">
+            <p className="text-xs text-slate-400">
               {areaDef.timeOfDay} · Koltuk {focusedSeat + 1}/5
               {liveRoom.roomId ? ` · ${liveRoom.roomId}` : ''}
             </p>
@@ -555,37 +551,29 @@ export function AreaPage() {
         </div>
 
         {/* Center: Economy & Power HUD Pills */}
-        <div className="pointer-events-auto hud-glass flex items-center gap-3 rounded-full px-4 py-2 text-xs font-bold font-[var(--font-mono)] tabular-nums">
+        <div className="pointer-events-auto hud-glass flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-semibold sm:gap-4 sm:px-5 tabular-nums">
           {!isOnline && (
             <>
-              <span className="inline-flex items-center gap-1 text-amber-300 font-[var(--font-body)] text-[11px]">
+              <span className="inline-text-white text-xs">
                 <WifiOff className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Çevrimdışı
               </span>
-              <span className="h-3.5 w-px bg-white/15" />
             </>
           )}
-          <span className="flex items-center gap-1.5 text-amber-300" title="Coin">
-            <Coins className="h-3.5 w-3.5 text-amber-400" strokeWidth={1.5} />
-            {coinBalance}
+          <span className="text-white" title="Coin">
+            {coinBalance} <span className="font-normal text-white/60">coin</span>
           </span>
-          <span className="h-3.5 w-px bg-white/15" />
-          <span className="flex items-center gap-1.5 text-cyan-200" title={areaDef.tokenName}>
-            <Sparkles className="h-3.5 w-3.5 text-cyan-300" strokeWidth={1.5} />
-            {userArea.tokens}
-            <span className="hidden md:inline font-[var(--font-body)] text-[11px] font-medium text-cyan-200/80">
+          <span className="hidden text-white sm:inline" title={areaDef.tokenName}>
+            {userArea.tokens}{' '}
+            <span className="font-normal text-white/60">
               {areaDef.tokenName}
             </span>
           </span>
-          <span className="h-3.5 w-px bg-white/15" />
-          <span className="flex items-center gap-1.5 text-emerald-300" title="Alan Güç Skoru">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" strokeWidth={1.5} />
-            {userArea.power}
+          <span className="text-white" title="Alan Güç Skoru">
+            {userArea.power} <span className="font-normal text-white/60">güç</span>
           </span>
-          <span className="h-3.5 w-px bg-white/15" />
-          <span className="flex items-center gap-1 text-orange-300" title="Günlük Seri">
-            <Flame className="h-3.5 w-3.5 text-orange-400" strokeWidth={1.5} />
-            {state.user.streak}
+          <span className="hidden text-white lg:inline" title="Günlük Seri">
+            {state.user.streak} <span className="font-normal text-white/60">gün</span>
           </span>
         </div>
 
@@ -595,7 +583,7 @@ export function AreaPage() {
             <button
               type="button"
               onClick={() => setExamOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/45 bg-emerald-500/20 px-3.5 py-2 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/30 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full hud-glass px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer"
             >
               <GraduationCap className="h-3.5 w-3.5" strokeWidth={1.5} />
               <span className="hidden sm:inline">{t('area.examCorner')}</span>
@@ -616,12 +604,12 @@ export function AreaPage() {
                     setDuelLobbyOpen(true)
                   }
                 }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-500/20 px-3 py-2 text-xs font-semibold text-amber-100 hover:bg-amber-500/30 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full hud-glass px-3 py-2 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer"
               >
-                <Swords className="h-3.5 w-3.5 text-amber-300" strokeWidth={1.5} />
+                <Swords className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span className="hidden md:inline">VS Düello</span>
                 {isLiveConnected && duelCandidates.length > 0 && (
-                  <span className="rounded-full bg-amber-400/25 px-1.5 py-0.2 text-[10px] font-mono text-amber-100">
+                  <span className="rounded-full bg-amber-400/25 px-1.5 py-0.2 text-xs tabular-nums text-amber-100">
                     {duelCandidates.length}
                   </span>
                 )}
@@ -655,16 +643,16 @@ export function AreaPage() {
               triggerMentorAction('talk')
               setMentorOpen(true)
             }}
-            className="hud-glass inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-amber-200 hover:bg-white/15 cursor-pointer"
+            className="hud-glass inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-white hover:bg-white/15 cursor-pointer"
           >
-            <Lightbulb className="h-3.5 w-3.5 text-amber-300" strokeWidth={1.5} />
+            <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span className="hidden sm:inline">{t('area.mentor')}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setShopOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(79,70,229,0.4)] transition-colors hover:bg-indigo-500 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#14102a] transition-colors hover:bg-white/85 cursor-pointer"
           >
             <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>{t('area.shop')}</span>
@@ -675,7 +663,7 @@ export function AreaPage() {
             onClick={() => accessibilityActions.setPanelOpen(true)}
             aria-label={t('nav.settings')}
             title={t('nav.settings')}
-            className="hud-glass flex h-9 w-9 items-center justify-center rounded-full text-indigo-200 hover:bg-white/15 cursor-pointer"
+            className="hud-glass flex h-9 w-9 items-center justify-center rounded-full text-white/80 hover:bg-white/15 cursor-pointer"
           >
             <Accessibility className="h-4 w-4" strokeWidth={1.5} />
           </button>
@@ -739,7 +727,6 @@ export function AreaPage() {
           style={{ zIndex: 'var(--z-panel)' }}
         >
           <div className="pointer-events-auto hud-glass flex flex-wrap items-center gap-2.5 rounded-full border border-amber-400/40 px-4 py-1.5 text-xs text-amber-100">
-            <Sparkles className="h-3.5 w-3.5 text-amber-300 shrink-0" strokeWidth={1.5} />
             <span>
               {progress.showInactivityReminder
                 ? 'Tekrar hoş geldin! İlk görevinde 2x Geri Dönüş Ödülü otomatik eklenecek.'
@@ -755,21 +742,21 @@ export function AreaPage() {
           className="pointer-events-none fixed inset-x-0 top-16 flex justify-center px-4 sm:top-20"
           style={{ zIndex: 'var(--z-panel)' }}
         >
-          <div className="pointer-events-auto hud-glass-strong flex flex-wrap items-center gap-3 rounded-2xl border border-indigo-400/50 px-4 py-2.5 text-xs">
+          <div className="pointer-events-auto hud-glass-strong flex flex-wrap items-center gap-3 rounded-2xl border border-white/20 px-4 py-2.5 text-xs">
             <img
               src={`/models/thumbs/${tryOnPreview.item.areaId}/${tryOnPreview.item.id}.png`}
               alt={tryOnPreview.item.nameTr}
-              className="h-9 w-9 rounded-lg border border-white/10 bg-[#0b101b] object-contain p-1"
+              className="h-9 w-9 rounded-lg border border-white/10 bg-black/25 object-contain p-1"
             />
             <div>
               <p className="font-semibold text-white">
                 Deneme Önizlemesi: <span className="capitalize">{tryOnPreview.item.nameTr}</span>
               </p>
-              <p className="text-[11px] text-indigo-200">
+              <p className="text-xs text-white/80">
                 Sadece sende görünür · Slot:{' '}
-                <span className="font-[var(--font-mono)]">{tryOnPreview.slotId}</span>
+                <span className="">{tryOnPreview.slotId}</span>
               </p>
-              {tryOnError && <p className="text-[11px] text-rose-300">{tryOnError}</p>}
+              {tryOnError && <p className="text-xs text-rose-300">{tryOnError}</p>}
             </div>
 
             {tryOnCompatibleSlots.length > 1 && (
@@ -779,9 +766,9 @@ export function AreaPage() {
                     key={slot.id}
                     type="button"
                     onClick={() => setTryOnPreview({ ...tryOnPreview, slotId: slot.id })}
-                    className={`rounded-lg px-2 py-1 text-[10px] font-[var(--font-mono)] cursor-pointer ${
+                    className={`rounded-lg px-2 py-1 text-xs cursor-pointer ${
                       tryOnPreview.slotId === slot.id
-                        ? 'bg-indigo-600 text-white'
+                        ? 'bg-white text-[#14102a]'
                         : 'bg-white/8 text-slate-300 hover:bg-white/15'
                     }`}
                   >
@@ -795,7 +782,7 @@ export function AreaPage() {
               <button
                 type="button"
                 onClick={() => void handleBuyFromTryOn()}
-                className="rounded-full bg-emerald-500 px-3.5 py-1.5 text-[11px] font-bold text-[#06281e] hover:bg-emerald-400 cursor-pointer"
+                className="rounded-full bg-emerald-500 px-3.5 py-1.5 text-xs font-bold text-[#06281e] hover:bg-emerald-400 cursor-pointer"
               >
                 Satın Al &amp; Yerleştir
               </button>
@@ -805,7 +792,7 @@ export function AreaPage() {
                   setTryOnPreview(null)
                   setTryOnError(null)
                 }}
-                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 text-[11px] font-medium text-slate-200 hover:bg-white/15 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/15 cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span>Vazgeç</span>
@@ -818,7 +805,7 @@ export function AreaPage() {
       {/* RIGHT FLOATING TASK PANEL (T-05 + T-31 ErrorBoundary) — hidden while VS Duel is active */}
       {taskPanelOpen && !duelOpponent && !activeLiveDuelId && (
         <div
-          className="fixed right-3 top-16 w-[min(23rem,calc(100vw-1.5rem))] sm:right-5 sm:top-20"
+          className="fixed right-3 top-[7.25rem] w-[min(23rem,calc(100vw-1.5rem))] sm:right-5 lg:top-20"
           style={{ zIndex: 'var(--z-panel)' }}
         >
           <AreaErrorBoundary label="Görev Paneli">
@@ -856,7 +843,7 @@ export function AreaPage() {
                 <p className="font-bold text-white">
                   {invite.name} kapını çalıyor!
                 </p>
-                <p className="text-[11px] text-amber-200/90">
+                <p className="text-xs text-amber-200/90">
                   {invite.mode === 'chat' ? 'Rol Kartı Pratiği' : '5 Turluk Hızlı VS Düello'}
                 </p>
               </div>
@@ -889,8 +876,8 @@ export function AreaPage() {
           className="fixed left-3 top-16 sm:left-5 sm:top-20"
           style={{ zIndex: 'var(--z-hud)' }}
         >
-          <div className="hud-glass inline-flex items-center gap-2 rounded-full border border-violet-400/40 px-3 py-1.5 text-[11px] text-violet-100">
-            <Swords className="h-3.5 w-3.5 text-violet-300" strokeWidth={1.5} />
+          <div className="hud-glass inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1.5 text-xs text-white/80">
+            <Swords className="h-3.5 w-3.5 text-white/80" strokeWidth={1.5} />
             <span>
               Misafir Düellocu: {duelGuests.map((g) => g.displayName).join(', ')}
             </span>
@@ -928,7 +915,7 @@ export function AreaPage() {
 
       {/* BOTTOM-CENTER CAMERA MODE & SEAT SWITCHER (T-04) */}
       <div
-        className="pointer-events-none fixed inset-x-0 bottom-4 flex justify-center px-4"
+        className="pointer-events-none fixed inset-x-0 bottom-4 flex justify-end px-3 sm:justify-center sm:px-4"
         style={{ zIndex: 'var(--z-hud)' }}
       >
         <div className="pointer-events-auto hud-glass flex items-center gap-1.5 rounded-full p-1.5">
@@ -956,7 +943,7 @@ export function AreaPage() {
                 }}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   active
-                    ? 'bg-indigo-600 text-white'
+                    ? 'bg-white text-[#14102a]'
                     : 'text-slate-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -1011,7 +998,7 @@ export function AreaPage() {
       {/* LIBRARY EXAM CORNER (sametanti @/ui/exam — DÖNGÜ 1/4 HATA-1 birleştirildi) */}
       {areaId === 'library' && examOpen && (
         <div
-          className="fixed inset-0 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 flex items-center justify-center bg-black/25 p-4 backdrop-blur-sm"
           style={{ zIndex: 'var(--z-modal)' }}
           role="dialog"
           aria-modal="true"
@@ -1038,7 +1025,7 @@ export function AreaPage() {
       {/* DUEL LOBBY MODAL (T-30 — usePlayersInArea across same & all areas) */}
       {!kids.kidsMode && duelLobbyOpen && (
         <div
-          className="fixed inset-0 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 flex items-center justify-center bg-black/25 p-4 backdrop-blur-sm"
           style={{ zIndex: 'var(--z-modal)' }}
           role="dialog"
           aria-modal="true"
@@ -1052,7 +1039,7 @@ export function AreaPage() {
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Swords className="h-4 w-4 text-amber-300" strokeWidth={1.5} />
-                <h3 className="text-sm font-bold text-white font-[var(--font-heading)]">
+                <h3 className="text-sm font-bold text-white">
                   Düello Lobisi · Müsait Oyuncular
                 </h3>
               </div>
@@ -1077,12 +1064,12 @@ export function AreaPage() {
                       <p className="font-semibold text-white">
                         {cand.displayName}{' '}
                         {cand.level ? (
-                          <span className="ml-1 rounded bg-indigo-500/25 px-1.5 py-0.5 text-[10px] font-mono text-indigo-200">
+                          <span className="ml-1 rounded bg-white/10 px-1.5 py-0.5 text-xs tabular-nums text-white/80">
                             {cand.level}
                           </span>
                         ) : null}
                       </p>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-xs text-slate-400">
                         {getAreaById(cand.areaId).name}
                         {cand.areaId !== areaId ? ' · Farklı Alan' : ' · Bu Alan'}
                       </p>
@@ -1091,7 +1078,7 @@ export function AreaPage() {
                       type="button"
                       disabled={!cand.invitable}
                       onClick={() => handleChallengeCandidate(cand)}
-                      className="rounded-full bg-amber-500/20 border border-amber-400/45 px-3 py-1.5 text-[11px] font-semibold text-amber-100 hover:bg-amber-500/30 disabled:opacity-40 cursor-pointer"
+                      className="rounded-full bg-amber-500/20 border border-amber-400/45 px-3 py-1.5 text-xs font-semibold text-amber-100 hover:bg-amber-500/30 disabled:opacity-40 cursor-pointer"
                     >
                       {cand.invitable ? 'Kapıyı Çal' : 'Meşgul'}
                     </button>
@@ -1109,7 +1096,7 @@ export function AreaPage() {
                       setActiveLiveDuelId(null)
                       setDuelOpponent(firstNeighbor)
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#14102a] hover:bg-white/85 cursor-pointer"
                   >
                     <Swords className="h-3.5 w-3.5" strokeWidth={1.5} />
                     <span>{firstNeighbor.displayName} ile Pratik Düello Başlat</span>

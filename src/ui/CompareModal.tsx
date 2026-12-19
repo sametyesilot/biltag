@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { Scale, ShieldCheck, Shirt, Sparkles, X } from 'lucide-react'
+import { Scale, ShieldCheck, Shirt, X } from 'lucide-react'
 import type { AreaDef, Rarity, RoomPlayer } from '@/types'
 import { RARITY_META } from '@/styles/tailwind-theme'
 import { computeWardrobeStyleScore } from './appStore'
@@ -45,7 +45,7 @@ export function CompareModal({
       player: selfPlayer,
       rarities: selfRarities,
       styleScore: selfStyle,
-      accent: 'border-indigo-400/40 bg-indigo-500/10',
+      accent: 'border-white/20 bg-white/10',
     },
     {
       label: `Komşu · Koltuk ${neighbor.seat + 1}`,
@@ -79,9 +79,9 @@ export function CompareModal({
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
               <div className="flex items-center gap-2.5">
-                <Scale className="h-5 w-5 text-indigo-300" strokeWidth={1.5} />
+                <Scale className="h-5 w-5 text-white/80" strokeWidth={1.5} />
                 <div>
-                  <h2 className="text-base font-bold text-white font-[var(--font-heading)]">
+                  <h2 className="text-base font-bold text-white">
                     Alan Kıyaslama — {areaDef.name}
                   </h2>
                   <p className="text-xs text-slate-400">
@@ -111,7 +111,7 @@ export function CompareModal({
                   yakalayabilirsin!
                 </span>
               ) : (
-                <span className="font-semibold text-indigo-200">
+                <span className="font-semibold text-white/80">
                   Güç Skorlarınız eşit ({selfPlayer.power})!
                 </span>
               )}
@@ -131,28 +131,28 @@ export function CompareModal({
                     className={`flex flex-col gap-4 rounded-2xl border p-4 ${accent}`}
                   >
                     <div>
-                      <p className="text-[11px] uppercase tracking-wider text-slate-400">{label}</p>
-                      <h3 className="text-lg font-bold text-white font-[var(--font-heading)]">
+                      <p className="text-xs text-slate-400">{label}</p>
+                      <h3 className="text-lg font-bold text-white">
                         {player.displayName}
                       </h3>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2.5">
-                      <div className="rounded-xl border border-white/10 bg-[#0b101b]/80 p-3">
-                        <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                      <div className="rounded-xl border border-white/10 bg-black/25/80 p-3">
+                        <span className="flex items-center gap-1 text-xs text-slate-400">
                           <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" strokeWidth={1.5} />
                           Güç Skoru
                         </span>
-                        <p className="mt-1 text-xl font-bold text-emerald-300 font-[var(--font-mono)] tabular-nums">
+                        <p className="mt-1 text-xl font-bold text-emerald-300 tabular-nums">
                           {player.power}
                         </p>
                       </div>
-                      <div className="rounded-xl border border-white/10 bg-[#0b101b]/80 p-3">
-                        <span className="flex items-center gap-1 text-[11px] text-slate-400">
-                          <Shirt className="h-3.5 w-3.5 text-indigo-300" strokeWidth={1.5} />
+                      <div className="rounded-xl border border-white/10 bg-black/25/80 p-3">
+                        <span className="flex items-center gap-1 text-xs text-slate-400">
+                          <Shirt className="h-3.5 w-3.5 text-white/80" strokeWidth={1.5} />
                           Stil Puanı
                         </span>
-                        <p className="mt-1 text-xl font-bold text-indigo-200 font-[var(--font-mono)] tabular-nums">
+                        <p className="mt-1 text-xl font-bold text-white/80 tabular-nums">
                           {styleScore}
                         </p>
                       </div>
@@ -160,9 +160,8 @@ export function CompareModal({
 
                     {/* Rarity breakdown */}
                     <div className="space-y-1.5">
-                      <p className="text-[11px] font-medium text-slate-300 flex items-center justify-between">
+                      <p className="text-xs font-medium text-slate-300 flex items-center justify-between">
                         <span className="flex items-center gap-1">
-                          <Sparkles className="h-3 w-3 text-amber-300" strokeWidth={1.5} />
                           Yerleştirilen Eşya ({placedCount})
                         </span>
                       </p>
@@ -170,10 +169,10 @@ export function CompareModal({
                         {(['common', 'rare', 'epic', 'legendary'] as const).map((r) => (
                           <div
                             key={r}
-                            className={`flex items-center justify-between rounded-lg border px-2.5 py-1 text-[11px] ${RARITY_META[r].className}`}
+                            className={`flex items-center justify-between rounded-lg border px-2.5 py-1 text-xs ${RARITY_META[r].className}`}
                           >
                             <span>{RARITY_META[r].labelTr}</span>
-                            <span className="font-[var(--font-mono)] font-bold">{rarities[r]}</span>
+                            <span className=" font-bold">{rarities[r]}</span>
                           </div>
                         ))}
                       </div>
@@ -181,13 +180,13 @@ export function CompareModal({
 
                     {/* Outfit list */}
                     <div className="space-y-1.5">
-                      <p className="text-[11px] font-medium text-slate-300">Kıyafetler</p>
+                      <p className="text-xs font-medium text-slate-300">Kıyafetler</p>
                       <div className="flex flex-wrap gap-1.5">
                         {outfitItems.map((item) =>
                           item ? (
                             <span
                               key={item.id}
-                              className={`rounded-full border px-2 py-0.5 text-[10px] capitalize ${RARITY_META[item.rarity].className}`}
+                              className={`rounded-full border px-2 py-0.5 text-xs capitalize ${RARITY_META[item.rarity].className}`}
                             >
                               {item.nameTr}
                             </span>

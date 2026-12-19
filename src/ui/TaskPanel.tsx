@@ -7,7 +7,6 @@ import {
   Headphones,
   Info,
   Lightbulb,
-  Sparkles,
   Volume2,
   XCircle,
 } from 'lucide-react'
@@ -226,13 +225,12 @@ export function TaskPanel({
       <div className="border-b border-white/10 px-4 py-3.5">
         <div className="flex items-center justify-between gap-2 mb-2.5">
           <div className="flex items-center gap-2 min-w-0">
-            <Sparkles className="h-4 w-4 text-indigo-300 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-            <h2 className="truncate text-sm font-semibold text-white font-[var(--font-heading)]">
+            <h2 className="truncate text-xl font-semibold tracking-tight text-white">
               Görevler
             </h2>
           </div>
           {bonuses.tokenBoost > 0 && (
-            <span className="rounded-full border border-cyan-400/35 bg-cyan-500/15 px-2 py-0.5 text-[10px] font-semibold text-cyan-200 font-[var(--font-mono)]">
+            <span className="rounded-full border border-cyan-400/35 bg-cyan-500/15 px-2 py-0.5 text-xs font-semibold text-cyan-200">
               +{Math.round(bonuses.tokenBoost * 100)}% Jeton
             </span>
           )}
@@ -251,13 +249,13 @@ export function TaskPanel({
                   setTaskIdx(0)
                   setScenarioFinished(false)
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   active
-                    ? 'bg-indigo-600 text-white'
+                    ? 'bg-white text-[#14102a]'
                     : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10'
                 }`}
               >
-                <span className="font-[var(--font-mono)] text-[10px] opacity-85">{sc.level}</span>
+                <span className=" text-xs opacity-85">{sc.level}</span>
                 <span>{sc.title}</span>
                 {done && <CheckCircle2 className="h-3 w-3 text-emerald-300" strokeWidth={1.75} />}
               </button>
@@ -281,7 +279,7 @@ export function TaskPanel({
                 <CheckCircle2 className="h-7 w-7" strokeWidth={1.5} />
               </div>
               <div className="space-y-1">
-                <h3 className="text-lg font-bold text-white font-[var(--font-heading)]">
+                <h3 className="text-lg font-bold text-white">
                   Senaryo Tamamlandı!
                 </h3>
                 <p className="text-xs leading-relaxed text-slate-300">
@@ -293,7 +291,7 @@ export function TaskPanel({
                 <button
                   type="button"
                   onClick={onOpenShop}
-                  className="rounded-full bg-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
+                  className="rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#14102a] hover:bg-white/85 cursor-pointer"
                 >
                   Mağazayı Aç
                 </button>
@@ -322,24 +320,24 @@ export function TaskPanel({
             >
               {/* Progress & Goal */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-[var(--font-mono)] text-slate-400">
+                <div className="flex items-center justify-between text-xs">
+                  <span className=" text-slate-400">
                     Görev {taskIdx + 1} / {activeScenario.tasks.length}
                   </span>
-                  <span className="font-[var(--font-mono)] text-amber-300">
+                  <span className=" text-amber-300">
                     +{activeTask.reward.coin} Coin · +{activeTask.reward.areaToken}{' '}
                     {areaDef.tokenName}
                   </span>
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-transform duration-300 origin-left"
+                    className="h-full rounded-full bg-white transition-transform duration-300 origin-left"
                     style={{
                       transform: `scaleX(${(taskIdx + 1) / activeScenario.tasks.length})`,
                     }}
                   />
                 </div>
-                <p className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2 text-xs text-slate-300">
+                <p className="text-sm text-white/70">
                   <strong className="text-slate-100">{t('task.goal')}:</strong> {activeScenario.goal}
                 </p>
                 {peerHint && (
@@ -356,19 +354,19 @@ export function TaskPanel({
               {activeTask.type === 'choice' && (
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="w-fit rounded-full border border-sky-400/30 bg-sky-500/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky-200">
+                    <span className="text-sm text-white/60">
                       {t('task.choice')}
                     </span>
                     <button
                       type="button"
                       onClick={() => accessibilityActions.speak(activeTask.question, { force: true })}
                       aria-label={t('task.listen')}
-                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
+                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
                     >
                       <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </button>
                   </div>
-                  <p className="text-sm font-medium leading-relaxed text-white">
+                  <p className="text-lg font-semibold leading-snug text-white">
                     {activeTask.question}
                   </p>
                   <div className="flex flex-col gap-2">
@@ -376,7 +374,7 @@ export function TaskPanel({
                       const isChosen = selectedOption === idx
                       const isRight = idx === activeTask.answer
                       let cls =
-                        'border-white/12 bg-white/[0.04] text-slate-100 hover:border-indigo-400/50 hover:bg-indigo-500/12'
+                        'border-white/12 bg-white/[0.04] text-slate-100 hover:border-white/20 hover:bg-white/15'
                       if (taskCompleted && isRight) {
                         cls = 'border-emerald-400/60 bg-emerald-500/18 text-emerald-100'
                       } else if (isChosen && !isRight) {
@@ -395,7 +393,7 @@ export function TaskPanel({
                                 'choice',
                               )
                             }
-                            className={`flex-1 rounded-xl border px-3.5 py-2.5 text-left text-xs font-medium transition-colors cursor-pointer ${cls}`}
+                            className={`flex-1 rounded-2xl border px-4 py-3 text-left text-sm font-medium transition-colors cursor-pointer ${cls}`}
                           >
                             {opt}
                           </button>
@@ -418,7 +416,7 @@ export function TaskPanel({
               {activeTask.type === 'fillBlank' && (
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="w-fit rounded-full border border-violet-400/30 bg-violet-500/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-violet-200">
+                    <span className="text-sm text-white/60">
                       {t('task.fillBlank')}
                     </span>
                     <button
@@ -430,17 +428,17 @@ export function TaskPanel({
                         )
                       }
                       aria-label={t('task.listen')}
-                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
+                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
                     >
                       <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </button>
                   </div>
-                  <p className="rounded-xl border border-white/10 bg-[#0b101b] px-4 py-3 text-sm font-medium text-white leading-relaxed">
+                  <p className="rounded-xl border border-white/10 bg-black/25 px-4 py-3 text-sm font-medium text-white leading-relaxed">
                     {activeTask.sentence.split('___').map((part, i, arr) => (
                       <span key={i}>
                         {part}
                         {i < arr.length - 1 && (
-                          <span className="mx-1 inline-block rounded-md border border-indigo-400/50 bg-indigo-500/20 px-2 py-0.5 font-[var(--font-mono)] text-indigo-200">
+                          <span className="mx-1 inline-block rounded-md border border-white/20 bg-white/10 px-2 py-0.5 text-white/80">
                             {textInput || '___'}
                           </span>
                         )}
@@ -460,12 +458,12 @@ export function TaskPanel({
                       onChange={(e) => setTextInput(e.target.value)}
                       disabled={taskCompleted}
                       placeholder="Eksik kelimeyi yaz..."
-                      className="flex-1 rounded-xl border border-white/14 bg-white/[0.05] px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
+                      className="flex-1 rounded-xl border border-white/14 bg-white/[0.05] px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-white/20 focus:outline-none"
                     />
                     <button
                       type="submit"
                       disabled={taskCompleted || !textInput.trim()}
-                      className="rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-40 cursor-pointer"
+                      className="rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-[#14102a] hover:bg-white/85 disabled:opacity-40 cursor-pointer"
                     >
                       Kontrol Et
                     </button>
@@ -473,7 +471,7 @@ export function TaskPanel({
                   <button
                     type="button"
                     onClick={() => setHintVisible(true)}
-                    className="inline-flex w-fit items-center gap-1.5 text-[11px] text-amber-300 hover:text-amber-200 cursor-pointer"
+                    className="inline-flex w-fit items-center gap-1.5 text-xs text-amber-300 hover:text-amber-200 cursor-pointer"
                   >
                     <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.5} />
                     <span>
@@ -489,7 +487,7 @@ export function TaskPanel({
               {activeTask.type === 'objectName' && (
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="w-fit rounded-full border border-emerald-400/30 bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-200">
+                    <span className="text-sm text-white/60">
                       {t('task.objectName')}
                     </span>
                     <button
@@ -501,7 +499,7 @@ export function TaskPanel({
                         )
                       }
                       aria-label={t('task.listen')}
-                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
+                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
                     >
                       <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </button>
@@ -512,7 +510,7 @@ export function TaskPanel({
                       <p className="font-semibold">
                         Aranan eşya: {targetObjectItem?.nameTr ?? activeTask.itemId}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-emerald-200/80">
+                      <p className="mt-0.5 text-xs text-emerald-200/80">
                         {isTargetObjectClicked
                           ? '3D sahnede eşyayı seçtin! Şimdi İngilizce adını yaz.'
                           : '1P modunda 3D eşyaya tıklayabilir veya doğrudan İngilizcesini yazabilirsin.'}
@@ -532,12 +530,12 @@ export function TaskPanel({
                       onChange={(e) => setTextInput(e.target.value)}
                       disabled={taskCompleted}
                       placeholder="İngilizce adını yaz..."
-                      className="flex-1 rounded-xl border border-white/14 bg-white/[0.05] px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
+                      className="flex-1 rounded-xl border border-white/14 bg-white/[0.05] px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-white/20 focus:outline-none"
                     />
                     <button
                       type="submit"
                       disabled={taskCompleted || !textInput.trim()}
-                      className="rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-40 cursor-pointer"
+                      className="rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-[#14102a] hover:bg-white/85 disabled:opacity-40 cursor-pointer"
                     >
                       Gönder
                     </button>
@@ -545,7 +543,7 @@ export function TaskPanel({
                   <button
                     type="button"
                     onClick={() => setHintVisible(true)}
-                    className="inline-flex w-fit items-center gap-1.5 text-[11px] text-amber-300 hover:text-amber-200 cursor-pointer"
+                    className="inline-flex w-fit items-center gap-1.5 text-xs text-amber-300 hover:text-amber-200 cursor-pointer"
                   >
                     <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.5} />
                     <span>
@@ -560,16 +558,16 @@ export function TaskPanel({
               {/* TASK TYPE 4: LISTENING */}
               {activeTask.type === 'listening' && (
                 <div className="flex flex-col gap-3">
-                  <span className="w-fit rounded-full border border-cyan-400/30 bg-cyan-500/12 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-cyan-200">
+                  <span className="text-sm text-white/60">
                     Dinleme Görevi
                   </span>
 
-                  <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0b101b] p-3">
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/25 p-3">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => handlePlayAudio(activeTask.audioText, 1)}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#14102a] hover:bg-white/85 cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>{isSpeaking ? 'Okunuyor...' : 'Dinle (1x)'}</span>
@@ -577,7 +575,7 @@ export function TaskPanel({
                       <button
                         type="button"
                         onClick={() => handlePlayAudio(activeTask.audioText, 0.78)}
-                        className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1.5 text-[11px] text-slate-200 hover:bg-white/10 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1.5 text-xs text-slate-200 hover:bg-white/10 cursor-pointer"
                       >
                         <Headphones className="h-3 w-3" strokeWidth={1.5} />
                         <span>Yavaş</span>
@@ -586,7 +584,7 @@ export function TaskPanel({
                     <button
                       type="button"
                       onClick={() => setShowTranscript((prev) => !prev)}
-                      className="text-[11px] text-slate-400 hover:text-slate-200 cursor-pointer"
+                      className="text-xs text-slate-400 hover:text-slate-200 cursor-pointer"
                     >
                       {showTranscript ? 'Gizle' : 'Metin'}
                     </button>
@@ -598,13 +596,13 @@ export function TaskPanel({
                     </p>
                   )}
 
-                  <p className="text-sm font-medium text-white">{activeTask.question}</p>
+                  <p className="text-lg font-semibold leading-snug text-white">{activeTask.question}</p>
                   <div className="flex flex-col gap-2">
                     {activeTask.options.map((opt, idx) => {
                       const isChosen = selectedOption === idx
                       const isRight = idx === activeTask.answer
                       let cls =
-                        'border-white/12 bg-white/[0.04] text-slate-100 hover:border-indigo-400/50 hover:bg-indigo-500/12'
+                        'border-white/12 bg-white/[0.04] text-slate-100 hover:border-white/20 hover:bg-white/15'
                       if (taskCompleted && isRight) {
                         cls = 'border-emerald-400/60 bg-emerald-500/18 text-emerald-100'
                       } else if (isChosen && !isRight) {
@@ -623,7 +621,7 @@ export function TaskPanel({
                               'listening',
                             )
                           }
-                          className={`rounded-xl border px-3.5 py-2.5 text-left text-xs font-medium transition-colors cursor-pointer ${cls}`}
+                          className={`rounded-2xl border px-4 py-3 text-left text-sm font-medium transition-colors cursor-pointer ${cls}`}
                         >
                           {opt}
                         </button>
@@ -671,12 +669,12 @@ export function TaskPanel({
 
               {/* T-15 Fair AI: "Neden bu puan?" expandable explanation via @/game explainReward */}
               {taskCompleted && whyScoreLines.length > 0 && (
-                <div className="rounded-xl border border-indigo-400/30 bg-indigo-500/10 px-3 py-2 text-[11px]">
+                <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs">
                   <button
                     type="button"
                     onClick={() => setShowWhyScore((prev) => !prev)}
                     aria-expanded={showWhyScore}
-                    className="flex w-full items-center justify-between font-semibold text-indigo-200 cursor-pointer"
+                    className="flex w-full items-center justify-between font-semibold text-white/80 cursor-pointer"
                   >
                     <span className="inline-flex items-center gap-1.5">
                       <Info className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -689,7 +687,7 @@ export function TaskPanel({
                       {whyScoreLines.map((line) => (
                         <p key={line}>{line}</p>
                       ))}
-                      <p className="text-[10px] text-slate-400">
+                      <p className="text-xs text-slate-400">
                         Kazanmak için para yoktur; aksan veya yazım hızı cezalandırılmaz.
                       </p>
                     </div>
@@ -707,7 +705,7 @@ export function TaskPanel({
           <button
             type="button"
             onClick={handleAdvanceTask}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 px-4 py-2.5 text-xs font-bold text-[#06281e] transition-transform duration-200 hover:bg-emerald-400 active:scale-[0.98] cursor-pointer"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-semibold text-[#14102a] transition-transform duration-200 hover:bg-white/85 active:scale-[0.98] cursor-pointer"
           >
             <span>
               {taskIdx + 1 < activeScenario.tasks.length ? 'Sonraki Görev' : 'Senaryoyu Bitir'}

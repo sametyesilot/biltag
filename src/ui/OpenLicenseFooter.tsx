@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { Download, GraduationCap, Sparkles } from 'lucide-react'
 import { getAllAreas, getPlacementQuestions, getWardrobeItems } from './contentLoader'
 import { useI18n } from './i18n'
 
@@ -29,31 +28,20 @@ export function OpenLicenseFooter() {
   const { t } = useI18n()
 
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-[#070a12]/90 px-4 py-6 text-xs text-slate-400 md:px-8">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <Sparkles className="h-3.5 w-3.5 text-indigo-300 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-          <span>{t('footer.license')}</span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
+    <footer className="border-t border-white/[0.08] px-5 py-8 text-sm text-white/60 md:px-10">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-8 gap-y-4">
+        <p>{t('footer.license')}</p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <button
             type="button"
             onClick={downloadOpenContentBundle}
-            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/12 px-3.5 py-1.5 font-medium text-emerald-200 transition-colors hover:bg-emerald-500/22 cursor-pointer"
+            className="min-h-10 cursor-pointer hover:text-white"
           >
-            <Download className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-            <span>{t('footer.download')}</span>
+            {t('footer.download')}
           </button>
-
-          <Link
-            to="/teacher"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 font-medium text-slate-200 transition-colors hover:bg-white/12"
-          >
-            <GraduationCap className="h-3.5 w-3.5 text-sky-300" strokeWidth={1.5} aria-hidden="true" />
-            <span>Öğretmen Paneli</span>
+          <Link to="/teacher" className="py-2 hover:text-white">
+            Öğretmen Paneli
           </Link>
-
         </div>
       </div>
     </footer>

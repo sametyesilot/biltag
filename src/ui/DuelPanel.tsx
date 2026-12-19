@@ -6,7 +6,6 @@ import {
   Drama,
   Flag,
   RefreshCw,
-  Sparkles,
   Swords,
   Trophy,
   Volume2,
@@ -648,7 +647,7 @@ export function DuelPanel({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 12 }}
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-      className="pointer-events-auto hud-glass-strong w-[min(35rem,calc(100vw-1.5rem))] overflow-hidden rounded-[1.75rem] border border-indigo-400/45 text-slate-100"
+      className="pointer-events-auto hud-glass-strong w-[min(35rem,calc(100vw-1.5rem))] overflow-hidden rounded-[1.75rem] border border-white/20 text-slate-100"
     >
       {/* Header */}
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
@@ -658,11 +657,11 @@ export function DuelPanel({
           </span>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-white font-[var(--font-heading)]">
+              <h2 className="text-sm font-bold text-white">
                 VS Düello · {myDisplayName} vs {oppDisplayName}
               </h2>
               <span
-                className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${
+                className={`rounded-full border px-2 py-0.5 text-xs font-medium ${
                   isLiveSession
                     ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
                     : 'border-white/15 bg-white/5 text-slate-300'
@@ -671,7 +670,7 @@ export function DuelPanel({
                 {isLiveSession ? 'Canlı' : 'Pratik'}
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-xs text-slate-400">
               {!isLiveSession && demoPhase === 'invite'
                 ? 'Kapıyı çal ve İngilizce davet gönder'
                 : (isLiveSession && liveStatus === 'invited') ||
@@ -743,7 +742,7 @@ export function DuelPanel({
                 disabled={roleCards.length === 0 && !canUseLiveDuel}
                 className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors disabled:opacity-45 cursor-pointer ${
                   mode === 'chat'
-                    ? 'border-violet-400/70 bg-violet-500/18 text-violet-100'
+                    ? 'border-white/20 bg-white/10 text-white/80'
                     : 'border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10'
                 }`}
               >
@@ -763,12 +762,12 @@ export function DuelPanel({
                   onClick={() => setSelectedInvite(i)}
                   className={`rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors cursor-pointer ${
                     selectedInvite === i
-                      ? 'border-indigo-400 bg-indigo-500/20 text-white'
+                      ? 'border-white/20 bg-white/10 text-white'
                       : 'border-white/10 bg-white/[0.04] text-slate-200 hover:bg-white/10'
                   }`}
                 >
                   <p className="font-semibold">{line.en}</p>
-                  <p className="mt-0.5 text-[11px] text-slate-400">{line.tr}</p>
+                  <p className="mt-0.5 text-xs text-slate-400">{line.tr}</p>
                 </button>
               ))}
             </div>
@@ -776,7 +775,7 @@ export function DuelPanel({
               type="button"
               disabled={sendingInvite}
               onClick={() => void handleKnockAndInvite()}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-indigo-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-indigo-500 disabled:opacity-60 cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#14102a] hover:bg-white/85 disabled:opacity-60 cursor-pointer"
             >
               <DoorOpen className="h-4 w-4" strokeWidth={1.5} />
               <span>
@@ -829,7 +828,7 @@ export function DuelPanel({
             <button
               type="button"
               onClick={() => void handleExit()}
-              className="rounded-full bg-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-500 cursor-pointer"
+              className="rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#14102a] hover:bg-white/85 cursor-pointer"
             >
               Odaya Dön
             </button>
@@ -851,9 +850,9 @@ export function DuelPanel({
                         key={rc.id}
                         type="button"
                         onClick={() => setSelectedRoleIdx(idx)}
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold cursor-pointer ${
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer ${
                           idx === selectedRoleIdx
-                            ? 'border-violet-400 bg-violet-500/25 text-white'
+                            ? 'border-white/20 bg-white/10 text-white'
                             : 'border-white/12 bg-white/5 text-slate-300 hover:bg-white/10'
                         }`}
                       >
@@ -862,7 +861,7 @@ export function DuelPanel({
                     ))}
                   </div>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/40 bg-violet-500/20 px-3 py-1 text-xs font-mono text-violet-100">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs tabular-nums text-white/80">
                     <Clock className="h-3.5 w-3.5" strokeWidth={1.5} />
                     {activeRoleCard.level} · {shownTimeLeft}sn
                   </span>
@@ -875,14 +874,14 @@ export function DuelPanel({
                     })
                   }
                   aria-label="Açılış cümlesini dinle"
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
                 >
                   <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </button>
               </div>
 
-              <div className="rounded-xl border border-indigo-400/30 bg-indigo-500/10 px-3.5 py-2.5 text-xs">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-indigo-300">
+              <div className="rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs">
+                <p className="text-xs font-semibold text-white/80">
                   Açılış Repliği
                 </p>
                 <p className="mt-0.5 font-semibold text-white">
@@ -906,7 +905,7 @@ export function DuelPanel({
                         <p className="font-bold text-emerald-200">
                           Sen: {myRole.role}
                         </p>
-                        <p className="mt-1 text-[11px] text-slate-200">
+                        <p className="mt-1 text-xs text-slate-200">
                           {myRole.goal}
                         </p>
                         <div className="mt-2 flex flex-wrap gap-1">
@@ -917,7 +916,7 @@ export function DuelPanel({
                               onClick={() =>
                                 accessibilityActions.speak(phrase, { force: true })
                               }
-                              className="rounded-full border border-emerald-400/35 bg-slate-950/60 px-2 py-0.5 text-[10px] text-emerald-100 hover:bg-emerald-500/20 cursor-pointer"
+                              className="rounded-full border border-emerald-400/35 bg-black/25 px-2 py-0.5 text-xs text-emerald-100 hover:bg-emerald-500/20 cursor-pointer"
                             >
                               🔊 {phrase}
                             </button>
@@ -929,7 +928,7 @@ export function DuelPanel({
                         <p className="font-bold text-amber-200">
                           {oppDisplayName}: {oppRole.role}
                         </p>
-                        <p className="mt-1 text-[11px] text-slate-200">
+                        <p className="mt-1 text-xs text-slate-200">
                           {oppRole.goal}
                         </p>
                         <div className="mt-2 flex flex-wrap gap-1">
@@ -940,7 +939,7 @@ export function DuelPanel({
                               onClick={() =>
                                 accessibilityActions.speak(phrase, { force: true })
                               }
-                              className="rounded-full border border-amber-400/35 bg-slate-950/60 px-2 py-0.5 text-[10px] text-amber-100 hover:bg-amber-500/20 cursor-pointer"
+                              className="rounded-full border border-amber-400/35 bg-black/25 px-2 py-0.5 text-xs text-amber-100 hover:bg-amber-500/20 cursor-pointer"
                             >
                               🔊 {phrase}
                             </button>
@@ -962,11 +961,10 @@ export function DuelPanel({
                   }}
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 cursor-pointer"
                 >
-                  <Sparkles className="h-4 w-4" strokeWidth={1.5} />
                   <span>Rol Pratiğini Tamamla &amp; Katılım Ödülü Al</span>
                 </button>
               ) : (
-                <p className="text-center text-[11px] text-slate-400">
+                <p className="text-center text-xs text-slate-400">
                   Oda sohbetinden rolünü oyna — süre bitince katılım ödülü otomatik işlenir.
                 </p>
               )}
@@ -991,8 +989,8 @@ export function DuelPanel({
               )}
 
               {/* Live Scoreboard + Timer */}
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0b101b] px-4 py-2 text-xs font-[var(--font-mono)]">
-                <span className="font-bold text-indigo-300">
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-4 py-2 text-xs">
+                <span className="font-bold text-white/80">
                   {myDisplayName}: {myScore}
                 </span>
                 <span
@@ -1012,7 +1010,7 @@ export function DuelPanel({
 
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-[11px] text-indigo-200">
+                  <p className="text-xs text-white/80">
                     {activeRound.situation.tr}
                   </p>
                   <p className="mt-0.5 text-sm font-semibold text-white">
@@ -1025,7 +1023,7 @@ export function DuelPanel({
                     accessibilityActions.speak(activeRound.npc, { force: true })
                   }
                   aria-label="Soruyu dinle"
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-indigo-300 hover:bg-white/15 cursor-pointer"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white/80 hover:bg-white/15 cursor-pointer"
                 >
                   <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </button>
@@ -1038,7 +1036,7 @@ export function DuelPanel({
                     type="button"
                     disabled={isLiveSession ? Boolean(live.me?.answered) : demoLocked}
                     onClick={() => void handlePickOption(opt)}
-                    className="rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-left text-xs text-slate-100 transition-colors hover:border-indigo-400/60 hover:bg-indigo-500/18 disabled:opacity-55 cursor-pointer"
+                    className="rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-left text-xs text-slate-100 transition-colors hover:border-white/20 hover:bg-white/15 disabled:opacity-55 cursor-pointer"
                   >
                     {opt.text}
                   </button>
@@ -1046,7 +1044,7 @@ export function DuelPanel({
               </div>
 
               {isLiveSession && live.me?.answered && !liveRoundFeedback && (
-                <p className="rounded-xl border border-indigo-400/35 bg-indigo-500/12 px-3 py-2 text-xs text-indigo-100">
+                <p className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs text-white/80">
                   Yanıtın gönderildi — {oppDisplayName} bekleniyor…
                 </p>
               )}
@@ -1066,7 +1064,7 @@ export function DuelPanel({
               <Trophy className="h-6 w-6" strokeWidth={1.5} />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white font-[var(--font-heading)]">
+              <h3 className="text-lg font-bold text-white">
                 {isLiveSession && liveSettlement
                   ? liveSettlement.outcome === 'win'
                     ? 'Kazandın! Harika performans!'
@@ -1081,7 +1079,7 @@ export function DuelPanel({
                       ? `${oppDisplayName} önde bitirdi — harika pratik!`
                       : 'Berabere! İkiniz de süperdiniz!'}
               </h3>
-              <p className="mt-1 text-xs font-[var(--font-mono)] text-slate-300">
+              <p className="mt-1 text-xs text-slate-300">
                 {myDisplayName} {myScore} — {oppScore} {oppDisplayName}
               </p>
             </div>
@@ -1090,8 +1088,7 @@ export function DuelPanel({
               liveSettlement ? (
                 <div className="flex flex-col items-center gap-2">
                   {liveSettlement.awarded ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-1 text-xs font-semibold text-emerald-200 font-[var(--font-mono)]">
-                      <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-1 text-xs font-semibold text-emerald-200">
                       Ödül: +{liveSettlement.reward.coin} Coin · +
                       {liveSettlement.reward.areaToken} {areaDef.tokenName}
                       {liveSettlement.limit === 'daily' ? ' (%50 günlük)' : ''}
@@ -1106,7 +1103,7 @@ export function DuelPanel({
                     </span>
                   )}
                   {typeof liveSettlement.rating === 'number' && (
-                    <span className="text-xs font-[var(--font-mono)] text-indigo-200">
+                    <span className="text-xs text-white/80">
                       Düello Puanı: {liveSettlement.rating} (
                       {liveSettlement.ratingChange >= 0 ? '+' : ''}
                       {liveSettlement.ratingChange})
@@ -1122,7 +1119,7 @@ export function DuelPanel({
                     <button
                       type="button"
                       onClick={() => void runLiveSettlement(live.session!.id, 0)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/40 bg-indigo-500/20 px-4 py-1.5 text-xs font-semibold text-indigo-100 hover:bg-indigo-500/30 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white/80 hover:bg-white/15 cursor-pointer"
                     >
                       <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.5} />
                       <span>Sonucu Tekrar Kontrol Et</span>
@@ -1131,8 +1128,7 @@ export function DuelPanel({
                 </div>
               )
             ) : demoSettlement?.awarded ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-1 text-xs font-semibold text-emerald-200 font-[var(--font-mono)]">
-                <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-1 text-xs font-semibold text-emerald-200">
                 Ödül: +{demoSettlement.reward.coin} Coin · +
                 {demoSettlement.reward.areaToken} {areaDef.tokenName}
               </span>
@@ -1141,7 +1137,7 @@ export function DuelPanel({
             <button
               type="button"
               onClick={() => void handleExit()}
-              className="rounded-full bg-indigo-600 px-6 py-2 text-xs font-bold text-white hover:bg-indigo-500 cursor-pointer"
+              className="rounded-full bg-white px-6 py-2 text-xs font-bold text-[#14102a] hover:bg-white/85 cursor-pointer"
             >
               Odaya Dön
             </button>
