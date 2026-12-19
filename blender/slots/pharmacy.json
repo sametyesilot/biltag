@@ -1,0 +1,417 @@
+{
+  "areaId": "pharmacy",
+  "slots": [
+    {
+      "id": "counter-left",
+      "position": [
+        -0.45,
+        0.9,
+        -0.62
+      ],
+      "accepts": [
+        "supplies",
+        "medicine",
+        "vitamins"
+      ]
+    },
+    {
+      "id": "counter-right",
+      "position": [
+        0.65,
+        0.9,
+        -0.62
+      ],
+      "accepts": [
+        "equipment",
+        "supplies"
+      ]
+    },
+    {
+      "id": "shelf-wall",
+      "position": [
+        -0.2,
+        0.0,
+        -1.78
+      ],
+      "accepts": [
+        "shelf"
+      ]
+    },
+    {
+      "id": "wall-sign",
+      "position": [
+        1.3,
+        1.75,
+        -2.0
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "wall-side",
+      "position": [
+        -2.0,
+        1.85,
+        0.55
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "bed-spot",
+      "position": [
+        -1.6,
+        0.0,
+        -0.95
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "bed"
+      ]
+    },
+    {
+      "id": "seat-spot",
+      "position": [
+        1.55,
+        0.0,
+        0.75
+      ],
+      "rotation": [
+        0,
+        -1.5708,
+        0
+      ],
+      "accepts": [
+        "seat"
+      ]
+    },
+    {
+      "id": "floor-center",
+      "position": [
+        0.0,
+        0.0,
+        0.35
+      ],
+      "rotation": [
+        0,
+        3.1416,
+        0
+      ],
+      "accepts": [
+        "seat"
+      ],
+      "replaces": "chair_default"
+    },
+    {
+      "id": "ceiling-light",
+      "position": [
+        0.0,
+        2.66,
+        0.0
+      ],
+      "accepts": [
+        "lighting"
+      ]
+    },
+    {
+      "id": "window-display",
+      "position": [
+        -1.85,
+        1.0,
+        0.55
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "vitamins",
+        "supplies"
+      ]
+    },
+    {
+      "id": "display-floor",
+      "position": [
+        -1.65,
+        0.45,
+        1.5
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "display"
+      ]
+    }
+  ],
+  "markers": {
+    "seat": [
+      0.0,
+      0.48,
+      0.35
+    ],
+    "camera1p": [
+      0.0,
+      1.25,
+      0.32
+    ]
+  },
+  "items": [
+    {
+      "id": "first-aid-kit",
+      "category": "supplies",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/first-aid-kit.glb",
+      "size": [
+        0.342,
+        0.259,
+        0.149
+      ]
+    },
+    {
+      "id": "thermometer",
+      "category": "equipment",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/thermometer.glb",
+      "size": [
+        0.1,
+        0.198,
+        0.082
+      ]
+    },
+    {
+      "id": "pill-bottle",
+      "category": "medicine",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/pill-bottle.glb",
+      "size": [
+        0.134,
+        0.104,
+        0.117
+      ]
+    },
+    {
+      "id": "bandages",
+      "category": "supplies",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/bandages.glb",
+      "size": [
+        0.179,
+        0.09,
+        0.132
+      ]
+    },
+    {
+      "id": "stethoscope",
+      "category": "equipment",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/stethoscope.glb",
+      "size": [
+        0.207,
+        0.031,
+        0.216
+      ]
+    },
+    {
+      "id": "wall-clock",
+      "category": "wall-decor",
+      "anchor": "wall",
+      "model": "/models/items/pharmacy/wall-clock.glb",
+      "size": [
+        0.34,
+        0.34,
+        0.048
+      ]
+    },
+    {
+      "id": "medicine-shelf",
+      "category": "shelf",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/medicine-shelf.glb",
+      "size": [
+        1.64,
+        2.035,
+        0.426
+      ]
+    },
+    {
+      "id": "exam-table",
+      "category": "bed",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/exam-table.glb",
+      "size": [
+        1.803,
+        0.985,
+        0.6
+      ]
+    },
+    {
+      "id": "blood-pressure-monitor",
+      "category": "equipment",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/blood-pressure-monitor.glb",
+      "size": [
+        0.32,
+        0.12,
+        0.159
+      ]
+    },
+    {
+      "id": "waiting-sofa",
+      "category": "seat",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/waiting-sofa.glb",
+      "size": [
+        1.59,
+        0.934,
+        0.579
+      ]
+    },
+    {
+      "id": "pharmacy-sign",
+      "category": "wall-decor",
+      "anchor": "wall",
+      "model": "/models/items/pharmacy/pharmacy-sign.glb",
+      "size": [
+        1.1,
+        0.34,
+        0.062
+      ]
+    },
+    {
+      "id": "face-masks",
+      "category": "supplies",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/face-masks.glb",
+      "size": [
+        0.212,
+        0.107,
+        0.154
+      ]
+    },
+    {
+      "id": "hand-sanitizer",
+      "category": "supplies",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/hand-sanitizer.glb",
+      "size": [
+        0.075,
+        0.199,
+        0.077
+      ]
+    },
+    {
+      "id": "vitamin-bottle",
+      "category": "vitamins",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/vitamin-bottle.glb",
+      "size": [
+        0.087,
+        0.135,
+        0.123
+      ]
+    },
+    {
+      "id": "cough-syrup",
+      "category": "medicine",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/cough-syrup.glb",
+      "size": [
+        0.106,
+        0.158,
+        0.093
+      ]
+    },
+    {
+      "id": "digital-thermometer",
+      "category": "equipment",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/digital-thermometer.glb",
+      "size": [
+        0.08,
+        0.185,
+        0.073
+      ]
+    },
+    {
+      "id": "pill-organizer",
+      "category": "medicine",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/pill-organizer.glb",
+      "size": [
+        0.24,
+        0.09,
+        0.076
+      ]
+    },
+    {
+      "id": "hanging-lamp",
+      "category": "lighting",
+      "anchor": "ceiling",
+      "model": "/models/items/pharmacy/hanging-lamp.glb",
+      "size": [
+        1.202,
+        0.505,
+        0.262
+      ]
+    },
+    {
+      "id": "eye-chart",
+      "category": "wall-decor",
+      "anchor": "wall",
+      "model": "/models/items/pharmacy/eye-chart.glb",
+      "size": [
+        0.46,
+        0.68,
+        0.022
+      ]
+    },
+    {
+      "id": "infrared-thermometer",
+      "category": "equipment",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/infrared-thermometer.glb",
+      "size": [
+        0.149,
+        0.178,
+        0.14
+      ]
+    },
+    {
+      "id": "pill-dispenser-cabinet",
+      "category": "display",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/pill-dispenser-cabinet.glb",
+      "size": [
+        0.56,
+        0.52,
+        0.305
+      ]
+    },
+    {
+      "id": "golden-mortar-pestle",
+      "category": "equipment",
+      "anchor": "floor",
+      "model": "/models/items/pharmacy/golden-mortar-pestle.glb",
+      "size": [
+        0.218,
+        0.318,
+        0.2
+      ]
+    }
+  ]
+}

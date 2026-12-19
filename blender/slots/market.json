@@ -1,0 +1,435 @@
+{
+  "areaId": "market",
+  "slots": [
+    {
+      "id": "shelf-left",
+      "position": [
+        -1.3,
+        1.0,
+        -1.73
+      ],
+      "accepts": [
+        "grocery",
+        "bakery"
+      ]
+    },
+    {
+      "id": "shelf-center",
+      "position": [
+        -0.15,
+        1.0,
+        -1.73
+      ],
+      "accepts": [
+        "grocery",
+        "produce"
+      ]
+    },
+    {
+      "id": "shelf-right",
+      "position": [
+        1.0,
+        1.0,
+        -1.73
+      ],
+      "accepts": [
+        "produce",
+        "grocery"
+      ]
+    },
+    {
+      "id": "fridge-corner",
+      "position": [
+        1.62,
+        0.0,
+        -0.75
+      ],
+      "rotation": [
+        0,
+        -1.5708,
+        0
+      ],
+      "accepts": [
+        "appliance"
+      ]
+    },
+    {
+      "id": "counter-left",
+      "position": [
+        -0.65,
+        0.9,
+        -0.13
+      ],
+      "accepts": [
+        "checkout"
+      ]
+    },
+    {
+      "id": "counter-right",
+      "position": [
+        0.2,
+        0.905,
+        -0.13
+      ],
+      "accepts": [
+        "checkout",
+        "basket"
+      ]
+    },
+    {
+      "id": "floor-center",
+      "position": [
+        0.75,
+        0.0,
+        0.85
+      ],
+      "accepts": [
+        "cart"
+      ]
+    },
+    {
+      "id": "floor-left",
+      "position": [
+        -1.64,
+        0.55,
+        1.15
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "produce"
+      ]
+    },
+    {
+      "id": "wall-sign",
+      "position": [
+        -0.15,
+        2.05,
+        -2.0
+      ],
+      "accepts": [
+        "signage"
+      ]
+    },
+    {
+      "id": "ceiling-hanger",
+      "position": [
+        0.0,
+        2.66,
+        0.0
+      ],
+      "accepts": [
+        "hanging-signage"
+      ]
+    },
+    {
+      "id": "bakery-table",
+      "position": [
+        -1.66,
+        0.8,
+        -0.45
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "bakery",
+        "grocery"
+      ]
+    },
+    {
+      "id": "freezer-corner",
+      "position": [
+        1.62,
+        0.0,
+        0.35
+      ],
+      "rotation": [
+        0,
+        -1.5708,
+        0
+      ],
+      "accepts": [
+        "frozen"
+      ]
+    },
+    {
+      "id": "window-ledge",
+      "position": [
+        -1.84,
+        1.35,
+        1.15
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "bakery",
+        "grocery"
+      ]
+    }
+  ],
+  "markers": {
+    "seat": [
+      -0.25,
+      0.65,
+      0.55
+    ],
+    "camera1p": [
+      -0.25,
+      1.4,
+      0.55
+    ]
+  },
+  "items": [
+    {
+      "id": "shopping-basket",
+      "category": "basket",
+      "anchor": "floor",
+      "model": "/models/items/market/shopping-basket.glb",
+      "size": [
+        0.415,
+        0.353,
+        0.301
+      ]
+    },
+    {
+      "id": "apples",
+      "category": "produce",
+      "anchor": "floor",
+      "model": "/models/items/market/apples.glb",
+      "size": [
+        0.352,
+        0.131,
+        0.252
+      ]
+    },
+    {
+      "id": "loaf-of-bread",
+      "category": "grocery",
+      "anchor": "floor",
+      "model": "/models/items/market/loaf-of-bread.glb",
+      "size": [
+        0.278,
+        0.123,
+        0.187
+      ]
+    },
+    {
+      "id": "milk-carton",
+      "category": "grocery",
+      "anchor": "floor",
+      "model": "/models/items/market/milk-carton.glb",
+      "size": [
+        0.097,
+        0.257,
+        0.098
+      ]
+    },
+    {
+      "id": "price-sign",
+      "category": "signage",
+      "anchor": "wall",
+      "model": "/models/items/market/price-sign.glb",
+      "size": [
+        0.56,
+        0.36,
+        0.026
+      ]
+    },
+    {
+      "id": "weighing-scale",
+      "category": "checkout",
+      "anchor": "floor",
+      "model": "/models/items/market/weighing-scale.glb",
+      "size": [
+        0.32,
+        0.395,
+        0.3
+      ]
+    },
+    {
+      "id": "shopping-cart",
+      "category": "cart",
+      "anchor": "floor",
+      "model": "/models/items/market/shopping-cart.glb",
+      "size": [
+        0.444,
+        0.967,
+        0.732
+      ]
+    },
+    {
+      "id": "produce-stand",
+      "category": "produce",
+      "anchor": "floor",
+      "model": "/models/items/market/produce-stand.glb",
+      "size": [
+        0.865,
+        0.51,
+        0.403
+      ]
+    },
+    {
+      "id": "cash-register",
+      "category": "checkout",
+      "anchor": "floor",
+      "model": "/models/items/market/cash-register.glb",
+      "size": [
+        0.42,
+        0.418,
+        0.403
+      ]
+    },
+    {
+      "id": "fridge-display",
+      "category": "appliance",
+      "anchor": "floor",
+      "model": "/models/items/market/fridge-display.glb",
+      "size": [
+        0.95,
+        1.95,
+        0.679
+      ]
+    },
+    {
+      "id": "neon-sale-sign",
+      "category": "signage",
+      "anchor": "wall",
+      "model": "/models/items/market/neon-sale-sign.glb",
+      "size": [
+        1.1,
+        0.46,
+        0.054
+      ]
+    },
+    {
+      "id": "baguette",
+      "category": "bakery",
+      "anchor": "floor",
+      "model": "/models/items/market/baguette.glb",
+      "size": [
+        0.22,
+        0.496,
+        0.22
+      ]
+    },
+    {
+      "id": "frozen-peas",
+      "category": "frozen",
+      "anchor": "floor",
+      "model": "/models/items/market/frozen-peas.glb",
+      "size": [
+        0.5,
+        0.566,
+        0.364
+      ]
+    },
+    {
+      "id": "bananas",
+      "category": "produce",
+      "anchor": "floor",
+      "model": "/models/items/market/bananas.glb",
+      "size": [
+        0.143,
+        0.111,
+        0.177
+      ]
+    },
+    {
+      "id": "paper-bag",
+      "category": "basket",
+      "anchor": "floor",
+      "model": "/models/items/market/paper-bag.glb",
+      "size": [
+        0.29,
+        0.484,
+        0.194
+      ]
+    },
+    {
+      "id": "fruit-crate",
+      "category": "produce",
+      "anchor": "floor",
+      "model": "/models/items/market/fruit-crate.glb",
+      "size": [
+        0.532,
+        0.164,
+        0.361
+      ]
+    },
+    {
+      "id": "bakery-rack",
+      "category": "bakery",
+      "anchor": "floor",
+      "model": "/models/items/market/bakery-rack.glb",
+      "size": [
+        0.66,
+        0.52,
+        0.28
+      ]
+    },
+    {
+      "id": "hanging-aisle-sign",
+      "category": "hanging-signage",
+      "anchor": "ceiling",
+      "model": "/models/items/market/hanging-aisle-sign.glb",
+      "size": [
+        1.0,
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "ice-cream-freezer",
+      "category": "frozen",
+      "anchor": "floor",
+      "model": "/models/items/market/ice-cream-freezer.glb",
+      "size": [
+        1.0,
+        0.905,
+        0.627
+      ]
+    },
+    {
+      "id": "smart-cart",
+      "category": "cart",
+      "anchor": "floor",
+      "model": "/models/items/market/smart-cart.glb",
+      "size": [
+        0.444,
+        1.141,
+        0.734
+      ]
+    },
+    {
+      "id": "glass-bakery-case",
+      "category": "bakery",
+      "anchor": "floor",
+      "model": "/models/items/market/glass-bakery-case.glb",
+      "size": [
+        0.8,
+        0.495,
+        0.38
+      ]
+    },
+    {
+      "id": "golden-shopping-cart",
+      "category": "cart",
+      "anchor": "floor",
+      "model": "/models/items/market/golden-shopping-cart.glb",
+      "size": [
+        0.444,
+        0.967,
+        0.732
+      ]
+    }
+  ]
+}

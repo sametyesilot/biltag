@@ -1,0 +1,425 @@
+{
+  "areaId": "gym",
+  "slots": [
+    {
+      "id": "treadmill-spot",
+      "position": [
+        -1.35,
+        0.0,
+        -1.1
+      ],
+      "accepts": [
+        "cardio"
+      ]
+    },
+    {
+      "id": "rack-floor",
+      "position": [
+        1.2,
+        0.0,
+        -1.6
+      ],
+      "accepts": [
+        "weights"
+      ]
+    },
+    {
+      "id": "floor-mat",
+      "position": [
+        0.0,
+        0.0,
+        0.15
+      ],
+      "accepts": [
+        "mat"
+      ]
+    },
+    {
+      "id": "bench-spot",
+      "position": [
+        1.35,
+        0.0,
+        -0.2
+      ],
+      "rotation": [
+        0,
+        -1.5708,
+        0
+      ],
+      "accepts": [
+        "bench"
+      ]
+    },
+    {
+      "id": "wall-mirror",
+      "position": [
+        0.0,
+        1.35,
+        -2.0
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "wall-side",
+      "position": [
+        -2.0,
+        1.75,
+        -0.1
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "shelf-right",
+      "position": [
+        1.35,
+        1.5,
+        -1.85
+      ],
+      "accepts": [
+        "accessory"
+      ]
+    },
+    {
+      "id": "floor-left",
+      "position": [
+        -1.45,
+        0.0,
+        1.5
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "weights",
+        "accessory"
+      ]
+    },
+    {
+      "id": "ceiling-hook",
+      "position": [
+        -0.55,
+        2.64,
+        -0.95
+      ],
+      "accepts": [
+        "hanging"
+      ]
+    },
+    {
+      "id": "locker-wall",
+      "position": [
+        -1.77,
+        0.45,
+        0.0
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "storage",
+        "accessory"
+      ]
+    },
+    {
+      "id": "recovery-corner",
+      "position": [
+        1.45,
+        0.0,
+        1.2
+      ],
+      "rotation": [
+        0,
+        -1.5708,
+        0
+      ],
+      "accepts": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "window-ledge",
+      "position": [
+        -1.85,
+        1.1,
+        0.95
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "accessory"
+      ]
+    }
+  ],
+  "markers": {
+    "seat": [
+      0.0,
+      0.48,
+      0.95
+    ],
+    "camera1p": [
+      0.0,
+      1.2,
+      0.93
+    ]
+  },
+  "items": [
+    {
+      "id": "yoga-mat",
+      "category": "mat",
+      "anchor": "floor",
+      "model": "/models/items/gym/yoga-mat.glb",
+      "size": [
+        1.585,
+        0.09,
+        0.61
+      ]
+    },
+    {
+      "id": "dumbbells",
+      "category": "weights",
+      "anchor": "floor",
+      "model": "/models/items/gym/dumbbells.glb",
+      "size": [
+        0.308,
+        0.11,
+        0.286
+      ]
+    },
+    {
+      "id": "water-bottle",
+      "category": "accessory",
+      "anchor": "floor",
+      "model": "/models/items/gym/water-bottle.glb",
+      "size": [
+        0.075,
+        0.244,
+        0.076
+      ]
+    },
+    {
+      "id": "towel",
+      "category": "accessory",
+      "anchor": "floor",
+      "model": "/models/items/gym/towel.glb",
+      "size": [
+        0.3,
+        0.128,
+        0.203
+      ]
+    },
+    {
+      "id": "jump-rope",
+      "category": "accessory",
+      "anchor": "floor",
+      "model": "/models/items/gym/jump-rope.glb",
+      "size": [
+        0.27,
+        0.044,
+        0.329
+      ]
+    },
+    {
+      "id": "stopwatch",
+      "category": "accessory",
+      "anchor": "floor",
+      "model": "/models/items/gym/stopwatch.glb",
+      "size": [
+        0.08,
+        0.135,
+        0.05
+      ]
+    },
+    {
+      "id": "kettlebell",
+      "category": "weights",
+      "anchor": "floor",
+      "model": "/models/items/gym/kettlebell.glb",
+      "size": [
+        0.435,
+        0.283,
+        0.2
+      ]
+    },
+    {
+      "id": "treadmill",
+      "category": "cardio",
+      "anchor": "floor",
+      "model": "/models/items/gym/treadmill.glb",
+      "size": [
+        0.74,
+        1.556,
+        1.5
+      ]
+    },
+    {
+      "id": "weight-bench",
+      "category": "bench",
+      "anchor": "floor",
+      "model": "/models/items/gym/weight-bench.glb",
+      "size": [
+        1.21,
+        1.165,
+        1.5
+      ]
+    },
+    {
+      "id": "wall-mirror",
+      "category": "wall-decor",
+      "anchor": "wall",
+      "model": "/models/items/gym/wall-mirror.glb",
+      "size": [
+        1.56,
+        1.56,
+        0.044
+      ]
+    },
+    {
+      "id": "gold-trophy",
+      "category": "accessory",
+      "anchor": "floor",
+      "model": "/models/items/gym/gold-trophy.glb",
+      "size": [
+        0.274,
+        0.33,
+        0.168
+      ]
+    },
+    {
+      "id": "resistance-band",
+      "category": "accessory",
+      "anchor": "floor",
+      "model": "/models/items/gym/resistance-band.glb",
+      "size": [
+        0.257,
+        0.05,
+        0.168
+      ]
+    },
+    {
+      "id": "lifting-gloves",
+      "category": "accessory",
+      "anchor": "floor",
+      "model": "/models/items/gym/lifting-gloves.glb",
+      "size": [
+        0.276,
+        0.04,
+        0.188
+      ]
+    },
+    {
+      "id": "gym-bag",
+      "category": "storage",
+      "anchor": "floor",
+      "model": "/models/items/gym/gym-bag.glb",
+      "size": [
+        0.5,
+        0.382,
+        0.277
+      ]
+    },
+    {
+      "id": "protein-shaker",
+      "category": "accessory",
+      "anchor": "floor",
+      "model": "/models/items/gym/protein-shaker.glb",
+      "size": [
+        0.096,
+        0.23,
+        0.096
+      ]
+    },
+    {
+      "id": "insulated-bottle",
+      "category": "accessory",
+      "anchor": "floor",
+      "model": "/models/items/gym/insulated-bottle.glb",
+      "size": [
+        0.077,
+        0.318,
+        0.078
+      ]
+    },
+    {
+      "id": "thick-exercise-mat",
+      "category": "mat",
+      "anchor": "floor",
+      "model": "/models/items/gym/thick-exercise-mat.glb",
+      "size": [
+        1.795,
+        0.045,
+        0.678
+      ]
+    },
+    {
+      "id": "foam-roller",
+      "category": "recovery",
+      "anchor": "floor",
+      "model": "/models/items/gym/foam-roller.glb",
+      "size": [
+        0.45,
+        0.174,
+        0.174
+      ]
+    },
+    {
+      "id": "punching-bag",
+      "category": "hanging",
+      "anchor": "ceiling",
+      "model": "/models/items/gym/punching-bag.glb",
+      "size": [
+        0.343,
+        1.55,
+        0.354
+      ]
+    },
+    {
+      "id": "dumbbell-set",
+      "category": "weights",
+      "anchor": "floor",
+      "model": "/models/items/gym/dumbbell-set.glb",
+      "size": [
+        1.05,
+        0.896,
+        0.481
+      ]
+    },
+    {
+      "id": "smart-rack",
+      "category": "weights",
+      "anchor": "floor",
+      "model": "/models/items/gym/smart-rack.glb",
+      "size": [
+        1.11,
+        1.349,
+        0.5
+      ]
+    },
+    {
+      "id": "neon-fitness-sign",
+      "category": "wall-decor",
+      "anchor": "wall",
+      "model": "/models/items/gym/neon-fitness-sign.glb",
+      "size": [
+        1.15,
+        0.5,
+        0.053
+      ]
+    }
+  ]
+}
