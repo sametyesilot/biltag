@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { animate } from 'animejs'
 import { completeRedirectLogin, firebaseConfigured, loginWithGoogle, useAuth } from '@/firebase'
+import { END_MIN, skyAt, START_MIN } from '@/ui/daySky'
 import { LandingScene, RING_AREAS, type ScrollPhases } from './LandingScene'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -74,16 +75,6 @@ function updateCaptions(p: number) {
   if (card) card.dataset.bought = p >= BUY_AT ? 'yes' : 'no'
 }
 
-// Günün saatleri ↔ gökyüzü rengi. Scroll ilerledikçe sayfa bir günü yaşar.
-const SKY: [number, string, string][] = [
-  [0, '#2a1a3e', '#ff8a4c'], // 07:30 gün doğumu
-  [0.3, '#1b3a8f', '#4f8dff'], // öğlen
-  [0.6, '#163c7a', '#2bb3a3'], // öğleden sonra
-  [0.85, '#2b1259', '#c13dff'], // akşam
-  [1, '#120a2e', '#ff4f8b'], // gece
-]
-const START_MIN = 7 * 60 + 30
-const END_MIN = 20 * 60 + 30
 
 // RING_AREAS sırasıyla aynı: mekân turu bu metinleri gösterir.
 const ROUTE: Record<string, [string, string, string]> = {
@@ -97,19 +88,6 @@ const ROUTE: Record<string, [string, string, string]> = {
   gym: ['18:30', 'Spor salonu', 'Antrenörünle konuş, hedefini anlat.'],
   pizzeria: ['19:30', 'Pizzacı', 'Menüyü oku, sipariş ver, hesabı böl.'],
   pharmacy: ['20:30', 'Eczane', 'Şikâyetini anlat, ilaç etiketini oku.'],
-}
-
-function mix(a: string, b: string, t: number) {
-  const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16)
-  const ch = (s: number) => Math.round(((pa >> s) & 255) + ((((pb >> s) & 255) - ((pa >> s) & 255)) * t))
-  return `rgb(${ch(16)},${ch(8)},${ch(0)})`
-}
-function skyAt(p: number) {
-  let i = 0
-  while (i < SKY.length - 2 && p > SKY[i + 1][0]) i++
-  const [p0, t0, b0] = SKY[i], [p1, t1, b1] = SKY[i + 1]
-  const t = Math.min(1, Math.max(0, (p - p0) / (p1 - p0)))
-  return [mix(t0, t1, t), mix(b0, b1, t)]
 }
 
 export function LandingPage() {

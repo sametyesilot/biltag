@@ -1,3 +1,4 @@
+import { DayBackdrop } from '@/ui/DayBackdrop'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'motion/react'
@@ -84,6 +85,7 @@ export function ParentReportPage() {
   return (
     <div className="relative min-h-[100dvh] bg-day px-4 py-12 text-slate-50 sm:px-8">
 
+      <DayBackdrop area="library" />
       <main className="relative z-10 mx-auto max-w-2xl">
         <div className="mb-6 flex items-center justify-between">
           <Link

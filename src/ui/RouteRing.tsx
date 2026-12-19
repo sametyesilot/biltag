@@ -4,6 +4,7 @@ import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 import type { AreaId } from '@/types'
 import { useLiteMode } from '@/three/lite/useLiteMode'
 import { RING_ORDER, ringSettle, ringStop, shortName } from './routeRingMath'
+import { skyForTime } from './daySky'
 import { AREA_ROUTE_META, getAreaById } from './contentLoader'
 import { useAccessibility } from './accessibility'
 import { AreaErrorBoundary, detectWebGLAvailable } from './AreaErrorBoundary'
@@ -127,6 +128,14 @@ export function RouteRing({ startId, note }: { startId: AreaId; note: string }) 
 
   const id = RING_ORDER[stop]!
   const area = getAreaById(id)!
+
+  // Ana sayfadaki gibi gökyüzü, öndeki mekânın saatine döner.
+  useEffect(() => {
+    const page = section.current?.closest<HTMLElement>('.bg-day')
+    const [sky, glow] = skyForTime(area.timeOfDay)
+    page?.style.setProperty('--sky', sky!)
+    page?.style.setProperty('--glow', glow!)
+  }, [area.timeOfDay])
   const poster = (
     <img
       key={id}
@@ -149,7 +158,7 @@ export function RouteRing({ startId, note }: { startId: AreaId; note: string }) 
     >
       <div
         ref={zone}
-        className="absolute inset-0 touch-pan-y select-none [mask-image:linear-gradient(to_top,transparent,#000_30%)]"
+        className="day-horizon absolute inset-0 touch-pan-y select-none [mask-image:linear-gradient(to_top,transparent,#000_30%)]"
       >
         {lite || !webgl ? (
           poster
@@ -158,6 +167,7 @@ export function RouteRing({ startId, note }: { startId: AreaId; note: string }) 
             <Suspense fallback={null}>
               <RingScene
                 target={target}
+                  sky={skyForTime(area.timeOfDay)[0]!}
                 active={active}
                 reduced={reducedMotion}
                 onSelect={(areaId) => navigate(`/area/${areaId}`)}

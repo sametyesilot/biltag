@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useKidsMode } from '@/three/kidsMode'
 import { useLiteMode } from '@/three/lite/useLiteMode'
+import { DayBackdrop } from '@/ui/DayBackdrop'
 import { FloatingNav } from '@/ui/FloatingNav'
 import { PageHeader, chip } from '@/ui/PageHeader'
 import { OpenLicenseFooter, downloadOpenContentBundle } from '@/ui/OpenLicenseFooter'
@@ -258,6 +259,7 @@ export function ThemesPage() {
   return (
     <div className="relative min-h-[100dvh] bg-day text-slate-50">
 
+      <DayBackdrop area="transit" />
       <FloatingNav />
 
       <main className="relative z-10 mx-auto max-w-[1200px] px-5 pb-28 pt-28 md:px-10 md:pt-36">

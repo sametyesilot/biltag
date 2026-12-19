@@ -7,6 +7,7 @@ import { calculateSkillProfile } from '@/game'
 import type { SkillStats } from '@/game'
 import { shareWeeklyReport } from '@/teacher'
 import { useAppStore } from '@/ui/appStore'
+import { DayBackdrop } from '@/ui/DayBackdrop'
 import { FloatingNav } from '@/ui/FloatingNav'
 import { PageHeader, cta } from '@/ui/PageHeader'
 
@@ -196,6 +197,7 @@ export function SkillsPage() {
   return (
     <div className="relative min-h-[100dvh] bg-day text-slate-50">
 
+      <DayBackdrop area="library" />
       <FloatingNav />
 
       <main className="relative z-10 mx-auto max-w-[1200px] px-5 pb-28 pt-28 md:px-10 md:pt-36">

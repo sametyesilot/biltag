@@ -15,6 +15,7 @@ import {
 import type { ScenarioDef } from '@/types'
 import { firebaseConfigured, useAuth } from '@/firebase'
 import { createClass, getClassSummary, joinClass } from '@/teacher'
+import { DayBackdrop } from '@/ui/DayBackdrop'
 import { FloatingNav } from '@/ui/FloatingNav'
 import { Stat } from '@/ui/PageHeader'
 
@@ -397,6 +398,7 @@ export function TeacherPage() {
   return (
     <div className="relative min-h-[100dvh] bg-day text-slate-50">
 
+      <DayBackdrop area="school" />
       <FloatingNav />
 
       <main className="relative z-10 mx-auto max-w-[1200px] px-5 pb-28 pt-28 md:px-10 md:pt-36">

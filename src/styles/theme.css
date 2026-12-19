@@ -149,12 +149,46 @@
   }
 }
 
+@property --sky {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2a1a3e;
+}
+
+@property --glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff8a4c;
+}
+
+/* Günün Rotası'nda halkanın arkasındaki ufuk: gün doğumu turuncu, öğlen mavi, akşam mor. */
+.day-horizon {
+  background: linear-gradient(
+    180deg,
+    #06060d 0%,
+    color-mix(in oklab, var(--sky) 88%, #06060d) 30%,
+    color-mix(in oklab, var(--glow) 42%, var(--sky)) 47%,
+    color-mix(in oklab, var(--sky) 72%, #06060d) 60%,
+    color-mix(in oklab, var(--sky) 45%, #06060d) 100%
+  );
+  transition:
+    --sky 700ms ease-out,
+    --glow 700ms ease-out;
+}
+:root[data-contrast='high'] .day-horizon {
+  background: #000;
+}
+
 /* Giriş sayfasıyla aynı zemin: düz koyu, altta günün saatinin rengi hafifçe sızar (--sky: FloatingNav). */
 .bg-day {
-  background: linear-gradient(180deg, #06060d 0%, color-mix(in oklab, var(--sky, #2a1a3e) 38%, #06060d) 100%) fixed;
+  background: linear-gradient(180deg, #06060d 0%, color-mix(in oklab, var(--sky, #2a1a3e) 62%, #06060d) 100%) fixed;
+  transition: --sky 700ms ease-out;
 }
 :root[data-contrast='high'] .bg-day {
   background: #000;
+}
+:root[data-contrast='high'] .day-backdrop {
+  display: none;
 }
 
 /* Büyük, sıkı başlık yazısı. */

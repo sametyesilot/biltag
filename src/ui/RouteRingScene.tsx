@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState, type MutableRefObject } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Environment } from '@react-three/drei'
 import * as THREE from 'three'
@@ -7,8 +7,10 @@ import { AreaRing, RING_AREAS } from '@/three/AreaRing'
 
 const N = RING_AREAS.length
 
-function Rig({ target, index, reduced }: { target: MutableRefObject<number>; index: MutableRefObject<number>; reduced: boolean }) {
-  useFrame(({ camera, pointer, size }, dt) => {
+function Rig({ target, index, sky, reduced }: { sky: string; target: MutableRefObject<number>; index: MutableRefObject<number>; reduced: boolean }) {
+  const fog = useMemo(() => new THREE.Color(sky).multiplyScalar(0.8), [sky])
+  useFrame(({ camera, pointer, size, scene }, dt) => {
+    scene.fog?.color.lerp(fog, 0.06)
     // Dar ekranda yazı altta çok yer kaplar: kamera uzaklaşır, halka yukarı çıkar.
     const narrow = size.width < size.height
     const d = Math.min(dt, 0.05)
@@ -23,8 +25,10 @@ function Rig({ target, index, reduced }: { target: MutableRefObject<number>; ind
 }
 
 /** "Günün Rotası"ndaki dönen halka: ana sayfadakiyle aynı mekânlar, ışık ve kamera. */
-export default function RouteRingScene({ target, active, reduced, onSelect }: {
+export default function RouteRingScene({ target, sky, active, reduced, onSelect }: {
   target: MutableRefObject<number>
+  /** Öndeki mekânın saatindeki gökyüzü: uzaktaki odalar bu renge karışır. */
+  sky: string
   active: boolean
   reduced: boolean
   onSelect: (id: AreaId) => void
@@ -51,10 +55,6 @@ export default function RouteRingScene({ target, active, reduced, onSelect }: {
       aria-hidden
     >
       <fog attach="fog" args={['#0b0a14', 9, 34]} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.52, -1]}>
-        <circleGeometry args={[60, 96]} />
-        <meshStandardMaterial color="#2a2438" roughness={0.95} metalness={0} />
-      </mesh>
       <hemisphereLight args={['#c9c3ff', '#1b1626', 0.35]} />
       <ambientLight intensity={0.35} />
       <directionalLight position={[3, 6, 3]} intensity={1.4} />
@@ -62,7 +62,7 @@ export default function RouteRingScene({ target, active, reduced, onSelect }: {
         <Environment preset="apartment" />
       </Suspense>
       <AreaRing read={() => ({ index: index.current, presence: 1 })} onSelect={onSelect} isLoaded={isLoaded} />
-      <Rig target={target} index={index} reduced={reduced} />
+      <Rig sky={sky} target={target} index={index} reduced={reduced} />
     </Canvas>
   )
 }

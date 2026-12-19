@@ -6,6 +6,7 @@ import { getAllAreas } from '@/ui/contentLoader'
 import { buildLeaderboard, useAppStore } from '@/ui/appStore'
 import type { RankedLeaderboardRow } from '@/ui/appStore'
 import { useI18n } from '@/ui/i18n'
+import { DayBackdrop } from '@/ui/DayBackdrop'
 import { FloatingNav } from '@/ui/FloatingNav'
 import { PageHeader, Stat, chip, cta } from '@/ui/PageHeader'
 import { OpenLicenseFooter } from '@/ui/OpenLicenseFooter'
@@ -151,6 +152,7 @@ export function LeaderboardPage() {
   return (
     <div className="relative min-h-[100dvh] bg-day text-slate-50">
 
+      <DayBackdrop area="gym" />
       <FloatingNav />
 
       <main className="relative z-10 mx-auto max-w-[1200px] px-5 pb-28 pt-28 md:px-10 md:pt-36">

@@ -7,6 +7,7 @@ import { useOnlineStatus } from '@/offline'
 import { useAppStore } from './appStore'
 import { accessibilityActions, useAccessibility } from './accessibility'
 import { useI18n } from './i18n'
+import { skyForTime } from './daySky'
 import { SettingsPanel } from './SettingsPanel'
 import { SubtitleBar } from './SubtitleBar'
 
@@ -16,14 +17,6 @@ const NAV_ITEMS = [
   { to: '/leaderboard', key: 'nav.leaderboard' as const },
   { to: '/profil', key: 'nav.profile' as const },
 ] as const
-
-/** Giriş sayfasındaki gökyüzü renkleri: zemin, oyuncunun gerçek saatine göre hafifçe renklenir. */
-function skyForHour(hour: number) {
-  if (hour >= 6 && hour < 11) return '#2a1a3e'
-  if (hour >= 11 && hour < 15) return '#1b3a8f'
-  if (hour >= 15 && hour < 18) return '#163c7a'
-  return hour >= 18 && hour < 22 ? '#2b1259' : '#120a2e'
-}
 
 export function FloatingNav() {
   const location = useLocation()
@@ -36,7 +29,17 @@ export function FloatingNav() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    document.documentElement.style.setProperty('--sky', skyForHour(new Date().getHours()))
+    const [sky, glow] = skyForTime(new Date().toTimeString().slice(0, 5))
+    document.documentElement.style.setProperty('--sky', sky!)
+    document.documentElement.style.setProperty('--glow', glow!)
+  }, [])
+
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   async function handleLogout() {
@@ -50,10 +53,17 @@ export function FloatingNav() {
   return (
     <>
       <header
-        className="fixed inset-x-0 top-0 border-b border-white/[0.07] bg-[#06060d]/85 backdrop-blur-xl"
+        className="pointer-events-none fixed inset-x-0 top-0 pb-6"
         style={{ zIndex: 'var(--z-header)' }}
       >
-        <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-4 px-5 md:px-10">
+        {/* Sayfanın başında ana sayfadaki gibi şeffaf; kayınca altından geçen yazı okunmasın diye koyulaşır. */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 bg-gradient-to-b from-[#06060d] from-60% to-transparent transition-opacity duration-300 ${
+            scrolled ? 'opacity-100' : 'opacity-40'
+          }`}
+        />
+        <div className="pointer-events-auto relative mx-auto flex h-16 max-w-[1400px] items-center gap-4 px-5 md:px-10">
           <Link to="/" className="text-lg font-semibold tracking-tight text-white">
             EduLife
           </Link>

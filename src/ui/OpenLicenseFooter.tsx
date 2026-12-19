@@ -28,7 +28,7 @@ export function OpenLicenseFooter() {
   const { t } = useI18n()
 
   return (
-    <footer className="border-t border-white/[0.08] px-5 py-8 text-sm text-white/60 md:px-10">
+    <footer className="relative z-10 border-t border-white/[0.08] px-5 py-8 text-sm text-white/60 md:px-10">
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <p>{t('footer.license')}</p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

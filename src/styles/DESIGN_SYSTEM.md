@@ -8,7 +8,7 @@ Giriş sayfasının (`src/pages/landing/`) dili uygulamanın içinde de geçerli
 - `src/styles/tailwind-theme.ts` — Tailwind v3 `theme.extend` yedeği, `RARITY_META` ve `MOTION_TOKENS` sabitleri.
 
 ## Tasarım Kararları
-- **Zemin:** `.bg-day` (`#06060d`, altta günün saatinin rengi; `--sky` değerini `FloatingNav` yazar). Bulanık renk lekesi, mor düğme, başlık üstü büyük harfli etiket ve yıldız simgesi kullanılmaz.
+- **Zemin:** `.bg-day` ve menü sayfalarında `<DayBackdrop area="…" />` (arkada sabit bir oda görüntüsü, kaydıkça kararır). Günün Rotası halkasında `.day-horizon`: renk öndeki mekânın saatinden gelir (`src/ui/daySky.ts`). Bulanık renk lekesi, mor düğme, başlık üstü etiket ve yıldız simgesi kullanılmaz.
 - **Ortak parçalar:** `src/ui/PageHeader.tsx` (`PageHeader`, `Stat`, `chip`, `cta`). Yeni sayfa bunlarla başlar.
 - **Ana düğme:** beyaz zemin, `#14102a` yazı. İkincil: `bg-white/10`. Seçili süzgeç de beyazdır.
 - **Liste:** iç içe kart yerine ince çizgiyle ayrılmış satırlar.

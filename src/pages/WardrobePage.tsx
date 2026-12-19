@@ -8,6 +8,7 @@ import { RARITY_META } from '@/styles/tailwind-theme'
 import { getWardrobeItems } from '@/ui/contentLoader'
 import { appActions, computeWardrobeStyleScore, useAppStore } from '@/ui/appStore'
 import { useI18n } from '@/ui/i18n'
+import { DayBackdrop } from '@/ui/DayBackdrop'
 import { FloatingNav } from '@/ui/FloatingNav'
 import { PageHeader, Stat, chip } from '@/ui/PageHeader'
 import { OpenLicenseFooter } from '@/ui/OpenLicenseFooter'
@@ -84,6 +85,7 @@ export function WardrobePage() {
   return (
     <div className="relative min-h-[100dvh] bg-day text-slate-50">
 
+      <DayBackdrop area="room" />
       <FloatingNav />
 
       <main className="relative z-10 mx-auto max-w-[1200px] px-5 pb-28 pt-28 md:px-10 md:pt-36">
