@@ -12,9 +12,10 @@ describe('Seviyeli kelime listesi', () => {
       const data = JSON.parse(fs.readFileSync(path.join(DIR, `${areaId}.json`), 'utf8'))
       assert.equal(data.areaId, areaId)
       for (const level of ['A1', 'A2', 'B1', 'B2']) {
-        assert.ok(data.words.some((w: { level: string }) => w.level === level), level)
+        assert.ok(data.words.filter((w: { level: string }) => w.level === level).length >= 12, level)
       }
       assert.equal(new Set(data.words.map((w: { en: string }) => w.en)).size, data.words.length)
+      assert.equal(new Set(data.words.map((w: { example: string }) => w.example)).size, data.words.length)
       for (const w of data.words) {
         assert.ok(w.en && w.tr && w.example && w.exampleTr, w.en)
         assert.ok(w.tatoeba.en && w.tatoeba.enBy && w.tatoeba.trBy, w.en)

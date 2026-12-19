@@ -177,6 +177,81 @@
       }
     },
     {
+      "en": "sugar",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "şeker",
+      "example": "There is no sugar in the bowl.",
+      "exampleTr": "Kapta şeker yok.",
+      "tatoeba": {
+        "en": 35186,
+        "enBy": "CM",
+        "tr": 5366181,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "You mustn't buy donuts. They are only fat and sugar.",
+        "lesson": "Lesson 44: Making Healthy Choices",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-44-making-healthy-choices/3688552.html"
+      }
+    },
+    {
+      "en": "potato",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "patates",
+      "example": "We ate a potato salad.",
+      "exampleTr": "Bir patates salatası yedik.",
+      "tatoeba": {
+        "en": 2580847,
+        "enBy": "Hybrid",
+        "tr": 2595369,
+        "trBy": "meinung44"
+      }
+    },
+    {
+      "en": "hungry",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "aç",
+      "example": "I'm hungry because I didn't eat breakfast.",
+      "exampleTr": "Kahvaltı yapmadığım için açım.",
+      "tatoeba": {
+        "en": 2712656,
+        "enBy": "CK",
+        "tr": 3173813,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "cheese",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "peynir",
+      "example": "There's some cheese in the refrigerator.",
+      "exampleTr": "Buzdolabında biraz peynir var.",
+      "tatoeba": {
+        "en": 6528340,
+        "enBy": "CK",
+        "tr": 6563102,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "meal",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "öğün, yemek",
+      "example": "Wash your hands before each meal.",
+      "exampleTr": "Her yemekten önce ellerini yıka.",
+      "tatoeba": {
+        "en": 322353,
+        "enBy": "CK",
+        "tr": 1622485,
+        "trBy": "duran"
+      }
+    },
+    {
       "en": "salt",
       "pos": "noun",
       "level": "A2",
@@ -337,6 +412,76 @@
       }
     },
     {
+      "en": "plate",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "tabak",
+      "example": "Wash your plate, please.",
+      "exampleTr": "Tabağınızı yıkayın, lütfen.",
+      "tatoeba": {
+        "en": 6694819,
+        "enBy": "Eccles17",
+        "tr": 6795556,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "pour",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "dökmek, (içecek) koymak",
+      "example": "Pour the tea into the cup.",
+      "exampleTr": "Çayı fincana dök.",
+      "tatoeba": {
+        "en": 7884726,
+        "enBy": "Hybrid",
+        "tr": 7885748,
+        "trBy": "soliloquist"
+      }
+    },
+    {
+      "en": "raw",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "çiğ",
+      "example": "Is eating raw eggs safe?",
+      "exampleTr": "Çiğ yumurta yemek güvenli midir?",
+      "tatoeba": {
+        "en": 954001,
+        "enBy": "CK",
+        "tr": 1282399,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "jam",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "reçel",
+      "example": "I have bread and jam for breakfast.",
+      "exampleTr": "Kahvaltıda ekmek ve reçel yerim.",
+      "tatoeba": {
+        "en": 12399243,
+        "enBy": "bolt6",
+        "tr": 12399594,
+        "trBy": "Iye_Tete"
+      }
+    },
+    {
+      "en": "container",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "kap",
+      "example": "This container is completely watertight.",
+      "exampleTr": "Bu kap tamamen su geçirmez.",
+      "tatoeba": {
+        "en": 2321253,
+        "enBy": "Hybrid",
+        "tr": 4483397,
+        "trBy": "deyta"
+      }
+    },
+    {
       "en": "kettle",
       "pos": "noun",
       "level": "B1",
@@ -487,6 +632,76 @@
       }
     },
     {
+      "en": "freezer",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "derin dondurucu",
+      "example": "I have ice cream in the freezer.",
+      "exampleTr": "Dondurucuda dondurmam var.",
+      "tatoeba": {
+        "en": 3824580,
+        "enBy": "CK",
+        "tr": 3864549,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "dishwasher",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "bulaşık makinesi",
+      "example": "Do you want me to run the dishwasher?",
+      "exampleTr": "Bulaşık makinesini çalıştırmamı ister misin?",
+      "tatoeba": {
+        "en": 6927549,
+        "enBy": "Eccles17",
+        "tr": 6927960,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "jar",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "kavanoz",
+      "example": "He gave me a jar of jam.",
+      "exampleTr": "Bana bir kavanoz reçel verdi.",
+      "tatoeba": {
+        "en": 10481518,
+        "enBy": "sundown",
+        "tr": 10482307,
+        "trBy": "soliloquist"
+      }
+    },
+    {
+      "en": "cucumber",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "salatalık",
+      "example": "I am eating a cucumber.",
+      "exampleTr": "Ben bir salatalık yiyorum.",
+      "tatoeba": {
+        "en": 870110,
+        "enBy": "user",
+        "tr": 1216571,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "lettuce",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "marul",
+      "example": "Should I wash the lettuce?",
+      "exampleTr": "Marulu yıkamam gerekiyor mu?",
+      "tatoeba": {
+        "en": 3932276,
+        "enBy": "jm",
+        "tr": 4832900,
+        "trBy": "duran"
+      }
+    },
+    {
       "en": "lid",
       "pos": "noun",
       "level": "B2",
@@ -624,6 +839,76 @@
         "enBy": "lukaszpp",
         "tr": 4263492,
         "trBy": "duran"
+      }
+    },
+    {
+      "en": "tender",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "yumuşak (et)",
+      "example": "The meat was very tender inside.",
+      "exampleTr": "Etin içi çok yumuşaktı.",
+      "tatoeba": {
+        "en": 2300574,
+        "enBy": "Hybrid",
+        "tr": 12507183,
+        "trBy": "misi2991"
+      }
+    },
+    {
+      "en": "wipe",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "silmek",
+      "example": "Would you wipe the table for me?",
+      "exampleTr": "Benim için masayı siler misin?",
+      "tatoeba": {
+        "en": 39589,
+        "enBy": "CK",
+        "tr": 1413960,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "coconut",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "hindistan cevizi",
+      "example": "I drink coconut water in the morning.",
+      "exampleTr": "Sabahları hindistan cevizi suyu içerim.",
+      "tatoeba": {
+        "en": 2769099,
+        "enBy": "Hybrid",
+        "tr": 4932103,
+        "trBy": "tulin"
+      }
+    },
+    {
+      "en": "tablecloth",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "masa örtüsü",
+      "example": "I spilled coffee on your tablecloth.",
+      "exampleTr": "Ben senin masa örtüne kahve döktüm.",
+      "tatoeba": {
+        "en": 39641,
+        "enBy": "CK",
+        "tr": 1083559,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "soak",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "ıslatmak, suda bekletmek",
+      "example": "Soak them overnight.",
+      "exampleTr": "Geceden ıslatın.",
+      "tatoeba": {
+        "en": 6953273,
+        "enBy": "Eccles17",
+        "tr": 6954435,
+        "trBy": "soliloquist"
       }
     }
   ]

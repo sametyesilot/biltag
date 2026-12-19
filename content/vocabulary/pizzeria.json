@@ -162,6 +162,101 @@
       }
     },
     {
+      "en": "birthday",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "doğum günü",
+      "example": "We celebrated his birthday.",
+      "exampleTr": "Biz onun doğum gününü kutladık.",
+      "tatoeba": {
+        "en": 263218,
+        "enBy": "CK",
+        "tr": 1315234,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Happy Birthday, William Shakespeare!",
+        "lesson": "Lesson 12: Meet My Family",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-12-meet-my-family/3301733.html"
+      }
+    },
+    {
+      "en": "guest",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "misafir",
+      "example": "Is it OK if I bring a guest?",
+      "exampleTr": "Bir konuk getirmemin bir sakıncası var mı?",
+      "tatoeba": {
+        "en": 4665770,
+        "enBy": "CK",
+        "tr": 4899878,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "When do our guests arrive?",
+        "lesson": "Lesson 35: Let’s Make Dinner!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-35-lets-make-dinner/3571922.html"
+      }
+    },
+    {
+      "en": "celebrate",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "kutlamak",
+      "example": "How did you celebrate your birthday?",
+      "exampleTr": "Doğum gününü nasıl kutladın?",
+      "tatoeba": {
+        "en": 276751,
+        "enBy": "CK",
+        "tr": 1085399,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "I knew it! Congratulations! Let's go celebrate.",
+        "lesson": "Lesson 2: The Interview",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-2/3960471.html"
+      }
+    },
+    {
+      "en": "bring",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "getirmek",
+      "example": "Bring me some cold water.",
+      "exampleTr": "Bana biraz soğuk su getirin.",
+      "tatoeba": {
+        "en": 326051,
+        "enBy": "CK",
+        "tr": 1289076,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "And I'll bring them back tomorrow.",
+        "lesson": "Lesson 46: May I Borrow That?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-46-may-i-borrow-that/3723588.html"
+      }
+    },
+    {
+      "en": "family",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "aile",
+      "example": "The family ate dinner together.",
+      "exampleTr": "Aile, akşam yemeğini birlikte yedi.",
+      "tatoeba": {
+        "en": 49308,
+        "enBy": "CK",
+        "tr": 789099,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "I'm thinking about my family. I'm feeling homesick.",
+        "lesson": "Lesson 12: Meet My Family",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-12-meet-my-family/3301733.html"
+      }
+    },
+    {
       "en": "dessert",
       "pos": "noun",
       "level": "A2",
@@ -303,6 +398,81 @@
       }
     },
     {
+      "en": "spaghetti",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "spagetti",
+      "example": "We boil water to cook spaghetti.",
+      "exampleTr": "Biz spagetti pişirmek için su kaynatıyoruz.",
+      "tatoeba": {
+        "en": 1710426,
+        "enBy": "Amastan",
+        "tr": 4780779,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "seafood",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "deniz ürünleri",
+      "example": "What's your favorite type of seafood?",
+      "exampleTr": "Favori deniz ürünü türün nedir?",
+      "tatoeba": {
+        "en": 906926,
+        "enBy": "CK",
+        "tr": 1716514,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Is that all the seafood that you need?",
+        "lesson": "Lesson 30: Rolling on the River",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-30-rolling-river/3522798.html"
+      }
+    },
+    {
+      "en": "steak",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "biftek",
+      "example": "I want to eat a steak.",
+      "exampleTr": "Bir biftek yemek istiyorum.",
+      "tatoeba": {
+        "en": 3867525,
+        "enBy": "Jenn",
+        "tr": 4681165,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "bite",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "ısırık, lokma",
+      "example": "Here, try a bite of this.",
+      "exampleTr": "Buyurun bundan bir lokma deneyin.",
+      "tatoeba": {
+        "en": 3563613,
+        "enBy": "CK",
+        "tr": 4084796,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "manager",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "müdür, yönetici",
+      "example": "I'm going to complain to the manager.",
+      "exampleTr": "Yöneticiye şikâyet edeceğim.",
+      "tatoeba": {
+        "en": 246276,
+        "enBy": "CK",
+        "tr": 1087844,
+        "trBy": "duran"
+      }
+    },
+    {
       "en": "reservation",
       "pos": "noun",
       "level": "B1",
@@ -402,6 +572,76 @@
         "en": 282476,
         "enBy": "CK",
         "tr": 1316464,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "salmon",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "somon",
+      "example": "Salmon is my favorite fish to eat.",
+      "exampleTr": "Somon yemek için benim favori balığımdır.",
+      "tatoeba": {
+        "en": 954258,
+        "enBy": "CK",
+        "tr": 1638887,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "tuna",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "ton balığı",
+      "example": "I ate a tuna salad.",
+      "exampleTr": "Bir ton balığı salatası yedim.",
+      "tatoeba": {
+        "en": 4540919,
+        "enBy": "Hybrid",
+        "tr": 4541617,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "tasteless",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "tatsız",
+      "example": "These tomatoes are tasteless.",
+      "exampleTr": "Bu domatesler tatsız.",
+      "tatoeba": {
+        "en": 1815164,
+        "enBy": "wallebot",
+        "tr": 4778136,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "service",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "hizmet, servis",
+      "example": "Are you satisfied with the service here?",
+      "exampleTr": "Burada servisten memnun musunuz?",
+      "tatoeba": {
+        "en": 6064306,
+        "enBy": "CK",
+        "tr": 6064417,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "cancel",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "iptal etmek",
+      "example": "I'd like to cancel my reservation.",
+      "exampleTr": "Rezervasyonumu iptal ettirmek istiyorum.",
+      "tatoeba": {
+        "en": 2016678,
+        "enBy": "CK",
+        "tr": 4461788,
         "trBy": "duran"
       }
     },
@@ -553,6 +793,81 @@
         "line": "Yummy! You brought my lunch! Thanks, Agent Flamingo!",
         "lesson": "Lesson 49: Operation Spy!",
         "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-49-operation-spy/3763537.html"
+      }
+    },
+    {
+      "en": "dissatisfied",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "memnun olmayan",
+      "example": "He was dissatisfied with the service at the hotel where he stayed.",
+      "exampleTr": "Kaldığı otelin hizmetinden memnun kalmadı.",
+      "tatoeba": {
+        "en": 8549244,
+        "enBy": "ET",
+        "tr": 8549079,
+        "trBy": "Cumle_Kurucu"
+      }
+    },
+    {
+      "en": "lick",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "yalamak",
+      "example": "I cannot lick my fingers. I'm not a cat.",
+      "exampleTr": "Parmaklarımı yalayamam. Ben kedi değilim.",
+      "tatoeba": {
+        "en": 1685904,
+        "enBy": "Amastan",
+        "tr": 4246160,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "crab",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "yengeç",
+      "example": "Do you know how to cook a crab?",
+      "exampleTr": "Bir yengeci nasıl pişireceğini biliyor musun?",
+      "tatoeba": {
+        "en": 2039384,
+        "enBy": "Eldad",
+        "tr": 2053286,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Ok, now I want to buy some crabs.",
+        "lesson": "Lesson 30: Rolling on the River",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-30-rolling-river/3522798.html"
+      }
+    },
+    {
+      "en": "luxurious",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "lüks",
+      "example": "He makes enough money to live a luxurious life.",
+      "exampleTr": "O, lüks bir hayat yaşamaya yetecek kadar para kazanır.",
+      "tatoeba": {
+        "en": 5379458,
+        "enBy": "yamashin",
+        "tr": 5379478,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "herb",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "aromatik bitki, ot",
+      "example": "The herb used in that pasta sauce might be parsley.",
+      "exampleTr": "Bu makarna sosunda kullanılan bitki maydanoz olabilir.",
+      "tatoeba": {
+        "en": 781129,
+        "enBy": "AlanF_US",
+        "tr": 1069056,
+        "trBy": "duran"
       }
     }
   ]

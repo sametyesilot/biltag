@@ -177,6 +177,86 @@
       }
     },
     {
+      "en": "copy",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kopya, nüsha",
+      "example": "Do you have a copy?",
+      "exampleTr": "Kopyan var mı?",
+      "tatoeba": {
+        "en": 2130904,
+        "enBy": "Hybrid",
+        "tr": 2131012,
+        "trBy": "johnnysinsinyigeni"
+      }
+    },
+    {
+      "en": "information",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "bilgi",
+      "example": "He found out this information online.",
+      "exampleTr": "Bu bilgiyi internetten buldu.",
+      "tatoeba": {
+        "en": 844690,
+        "enBy": "eastasiastudent",
+        "tr": 865912,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "My name means Massive Information Navigation Device, for You!",
+        "lesson": "Lesson 32: Welcome to the Treehouse!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-32-welcome-treehouse/3547306.html"
+      }
+    },
+    {
+      "en": "paragraph",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "paragraf",
+      "example": "Can you understand the meaning of this paragraph?",
+      "exampleTr": "Bu paragrafın anlamını anlayabiliyor musun?",
+      "tatoeba": {
+        "en": 1064471,
+        "enBy": "CK",
+        "tr": 1064627,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "describe",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "tarif etmek, betimlemek",
+      "example": "There are no words to describe it.",
+      "exampleTr": "Bunu tanımlayacak kelimeler yok.",
+      "tatoeba": {
+        "en": 5684349,
+        "enBy": "protondonor",
+        "tr": 5696368,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "noise",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "gürültü",
+      "example": "The noise is disturbing me.",
+      "exampleTr": "Gürültü beni rahatsız ediyor.",
+      "tatoeba": {
+        "en": 2629410,
+        "enBy": "Joseph",
+        "tr": 1266327,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "I'm not the one making all the noise.",
+        "lesson": "Lesson 19: Movie Night",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-19/4242927.html"
+      }
+    },
+    {
       "en": "lend",
       "pos": "verb",
       "level": "A2",
@@ -299,6 +379,76 @@
       }
     },
     {
+      "en": "adventure",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "macera",
+      "example": "I read a book of adventure stories.",
+      "exampleTr": "Bir macera öyküleri kitabı okudum.",
+      "tatoeba": {
+        "en": 261735,
+        "enBy": "CK",
+        "tr": 1651727,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "imagination",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "hayal gücü",
+      "example": "I leave it to your imagination.",
+      "exampleTr": "Ben onu senin hayal gücüne bırakıyorum.",
+      "tatoeba": {
+        "en": 54392,
+        "enBy": "CK",
+        "tr": 1383244,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "silence",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "sessizlik",
+      "example": "There was a moment of silence.",
+      "exampleTr": "Bir anlık sessizlik vardı.",
+      "tatoeba": {
+        "en": 807076,
+        "enBy": "Source_VOA",
+        "tr": 1541874,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "disturb",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "rahatsız etmek",
+      "example": "Don't disturb me while I'm studying.",
+      "exampleTr": "Çalışırken beni rahatsız etmeyin.",
+      "tatoeba": {
+        "en": 251805,
+        "enBy": "CK",
+        "tr": 1692365,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "ancient",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "antik, çok eski",
+      "example": "Tom found an ancient gold coin.",
+      "exampleTr": "Tom eski bir altın sikke buldu.",
+      "tatoeba": {
+        "en": 3386121,
+        "enBy": "Hybrid",
+        "tr": 3595211,
+        "trBy": "deyta"
+      }
+    },
+    {
       "en": "silent",
       "pos": "adjective",
       "level": "B1",
@@ -413,6 +563,76 @@
         "enBy": "sundown",
         "tr": 1625597,
         "trBy": "freefighter"
+      }
+    },
+    {
+      "en": "encyclopedia",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "ansiklopedi",
+      "example": "Are you interested in buying an encyclopedia?",
+      "exampleTr": "Bir ansiklopedi almakla ilgileniyor musunuz?",
+      "tatoeba": {
+        "en": 318293,
+        "enBy": "CM",
+        "tr": 1874447,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "comedy",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "komedi",
+      "example": "This film is a comedy.",
+      "exampleTr": "Bu film bir komedi.",
+      "tatoeba": {
+        "en": 1219690,
+        "enBy": "sundown",
+        "tr": 5305568,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "proverb",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "atasözü",
+      "example": "This is a proverb that I don't understand.",
+      "exampleTr": "Bu, anlamadığım bir atasözü.",
+      "tatoeba": {
+        "en": 1428491,
+        "enBy": "CK",
+        "tr": 1813548,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "handwriting",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "el yazısı",
+      "example": "Your handwriting is hard to read.",
+      "exampleTr": "El yazın zor okunuyor.",
+      "tatoeba": {
+        "en": 6254169,
+        "enBy": "CK",
+        "tr": 8094143,
+        "trBy": "tulin"
+      }
+    },
+    {
+      "en": "document",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "belge",
+      "example": "Could you translate this document into French?",
+      "exampleTr": "Bu belgeyi Fransızcaya tercüme edebilir misin?",
+      "tatoeba": {
+        "en": 3824526,
+        "enBy": "CK",
+        "tr": 3869490,
+        "trBy": "duran"
       }
     },
     {
@@ -553,6 +773,76 @@
         "enBy": "CK",
         "tr": 1770479,
         "trBy": "duran"
+      }
+    },
+    {
+      "en": "plot",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "konu, olay örgüsü",
+      "example": "I didn't like the plot of the movie.",
+      "exampleTr": "Filmin konusunu sevmedim.",
+      "tatoeba": {
+        "en": 2258740,
+        "enBy": "_undertoad",
+        "tr": 4710459,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "genre",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "tür (edebiyat, film)",
+      "example": "The historical novel is a popular genre of literature.",
+      "exampleTr": "Tarihi roman popüler bir edebiyat türüdür.",
+      "tatoeba": {
+        "en": 8946728,
+        "enBy": "sundown",
+        "tr": 12792246,
+        "trBy": "ada_b"
+      }
+    },
+    {
+      "en": "theme",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "tema",
+      "example": "What is the theme of his latest novel?",
+      "exampleTr": "Onun en son romanının teması nedir?",
+      "tatoeba": {
+        "en": 285210,
+        "enBy": "Eldad",
+        "tr": 5671720,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "interpret",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "yorumlamak",
+      "example": "I don't know how to interpret his words.",
+      "exampleTr": "Onun sözlerini nasıl yorumlayacağımı bilmiyorum.",
+      "tatoeba": {
+        "en": 286170,
+        "enBy": "CK",
+        "tr": 1753772,
+        "trBy": "freefighter"
+      }
+    },
+    {
+      "en": "criticism",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "eleştiri",
+      "example": "His book became an object of criticism.",
+      "exampleTr": "Onun kitabı eleştiri konusu haline geldi.",
+      "tatoeba": {
+        "en": 287155,
+        "enBy": "CM",
+        "tr": 4769558,
+        "trBy": "deyta"
       }
     }
   ]

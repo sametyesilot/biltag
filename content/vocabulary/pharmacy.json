@@ -177,6 +177,81 @@
       }
     },
     {
+      "en": "health",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "sağlık",
+      "example": "Is this harmful to my health?",
+      "exampleTr": "Bu benim sağlığıma zararlı mı?",
+      "tatoeba": {
+        "en": 3943738,
+        "enBy": "sabretou",
+        "tr": 5365603,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "body",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "vücut",
+      "example": "What part of your body hurts?",
+      "exampleTr": "Vücudunun hangi kısmı ağrıyor?",
+      "tatoeba": {
+        "en": 13908734,
+        "enBy": "frpzzd",
+        "tr": 13912569,
+        "trBy": "serefsaid"
+      }
+    },
+    {
+      "en": "nose",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "burun",
+      "example": "Please breathe through your nose.",
+      "exampleTr": "Lütfen burnunuzdan nefes alın.",
+      "tatoeba": {
+        "en": 318197,
+        "enBy": "CK",
+        "tr": 1454780,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "heart",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kalp",
+      "example": "He put his hand on his heart.",
+      "exampleTr": "Elini kalbine koydu.",
+      "tatoeba": {
+        "en": 313264,
+        "enBy": "Dejo",
+        "tr": 3605085,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "feel",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "hissetmek",
+      "example": "I feel kind of sick.",
+      "exampleTr": "Biraz hasta hissediyorum.",
+      "tatoeba": {
+        "en": 2325990,
+        "enBy": "CK",
+        "tr": 2494276,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Anna, are you feeling okay?",
+        "lesson": "Lesson 27: Fish out of Water",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-27/4374632.html"
+      }
+    },
+    {
       "en": "stomach",
       "pos": "noun",
       "level": "A2",
@@ -327,6 +402,76 @@
       }
     },
     {
+      "en": "dentist",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "diş hekimi",
+      "example": "If your tooth hurts, you should see a dentist.",
+      "exampleTr": "Dişlerin ağrırsa diş hekimine gitmelisin.",
+      "tatoeba": {
+        "en": 263585,
+        "enBy": "CK",
+        "tr": 1727183,
+        "trBy": "freefighter"
+      }
+    },
+    {
+      "en": "soap",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "sabun",
+      "example": "We wash our hands with soap.",
+      "exampleTr": "Ellerimizi sabunla yıkıyoruz.",
+      "tatoeba": {
+        "en": 5912783,
+        "enBy": "jan_Keto",
+        "tr": 5913135,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "wheelchair",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "tekerlekli sandalye",
+      "example": "I don't need a wheelchair.",
+      "exampleTr": "Tekerlekli sandalyeye ihtiyacım yok.",
+      "tatoeba": {
+        "en": 2276133,
+        "enBy": "CK",
+        "tr": 4576384,
+        "trBy": "tulin"
+      }
+    },
+    {
+      "en": "weak",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "zayıf, güçsüz",
+      "example": "I feel a little weak today.",
+      "exampleTr": "Bugün biraz güçsüz hissediyorum.",
+      "tatoeba": {
+        "en": 242720,
+        "enBy": "CK",
+        "tr": 1312877,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "harmful",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "zararlı",
+      "example": "Some medicines can be harmful to the body.",
+      "exampleTr": "Bazı ilaçlar vücut için zararlı olabilir.",
+      "tatoeba": {
+        "en": 1553550,
+        "enBy": "jorge855",
+        "tr": 3467454,
+        "trBy": "deyta"
+      }
+    },
+    {
       "en": "flu",
       "pos": "noun",
       "level": "B1",
@@ -472,6 +617,76 @@
       }
     },
     {
+      "en": "ambulance",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "ambulans",
+      "example": "He's hurt! Call an ambulance!",
+      "exampleTr": "O yaralı! Ambulans çağır!",
+      "tatoeba": {
+        "en": 2773373,
+        "enBy": "CH",
+        "tr": 5077607,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "surgery",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "ameliyat",
+      "example": "What kind of surgery do you need?",
+      "exampleTr": "Ne tür ameliyata ihtiyacın var?",
+      "tatoeba": {
+        "en": 3413309,
+        "enBy": "CK",
+        "tr": 4149994,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "surgeon",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "cerrah",
+      "example": "The surgeon operated on the patient.",
+      "exampleTr": "Cerrah, hastayı ameliyat etti.",
+      "tatoeba": {
+        "en": 48977,
+        "enBy": "CM",
+        "tr": 5354201,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "virus",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "virüs",
+      "example": "Aren't you afraid of catching a virus?",
+      "exampleTr": "Bir virüs kapmaktan korkmuyor musunuz?",
+      "tatoeba": {
+        "en": 3535822,
+        "enBy": "adamtrousers",
+        "tr": 5252842,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "skin",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "cilt, deri",
+      "example": "The skin is the largest organ of the body.",
+      "exampleTr": "Deri, vücudun en büyük organıdır.",
+      "tatoeba": {
+        "en": 733794,
+        "enBy": "darinmex",
+        "tr": 3385186,
+        "trBy": "deyta"
+      }
+    },
+    {
       "en": "throat",
       "pos": "noun",
       "level": "B2",
@@ -613,6 +828,76 @@
         "en": 1369203,
         "enBy": "sacredceltic",
         "tr": 1254871,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "pneumonia",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "zatürre",
+      "example": "I was diagnosed with pneumonia.",
+      "exampleTr": "Zatürre olduğum teşhis edildi.",
+      "tatoeba": {
+        "en": 3861729,
+        "enBy": "mervert1",
+        "tr": 3862170,
+        "trBy": "fgedikli"
+      }
+    },
+    {
+      "en": "relieve",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "hafifletmek",
+      "example": "Do you have anything to relieve a headache?",
+      "exampleTr": "Baş ağrısını hafifletecek bir şeyin var mı?",
+      "tatoeba": {
+        "en": 25053,
+        "enBy": "CK",
+        "tr": 5693312,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "scar",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "yara izi",
+      "example": "The wound left a scar on his arm.",
+      "exampleTr": "Yara kolunda bir iz bıraktı.",
+      "tatoeba": {
+        "en": 1304628,
+        "enBy": "CH",
+        "tr": 1620365,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "hygiene",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "hijyen",
+      "example": "Personal hygiene is important for everyone.",
+      "exampleTr": "Kişisel hijyen herkes için önemlidir.",
+      "tatoeba": {
+        "en": 13229072,
+        "enBy": "Nuel",
+        "tr": 13231857,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "ointment",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "merhem",
+      "example": "Do you apply some ointment on this wound?",
+      "exampleTr": "Bu yaraya biraz merhem sürer misiniz?",
+      "tatoeba": {
+        "en": 1778294,
+        "enBy": "Amastan",
+        "tr": 5670129,
         "trBy": "duran"
       }
     }

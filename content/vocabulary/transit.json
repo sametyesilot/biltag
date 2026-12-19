@@ -182,6 +182,86 @@
       }
     },
     {
+      "en": "driver",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "sürücü, şoför",
+      "example": "The driver stopped the bus.",
+      "exampleTr": "Sürücü, otobüsü durdurdu.",
+      "tatoeba": {
+        "en": 5358141,
+        "enBy": "CK",
+        "tr": 5362677,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Anna, did you get your driver's license?",
+        "lesson": "Lesson 28: I Passed It!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-28-i-passed-it/3487865.html"
+      }
+    },
+    {
+      "en": "seat",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "koltuk, oturacak yer",
+      "example": "Go back to your seat.",
+      "exampleTr": "Koltuğunuza geri dönün.",
+      "tatoeba": {
+        "en": 17013,
+        "enBy": "CK",
+        "tr": 1220589,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Hi, Anna! Have a seat.",
+        "lesson": "Lesson 29: A Long Time Ago",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-29-a-long-time-ago/3509519.html"
+      }
+    },
+    {
+      "en": "bridge",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "köprü",
+      "example": "Look at the train crossing the bridge.",
+      "exampleTr": "Köprüyü geçen trene bak.",
+      "tatoeba": {
+        "en": 1085018,
+        "enBy": "CK",
+        "tr": 1085055,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "airport",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "havaalanı",
+      "example": "I'm at the airport right now.",
+      "exampleTr": "Şu anda havaalanındayım.",
+      "tatoeba": {
+        "en": 2543040,
+        "enBy": "CK",
+        "tr": 479525,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "subway",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "metro",
+      "example": "Do you have a subway map?",
+      "exampleTr": "Bir metro haritan var mı?",
+      "tatoeba": {
+        "en": 277076,
+        "enBy": "CK",
+        "tr": 1286455,
+        "trBy": "duran"
+      }
+    },
+    {
       "en": "road",
       "pos": "noun",
       "level": "A2",
@@ -304,6 +384,81 @@
       }
     },
     {
+      "en": "flight",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "uçuş",
+      "example": "I don't want to miss my flight.",
+      "exampleTr": "Ben uçuşumu kaçırmak istemiyorum.",
+      "tatoeba": {
+        "en": 318009,
+        "enBy": "CK",
+        "tr": 1401398,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "suitcase",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "bavul",
+      "example": "My suitcase is missing.",
+      "exampleTr": "Bavulum kayıp.",
+      "tatoeba": {
+        "en": 6271311,
+        "enBy": "CK",
+        "tr": 6294633,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "abroad",
+      "pos": "adverb",
+      "level": "A2",
+      "tr": "yurt dışında",
+      "example": "Would you like to go abroad?",
+      "exampleTr": "Yurt dışına gitmek ister misin?",
+      "tatoeba": {
+        "en": 16238,
+        "enBy": "CK",
+        "tr": 1324262,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "speed",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "hız",
+      "example": "Dan increased the speed of the train.",
+      "exampleTr": "Dan, trenin hızını artırdı.",
+      "tatoeba": {
+        "en": 3930840,
+        "enBy": "Amastan",
+        "tr": 5269759,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "We just broke the wind speed record!",
+        "lesson": "Lesson 11: The Big Snow",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-11-the-big-snow/4102755.html"
+      }
+    },
+    {
+      "en": "pilot",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "pilot",
+      "example": "I want to be a pilot.",
+      "exampleTr": "Pilot olmak istiyorum.",
+      "tatoeba": {
+        "en": 6273431,
+        "enBy": "CK",
+        "tr": 6287373,
+        "trBy": "duran"
+      }
+    },
+    {
       "en": "platform",
       "pos": "noun",
       "level": "B1",
@@ -399,6 +554,81 @@
         "enBy": "CK",
         "tr": 475619,
         "trBy": "soliloquist"
+      }
+    },
+    {
+      "en": "engine",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "motor",
+      "example": "Something's not right with the engine.",
+      "exampleTr": "Motorda bir sorun var.",
+      "tatoeba": {
+        "en": 2494143,
+        "enBy": "Opiejay888",
+        "tr": 5140779,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Listen to that engine!",
+        "lesson": "Lesson 28: I Passed It!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-28-i-passed-it/3487865.html"
+      }
+    },
+    {
+      "en": "passport",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "pasaport",
+      "example": "I left my passport at home.",
+      "exampleTr": "Pasaportumu evde bıraktım.",
+      "tatoeba": {
+        "en": 6784297,
+        "enBy": "CK",
+        "tr": 6785018,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "fasten",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "bağlamak (kemer)",
+      "example": "Fasten your seat belt when you drive.",
+      "exampleTr": "Araba kullanırken emniyet kemerinizi bağlayın.",
+      "tatoeba": {
+        "en": 26615,
+        "enBy": "Auride",
+        "tr": 1087481,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "ferry",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "feribot",
+      "example": "I'm waiting for the ferry.",
+      "exampleTr": "Feribotu bekliyorum.",
+      "tatoeba": {
+        "en": 2819375,
+        "enBy": "Hybrid",
+        "tr": 2827829,
+        "trBy": "Gulo_Luscus"
+      }
+    },
+    {
+      "en": "fuel",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "yakıt",
+      "example": "This car consumes a lot of fuel.",
+      "exampleTr": "Bu araba çok yakıt tüketir.",
+      "tatoeba": {
+        "en": 2846069,
+        "enBy": "mervert1",
+        "tr": 4776213,
+        "trBy": "deyta"
       }
     },
     {
@@ -543,6 +773,76 @@
         "en": 4013502,
         "enBy": "CK",
         "tr": 4299100,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "intersection",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "kavşak",
+      "example": "There have been many accidents at that intersection.",
+      "exampleTr": "O kavşakta birçok kaza oldu.",
+      "tatoeba": {
+        "en": 6526614,
+        "enBy": "CK",
+        "tr": 6595026,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "postpone",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "ertelemek",
+      "example": "I think we need to postpone the meeting.",
+      "exampleTr": "Bence toplantıyı ertelemeliyiz.",
+      "tatoeba": {
+        "en": 2408447,
+        "enBy": "CK",
+        "tr": 2437573,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "landing",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "iniş",
+      "example": "The pilot made an emergency landing in the desert.",
+      "exampleTr": "Pilot çöle acil iniş yaptı.",
+      "tatoeba": {
+        "en": 2121158,
+        "enBy": "MethodGT",
+        "tr": 4789576,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "crew",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "mürettebat",
+      "example": "It was a ship with a crew of 25 sailors.",
+      "exampleTr": "25 denizciden oluşmuş mürettebatı olan bir gemiydi.",
+      "tatoeba": {
+        "en": 42829,
+        "enBy": "CK",
+        "tr": 1760496,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "aircraft",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "hava aracı, uçak",
+      "example": "The aircraft has landed at the airport.",
+      "exampleTr": "Uçak havalimanına indi.",
+      "tatoeba": {
+        "en": 2654574,
+        "enBy": "gauravjiii",
+        "tr": 5243602,
         "trBy": "duran"
       }
     }

@@ -539,3 +539,213 @@ faint|verb|bayılmak|bayıl
 pneumonia|noun|zatürre|zatürre
 relieve|verb|hafifletmek|hafiflet/dindir/gider
 influenza|noun|grip|grip
+# Ek turlar: [alan +]. Önceki seçimleri değiştirmez, cümleleri overrides.json içinde elle seçildi.
+[room +]
+key|noun|anahtar|anahtar
+floor|noun|zemin, yer|yer/zemin
+sofa|noun|kanepe|kanepe/koltuk/koltuğ
+shower|noun|duş|duş
+bathroom|noun|banyo|banyo
+furniture|noun|mobilya|mobilya
+battery|noun|pil, batarya|pil/batarya
+rent|noun|kira|kira
+noisy|adjective|gürültülü|gürültü
+asleep|adjective|uykuda|uyku/uyuyor/uyuya
+lock|verb|kilitlemek|kilitle
+heater|noun|ısıtıcı|ısıtıcı/soba
+mess|noun|dağınıklık|dağın/karmakarışı/karışı
+hang|verb|asmak|as
+delete|verb|silmek|sil
+sweep|verb|süpürmek|süpür
+neat|adjective|derli toplu|düzenli/derli/temiz/tertipli
+unlock|verb|kilidini açmak|kilid/aç
+pajamas|noun|pijama|pijama
+interior|noun|iç kısım, iç mekân|iç
+[kitchen +]
+sugar|noun|şeker|şeker
+potato|noun|patates|patates
+hungry|adjective|aç|aç/acık
+cheese|noun|peynir|peynir
+meal|noun|öğün, yemek|yeme/öğün
+plate|noun|tabak|taba
+pour|verb|dökmek, (içecek) koymak|dök/koy
+raw|adjective|çiğ|çiğ
+jam|noun|reçel|reçel
+container|noun|kap|kap/kab
+freezer|noun|derin dondurucu|dondurucu/buzluk/buzluğ
+dishwasher|noun|bulaşık makinesi|bulaşık
+jar|noun|kavanoz|kavanoz
+cucumber|noun|salatalık|salatalı
+lettuce|noun|marul|marul
+tender|adjective|yumuşak (et)|yumuşak
+wipe|verb|silmek|sil
+coconut|noun|hindistan cevizi|hindistan
+tablecloth|noun|masa örtüsü|örtü
+soak|verb|ıslatmak, suda bekletmek|ısla/suda/suya
+[transit +]
+driver|noun|sürücü, şoför|sürücü/şoför
+seat|noun|koltuk, oturacak yer|koltuk/koltuğ/yer/otur
+bridge|noun|köprü|köprü
+airport|noun|havaalanı|havaalan/havaliman/hava alan/hava liman
+subway|noun|metro|metro
+flight|noun|uçuş|uçuş/uça
+suitcase|noun|bavul|bavul/valiz
+abroad|adverb|yurt dışında|yurt dış/yurtdış
+speed|noun|hız|hız
+pilot|noun|pilot|pilot
+engine|noun|motor|motor
+passport|noun|pasaport|pasaport
+fasten|verb|bağlamak (kemer)|bağla
+ferry|noun|feribot|feribot/vapur
+fuel|noun|yakıt|yakıt
+intersection|noun|kavşak|kavşa
+postpone|verb|ertelemek|ertele
+landing|noun|iniş|iniş/iniy/indi
+crew|noun|mürettebat|mürettebat/ekip/ekib
+aircraft|noun|hava aracı, uçak|uça
+[school +]
+dictionary|noun|sözlük|sözlü
+repeat|verb|tekrarlamak|tekrar
+sentence|noun|cümle|cümle
+remember|verb|hatırlamak|hatırla
+difficult|adjective|zor|zor/güç
+vocabulary|noun|kelime bilgisi|kelime/sözcük/söz
+pronunciation|noun|telaffuz|telaffuz
+semester|noun|dönem, yarıyıl|dönem/sömestr/yarıyıl
+improve|verb|geliştirmek|geliş/iyileş/ilerle
+encourage|verb|cesaretlendirmek|cesaret/teşvik
+geography|noun|coğrafya|coğrafya
+chemistry|noun|kimya|kimya
+scholarship|noun|burs|burs
+calculate|verb|hesaplamak|hesapla
+lecture|noun|konferans|konferans/ders
+syllable|noun|hece|hece
+bully|verb|zorbalık etmek|zorba/kabaday/sataş
+seminar|noun|seminer|seminer
+enroll|verb|kaydolmak|kayd/kayıt
+correct|verb|düzeltmek|düzelt
+[library +]
+copy|noun|kopya, nüsha|kopya/nüsha
+information|noun|bilgi|bilgi
+paragraph|noun|paragraf|paragraf
+describe|verb|tarif etmek, betimlemek|tarif/tanımla/anlat/betimle
+noise|noun|gürültü|gürültü/ses
+adventure|noun|macera|macera
+imagination|noun|hayal gücü|hayal
+silence|noun|sessizlik|sessizli
+disturb|verb|rahatsız etmek|rahatsız
+ancient|adjective|antik, çok eski|eski/antik
+encyclopedia|noun|ansiklopedi|ansiklopedi
+comedy|noun|komedi|komedi
+proverb|noun|atasözü|atasöz
+handwriting|noun|el yazısı|yazı
+document|noun|belge|belge/evra/doküman
+plot|noun|konu, olay örgüsü|konu/olay/örgü/kurgu
+genre|noun|tür (edebiyat, film)|tür/tarz
+theme|noun|tema|tema/konu
+interpret|verb|yorumlamak|yorumla
+criticism|noun|eleştiri|eleştiri
+[cafe +]
+cookie|noun|kurabiye|kurabiye/çerez
+waiter|noun|garson|garson
+weekend|noun|hafta sonu|hafta sonu/haftason/hafta son
+laugh|verb|gülmek|gül
+shy|adjective|utangaç|utangaç/çekingen
+lemonade|noun|limonata|limonata
+secret|noun|sır|sır
+polite|adjective|kibar|kibar/nazik
+joke|noun|şaka, fıkra|şaka/fıkra
+apologize|verb|özür dilemek|özür
+smell|verb|koklamak, kokusunu almak|kok
+pie|noun|turta|turta/pay
+mild|adjective|hafif, yumuşak|hafif/yumuşak/ılıman/ılı
+compliment|noun|iltifat|iltifat/kompliman
+casual|adjective|rahat, gündelik|gündelik/günlük/rahat/sıradan
+addicted|adjective|bağımlı|bağımlı/tiryaki/düşkün
+elegant|adjective|zarif, şık|zarif/şık
+friendly|adjective|arkadaş canlısı|arkadaş/dost/samimi/cana
+welcome|noun|karşılama|karşıla
+[pizzeria +]
+birthday|noun|doğum günü|doğum gün/yaş gün
+guest|noun|misafir|misafir/konuk/konuğ
+celebrate|verb|kutlamak|kutla
+bring|verb|getirmek|getir
+family|noun|aile|aile
+spaghetti|noun|spagetti|spagetti/makarna
+seafood|noun|deniz ürünleri|deniz
+steak|noun|biftek|biftek/bifteğ
+bite|noun|ısırık, lokma|ısır/lokma
+manager|noun|müdür, yönetici|müdür/yönetici
+salmon|noun|somon|som
+tuna|noun|ton balığı|ton
+tasteless|adjective|tatsız|tatsız
+service|noun|hizmet, servis|hizmet/servis
+cancel|verb|iptal etmek|iptal
+dissatisfied|adjective|memnun olmayan|memnun
+lick|verb|yalamak|yala
+crab|noun|yengeç|yengeç/yengec
+luxurious|adjective|lüks|lüks
+herb|noun|aromatik bitki, ot|ot/bitki
+[market +]
+supermarket|noun|süpermarket|süpermarket
+price|noun|fiyat|fiyat
+sell|verb|satmak|sat
+spend|verb|harcamak|harca
+size|noun|boyut, beden|boy/beden/ölçü/büyüklü
+product|noun|ürün|ürün
+choice|noun|seçim, seçenek|seçim/seçene/tercih
+sample|noun|örnek, numune|örne/numune
+melon|noun|kavun|kavun/karpuz
+compare|verb|karşılaştırmak|karşılaştır/kıyasla
+bakery|noun|fırın, pastane|fırın/pastane/ekmekçi
+strawberry|noun|çilek|çile
+butcher|noun|kasap|kasa
+deliver|verb|teslim etmek|teslim/dağıt/getir/ulaştır
+reasonable|adjective|makul|makul/uygun
+peach|noun|şeftali|şeftali
+import|verb|ithal etmek|ithal
+export|verb|ihraç etmek|ihra
+loan|noun|kredi, borç|kredi/borç/ödünç
+inflation|noun|enflasyon|enflasyon
+[gym +]
+team|noun|takım|takım
+win|verb|kazanmak|kazan
+knee|noun|diz|diz
+healthy|adjective|sağlıklı|sağlı
+neck|noun|boyun|boyn/boyun
+throw|verb|atmak, fırlatmak|at/fırlat
+medal|noun|madalya|madalya
+competition|noun|yarışma|yarış/rekabet/müsabaka
+training|noun|antrenman, eğitim|antrenman/eğitim/idman
+effort|noun|çaba|çaba/gayret
+breath|noun|nefes|nefes/soluk/soluğ
+champion|noun|şampiyon|şampiyon
+tournament|noun|turnuva|turnuva
+referee|noun|hakem|hakem
+victory|noun|zafer|zafer/galibiyet
+determined|adjective|kararlı|kararlı/azimli
+defeat|noun|yenilgi|yenilgi/mağlubiyet
+swing|verb|sallamak|salla/salın
+waist|noun|bel|bel
+thigh|noun|uyluk|uyluk/uyluğ/baldır/but
+[pharmacy +]
+health|noun|sağlık|sağlı
+body|noun|vücut|vücu/beden
+nose|noun|burun|burun/burn
+heart|noun|kalp|kalp/kalb
+feel|verb|hissetmek|hisse
+dentist|noun|diş hekimi|diş
+soap|noun|sabun|sabun
+wheelchair|noun|tekerlekli sandalye|tekerlekli
+weak|adjective|zayıf, güçsüz|zayıf/güçsüz/halsiz
+harmful|adjective|zararlı|zarar
+ambulance|noun|ambulans|ambulans
+surgery|noun|ameliyat|ameliyat
+surgeon|noun|cerrah|cerrah
+virus|noun|virüs|virüs
+skin|noun|cilt, deri|cil/deri/ten
+pneumonia|noun|zatürre|zatürre
+relieve|verb|hafifletmek|hafifle/rahatla/dindir
+scar|noun|yara izi|yara
+hygiene|noun|hijyen|hijyen/temizli
+ointment|noun|merhem|merhem

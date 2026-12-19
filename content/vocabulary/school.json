@@ -177,6 +177,96 @@
       }
     },
     {
+      "en": "dictionary",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "sözlük",
+      "example": "A dictionary explains words.",
+      "exampleTr": "Bir sözlük sözcükleri açıklar.",
+      "tatoeba": {
+        "en": 5354552,
+        "enBy": "Adelpa",
+        "tr": 5356160,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "repeat",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "tekrarlamak",
+      "example": "Can you repeat the question?",
+      "exampleTr": "Soruyu tekrar edebilir misin?",
+      "tatoeba": {
+        "en": 5942603,
+        "enBy": "nicholas_martin",
+        "tr": 5943779,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Let's repeat the first story.",
+        "lesson": "Lesson 18: She Always Does That",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-18-she-always-does-that/3357748.html"
+      }
+    },
+    {
+      "en": "sentence",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "cümle",
+      "example": "Is this sentence correct, teacher?",
+      "exampleTr": "Bu cümle doğru mudur öğretmenim?",
+      "tatoeba": {
+        "en": 3072535,
+        "enBy": "Ricardo14",
+        "tr": 3073045,
+        "trBy": "Themis06"
+      },
+      "voa": {
+        "line": "Did you notice any sentences with hope or wish?",
+        "lesson": "Lesson 10: Visit to Peru",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-10-visit-to-peru/4079037.html"
+      }
+    },
+    {
+      "en": "remember",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "hatırlamak",
+      "example": "His name is very difficult to remember.",
+      "exampleTr": "Onun adını hatırlamak çok zordur.",
+      "tatoeba": {
+        "en": 287639,
+        "enBy": "CK",
+        "tr": 1738080,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Remember, Anna. Be careful!",
+        "lesson": "Lesson 34: What Will I Do?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-34-what-will-i-do/3566043.html"
+      }
+    },
+    {
+      "en": "difficult",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "zor",
+      "example": "It's difficult to answer that question.",
+      "exampleTr": "O soruyu cevaplamak zor.",
+      "tatoeba": {
+        "en": 3821308,
+        "enBy": "CK",
+        "tr": 3895897,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "That's going to be difficult.",
+        "lesson": "Lesson 30: Dream a Little Dream",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-30/4465315.html"
+      }
+    },
+    {
       "en": "exam",
       "pos": "noun",
       "level": "A2",
@@ -327,6 +417,76 @@
       }
     },
     {
+      "en": "vocabulary",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "kelime bilgisi",
+      "example": "I want to increase my vocabulary.",
+      "exampleTr": "Kelime haznemi artırmak istiyorum.",
+      "tatoeba": {
+        "en": 681201,
+        "enBy": "Source_VOA",
+        "tr": 1611930,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "pronunciation",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "telaffuz",
+      "example": "Please correct my pronunciation.",
+      "exampleTr": "Lütfen telaffuzumu düzeltin.",
+      "tatoeba": {
+        "en": 38823,
+        "enBy": "CK",
+        "tr": 1413942,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "semester",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "dönem, yarıyıl",
+      "example": "She is working hard this semester.",
+      "exampleTr": "Bu dönem çok çalışıyor.",
+      "tatoeba": {
+        "en": 313699,
+        "enBy": "CK",
+        "tr": 1639634,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "improve",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "geliştirmek",
+      "example": "I'd like to improve my French pronunciation.",
+      "exampleTr": "Fransızca telaffuzumu geliştirmek istiyorum.",
+      "tatoeba": {
+        "en": 2451221,
+        "enBy": "CK",
+        "tr": 2483774,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "encourage",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "cesaretlendirmek",
+      "example": "Parents should encourage their children to read.",
+      "exampleTr": "Ebeveynler çocuklarını okumaya teşvik etmeli.",
+      "tatoeba": {
+        "en": 3934293,
+        "enBy": "Hybrid",
+        "tr": 4541421,
+        "trBy": "maydoo"
+      }
+    },
+    {
       "en": "absent",
       "pos": "adjective",
       "level": "B1",
@@ -432,6 +592,81 @@
         "enBy": "ddnktr",
         "tr": 12928203,
         "trBy": "Talhabkaya02"
+      }
+    },
+    {
+      "en": "geography",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "coğrafya",
+      "example": "I like geography and history.",
+      "exampleTr": "Coğrafya ve tarihi severim.",
+      "tatoeba": {
+        "en": 259416,
+        "enBy": "CK",
+        "tr": 1356996,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "chemistry",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "kimya",
+      "example": "Are you a chemistry student?",
+      "exampleTr": "Sen bir kimya öğrencisi misin?",
+      "tatoeba": {
+        "en": 4832222,
+        "enBy": "sunflower",
+        "tr": 4843729,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "scholarship",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "burs",
+      "example": "I'm going to apply for the scholarship.",
+      "exampleTr": "Burs için başvuracağım.",
+      "tatoeba": {
+        "en": 254487,
+        "enBy": "CK",
+        "tr": 1741862,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "calculate",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "hesaplamak",
+      "example": "A computer can calculate very rapidly.",
+      "exampleTr": "Bir bilgisayar çok seri şekilde hesaplayabilir.",
+      "tatoeba": {
+        "en": 54547,
+        "enBy": "CM",
+        "tr": 603795,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "lecture",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "konferans",
+      "example": "Many students were present at the lecture.",
+      "exampleTr": "Birçok öğrenci konferansta hazır bulundu.",
+      "tatoeba": {
+        "en": 274813,
+        "enBy": "CM",
+        "tr": 1038595,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Actually, I'm going to stay for Evilana's lecture.",
+        "lesson": "Lesson 26: Look-alikes",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-26/4350607.html"
       }
     },
     {
@@ -577,6 +812,76 @@
         "enBy": "sharptoothed",
         "tr": 8096927,
         "trBy": "soliloquist"
+      }
+    },
+    {
+      "en": "syllable",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "hece",
+      "example": "In Esperanto, the syllable before the last one is always stressed.",
+      "exampleTr": "Esperantoda, sonuncusundan önceki hece daima vurgulanır.",
+      "tatoeba": {
+        "en": 3455396,
+        "enBy": "AlanF_US",
+        "tr": 4272164,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "bully",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "zorbalık etmek",
+      "example": "He used to bully his friends.",
+      "exampleTr": "O, arkadaşlarına karşı zorbalık yapardı.",
+      "tatoeba": {
+        "en": 293316,
+        "enBy": "CM",
+        "tr": 1360847,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "seminar",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "seminer",
+      "example": "I attended the seminar.",
+      "exampleTr": "Ben seminere katıldım.",
+      "tatoeba": {
+        "en": 3820899,
+        "enBy": "CK",
+        "tr": 3898500,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "enroll",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "kaydolmak",
+      "example": "He was not allowed to enroll in the college.",
+      "exampleTr": "Üniversiteye kayıt yaptırmasına izin verilmedi.",
+      "tatoeba": {
+        "en": 291122,
+        "enBy": "CK",
+        "tr": 1850363,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "correct",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "düzeltmek",
+      "example": "Please correct me when I make a mistake.",
+      "exampleTr": "Hata yaparsam, lütfen beni düzeltin.",
+      "tatoeba": {
+        "en": 1941523,
+        "enBy": "CM",
+        "tr": 1936607,
+        "trBy": "Tamy2"
       }
     }
   ]

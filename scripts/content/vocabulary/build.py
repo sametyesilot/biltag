@@ -30,7 +30,7 @@ BLOCK = re.compile(r"\b(kill|die|dead|death|murder|sex|naked|gun|drunk|beer|wine
                    r"church|muslim|jew\w*|christian|war|bomb|rape|suicide|drugs|prison|blood pressure|hate|shut up|ass|bitch|crap|devil|corpse|grave|hitler|nazi|"
                    r"terror\w*|virgin|pregnan\w*|abortion|breasts?|toilet|pee|steal|stole|stolen|rob\w*|knife|strangle\w*|beat)s?\b", re.I)
 # VOA'da yalnızca başka anlamda/türde geçen kelimeler: bağlantı verilmez
-NO_VOA = set("ball exercise warm water shop light train right knowledge access recommendation evaluate choose pay learn mistake fail fit".split())
+NO_VOA = set("ball exercise warm water shop light train right knowledge access recommendation evaluate choose pay learn mistake fail fit scar welcome training skin asleep".split())
 TOKEN = re.compile(r"[a-z]+(?:'[a-z]+)?", re.I)
 
 
@@ -138,9 +138,10 @@ def main():
         for t in set(TOKEN.findall(p[1].lower())):
             index[t].append(p)
 
-    used, report = set(), []
+    used, report, done = set(), [], collections.defaultdict(list)
     sentences = {str(v[0]) for v in overrides.values() if v != "skip"}
-    for area, cands in areas.items():
+    for section, cands in areas.items():
+        area = section.removesuffix(" +")
         existing = {v["en"].lower() for v in json.loads((ROOT / f"content/areas/{area}.json").read_text())["vocabulary"]}
         area_words = {f for c in cands for f in forms(c["en"])}; picked = collections.defaultdict(list)
         for c in cands:
@@ -177,10 +178,12 @@ def main():
                 v = min(lines, key=lambda v: (-score(v[1], c["en"], c["pos"], level, area_words, anyform), v[3]))
                 entry["voa"] = {"line": v[1], "lesson": v[2], "url": v[3]}
             picked[level].append(entry)
-        report.append(f"{area}: " + " ".join(f"{lv}={len(picked[lv])}" for lv in LEVELS))
+        report.append(f"{section}: " + " ".join(f"{lv}={len(picked[lv])}" for lv in LEVELS))
         if not REVIEW:
+            done[area] += [e for lv in LEVELS for e in picked[lv]]
+            words = sorted(done[area], key=lambda e: LEVELS.index(e["level"]))
             out = ROOT / f"content/vocabulary/{area}.json"; out.parent.mkdir(exist_ok=True)
-            out.write_text(json.dumps({"areaId": area, "words": [e for lv in LEVELS for e in picked[lv]]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            out.write_text(json.dumps({"areaId": area, "words": words}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("\n".join(report), file=sys.stderr)
 
 

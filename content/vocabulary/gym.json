@@ -172,6 +172,91 @@
       }
     },
     {
+      "en": "team",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "takım",
+      "example": "That team has strong players.",
+      "exampleTr": "O takımın güçlü oyuncuları var.",
+      "tatoeba": {
+        "en": 473697,
+        "enBy": "blay_paul",
+        "tr": 4157625,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Just keep going, Agent Flamingo. Think of the team!",
+        "lesson": "Lesson 49: Operation Spy!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-49-operation-spy/3763537.html"
+      }
+    },
+    {
+      "en": "win",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "kazanmak",
+      "example": "We didn't win the game.",
+      "exampleTr": "Biz oyunu kazanmadık.",
+      "tatoeba": {
+        "en": 5445611,
+        "enBy": "CK",
+        "tr": 5446267,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "First one to find it wins?",
+        "lesson": "Lesson 26: This Game Is Fun!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-26-this-game-is-fun/3457248.html"
+      }
+    },
+    {
+      "en": "knee",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "diz",
+      "example": "My knee hurts a lot.",
+      "exampleTr": "Dizim çok acıyor.",
+      "tatoeba": {
+        "en": 3736723,
+        "enBy": "CK",
+        "tr": 3751072,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "healthy",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "sağlıklı",
+      "example": "Is fast food really healthy?",
+      "exampleTr": "Fast food gerçekten sağlıklı mıdır?",
+      "tatoeba": {
+        "en": 6066862,
+        "enBy": "CK",
+        "tr": 6068725,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "\"Healthy\" and \"Junky\" are Anna's thoughts about what she should eat.",
+        "lesson": "Lesson 44: Making Healthy Choices",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-44-making-healthy-choices/3688552.html"
+      }
+    },
+    {
+      "en": "neck",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "boyun",
+      "example": "The back of my neck hurts.",
+      "exampleTr": "Boynumun arkası acıyor.",
+      "tatoeba": {
+        "en": 3000209,
+        "enBy": "annabelle",
+        "tr": 4238459,
+        "trBy": "sebastian61st"
+      }
+    },
+    {
       "en": "exercise",
       "pos": "noun",
       "level": "A2",
@@ -317,6 +402,86 @@
       }
     },
     {
+      "en": "throw",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "atmak, fırlatmak",
+      "example": "Throw the ball to them.",
+      "exampleTr": "Topu onlara at.",
+      "tatoeba": {
+        "en": 3907603,
+        "enBy": "CH",
+        "tr": 4026956,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "They're just throwing things back and forth.",
+        "lesson": "Lesson 4: Run Away With the Circus!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-4-run-away-with-the-circus/4034187.html"
+      }
+    },
+    {
+      "en": "medal",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "madalya",
+      "example": "I won a medal in 2003.",
+      "exampleTr": "2003'te bir madalya kazandım.",
+      "tatoeba": {
+        "en": 3120543,
+        "enBy": "CN",
+        "tr": 4058554,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "I don't remember the name. But the website said everyone gets a medal.",
+        "lesson": "Lesson 51: A Good Habit",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-51-a-good-habit/3773577.html"
+      }
+    },
+    {
+      "en": "competition",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "yarışma",
+      "example": "She won the competition.",
+      "exampleTr": "Yarışmayı o kazandı.",
+      "tatoeba": {
+        "en": 5401666,
+        "enBy": "sarefo",
+        "tr": 5403913,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "training",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "antrenman, eğitim",
+      "example": "What kind of training do you have?",
+      "exampleTr": "Ne tür bir eğitim alıyorsun?",
+      "tatoeba": {
+        "en": 4015587,
+        "enBy": "CK",
+        "tr": 4288561,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "effort",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "çaba",
+      "example": "He made no effort to apologize.",
+      "exampleTr": "O, özür dilemek için çaba göstermedi.",
+      "tatoeba": {
+        "en": 2214144,
+        "enBy": "Hybrid",
+        "tr": 5357705,
+        "trBy": "deyta"
+      }
+    },
+    {
       "en": "foot",
       "pos": "noun",
       "level": "B1",
@@ -453,6 +618,76 @@
         "en": 2905563,
         "enBy": "Hybrid",
         "tr": 3082999,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "breath",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "nefes",
+      "example": "He ran so fast that he was out of breath.",
+      "exampleTr": "O kadar hızlı koştu ki nefes nefese kaldı.",
+      "tatoeba": {
+        "en": 288934,
+        "enBy": "CK",
+        "tr": 1758452,
+        "trBy": "freefighter"
+      }
+    },
+    {
+      "en": "champion",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "şampiyon",
+      "example": "He was the champion for three years.",
+      "exampleTr": "Üç yıl boyunca şampiyondu.",
+      "tatoeba": {
+        "en": 296991,
+        "enBy": "CK",
+        "tr": 1010802,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "tournament",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "turnuva",
+      "example": "Who do you think will win the tournament?",
+      "exampleTr": "Turnuvayı kimin kazanacağını düşünüyorsun?",
+      "tatoeba": {
+        "en": 276238,
+        "enBy": "CK",
+        "tr": 1790488,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "referee",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "hakem",
+      "example": "The referee stopped the game.",
+      "exampleTr": "Hakem oyunu durdurdu.",
+      "tatoeba": {
+        "en": 10742925,
+        "enBy": "Danika_Dakika",
+        "tr": 7039929,
+        "trBy": "soliloquist"
+      }
+    },
+    {
+      "en": "victory",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "zafer",
+      "example": "His victory made him a hero.",
+      "exampleTr": "Onun zaferi onu bir kahraman yaptı.",
+      "tatoeba": {
+        "en": 46572,
+        "enBy": "CK",
+        "tr": 1326242,
         "trBy": "duran"
       }
     },
@@ -599,6 +834,76 @@
         "enBy": "CM",
         "tr": 1066313,
         "trBy": "soliloquist"
+      }
+    },
+    {
+      "en": "determined",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "kararlı",
+      "example": "Tom is determined to lose weight.",
+      "exampleTr": "Tom kilo vermeye kararlı.",
+      "tatoeba": {
+        "en": 5689343,
+        "enBy": "CK",
+        "tr": 5689370,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "defeat",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "yenilgi",
+      "example": "The defeat didn't dampen his spirits.",
+      "exampleTr": "Yenilgi, onun cesaretini kırmadı.",
+      "tatoeba": {
+        "en": 282433,
+        "enBy": "CM",
+        "tr": 3709366,
+        "trBy": "vvv123"
+      }
+    },
+    {
+      "en": "swing",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "sallamak",
+      "example": "Swing your arm back and forth.",
+      "exampleTr": "Kolunu ileri geri salla.",
+      "tatoeba": {
+        "en": 326605,
+        "enBy": "CM",
+        "tr": 5398905,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "waist",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "bel",
+      "example": "The water came up to my waist.",
+      "exampleTr": "Su belime kadar geldi.",
+      "tatoeba": {
+        "en": 270744,
+        "enBy": "CK",
+        "tr": 1540225,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "thigh",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "uyluk",
+      "example": "You need to have strong thigh muscles to skate.",
+      "exampleTr": "Paten yapmak için güçlü uyluk kaslarının olması gerekir.",
+      "tatoeba": {
+        "en": 52035,
+        "enBy": "CM",
+        "tr": 5423362,
+        "trBy": "duran"
       }
     }
   ]

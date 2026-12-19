@@ -182,6 +182,96 @@
       }
     },
     {
+      "en": "supermarket",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "süpermarket",
+      "example": "I'll buy rice at the supermarket.",
+      "exampleTr": "Süpermarketten pirinç satın alacağım.",
+      "tatoeba": {
+        "en": 12637266,
+        "enBy": "misi2991",
+        "tr": 12617419,
+        "trBy": "Iye_Tete"
+      },
+      "voa": {
+        "line": "I want to find a supermarket.",
+        "lesson": "Lesson 3: I'm Here!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html"
+      }
+    },
+    {
+      "en": "price",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "fiyat",
+      "example": "The price is very cheap.",
+      "exampleTr": "Fiyat çok ucuz.",
+      "tatoeba": {
+        "en": 6161747,
+        "enBy": "jayrod84",
+        "tr": 6163556,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "sell",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "satmak",
+      "example": "Do you sell potatoes here?",
+      "exampleTr": "Burada patates satıyor musunuz?",
+      "tatoeba": {
+        "en": 7967336,
+        "enBy": "CK",
+        "tr": 8242957,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "That store sells stamps.",
+        "lesson": "Lesson 11: This Is My Neighborhood",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-11-this-is-my-neighborhood/3293986.html"
+      }
+    },
+    {
+      "en": "spend",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "harcamak",
+      "example": "How much money did you spend?",
+      "exampleTr": "Ne kadar para harcadın?",
+      "tatoeba": {
+        "en": 6439002,
+        "enBy": "CK",
+        "tr": 6447926,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "And do not spend too much time shopping.",
+        "lesson": "Lesson 35: Let’s Make Dinner!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-35-lets-make-dinner/3571922.html"
+      }
+    },
+    {
+      "en": "size",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "boyut, beden",
+      "example": "This size doesn't fit me.",
+      "exampleTr": "Bu beden bana uymuyor.",
+      "tatoeba": {
+        "en": 55925,
+        "enBy": "CK",
+        "tr": 1283915,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Yes, the right size for you is medium. Let's try again.",
+        "lesson": "Lesson 14: How About This?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-14-how-about-this/3323771.html"
+      }
+    },
+    {
       "en": "cheap",
       "pos": "adjective",
       "level": "A2",
@@ -305,6 +395,81 @@
         "enBy": "CM",
         "tr": 4860931,
         "trBy": "deyta"
+      }
+    },
+    {
+      "en": "product",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "ürün",
+      "example": "I won't buy this product again.",
+      "exampleTr": "Bu ürünü tekrar satın almayacağım.",
+      "tatoeba": {
+        "en": 5730871,
+        "enBy": "CM",
+        "tr": 6028246,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Thanks! I used a new product called Hair Be Good.",
+        "lesson": "Lesson 39: It’s Unbelievable!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-39-its-unbelieveable/3598920.html"
+      }
+    },
+    {
+      "en": "choice",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "seçim, seçenek",
+      "example": "I had to make a choice.",
+      "exampleTr": "Bir seçim yapmak zorunda kaldım.",
+      "tatoeba": {
+        "en": 2331836,
+        "enBy": "CK",
+        "tr": 3600873,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "sample",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "örnek, numune",
+      "example": "Would you like a free sample?",
+      "exampleTr": "Ücretsiz bir örnek ister misin?",
+      "tatoeba": {
+        "en": 3295408,
+        "enBy": "Hybrid",
+        "tr": 3872275,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "melon",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "kavun",
+      "example": "There is a melon on the table.",
+      "exampleTr": "Masanın üzerinde bir kavun var.",
+      "tatoeba": {
+        "en": 379048,
+        "enBy": "MUIRIEL",
+        "tr": 636550,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "compare",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "karşılaştırmak",
+      "example": "Don't compare your children with others.",
+      "exampleTr": "Çocuklarını başkalarıyla kıyaslama.",
+      "tatoeba": {
+        "en": 264728,
+        "enBy": "CK",
+        "tr": 1727238,
+        "trBy": "freefighter"
       }
     },
     {
@@ -458,6 +623,86 @@
       }
     },
     {
+      "en": "bakery",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "fırın, pastane",
+      "example": "I bought fresh bread at the bakery.",
+      "exampleTr": "Fırından taze ekmek satın aldım.",
+      "tatoeba": {
+        "en": 13379693,
+        "enBy": "mraz",
+        "tr": 13398042,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "I smell fresh bread! I love the smells of a bakery!",
+        "lesson": "Lesson 44: Making Healthy Choices",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-44-making-healthy-choices/3688552.html"
+      }
+    },
+    {
+      "en": "strawberry",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "çilek",
+      "example": "We don't have any strawberry ice cream.",
+      "exampleTr": "Hiç çilekli dondurmamız yok.",
+      "tatoeba": {
+        "en": 5620167,
+        "enBy": "CK",
+        "tr": 5620338,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Strawberry? He doesn't seem like a strawberry kind of guy.",
+        "lesson": "Lesson 28: For the Birds",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-28/4396849.html"
+      }
+    },
+    {
+      "en": "butcher",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "kasap",
+      "example": "The butcher shop sells assorted cuts of meat.",
+      "exampleTr": "Kasap etin çeşitli kesimlerini satar.",
+      "tatoeba": {
+        "en": 681448,
+        "enBy": "Source_VOA",
+        "tr": 1910001,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "deliver",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "teslim etmek",
+      "example": "Can you deliver it to my house?",
+      "exampleTr": "Onu evime teslim edebilir misin?",
+      "tatoeba": {
+        "en": 24200,
+        "enBy": "CK",
+        "tr": 2184847,
+        "trBy": "muatik"
+      }
+    },
+    {
+      "en": "reasonable",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "makul",
+      "example": "I got this for a reasonable price.",
+      "exampleTr": "Bunu makul bir fiyata aldım.",
+      "tatoeba": {
+        "en": 9839105,
+        "enBy": "CK",
+        "tr": 10246763,
+        "trBy": "tulin"
+      }
+    },
+    {
       "en": "packet",
       "pos": "noun",
       "level": "B2",
@@ -595,6 +840,76 @@
         "enBy": "U2FS",
         "tr": 5297198,
         "trBy": "deyta"
+      }
+    },
+    {
+      "en": "peach",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "şeftali",
+      "example": "I planted a peach tree in my garden.",
+      "exampleTr": "Bahçeme bir şeftali ağacı diktim.",
+      "tatoeba": {
+        "en": 2772375,
+        "enBy": "Hybrid",
+        "tr": 3099233,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "import",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "ithal etmek",
+      "example": "We import a lot of things from Australia.",
+      "exampleTr": "Avustralya'dan bir sürü şey ithal ederiz.",
+      "tatoeba": {
+        "en": 3826479,
+        "enBy": "CK",
+        "tr": 3847654,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "export",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "ihraç etmek",
+      "example": "We export a lot of automobiles to that country.",
+      "exampleTr": "Biz o ülkeye birçok otomobil ihraç ettik.",
+      "tatoeba": {
+        "en": 248185,
+        "enBy": "CM",
+        "tr": 4897385,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "loan",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "kredi, borç",
+      "example": "You can get a loan from a bank.",
+      "exampleTr": "Bir bankadan kredi alabilirsin.",
+      "tatoeba": {
+        "en": 16201,
+        "enBy": "CK",
+        "tr": 1568525,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "inflation",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "enflasyon",
+      "example": "The rate of inflation is slowing down.",
+      "exampleTr": "Enflasyon oranı düşüyor.",
+      "tatoeba": {
+        "en": 65702,
+        "enBy": "CK",
+        "tr": 1728795,
+        "trBy": "duran"
       }
     }
   ]

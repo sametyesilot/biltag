@@ -1,6 +1,6 @@
 # Seviyeli Kelime Listesi
 
-10 yaşam alanı için A1–B2 arası 377 kelime. Kelimeler alan dosyalarındaki `vocabulary[]` ile çakışmaz.
+10 yaşam alanı için A1–B2 arası 576 kelime. Kelimeler alan dosyalarındaki `vocabulary[]` ile çakışmaz.
 Uygulamada: oda → Mentor → Anahtar Kelimeler (`src/ui/mentor/LevelWords.tsx`); kaynaklar listenin altında ve kartlarda gösterilir.
 
 | Alan | Kaynak |
@@ -20,3 +20,4 @@ Uygulamada: oda → Mentor → Anahtar Kelimeler (`src/ui/mentor/LevelWords.tsx`
 
 `python3 scripts/content/vocabulary/build.py <ham_klasör>` (ham dosyalar betiğin başında yazılı). JSON'ları elle değiştirme:
 kelime eklemek için `candidates.txt`, cümle değiştirmek için `overrides.json`.
+Sonradan eklenenler `[alan +]` bölümlerinde durur; önceki kelimeleri ve cümleleri değiştirmez. Ardından `npm run voice`.

@@ -182,6 +182,91 @@
       }
     },
     {
+      "en": "cookie",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kurabiye",
+      "example": "Do you want a cookie?",
+      "exampleTr": "Bir kurabiye ister misin?",
+      "tatoeba": {
+        "en": 1230192,
+        "enBy": "CK",
+        "tr": 1492209,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "waiter",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "garson",
+      "example": "I'm waiting for the waiter.",
+      "exampleTr": "Garsonu bekliyorum.",
+      "tatoeba": {
+        "en": 5941042,
+        "enBy": "Hybrid",
+        "tr": 5941181,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "weekend",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "hafta sonu",
+      "example": "I spent the weekend with friends.",
+      "exampleTr": "Hafta sonunu arkadaşlarla geçirdim.",
+      "tatoeba": {
+        "en": 3481474,
+        "enBy": "patgfisher",
+        "tr": 5254547,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Hey, Anna! How was your weekend?",
+        "lesson": "Lesson 9: Pets Are Family, Too!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-9-pets-are-family-too/4074883.html"
+      }
+    },
+    {
+      "en": "laugh",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "gülmek",
+      "example": "Please don't laugh at me.",
+      "exampleTr": "Lütfen bana gülme.",
+      "tatoeba": {
+        "en": 250325,
+        "enBy": "CK",
+        "tr": 1285054,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "They make jokes at a rodeo. They make people laugh.",
+        "lesson": "Lesson 12: Meet My Family",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-12-meet-my-family/3301733.html"
+      }
+    },
+    {
+      "en": "shy",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "utangaç",
+      "example": "Don't be shy. Talk to me.",
+      "exampleTr": "Utangaç olma. Benimle konuş.",
+      "tatoeba": {
+        "en": 2906520,
+        "enBy": "sundown",
+        "tr": 4806457,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "She's not nervous or shy. She's mean.",
+        "lesson": "Lesson 26: Look-alikes",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-26/4350607.html"
+      }
+    },
+    {
       "en": "thirsty",
       "pos": "adjective",
       "level": "A2",
@@ -337,6 +422,86 @@
       }
     },
     {
+      "en": "lemonade",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "limonata",
+      "example": "The lemonade is too sweet.",
+      "exampleTr": "Limonata fazla tatlı.",
+      "tatoeba": {
+        "en": 5442685,
+        "enBy": "tabular",
+        "tr": 5442707,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "secret",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "sır",
+      "example": "He told his friends his secret.",
+      "exampleTr": "O, arkadaşlarına sırrını anlattı.",
+      "tatoeba": {
+        "en": 1091912,
+        "enBy": "ellasevia",
+        "tr": 3207715,
+        "trBy": "User20656"
+      },
+      "voa": {
+        "line": "So, tell us, what is the secret ingredient in your barbecue sauce?",
+        "lesson": "Lesson 8: The Best Barbecue",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-8-best-barbecue/4073994.html"
+      }
+    },
+    {
+      "en": "polite",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "kibar",
+      "example": "I try to always be polite.",
+      "exampleTr": "Ben her zaman kibar olmaya çalışıyorum.",
+      "tatoeba": {
+        "en": 5916203,
+        "enBy": "CK",
+        "tr": 5920297,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "joke",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "şaka, fıkra",
+      "example": "We all laughed at his joke.",
+      "exampleTr": "Hepimiz onun şakasına güldük.",
+      "tatoeba": {
+        "en": 262867,
+        "enBy": "CK",
+        "tr": 1315225,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "They make jokes at a rodeo. They make people laugh.",
+        "lesson": "Lesson 12: Meet My Family",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-12-meet-my-family/3301733.html"
+      }
+    },
+    {
+      "en": "apologize",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "özür dilemek",
+      "example": "You should apologize for your rudeness.",
+      "exampleTr": "Kabalığın için özür dilemelisin.",
+      "tatoeba": {
+        "en": 63225,
+        "enBy": "CK",
+        "tr": 1048987,
+        "trBy": "duran"
+      }
+    },
+    {
       "en": "flavor",
       "pos": "noun",
       "level": "B1",
@@ -437,6 +602,86 @@
         "enBy": "sundown",
         "tr": 6148756,
         "trBy": "grindeldore"
+      }
+    },
+    {
+      "en": "smell",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "koklamak, kokusunu almak",
+      "example": "I smell something burning in the kitchen.",
+      "exampleTr": "Mutfakta yanan bir şeyin kokusunu alıyorum.",
+      "tatoeba": {
+        "en": 275403,
+        "enBy": "CK",
+        "tr": 1774958,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "If you smell smoke, call the fire department!",
+        "lesson": "Lesson 29: Where There's Smoke...",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-29/4423736.html"
+      }
+    },
+    {
+      "en": "pie",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "turta",
+      "example": "Would you like a piece of pie?",
+      "exampleTr": "Bir parça turta ister misin?",
+      "tatoeba": {
+        "en": 6438424,
+        "enBy": "CK",
+        "tr": 6450168,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "mild",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "hafif, yumuşak",
+      "example": "This is a very mild coffee.",
+      "exampleTr": "Bu çok hafif bir kahve.",
+      "tatoeba": {
+        "en": 55881,
+        "enBy": "CM",
+        "tr": 4087941,
+        "trBy": "maydoo"
+      }
+    },
+    {
+      "en": "compliment",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "iltifat",
+      "example": "I'll take that as a compliment.",
+      "exampleTr": "Onu bir iltifat olarak kabul edeceğim.",
+      "tatoeba": {
+        "en": 367118,
+        "enBy": "blay_paul",
+        "tr": 3303407,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "casual",
+      "pos": "adjective",
+      "level": "B1",
+      "tr": "rahat, gündelik",
+      "example": "He almost always wears casual clothes.",
+      "exampleTr": "Neredeyse hep gündelik kıyafetler giyer.",
+      "tatoeba": {
+        "en": 13909739,
+        "enBy": "Nuel",
+        "tr": 13911869,
+        "trBy": "serefsaid"
+      },
+      "voa": {
+        "line": "No! Jeans and a t-shirt are too casual. How about something more formal?",
+        "lesson": "Lesson 14: How About This?",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-14-how-about-this/3323771.html"
       }
     },
     {
@@ -563,6 +808,62 @@
         "enBy": "speedwell",
         "tr": 5515436,
         "trBy": "duran"
+      }
+    },
+    {
+      "en": "addicted",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "bağımlı",
+      "example": "I'm addicted to chocolate and ice cream.",
+      "exampleTr": "Ben çikolata ve dondurma bağımlısıyım.",
+      "tatoeba": {
+        "en": 1075516,
+        "enBy": "Ederra",
+        "tr": 5311217,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "elegant",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "zarif, şık",
+      "example": "These high-heeled shoes are elegant, but uncomfortable.",
+      "exampleTr": "Bu yüksek topuklu ayakkabılar zarif ama rahatsız.",
+      "tatoeba": {
+        "en": 13909076,
+        "enBy": "Ioan_Cristian",
+        "tr": 13912137,
+        "trBy": "serefsaid"
+      }
+    },
+    {
+      "en": "friendly",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "arkadaş canlısı",
+      "example": "There is a friendly atmosphere in the office.",
+      "exampleTr": "Büroda samimi bir atmosfer var.",
+      "tatoeba": {
+        "en": 64910,
+        "enBy": "CK",
+        "tr": 4156840,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "welcome",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "karşılama",
+      "example": "She extended a warm welcome to them.",
+      "exampleTr": "Onları çok içten bir biçimde karşıladı.",
+      "tatoeba": {
+        "en": 316479,
+        "enBy": "CK",
+        "tr": 1903518,
+        "trBy": "freefighter"
       }
     }
   ]

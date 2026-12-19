@@ -172,6 +172,91 @@
       }
     },
     {
+      "en": "key",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "anahtar",
+      "example": "The key is in the door.",
+      "exampleTr": "Anahtar kapıda.",
+      "tatoeba": {
+        "en": 6814213,
+        "enBy": "Eccles17",
+        "tr": 6816688,
+        "trBy": "deyta"
+      },
+      "voa": {
+        "line": "Ah, I found my key!",
+        "lesson": "Lesson 16: Find Your Joy!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-16/4198066.html"
+      }
+    },
+    {
+      "en": "floor",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "zemin, yer",
+      "example": "I slept on the floor.",
+      "exampleTr": "Ben yerde uyudum.",
+      "tatoeba": {
+        "en": 5938450,
+        "enBy": "CK",
+        "tr": 5917425,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Oh no! It's on the floor!!",
+        "lesson": "Lesson 35: Let’s Make Dinner!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-35-lets-make-dinner/3571922.html"
+      }
+    },
+    {
+      "en": "sofa",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "kanepe",
+      "example": "I woke up on the sofa.",
+      "exampleTr": "Ben kanepede uyandım.",
+      "tatoeba": {
+        "en": 3765659,
+        "enBy": "csabus",
+        "tr": 5409836,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "shower",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "duş",
+      "example": "I take a shower every morning.",
+      "exampleTr": "Ben her sabah duş alırım.",
+      "tatoeba": {
+        "en": 3258685,
+        "enBy": "CK",
+        "tr": 4227106,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "bathroom",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "banyo",
+      "example": "The bathroom window is open.",
+      "exampleTr": "Banyo penceresi açık.",
+      "tatoeba": {
+        "en": 5089999,
+        "enBy": "CK",
+        "tr": 5090333,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Thirty-two bathrooms! That's a lot of bathrooms!",
+        "lesson": "Lesson 6: Will It Float?",
+        "url": "https://learningenglish.voanews.com/a/lesson-6-will-it-float/4064553.html"
+      }
+    },
+    {
       "en": "blanket",
       "pos": "noun",
       "level": "A2",
@@ -286,6 +371,91 @@
         "line": "And now you have a lamp.",
         "lesson": "Lesson 4: What Is It?",
         "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html"
+      }
+    },
+    {
+      "en": "furniture",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "mobilya",
+      "example": "We had a lot of furniture.",
+      "exampleTr": "Bir sürü mobilyamız vardı.",
+      "tatoeba": {
+        "en": 24246,
+        "enBy": "CK",
+        "tr": 1293508,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "battery",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "pil, batarya",
+      "example": "How long will this battery last?",
+      "exampleTr": "Bu pilin ömrü ne kadar?",
+      "tatoeba": {
+        "en": 57704,
+        "enBy": "CK",
+        "tr": 1414722,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Wow! I can charge a lot of batteries with this superpower!",
+        "lesson": "Lesson 25: Only Human",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-25/4322773.html"
+      }
+    },
+    {
+      "en": "rent",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "kira",
+      "example": "I need to pay my rent.",
+      "exampleTr": "Kiramı ödemem gerekiyor.",
+      "tatoeba": {
+        "en": 1839503,
+        "enBy": "CK",
+        "tr": 2121260,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "I love your apartment building, Anna. Is your rent expensive?",
+        "lesson": "Lesson 38: She's My Best Friend!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-38-shes-my-best-friend/3591967.html"
+      }
+    },
+    {
+      "en": "noisy",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "gürültülü",
+      "example": "It's too noisy to sleep.",
+      "exampleTr": "Uyumak için çok gürültülü.",
+      "tatoeba": {
+        "en": 3177947,
+        "enBy": "CK",
+        "tr": 4285477,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Well, that's a surprise! I thought Anna would be the noisy one.",
+        "lesson": "Lesson 19: Movie Night",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-19/4242927.html"
+      }
+    },
+    {
+      "en": "asleep",
+      "pos": "adjective",
+      "level": "A2",
+      "tr": "uykuda",
+      "example": "The child was asleep in bed.",
+      "exampleTr": "Çocuk, yatakta uykudaydı.",
+      "tatoeba": {
+        "en": 1435851,
+        "enBy": "caspian",
+        "tr": 4834268,
+        "trBy": "deyta"
       }
     },
     {
@@ -444,6 +614,81 @@
       }
     },
     {
+      "en": "lock",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "kilitlemek",
+      "example": "Please lock the door when you leave.",
+      "exampleTr": "Lütfen giderken kapıyı kilitle.",
+      "tatoeba": {
+        "en": 39578,
+        "enBy": "CK",
+        "tr": 1459006,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "heater",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "ısıtıcı",
+      "example": "The heater is warming up the room.",
+      "exampleTr": "Isıtıcı odayı ısıtıyor.",
+      "tatoeba": {
+        "en": 1007973,
+        "enBy": "AOCinJAPAN",
+        "tr": 6955408,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "mess",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "dağınıklık",
+      "example": "My brother's room is always a mess.",
+      "exampleTr": "Erkek kardeşimin odası her zaman dağınık.",
+      "tatoeba": {
+        "en": 278536,
+        "enBy": "CK",
+        "tr": 1653042,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "hang",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "asmak",
+      "example": "Hang that picture on the wall.",
+      "exampleTr": "O resmi duvara as.",
+      "tatoeba": {
+        "en": 68493,
+        "enBy": "CK",
+        "tr": 1514934,
+        "trBy": "duran"
+      },
+      "voa": {
+        "line": "Kate and Piper tell stories while hanging upside down on a ring!",
+        "lesson": "Lesson 4: Run Away With the Circus!",
+        "url": "https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson-4-run-away-with-the-circus/4034187.html"
+      }
+    },
+    {
+      "en": "delete",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "silmek",
+      "example": "I have to delete many files from my computer.",
+      "exampleTr": "Bilgisayarımdan birçok dosyayı silmek zorundayım.",
+      "tatoeba": {
+        "en": 681423,
+        "enBy": "Source_VOA",
+        "tr": 1889594,
+        "trBy": "duran"
+      }
+    },
+    {
       "en": "roommate",
       "pos": "noun",
       "level": "B2",
@@ -590,6 +835,76 @@
         "en": 436493,
         "enBy": "lukaszpp",
         "tr": 1085181,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "sweep",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "süpürmek",
+      "example": "I'll sweep the floor while you wash the dishes.",
+      "exampleTr": "Sen bulaşıkları yıkarken ben yeri süpüreceğim.",
+      "tatoeba": {
+        "en": 71434,
+        "enBy": "CK",
+        "tr": 1208607,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "neat",
+      "pos": "adjective",
+      "level": "B2",
+      "tr": "derli toplu",
+      "example": "She always keeps her room neat and tidy.",
+      "exampleTr": "Odasını her zaman temiz ve düzenli tutar.",
+      "tatoeba": {
+        "en": 316839,
+        "enBy": "CK",
+        "tr": 1764029,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "unlock",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "kilidini açmak",
+      "example": "Do you know how to unlock this door?",
+      "exampleTr": "Bu kapının kilidini nasıl açacağını biliyor musun?",
+      "tatoeba": {
+        "en": 6699122,
+        "enBy": "CK",
+        "tr": 6780418,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "pajamas",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "pijama",
+      "example": "Put on your pajamas and go to bed.",
+      "exampleTr": "Pijamalarını giy ve yatmaya git.",
+      "tatoeba": {
+        "en": 6818508,
+        "enBy": "CK",
+        "tr": 6818847,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "interior",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "iç kısım, iç mekân",
+      "example": "The interior of the house was very attractive.",
+      "exampleTr": "Evin içerisi çok cazipti.",
+      "tatoeba": {
+        "en": 49394,
+        "enBy": "CM",
+        "tr": 5724604,
         "trBy": "duran"
       }
     }
