@@ -1,7 +1,7 @@
 import { getApps, initializeApp } from 'firebase/app'
 import { getAI, GoogleAIBackend } from 'firebase/ai'
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInAnonymously, signInWithPopup, signOut, type User } from 'firebase/auth'
-import { getFirestore, doc, runTransaction, serverTimestamp } from 'firebase/firestore'
+import { setDoc, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getFirestore, doc, runTransaction, serverTimestamp } from 'firebase/firestore'
 import { getDatabase } from 'firebase/database'
 import { useEffect, useState } from 'react'
 import type { UserProfile } from '../types/index.ts'
@@ -21,6 +21,9 @@ export function services() {
   const existing = getApps().find(app => app.name === '[DEFAULT]')
   if (!existing && !firebaseConfigured) throw new Error('Firebase yapılandırması eksik.')
   const app = existing ?? initializeApp(config)
+  if (!existing && typeof indexedDB !== 'undefined') {
+    initializeFirestore(app, {localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})
+  }
   return { app, auth: getAuth(app), db: getFirestore(app), realtime: getDatabase(app) }
 }
 
@@ -41,6 +44,9 @@ export async function ensureProfile(user: User) {
     if (snapshot.exists()) tx.update(target, { lastActiveAt })
     else tx.set(target, { ...initialProfile(user.displayName), lastActiveAt })
   })
+  // Summary permissions may lag behind Auth while local rules are being tested.
+  void setDoc(doc(target,'summary','current'),{lastActiveAt:serverTimestamp()},{merge:true})
+    .catch(error => { if (error.code !== 'permission-denied') console.warn(error.code) })
   return user
 }
 
