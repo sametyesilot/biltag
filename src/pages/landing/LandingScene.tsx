@@ -1,6 +1,6 @@
 import { Suspense, useMemo, useRef, type MutableRefObject } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { ContactShadows, Environment, Html, RoundedBox, useAnimations, useGLTF } from '@react-three/drei'
+import { ContactShadows, Environment, Html, useAnimations, useGLTF } from '@react-three/drei'
 import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { applyGltfOutfitVisibility } from '@/three/avatarUtils'
 import { AvatarModel } from '@/three/Avatar'
@@ -625,52 +625,17 @@ export const DRIVE = {
 const ourCarWorld = new THREE.Vector3(TRAFFIC_X + OUR_LANE, 0, 0)
 const drivePresence = (d: number) => smooth(0, 0.05, d)
 
-/** Togg tarzı kompakt SUV: kodla kurulur (dikey krom ızgara, ince farlar, cam tavan). */
-function ToggCar({ color }: { color: string }) {
-  const body = useMemo(() => new THREE.MeshPhysicalMaterial({ color, metalness: 0.6, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08 }), [color])
-  const glass = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#0d1117', metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.22, depthWrite: false }), [])
-  const chrome = useMemo(() => new THREE.MeshStandardMaterial({ color: '#d9dde3', metalness: 1, roughness: 0.15 }), [])
-  const dark = useMemo(() => new THREE.MeshStandardMaterial({ color: '#15171c', roughness: 0.6 }), [])
-  const light = useMemo(() => new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#eaf2ff', emissiveIntensity: 1.6 }), [])
-  const tail = useMemo(() => new THREE.MeshStandardMaterial({ color: '#ff2b2b', emissive: '#ff1a1a', emissiveIntensity: 1.2 }), [])
-  return (
-    <group>
-      {/* Gövde + alt koruma */}
-      <RoundedBox args={[1.9, 0.72, 4.45]} radius={0.22} smoothness={4} position={[0, 0.62, 0]} material={body} castShadow />
-      <RoundedBox args={[1.94, 0.2, 4.3]} radius={0.08} position={[0, 0.32, 0]} material={dark} />
-      {/* Kabin: koyu cam tavan, içi görünür */}
-      <RoundedBox args={[1.72, 0.58, 2.5]} radius={0.2} smoothness={4} position={[0, 1.22, 0.15]} material={glass} />
-      {/* Ön: dikey krom ızgara + ince LED farlar */}
-      {Array.from({ length: 13 }, (_, i) => (
-        <mesh key={i} position={[-0.6 + i * 0.1, 0.6, -2.23]} material={chrome}><boxGeometry args={[0.035, 0.36, 0.04]} /></mesh>
-      ))}
-      <mesh position={[0, 0.6, -2.215]} material={dark}><boxGeometry args={[1.3, 0.4, 0.02]} /></mesh>
-      <mesh position={[-0.72, 0.84, -2.2]} material={light}><boxGeometry args={[0.42, 0.05, 0.04]} /></mesh>
-      <mesh position={[0.72, 0.84, -2.2]} material={light}><boxGeometry args={[0.42, 0.05, 0.04]} /></mesh>
-      <mesh position={[0, 0.84, 2.22]} material={tail}><boxGeometry args={[1.6, 0.06, 0.04]} /></mesh>
-      {/* İç: iki ön koltuk */}
-      {[-0.42, 0.42].map((x) => (
-        <group key={x} position={[x, 0.32, 0.25]}>
-          <mesh position={[0, 0.2, 0]} material={dark}><boxGeometry args={[0.5, 0.12, 0.5]} /></mesh>
-          <mesh position={[0, 0.55, 0.24]} material={dark}><boxGeometry args={[0.5, 0.65, 0.1]} /></mesh>
-        </group>
-      ))}
-      {/* Tekerler */}
-      {[[-0.92, -1.42], [0.92, -1.42], [-0.92, 1.42], [0.92, 1.42]].map(([x, z]) => (
-        <group key={`${x}${z}`} position={[x, 0.38, z]} rotation={[0, 0, Math.PI / 2]}>
-          <mesh material={dark}><cylinderGeometry args={[0.38, 0.38, 0.26, 28]} /></mesh>
-          <mesh position={[0, x > 0 ? 0.135 : -0.135, 0]} material={chrome}><cylinderGeometry args={[0.24, 0.24, 0.01, 24]} /></mesh>
-        </group>
-      ))}
-    </group>
-  )
+/** Togg tarzı üstü açık SUV: Blender'da üretildi (blender/vehicles/togg.py), 5 renk. */
+type CarColor = 'red' | 'white' | 'black' | 'blue' | 'grey'
+function ToggCar({ color }: { color: CarColor }) {
+  return <Model url={`/models/vehicles/togg-${color}.glb`} />
 }
 
 const OTHER_CARS = [
-  { lane: 0, color: '#f2f2f2', speed: 9, z: -14 },
-  { lane: 0, color: '#1c1f26', speed: 9, z: 6 },
-  { lane: -3.5, color: '#2f6bff', speed: 11, z: -4 },
-  { lane: -3.5, color: '#8a8f98', speed: 11, z: 16 },
+  { lane: 0, color: 'white' as CarColor, speed: 9, z: -14 },
+  { lane: 0, color: 'black' as CarColor, speed: 9, z: 6 },
+  { lane: -3.5, color: 'blue' as CarColor, speed: 11, z: -4 },
+  { lane: -3.5, color: 'grey' as CarColor, speed: 11, z: 16 },
 ]
 const OUR_SPEED = 9
 const BUILDINGS = Array.from({ length: 28 }, (_, i) => ({
@@ -773,7 +738,7 @@ function Traffic({ phases }: { phases: PhasesRef }) {
       </group>
       {/* Bizim Togg: şoför sensin, yolcu kaldırımdan biner */}
       <group position={[OUR_LANE, 0, 0]}>
-        <ToggCar color="#c8102e" />
+        <ToggCar color="red" />
         <AvatarModel avatar={PLAYER_AVATAR} status="solving" position={[-0.42, 0.25, 0.25]} rotation={[0, 0, 0]} />
         <WalkingAvatar phases={phases} avatar={PASSENGER} plan={plan} />
         {BUBBLES_CAR.map((b, i) => (
@@ -916,3 +881,4 @@ export function LandingScene({ phases, reduced }: { phases: PhasesRef; reduced: 
 
 useGLTF.preload(ROOM_BASE)
 DROPS.forEach(([url]) => useGLTF.preload(url))
+;(['red', 'white', 'black', 'blue', 'grey'] as const).forEach((c) => useGLTF.preload(`/models/vehicles/togg-${c}.glb`))
