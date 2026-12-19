@@ -1,7 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { RequireAuth } from './pages/RequireAuth'
 
-const Login = lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })))
+const Landing = lazy(() => import('./pages/landing/LandingPage').then((m) => ({ default: m.LandingPage })))
 const MapPage = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })))
 const Area = lazy(() => import('./pages/AreaPage').then((m) => ({ default: m.AreaPage })))
 const Leaderboard = lazy(() =>
@@ -19,15 +20,15 @@ export default function App() {
   return (
     <Suspense fallback={<p role="status">Yükleniyor…</p>}>
       <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/map" element={<MapPage />} />
-        <Route path="/area/:areaId" element={<Area />} />
-        <Route path="/leaderboard" element={<Leaderboard />} />
-        <Route path="/wardrobe" element={<Wardrobe />} />
-        <Route path="/teacher" element={<Teacher />} />
+        <Route path="/" element={<Landing />} />
+        <Route path="/map" element={<RequireAuth><MapPage /></RequireAuth>} />
+        <Route path="/area/:areaId" element={<RequireAuth><Area /></RequireAuth>} />
+        <Route path="/leaderboard" element={<RequireAuth><Leaderboard /></RequireAuth>} />
+        <Route path="/wardrobe" element={<RequireAuth><Wardrobe /></RequireAuth>} />
+        <Route path="/teacher" element={<RequireAuth><Teacher /></RequireAuth>} />
         <Route path="/rapor/:token" element={<ParentReport />} />
-        <Route path="/temalar" element={<Themes />} />
-        <Route path="/profil" element={<Skills />} />
+        <Route path="/temalar" element={<RequireAuth><Themes /></RequireAuth>} />
+        <Route path="/profil" element={<RequireAuth><Skills /></RequireAuth>} />
         <Route path="/profile" element={<Navigate to="/profil" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

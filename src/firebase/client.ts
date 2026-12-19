@@ -1,7 +1,7 @@
 import { shouldShowInactivityReminder } from '../game/streak.ts'
 import { getApps, initializeApp } from 'firebase/app'
 import { getAI, GoogleAIBackend } from 'firebase/ai'
-import { connectAuthEmulator, getAuth, GoogleAuthProvider, onAuthStateChanged, signInAnonymously, signInWithPopup, signOut, type User } from 'firebase/auth'
+import { connectAuthEmulator, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth'
 import { connectFirestoreEmulator, setDoc, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getFirestore, doc, runTransaction, serverTimestamp } from 'firebase/firestore'
 import { connectDatabaseEmulator, getDatabase } from 'firebase/database'
 import { useEffect, useState } from 'react'
@@ -70,8 +70,9 @@ export async function loginWithGoogle() {
   const { user } = await signInWithPopup(services().auth, provider)
   return ensureProfile(user)
 }
-export async function loginAsGuest() {
-  return ensureProfile((await signInAnonymously(services().auth)).user)
+/** Misafir girişi kapatıldı: platform sadece Google hesabıyla kullanılır. */
+export async function loginAsGuest(): Promise<never> {
+  throw new Error('Misafir girişi kapalı. Google ile giriş yap.')
 }
 export const logout = () => signOut(services().auth)
 export function useAuth() {
