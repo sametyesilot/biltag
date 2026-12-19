@@ -6,6 +6,7 @@ import {
   computeCameraPose,
   focusSeat,
   getCameraSnapshot,
+  getLastStepTimeMs,
   setCameraMode,
   setSeatBounds,
   stepSeat,
@@ -32,6 +33,7 @@ describe('cameraStore (T-03)', () => {
 
     stepSeat(1)
     assert.equal(getCameraSnapshot().focusedSeat, 1)
+    assert.ok(getLastStepTimeMs() >= 0)
     stepSeat(-1)
     assert.equal(getCameraSnapshot().focusedSeat, 0)
   })

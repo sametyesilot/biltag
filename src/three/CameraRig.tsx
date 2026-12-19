@@ -6,6 +6,7 @@ import type { AreaMarkers } from './areaSceneUtils.ts'
 import {
   clampHeadAngles,
   computeCameraPose,
+  getLastStepTimeMs,
   setSeatBounds,
   stepSeat,
 } from './cameraStore.ts'
@@ -127,10 +128,14 @@ export function CameraRig({
       }
       if (e.key === 'ArrowLeft') {
         e.preventDefault()
-        stepSeat(-1)
+        if (performance.now() - getLastStepTimeMs() >= 20) {
+          stepSeat(-1)
+        }
       } else if (e.key === 'ArrowRight') {
         e.preventDefault()
-        stepSeat(1)
+        if (performance.now() - getLastStepTimeMs() >= 20) {
+          stepSeat(1)
+        }
       }
     }
 

@@ -74,7 +74,14 @@ export function focusSeat(index: number): void {
   emit()
 }
 
+let lastStepTimeMs = -Infinity
+
+export function getLastStepTimeMs(): number {
+  return lastStepTimeMs
+}
+
 export function stepSeat(delta: -1 | 1): void {
+  lastStepTimeMs = performance.now()
   focusSeat(state.focusedSeat + delta)
 }
 
