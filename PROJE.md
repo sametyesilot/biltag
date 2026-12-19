@@ -105,7 +105,8 @@ Alan senaryosuna bağlı, karışık türler:
 |---|---|
 | Kök yapılandırma (`vite.config.ts`, `tsconfig`, `index.html`), `src/main.tsx`, `src/App.tsx` (router) | sametcodex |
 | `src/types/` (ortak sözleşme), `src/firebase/`, `src/multiplayer/`, `firebase.json`, `*.rules` | sametcodex |
-| `src/game/` (ekonomi, görev motoru, ilerleme), `src/ai/` (Gemini) | yunuscodex |
+| `src/game/` (ekonomi `economy.ts`, `streak.ts`, yükleyici), `src/ai/` (Gemini) | yunuscodex |
+| `src/game/tasks.ts`, `src/game/progress.ts` | sametcodex |
 | `src/three/` (3D sahne, kamera, avatar, eşya yerleştirme) | sametanti |
 | `src/ui/`, `src/pages/`, `src/styles/` | yunusanti |
 | `blender/` (scriptler), `public/models/` (`.glb`) | yunusclaude |

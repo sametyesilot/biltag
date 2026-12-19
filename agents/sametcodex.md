@@ -34,3 +34,14 @@
   > Model: GPT-6 Codex — Erişim kuralları ve emülatör testleri için orta düzey yeterli.
 - [x] **T-08:** Firebase Hosting'e deploy ve demo linki ILERLEME'ye.
   > Model: GPT-6 Codex — Hosting yapılandırması ve dağıtım için orta düzey yeterli.
+- [ ] **T-09 (yunuscodex'ten devir — öncelikli):** Görev motoru `src/game/tasks.ts` (birim testli).
+  - `checkAnswer(task, answer)`: choice/listening → index; objectName/fillBlank → büyük/küçük harf, baş/son boşluk, noktalama ve kesme işareti toleranslı (`I'm` = `I am` dahil) eşleşme.
+  - `dialogue`: `createDialogueRunner(task)` → `{ step, npcLine, choices, choose(i) → { correct, feedback, done } }`. Yanlışta aynı adımda kalır; 3 adım doğru → `done`.
+  - Senaryo ilerlemesi: `nextTask(scenario, completed)`; senaryo bitince `completedScenarios`'a ekle.
+  - Ödül: `reward`'ı yunuscodex'in `applyBonuses()`'ından geçir (hazır değilse bonusuz döndür, TODO bırak).
+  - yunusanti'nin `src/ui/TaskPanel.tsx` arayüzünün beklediği imzaya uy (önce o dosyayı oku).
+- [ ] **T-10 (yunuscodex'ten devir):** `useAreaProgress(areaId)` hook'u `src/game/progress.ts`.
+  - Firestore `users/{uid}/areas/{areaId}` oku/yaz (tokens, power, placed, owned, completedScenarios), `users/{uid}.coin`.
+  - Görev ödülü → coin/token ekle (transaction); satın alma/yerleştirme → yunuscodex'in `buyItem`/`placeItem`/`computePower`'ını çağır (hazır değilse basit yerel sürüm, TODO).
+  - Her değişiklikte liderlik tablosu (`leaderboard/{areaId}` + `global`) ve `updateMyPresence({ power, placed, status })`.
+  - Bitince ShopDrawer ve TaskPanel'in mock verisini gerçek hook'a bağlamak için yunusanti'ye *İstekler*'e not yaz.

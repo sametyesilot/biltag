@@ -14,14 +14,14 @@
   - `placeItem(areaState, slotId, itemId)`: slot `accepts` kategorisine uyuyor mu.
   - `computePower(areaState, items)`: yerleştirilmiş eşyaların power toplamı.
   - `applyBonuses(reward, areaState)`: işlevsel eşya bonusları; **alan başına toplam bonus üst sınırı %25** (PROJE.md).
-- [ ] **T-03 (Faz 1):** Görev motoru `src/game/tasks.ts`: `TaskDef` türlerine göre `checkAnswer` (choice/objectName/fillBlank/listening yerel; büyük/küçük harf ve noktalama toleranslı). `dialogue` türü Faz 1'de `script` adımlarını sırayla oynatır (her adımda doğru seçenek → sonraki NPC repliği, yanlış → feedback göster, tekrar dene). Faz 2'de `src/ai`'ye bağlanır. Doğru cevap → ödül → streak güncelle.
+- [ ] ~~**T-03**~~ → **sametcodex T-09'a devredildi.** (Faz 1): Görev motoru `src/game/tasks.ts`: `TaskDef` türlerine göre `checkAnswer` (choice/objectName/fillBlank/listening yerel; büyük/küçük harf ve noktalama toleranslı). `dialogue` türü Faz 1'de `script` adımlarını sırayla oynatır (her adımda doğru seçenek → sonraki NPC repliği, yanlış → feedback göster, tekrar dene). Faz 2'de `src/ai`'ye bağlanır. Doğru cevap → ödül → streak güncelle.
 - [ ] **T-04 (FAZ 2 — T-03, T-05, T-06 bitmeden başlama):** Gemini `src/ai/` (Firebase AI Logic, model: güncel **Gemini Flash** — hızlı/ucuz; Pro'ya gerek yok):
   - `npcReply(scenario, history, userMsg)`: NPC persona ile kısa (≤2 cümle), kullanıcının seviyesine uygun İngilizce cevap.
   - `gradeDialogue(scenario, history)`: JSON çıktı `{ success, score0to100, corrections: [{wrong, right, why_tr}], metCriteria: string[] }` (structured output kullan).
   - `placementTest()` + `scoreLevel(answers) → 'A1'..'B2'`.
   - `nextScenario(user, area)`: zayıf noktalara ve seviyeye göre sıradaki senaryoyu seç (Alt Tema 2 — kişiselleştirme; jüriye gösterilecek).
   - `moderate(text) → { ok, reason }` sohbet için.
-- [ ] **T-05 (Faz 1):** `useAreaProgress(areaId)` hook'u: Firestore `users/{uid}/areas/{areaId}` + ekonomi + liderlik yazımı (sametcodex'in servisini çağır) + presence güncelleme (`updateMyPresence`).
+- [ ] ~~**T-05**~~ → **sametcodex T-10'a devredildi.** (Faz 1): `useAreaProgress(areaId)` hook'u: Firestore `users/{uid}/areas/{areaId}` + ekonomi + liderlik yazımı (sametcodex'in servisini çağır) + presence güncelleme (`updateMyPresence`).
 - [ ] **T-06 (Faz 1):** Seri (streak) ve kaybetme mekaniği: 2+ gün girilmezse alanda "tozlanma" bayrağı (`dusty: true`), görev çözünce temizlenir.
 
-> Sıra: T-01 → T-02 → T-03 → T-05 → T-06 → (Faz 2) T-04. `moderate()` Faz 1'de basit yasaklı kelime listesiyle çalışır.
+> **Yeni sıra:** T-02 (ekonomi) → T-06 (streak) → (Faz 2) T-04. T-03 ve T-05 sametcodex'te. `src/game/tasks.ts` ve `src/game/progress.ts` artık sametcodex'in dosyaları; sen `economy.ts` ve `streak.ts`'e yaz. `moderate()` Faz 1'de basit yasaklı kelime listesiyle çalışır.
