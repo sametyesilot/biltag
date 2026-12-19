@@ -5,7 +5,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { animate } from 'animejs'
-import { firebaseConfigured, loginWithGoogle, useAuth } from '@/firebase'
+import { completeRedirectLogin, firebaseConfigured, loginWithGoogle, useAuth } from '@/firebase'
 import { LandingScene, RING_AREAS, type ScrollPhases } from './LandingScene'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -187,6 +187,13 @@ export function LandingPage() {
     return () => io.disconnect()
   }, [reduced])
 
+  // Yönlendirmeli girişten dönüldüyse haritaya geç.
+  useEffect(() => {
+    completeRedirectLogin()
+      .then((u) => { if (u) navigate('/map') })
+      .catch(() => setError('Google ile giriş tamamlanamadı. Tekrar dene.'))
+  }, [navigate])
+
   async function start() {
     if (signedIn) return navigate('/map')
     if (!firebaseConfigured) return setError('Giriş şu an kullanılamıyor: Firebase yapılandırması eksik.')
@@ -222,14 +229,15 @@ export function LandingPage() {
       style={{
         ['--sky' as string]: '#2a1a3e',
         ['--glow' as string]: '#ff8a4c',
-        background: 'radial-gradient(120% 80% at 70% 110%, color-mix(in oklab, var(--glow) 55%, transparent), transparent 60%), linear-gradient(180deg, #07071a 0%, var(--sky) 100%)',
+        // Sade, koyu ve tek parça zemin: saat rengi sadece hafif bir ton olarak sızar (köşelerde renk lekesi yok).
+        background: 'linear-gradient(180deg, #06060d 0%, color-mix(in oklab, var(--sky) 38%, #06060d) 100%)',
         backgroundAttachment: 'fixed',
         fontFamily: '"Geist Variable", system-ui, sans-serif',
       }}
     >
       <LandingScene phases={phases} reduced={reduced} />
       {/* Metnin okunması için sol tarafta yumuşak karartma */}
-      <div aria-hidden className="pointer-events-none fixed inset-y-0 left-0 z-[5] w-[min(62vw,820px)] bg-gradient-to-r from-[#07071a]/85 via-[#07071a]/45 to-transparent" />
+      <div aria-hidden className="pointer-events-none fixed inset-y-0 left-0 z-[5] w-[min(62vw,820px)] bg-gradient-to-r from-[#06060d]/75 via-[#06060d]/30 to-transparent" />
 
       {/* Sabit üst çubuk: marka + günün saati */}
       <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-5 md:px-14">

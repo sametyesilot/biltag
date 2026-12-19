@@ -113,12 +113,48 @@ function WalkingFriend({ phases }: { phases: PhasesRef }) {
   const { actions } = useAnimations(gltf.animations, root)
   const bones = useMemo(() => {
     const get = (n: string) => scene.getObjectByName(n) as THREE.Bone | undefined
-    return { tl: get('thigh_L'), tr: get('thigh_R'), sl: get('shin_L'), sr: get('shin_R'), al: get('upperarm_L'), ar: get('upperarm_R'), hips: get('hips') }
+    return {
+      tl: get('thigh_L'), tr: get('thigh_R'), sl: get('shin_L'), sr: get('shin_R'), fl: get('foot_L'), fr: get('foot_R'),
+      al: get('upperarm_L'), ar: get('upperarm_R'), fal: get('forearm_L'), far: get('forearm_R'), hl: get('hand_L'), hr: get('hand_R'),
+    }
   }, [scene])
-  const rest = useMemo(() => new Map(Object.values(bones).filter(Boolean).map((b) => [b!, b!.quaternion.clone()])), [bones])
+  const rest = useMemo(() => {
+    const m = new Map<THREE.Bone, THREE.Quaternion>()
+    scene.traverse((o) => { if ((o as THREE.Bone).isBone) m.set(o as THREE.Bone, o.quaternion.clone()) })
+    return m
+  }, [scene])
   const seated = useRef(false)
   const tmp = useMemo(() => new THREE.Vector3(), [])
   useMemo(() => applyGltfOutfitVisibility(scene, FRIEND_AVATAR), [scene])
+
+  // Kemik yardımcıları (dünya uzayında): model oturur pozda modellendiği için ayakta duruşu kodla kurarız.
+  const h = useMemo(() => {
+    const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), q3 = new THREE.Quaternion()
+    const applyWorld = (bone: THREE.Bone, delta: THREE.Quaternion) => {
+      bone.getWorldQuaternion(q2)
+      q2.premultiply(delta)
+      bone.parent!.getWorldQuaternion(q3)
+      bone.quaternion.copy(q3.invert().multiply(q2))
+      bone.updateMatrixWorld(true)
+    }
+    return {
+      aim(bone?: THREE.Bone, child?: THREE.Bone, dir?: THREE.Vector3) {
+        if (!bone || !child || !dir) return
+        bone.getWorldPosition(v1); child.getWorldPosition(v2)
+        q1.setFromUnitVectors(v2.sub(v1).normalize(), dir)
+        applyWorld(bone, q1)
+      },
+      turn(bone: THREE.Bone | undefined, axis: THREE.Vector3, angle: number) {
+        if (!bone) return
+        q1.setFromAxisAngle(axis, angle)
+        applyWorld(bone, q1)
+      },
+    }
+  }, [])
+  const DOWN = useMemo(() => new THREE.Vector3(0, -1, 0), [])
+  const armDir = useMemo(() => new THREE.Vector3(), [])
+  const right = useMemo(() => new THREE.Vector3(), [])
+  const foot = useMemo(() => new THREE.Vector3(), [])
 
   useFrame(() => {
     const g = root.current
@@ -127,37 +163,48 @@ function WalkingFriend({ phases }: { phases: PhasesRef }) {
     const [a, b] = BEATS.friendIn
     const hide = (1 - ringPresence(ring)) * (1 - smooth(0, 0.3, seats))
     g.visible = story > a - 0.005 && hide > 0.02
-    const walkEnd = a + (b - a) * 0.7
+    const walkEnd = a + (b - a) * 0.72
     const w = THREE.MathUtils.clamp((story - a) / (walkEnd - a), 0, 1)
     tmp.lerpVectors(FRIEND_DOOR, FRIEND_SEAT, w)
-    g.position.copy(tmp)
-    // Yürürken gidiş yönüne, otururken oyuncuya döner.
-    // Avatar modeli varsayılan olarak -z'ye bakar.
+    // Avatar modeli varsayılan olarak -z'ye bakar: yürürken gidiş yönüne, otururken oyuncuya döner.
     const walkYaw = Math.atan2(-(FRIEND_SEAT.x - FRIEND_DOOR.x), -(FRIEND_SEAT.z - FRIEND_DOOR.z))
     const turn = smooth(walkEnd, b, story)
     g.rotation.y = THREE.MathUtils.lerp(walkYaw, Math.PI / 2, turn)
 
-    const sit = story >= walkEnd + (b - walkEnd) * 0.5
+    const sit = story >= walkEnd + (b - walkEnd) * 0.55
     const action = actions.idle ?? actions.sit
     if (sit !== seated.current && action) {
       seated.current = sit
-      if (sit) action.reset().fadeIn(0.45).play()
-      else action.fadeOut(0.25)
+      if (sit) action.reset().fadeIn(0.35).play()
+      else action.stop()
     }
-    if (!sit) {
-      // Adım döngüsü: kat edilen yola bağlı, scroll hızına göre doğal yavaşlar/hızlanır.
-      const phase = w * 9 * Math.PI
-      const amp = 0.5 * (1 - smooth(0.85, 1, w))
-      rest.forEach((q, bone) => bone.quaternion.copy(q))
-      const swing = (bone: THREE.Bone | undefined, x: number) => bone?.rotateX(x)
-      swing(bones.tl, Math.sin(phase) * amp)
-      swing(bones.tr, -Math.sin(phase) * amp)
-      swing(bones.sl, Math.max(0, -Math.sin(phase)) * amp * 1.1)
-      swing(bones.sr, Math.max(0, Math.sin(phase)) * amp * 1.1)
-      swing(bones.al, -Math.sin(phase) * amp * 0.6)
-      swing(bones.ar, Math.sin(phase) * amp * 0.6)
-      g.position.y = Math.abs(Math.cos(phase)) * 0.025 * amp
+    if (sit) {
+      g.position.set(FRIEND_SEAT.x, 0, FRIEND_SEAT.z)
+      return
     }
+    // Ayakta yürüyüş: önce oturuş pozundan dik duruşa, sonra adım salınımı.
+    g.position.copy(tmp)
+    rest.forEach((q, bone) => bone.quaternion.copy(q))
+    g.updateMatrixWorld(true)
+    h.aim(bones.tl, bones.sl, DOWN); h.aim(bones.sl, bones.fl, DOWN)
+    h.aim(bones.tr, bones.sr, DOWN); h.aim(bones.sr, bones.fr, DOWN)
+    right.set(1, 0, 0).applyQuaternion(g.quaternion)
+    armDir.set(0, -1, 0)
+    h.aim(bones.al, bones.fal, armDir); h.aim(bones.fal, bones.hl, armDir)
+    h.aim(bones.ar, bones.far, armDir); h.aim(bones.far, bones.hr, armDir)
+    const phase = w * 10 * Math.PI
+    const amp = 0.42 * (1 - smooth(0.88, 1, w))
+    const sL = Math.sin(phase)
+    h.turn(bones.tl, right, sL * amp)
+    h.turn(bones.tr, right, -sL * amp)
+    h.turn(bones.sl, right, -Math.max(0, -sL) * amp * 1.3)
+    h.turn(bones.sr, right, -Math.max(0, sL) * amp * 1.3)
+    h.turn(bones.al, right, -sL * amp * 0.7)
+    h.turn(bones.ar, right, sL * amp * 0.7)
+    // Ayakları zemine oturt + hafif yaylanma.
+    let minY = Infinity
+    for (const f of [bones.fl, bones.fr]) { if (f) { f.getWorldPosition(foot); minY = Math.min(minY, foot.y) } }
+    if (Number.isFinite(minY)) g.position.y += -minY + 0.04 + Math.abs(Math.cos(phase)) * 0.02 * amp
   })
   return (
     <group ref={root}>
@@ -273,7 +320,7 @@ const SEAT_GAP = 5.4 // oda genişliğinden büyük: komşu odalar asla iç içe
 const NEIGHBOUR_SEATS = [-2, -1, 1, 2]
 
 /** Hikâye odası: mekân bölümünde küçülüp çekilir; sonda komşu odalar kendi yerlerinde belirir. */
-function StoryRoom({ phases }: { phases: PhasesRef }) {
+function StoryRoom({ phases, children }: { phases: PhasesRef; children?: React.ReactNode }) {
   const root = useRef<THREE.Group>(null)
   const neighbours = useRef<THREE.Group>(null)
   useFrame(() => {
@@ -298,6 +345,7 @@ function StoryRoom({ phases }: { phases: PhasesRef }) {
   })
   return (
     <group ref={root}>
+      {children}
       <Model url={ROOM_BASE} />
       {DROPS.map(([url, pos, rot, start]) => (
         <DroppingItem key={url} url={url} pos={pos} rot={rot} start={start} end={url.includes('monitor-27') ? BEATS.upgrade : undefined} phases={phases} />
@@ -427,9 +475,11 @@ export function LandingScene({ phases, reduced }: { phases: PhasesRef; reduced: 
       <directionalLight position={[3, 6, 3]} intensity={1.4} castShadow />
       <Suspense fallback={null}>
         <Environment preset="apartment" />
-        <StoryRoom phases={smoothed} />
-        <Characters phases={smoothed} />
-        <CoinBurst phases={smoothed} />
+        {/* Karakterler ve coinler odanın içinde: oda küçülürken onlar da birlikte küçülür. */}
+        <StoryRoom phases={smoothed}>
+          <Characters phases={smoothed} />
+          <CoinBurst phases={smoothed} />
+        </StoryRoom>
         <ContactShadows position={[0, 0.001, -1]} opacity={0.4} scale={40} blur={2.4} far={4} />
       </Suspense>
       <Suspense fallback={null}>

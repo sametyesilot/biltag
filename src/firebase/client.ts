@@ -1,7 +1,7 @@
 import { shouldShowInactivityReminder } from '../game/streak.ts'
 import { getApps, initializeApp } from 'firebase/app'
 import { getAI, GoogleAIBackend } from 'firebase/ai'
-import { connectAuthEmulator, getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth'
+import { connectAuthEmulator, getAuth, GoogleAuthProvider, onAuthStateChanged, getRedirectResult, signInWithPopup, signInWithRedirect, signOut, type User } from 'firebase/auth'
 import { connectFirestoreEmulator, setDoc, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getFirestore, doc, runTransaction, serverTimestamp } from 'firebase/firestore'
 import { connectDatabaseEmulator, getDatabase } from 'firebase/database'
 import { useEffect, useState } from 'react'
@@ -67,8 +67,25 @@ export async function ensureProfile(user: User) {
 export async function loginWithGoogle() {
   const provider = new GoogleAuthProvider()
   provider.setCustomParameters({ prompt: 'select_account' })
-  const { user } = await signInWithPopup(services().auth, provider)
-  return ensureProfile(user)
+  try {
+    const { user } = await signInWithPopup(services().auth, provider)
+    return ensureProfile(user)
+  } catch (error) {
+    // Pop-up engellendiyse (Safari, uygulama içi tarayıcılar) yönlendirmeyle giriş yap.
+    const code = (error as { code?: string }).code
+    if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+      await signInWithRedirect(services().auth, provider)
+      return new Promise<never>(() => {}) // sayfa Google'a gidiyor
+    }
+    throw error
+  }
+}
+
+/** Yönlendirmeli girişten dönüşte profili hazırlar; giriş yoksa null döner. */
+export async function completeRedirectLogin() {
+  if (!firebaseConfigured) return null
+  const result = await getRedirectResult(services().auth)
+  return result?.user ? ensureProfile(result.user) : null
 }
 /** Misafir girişi kapatıldı: platform sadece Google hesabıyla kullanılır. */
 export async function loginAsGuest(): Promise<never> {
