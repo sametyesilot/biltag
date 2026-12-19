@@ -34,14 +34,14 @@
   > Model: GPT-6 Codex — Erişim kuralları ve emülatör testleri için orta düzey yeterli.
 - [x] **T-08:** Firebase Hosting'e deploy ve demo linki ILERLEME'ye.
   > Model: GPT-6 Codex — Hosting yapılandırması ve dağıtım için orta düzey yeterli.
-- [ ] **T-09 (yunuscodex'ten devir — öncelikli):** Görev motoru `src/game/tasks.ts` (birim testli).
+- [x] **T-09 (yunuscodex'ten devir — öncelikli):** Görev motoru `src/game/tasks.ts` (birim testli).
   > Model: GPT-6 Codex — Yanıt ve diyalog kuralları için orta düzey muhakeme yeterli.
   - `checkAnswer(task, answer)`: choice/listening → index; objectName/fillBlank → büyük/küçük harf, baş/son boşluk, noktalama ve kesme işareti toleranslı (`I'm` = `I am` dahil) eşleşme.
   - `dialogue`: `createDialogueRunner(task)` → `{ step, npcLine, choices, choose(i) → { correct, feedback, done } }`. Yanlışta aynı adımda kalır; 3 adım doğru → `done`.
   - Senaryo ilerlemesi: `nextTask(scenario, completed)`; senaryo bitince `completedScenarios`'a ekle.
   - Ödül: `reward`'ı yunuscodex'in `applyBonuses()`'ından geçir (hazır değilse bonusuz döndür, TODO bırak).
   - yunusanti'nin `src/ui/TaskPanel.tsx` arayüzünün beklediği imzaya uy (önce o dosyayı oku).
-- [ ] **T-10 (yunuscodex'ten devir):** `useAreaProgress(areaId)` hook'u `src/game/progress.ts`.
+- [x] **T-10 (yunuscodex'ten devir):** `useAreaProgress(areaId)` hook'u `src/game/progress.ts`.
   > Model: GPT-6 Codex — Atomik ilerleme ve eşzamanlı değişiklikler için orta düzey muhakeme yeterli.
   - Firestore `users/{uid}/areas/{areaId}` oku/yaz (tokens, power, placed, owned, completedScenarios), `users/{uid}.coin`.
   - Görev ödülü → coin/token ekle (transaction); satın alma/yerleştirme → yunuscodex'in `buyItem`/`placeItem`/`computePower`'ını çağır (hazır değilse basit yerel sürüm, TODO).
@@ -49,9 +49,9 @@
   - Bitince ShopDrawer ve TaskPanel'in mock verisini gerçek hook'a bağlamak için yunusanti'ye *İstekler*'e not yaz.
 
 ### Tema Görevleri (PROJE.md → *Tema Eşleme*) — kapsam: hafif ama demoda görünür olsun
-- [ ] **T-11 (1.03 Çevrimdışı mod):** `src/offline/`: PWA (`vite-plugin-pwa`): `content/`, thumbnail'lar ve ziyaret edilen alanların `.glb`'leri önbelleğe; Firestore offline persistence; çevrimdışıyken görev çözülebilir, ilerleme kuyruğa yazılır, bağlantı gelince senkron. Üstte "Çevrimdışısın — ilerlemen kaydediliyor" bandı için `useOnlineStatus()` export et.
+- [x] **T-11 (1.03 Çevrimdışı mod):** `src/offline/`: PWA (`vite-plugin-pwa`): `content/`, thumbnail'lar ve ziyaret edilen alanların `.glb`'leri önbelleğe; Firestore offline persistence; çevrimdışıyken görev çözülebilir, ilerleme kuyruğa yazılır, bağlantı gelince senkron. Üstte "Çevrimdışısın — ilerlemen kaydediliyor" bandı için `useOnlineStatus()` export et.
   > Model: GPT-6 Codex — Önbellek ve gecikmeli senkronizasyon için orta düzey muhakeme yeterli.
-- [ ] **T-12 (3.01/3.02 + 2.05):** `src/teacher/`: `classes/{code}` (öğretmen uid, öğrenci uid listesi), öğrencinin sınıfa kodla katılması; öğretmen için öğrenci özeti sorgusu; **risk** = 3+ gün girmemiş. Veli raporu: öğrenci "paylaş" deyince `reports/{token}` (salt-okunur haftalık özet). Güvenlik kurallarına ekle.
+- [x] **T-12 (3.01/3.02 + 2.05):** `src/teacher/`: `classes/{code}` (öğretmen uid, öğrenci uid listesi), öğrencinin sınıfa kodla katılması; öğretmen için öğrenci özeti sorgusu; **risk** = 3+ gün girmemiş. Veli raporu: öğrenci "paylaş" deyince `reports/{token}` (salt-okunur haftalık özet). Güvenlik kurallarına ekle.
   > Model: GPT-6 Codex — Sınıf ve rapor erişim kuralları için orta düzey muhakeme yeterli.
-- [ ] **T-13 (1.05 Güvenli oda + 2.04 Akran mentor):** Sohbette engelle/şikâyet et (`rooms/.../reports`), engellenen kişinin mesajı gizlenir; "sadece arkadaşlar" özel oda (davet kodu). Akran mentor: A2+ oyuncu odadaki A1 oyuncunun görevine "ipucu gönder" diyebilir → ikisine de bonus coin, mentora rozet sayacı.
+- [x] **T-13 (1.05 Güvenli oda + 2.04 Akran mentor):** Sohbette engelle/şikâyet et (`rooms/.../reports`), engellenen kişinin mesajı gizlenir; "sadece arkadaşlar" özel oda (davet kodu). Akran mentor: A2+ oyuncu odadaki A1 oyuncunun görevine "ipucu gönder" diyebilir → ikisine de bonus coin, mentora rozet sayacı.
   > Model: GPT-6 Codex — Özel oda ve çift taraflı ödül doğrulaması için orta düzey muhakeme yeterli.

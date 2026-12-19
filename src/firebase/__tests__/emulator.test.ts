@@ -1,128 +1,232 @@
-import { blockPlayer, reportMessage, sendHint, inviteCode, updateMyPresence } from '../../multiplayer/index.ts'
-import { createClass,joinClass,getClassSummary,recordMistake,shareWeeklyReport,getParentReport } from '../../teacher/index.ts'
-import { commitProgress } from '../../game/progress.ts'
+import {
+  claimReceivedHint,
+  blockPlayer,
+  reportMessage,
+  sendHint,
+  inviteCode,
+  updateMyPresence,
+} from '../../multiplayer/index.ts'
+import {
+  createClass,
+  joinClass,
+  getClassSummary,
+  recordMistake,
+  shareWeeklyReport,
+  getParentReport,
+} from '../../teacher/index.ts'
+import { savePlacementLevel, commitProgress } from '../../game/progress.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { initializeApp, deleteApp } from 'firebase/app'
-import { getAuth, connectAuthEmulator, signInAnonymously, GoogleAuthProvider, signInWithCredential, signOut } from 'firebase/auth'
-import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, updateDoc } from 'firebase/firestore'
-import { getDatabase, connectDatabaseEmulator, get, ref, set, update, serverTimestamp, goOffline } from 'firebase/database'
+import {
+  getAuth,
+  connectAuthEmulator,
+  signInAnonymously,
+  GoogleAuthProvider,
+  signInWithCredential,
+  signOut,
+} from 'firebase/auth'
+import {
+  getFirestore,
+  connectFirestoreEmulator,
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+} from 'firebase/firestore'
+import {
+  getDatabase,
+  connectDatabaseEmulator,
+  get,
+  ref,
+  set,
+  update,
+  serverTimestamp,
+  goOffline,
+} from 'firebase/database'
 import { loginAsGuest, ensureProfile, updateLeaderboard } from '../index.ts'
 import { claimSeat, joinRoom, leaveRoom, sendChat, sendReaction } from '../../multiplayer/index.ts'
 
 const enabled = process.env.GCLOUD_PROJECT === 'demo-biltag'
-test('Firebase ownership, concurrent seats, disconnect, chat and totals', {skip:!enabled,timeout:35000},async t=>{
-  const clients = Array.from({length:6},(_,i)=>{
-    const app = initializeApp({projectId:'demo-biltag',apiKey:'demo-key',databaseURL:'https://demo-biltag-default-rtdb.firebaseio.com'},i ? 'client'+i : '[DEFAULT]')
-    const auth=getAuth(app),db=getFirestore(app),rt=getDatabase(app)
-    connectAuthEmulator(auth,'http://127.0.0.1:19099',{disableWarnings:true})
-    connectFirestoreEmulator(db,'127.0.0.1',18080)
-    connectDatabaseEmulator(rt,'127.0.0.1',19000)
-    return {app,auth,db,rt}
-  })
-  t.after(async()=>{ await Promise.all(clients.map(c=>deleteApp(c.app))) })
-  const [a,b] = clients
-  await assert.rejects(getDoc(doc(a.db,'users','stranger')))
-  const user=await loginAsGuest()
-  await Promise.all(clients.slice(1).map(c=>signInAnonymously(c.auth)))
-  const profile=doc(a.db,'users',user.uid)
-  assert.equal((await getDoc(profile)).get('coin'),100)
-  await updateDoc(profile,{coin:95})
-  await ensureProfile(user)
-  assert.equal((await getDoc(profile)).get('coin'),95)
-  await assert.rejects(setDoc(doc(b.db,'users',user.uid),{coin:1}))
-  await updateLeaderboard('room',{power:5,earned:10})
-  await updateLeaderboard('room',{power:5,earned:10})
-  await updateLeaderboard('cafe',{power:5,earned:2})
-  assert.equal((await getDoc(doc(a.db,'leaderboard/global/entries',user.uid))).get('score'),22)
-  await assert.rejects(updateDoc(doc(b.db,'leaderboard/global/entries',user.uid),{score:0}))
-  const player={displayName:'Test',avatar:{hair:'default',outfitIds:[]},placed:{},power:0,status:'idle',online:true} as const
-  const sessions=await Promise.all(clients.map(c=>claimSeat(c.rt,'room',c.auth.currentUser!.uid,player)))
-  assert.equal(new Set(sessions.map(s=>s.path+'/'+s.seat)).size,6)
-  assert.equal(sessions.filter(s=>s.roomId==='room-1').length,5)
-  const first=sessions[0]
-  await assert.rejects(set(ref(b.rt, first.path+'/players/'+user.uid+'/power'),77))
-  goOffline(a.rt)
-  const slot=ref(b.rt,first.path+'/seats/'+first.seat)
-  for(let i=0;i<40 && (await get(slot)).exists();i++) await new Promise(resolve=>setTimeout(resolve,100))
-  assert.equal((await get(slot)).exists(),false)
-  const {goOnline}=await import('firebase/database')
-  goOnline(a.rt)
-  const session=await joinRoom('cafe')
-  await sendChat('hello')
-  await assert.rejects(sendChat('again'))
-  const ts=serverTimestamp()
-  await assert.rejects(update(ref(a.rt),{
-    ['chatLimits/'+user.uid]:{id:'fast',ts,room:session.roomId,area:'cafe'},
-    [session.path+'/chat/fast']:{uid:user.uid,text:'second',ts},
-  }))
-  await sendReaction(user.uid,'👍')
-  await assert.rejects(set(ref(a.rt,session.path+'/chat/forged'),{uid:user.uid,text:'test',ts:1}))
-  const message = Object.keys((await get(ref(a.rt,session.path+'/chat'))).val())[0]
-  await reportMessage(message,'test')
-  await assert.rejects(get(ref(a.rt,session.path+'/reports')))
-  const buddy=b.auth.currentUser!.uid
-  await blockPlayer(buddy)
-  assert.ok((await get(ref(a.rt,'blocks/'+user.uid+'/'+buddy))).val())
-  await assert.rejects(get(ref(b.rt,'blocks/'+user.uid)))
-  await blockPlayer(buddy,false)
-  await leaveRoom()
-  const codeRoom=inviteCode()
-  const priv=await joinRoom('school',codeRoom)
-  const learner=await claimSeat(b.rt,'school',buddy,{...player,level:'A1',status:'solving',taskId:'q1'},codeRoom)
-  assert.equal(learner.roomId,priv.roomId)
-  await updateMyPresence({level:'A1'})
-  await assert.rejects(sendHint(buddy,'try again'))
-  await updateMyPresence({level:'A2'})
-  await sendHint(buddy,'Think about morning routines.')
-  await assert.rejects(sendHint(buddy,'Repeated'))
-  assert.equal((await getDoc(profile)).get('coin'),97)
-  assert.equal((await getDoc(doc(profile,'badges','mentor'))).get('count'),1)
-  const hint=ref(b.rt,priv.path+'/hints/'+buddy+'/q1')
-  assert.equal((await get(hint)).val().from,user.uid)
-  await learner.leave()
-  await leaveRoom()
+test(
+  'Firebase ownership, concurrent seats, disconnect, chat and totals',
+  { skip: !enabled, timeout: 35000 },
+  async (t) => {
+    const clients = Array.from({ length: 6 }, (_, i) => {
+      const app = initializeApp(
+        {
+          projectId: 'demo-biltag',
+          apiKey: 'demo-key',
+          databaseURL: 'https://demo-biltag-default-rtdb.firebaseio.com',
+        },
+        i ? 'client' + i : '[DEFAULT]',
+      )
+      const auth = getAuth(app),
+        db = getFirestore(app),
+        rt = getDatabase(app)
+      connectAuthEmulator(auth, 'http://127.0.0.1:19099', { disableWarnings: true })
+      connectFirestoreEmulator(db, '127.0.0.1', 18080)
+      connectDatabaseEmulator(rt, '127.0.0.1', 19000)
+      return { app, auth, db, rt }
+    })
+    t.after(async () => {
+      await Promise.all(clients.map((c) => deleteApp(c.app)))
+    })
+    const [a, b] = clients
+    await assert.rejects(getDoc(doc(a.db, 'users', 'stranger')))
+    const user = await loginAsGuest()
+    await Promise.all(clients.slice(1).map((c) => signInAnonymously(c.auth)))
+    const profile = doc(a.db, 'users', user.uid)
+    assert.equal((await getDoc(profile)).get('coin'), 100)
+    await updateDoc(profile, { coin: 95 })
+    await ensureProfile(user)
+    assert.equal((await getDoc(profile)).get('coin'), 95)
+    await assert.rejects(setDoc(doc(b.db, 'users', user.uid), { coin: 1 }))
+    await updateLeaderboard('room', { power: 5, earned: 10 })
+    await updateLeaderboard('room', { power: 5, earned: 10 })
+    await updateLeaderboard('cafe', { power: 5, earned: 2 })
+    assert.equal((await getDoc(doc(a.db, 'leaderboard/global/entries', user.uid))).get('score'), 22)
+    await assert.rejects(updateDoc(doc(b.db, 'leaderboard/global/entries', user.uid), { score: 0 }))
+    const player = {
+      displayName: 'Test',
+      avatar: { hair: 'default', outfitIds: [] },
+      placed: {},
+      power: 0,
+      status: 'idle',
+      online: true,
+    } as const
+    const sessions = await Promise.all(
+      clients.map((c) => claimSeat(c.rt, 'room', c.auth.currentUser!.uid, player)),
+    )
+    assert.equal(new Set(sessions.map((s) => s.path + '/' + s.seat)).size, 6)
+    assert.equal(sessions.filter((s) => s.roomId === 'room-1').length, 5)
+    const first = sessions[0]
+    await assert.rejects(set(ref(b.rt, first.path + '/players/' + user.uid + '/power'), 77))
+    goOffline(a.rt)
+    const slot = ref(b.rt, first.path + '/seats/' + first.seat)
+    for (let i = 0; i < 40 && (await get(slot)).exists(); i++)
+      await new Promise((resolve) => setTimeout(resolve, 100))
+    assert.equal((await get(slot)).exists(), false)
+    const { goOnline } = await import('firebase/database')
+    goOnline(a.rt)
+    const session = await joinRoom('cafe')
+    await sendChat('hello')
+    await assert.rejects(sendChat('again'))
+    const ts = serverTimestamp()
+    await assert.rejects(
+      update(ref(a.rt), {
+        ['chatLimits/' + user.uid]: { id: 'fast', ts, room: session.roomId, area: 'cafe' },
+        [session.path + '/chat/fast']: { uid: user.uid, text: 'second', ts },
+      }),
+    )
+    await sendReaction(user.uid, '👍')
+    await assert.rejects(
+      set(ref(a.rt, session.path + '/chat/forged'), { uid: user.uid, text: 'test', ts: 1 }),
+    )
+    const message = Object.keys((await get(ref(a.rt, session.path + '/chat'))).val())[0]
+    await reportMessage(message, 'test')
+    await assert.rejects(get(ref(a.rt, session.path + '/reports')))
+    const buddy = b.auth.currentUser!.uid
+    await blockPlayer(buddy)
+    assert.ok((await get(ref(a.rt, 'blocks/' + user.uid + '/' + buddy))).val())
+    await assert.rejects(get(ref(b.rt, 'blocks/' + user.uid)))
+    await blockPlayer(buddy, false)
+    await leaveRoom()
+    const codeRoom = inviteCode()
+    const priv = await joinRoom('school', codeRoom)
+    const learner = await claimSeat(
+      b.rt,
+      'school',
+      buddy,
+      { ...player, level: 'A1', status: 'solving', taskId: 'q1' },
+      codeRoom,
+    )
+    assert.equal(learner.roomId, priv.roomId)
+    await updateMyPresence({ level: 'A1' })
+    await assert.rejects(sendHint(buddy, 'try again'))
+    await updateMyPresence({ level: 'A2' })
+    await sendHint(buddy, 'Think about morning routines.')
+    await assert.rejects(sendHint(buddy, 'Repeated'))
+    assert.equal((await getDoc(profile)).get('coin'), 97)
+    assert.equal((await getDoc(doc(profile, 'badges', 'mentor'))).get('count'), 1)
+    const hint = ref(b.rt, priv.path + '/hints/' + buddy + '/q1')
+    assert.equal((await get(hint)).val().from, user.uid)
+    await learner.leave()
+    await leaveRoom()
 
-  // Only the local Auth emulator accepts this synthetic Google identity.
-  await signOut(a.auth)
-  const credential = GoogleAuthProvider.credential(JSON.stringify({
-    sub: 'google-demo', email: 'ada@example.test', name: 'Ada', email_verified: true,
-  }))
-  const google = await signInWithCredential(a.auth, credential)
-  assert.equal(google.providerId, 'google.com')
-  await ensureProfile(google.user)
-  const account = doc(a.db, 'users', google.user.uid)
-  assert.equal((await getDoc(account)).get('displayName'), 'Ada')
-  assert.equal((await getDoc(account)).get('coin'), 100)
-  await updateDoc(account, {coin: 80})
-  await signOut(a.auth)
-  const again = await signInWithCredential(a.auth, credential)
-  await ensureProfile(again.user)
-  assert.equal(again.user.uid, google.user.uid)
-  assert.equal((await getDoc(account)).get('coin'), 80)
+    // Only the local Auth emulator accepts this synthetic Google identity.
+    await signOut(a.auth)
+    const credential = GoogleAuthProvider.credential(
+      JSON.stringify({
+        sub: 'google-demo',
+        email: 'ada@example.test',
+        name: 'Ada',
+        email_verified: true,
+      }),
+    )
+    const google = await signInWithCredential(a.auth, credential)
+    assert.equal(google.providerId, 'google.com')
+    await ensureProfile(google.user)
+    const account = doc(a.db, 'users', google.user.uid)
+    assert.equal((await getDoc(account)).get('displayName'), 'Ada')
+    assert.equal((await getDoc(account)).get('coin'), 100)
+    await updateDoc(account, { coin: 80 })
+    await signOut(a.auth)
+    const again = await signInWithCredential(a.auth, credential)
+    await ensureProfile(again.user)
+    assert.equal(again.user.uid, google.user.uid)
+    assert.equal((await getDoc(account)).get('coin'), 80)
 
-  const code=await createClass()
-  await signOut(a.auth)
-  const student=await loginAsGuest()
-  await joinClass(code)
-  await joinClass(code)
-  await assert.rejects(getClassSummary(code))
-  await recordMistake('Lamp')
-  const def={id:'room',scenarios:[{id:'intro',tasks:[{type:'objectName',answer:['lamp'],reward:{coin:5,areaToken:2}}]}]}
-  const action={type:'solve',scenario:'intro',index:0}
-  await commitProgress(student.uid,def,action,'once')
-  await commitProgress(student.uid,def,action,'once')
-  assert.equal((await getDoc(doc(a.db,'users',student.uid))).get('coin'),105)
-  const token=await shareWeeklyReport()
-  await assert.rejects(updateDoc(doc(a.db,'reports',token),{tasks:100}))
-  await signOut(a.auth)
-  const report=await getParentReport(token)
-  assert.equal(report?.tasks,1)
-  assert.deepEqual(report?.words,['lamp'])
-  await signInWithCredential(a.auth,credential)
-  const summary=await getClassSummary(code)
-  assert.equal(summary.students.length,1)
-  assert.equal(summary.topMistakes[0].word,'lamp')
-  await assert.rejects(getDoc(doc(a.db,'users',student.uid)))
-  await assert.rejects(getDoc(doc(b.db,'users',student.uid,'summary','current')))
-})
+    const code = await createClass()
+    await signOut(a.auth)
+    const student = await loginAsGuest()
+    const secondCode = inviteCode()
+    const classRoom = await joinRoom('room', secondCode)
+    await updateMyPresence({ status: 'solving', taskId: 'q2', level: 'A1' })
+    await assert.rejects(claimReceivedHint('q2'))
+    const tutor = await claimSeat(b.rt, 'room', buddy, { ...player, level: 'B1' }, secondCode)
+    assert.equal(tutor.path, classRoom.path)
+    await set(ref(b.rt, tutor.path + '/hints/' + student.uid + '/q2'), {
+      from: buddy,
+      ts: serverTimestamp(),
+      text: 'Look for the verb.',
+    })
+    await claimReceivedHint('q2')
+    await claimReceivedHint('q2')
+    await tutor.leave()
+    await leaveRoom()
+    assert.equal((await getDoc(doc(a.db, 'users', student.uid))).get('coin'), 102)
+    await savePlacementLevel('A1')
+    await joinClass(code)
+    await joinClass(code)
+    await assert.rejects(getClassSummary(code))
+    await recordMistake('Lamp')
+    const def = {
+      id: 'room',
+      items: [],
+      scenarios: [
+        {
+          id: 'intro',
+          tasks: [{ type: 'objectName', answer: ['lamp'], reward: { coin: 5, areaToken: 2 } }],
+        },
+      ],
+    }
+    const action = { type: 'solve', scenario: 'intro', index: 0 }
+    await commitProgress(student.uid, def, action, 'once')
+    await commitProgress(student.uid, def, action, 'once')
+    assert.equal((await getDoc(doc(a.db, 'users', student.uid))).get('coin'), 107)
+    const token = await shareWeeklyReport()
+    await assert.rejects(updateDoc(doc(a.db, 'reports', token), { tasks: 100 }))
+    await signOut(a.auth)
+    const report = await getParentReport(token)
+    assert.equal(report?.tasks, 1)
+    assert.deepEqual(report?.words, ['lamp'])
+    await signInWithCredential(a.auth, credential)
+    const summary = await getClassSummary(code)
+    assert.equal(summary.students.length, 1)
+    assert.equal(summary.students[0].level, 'A1')
+    assert.equal(summary.topMistakes[0].word, 'lamp')
+    await assert.rejects(getDoc(doc(a.db, 'users', student.uid)))
+    await assert.rejects(getDoc(doc(b.db, 'users', student.uid, 'summary', 'current')))
+  },
+)

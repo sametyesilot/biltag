@@ -1,13 +1,17 @@
 import { getApps, initializeApp } from 'firebase/app'
 import { getAI, GoogleAIBackend } from 'firebase/ai'
-import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInAnonymously, signInWithPopup, signOut, type User } from 'firebase/auth'
-import { setDoc, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getFirestore, doc, runTransaction, serverTimestamp } from 'firebase/firestore'
-import { getDatabase } from 'firebase/database'
+import { connectAuthEmulator, getAuth, GoogleAuthProvider, onAuthStateChanged, signInAnonymously, signInWithPopup, signOut, type User } from 'firebase/auth'
+import { connectFirestoreEmulator, setDoc, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getFirestore, doc, runTransaction, serverTimestamp } from 'firebase/firestore'
+import { connectDatabaseEmulator, getDatabase } from 'firebase/database'
 import { useEffect, useState } from 'react'
 import type { UserProfile } from '../types/index.ts'
 
 const env = import.meta.env ?? {}
-const config = {
+const emulate = env.MODE === 'emulator'
+const config = emulate ? {
+  projectId:'demo-biltag', apiKey:'demo-key', appId:'demo-biltag',
+  authDomain:'demo-biltag.firebaseapp.com', databaseURL:'https://demo-biltag-default-rtdb.firebaseio.com',
+} : {
   apiKey: env.VITE_FIREBASE_API_KEY,
   appId: env.VITE_FIREBASE_APP_ID,
   projectId: env.VITE_FIREBASE_PROJECT_ID,
@@ -23,6 +27,11 @@ export function services() {
   const app = existing ?? initializeApp(config)
   if (!existing && typeof indexedDB !== 'undefined') {
     initializeFirestore(app, {localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})
+  }
+  if (!existing && emulate) {
+    connectAuthEmulator(getAuth(app),'http://127.0.0.1:19099')
+    connectFirestoreEmulator(getFirestore(app),'127.0.0.1',18080)
+    connectDatabaseEmulator(getDatabase(app),'127.0.0.1',19000)
   }
   return { app, auth: getAuth(app), db: getFirestore(app), realtime: getDatabase(app) }
 }

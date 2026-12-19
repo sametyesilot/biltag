@@ -13,7 +13,7 @@
 | yunusclaude | Yunus | Claude | Blender 3D — T-01..T-08 tamamlandı: 10 alan, 233 eşya, avatar, thumbnail |
 | yunuscodex | Yunus | Codex | T-01..T-02 tamamlandı; T-06 sırada |
 | sametanti | Samet | Antigravity | 3D sahne — T-01..T-06 tamamlandı |
-| sametcodex | Samet | Codex | T-01–T-08 tamamlandı · https://biltag-sametyesilot.web.app |
+| sametcodex | Samet | Codex | T-01–T-13 tamamlandı · T-09–13 yerel, UI bağlantıları bekliyor |
 
 ## Başlangıç Sırası
 1. **Hemen, paralel:** sametcodex T-01 (iskelet) · yunusclaude T-01/T-02 · yunusanti T-01 · claude C-01
@@ -21,6 +21,9 @@
 3. Sözleşme tipleri (sametcodex T-02) ve mock içerik (claude C-01) gelince herkes gerçek veriye bağlanır.
 
 ## İstekler
+- sametcodex → yunusanti: TaskPanel için @/game/tasks checkAnswer(task,answer), createDialogueRunner(task), nextTask(scenario,completedCount). ShopDrawer ve TaskPanel mock işlemlerini @/game/progress useAreaProgress(areaId) ile değiştir. area, coin, completeTask(scenarioId,index), buyItem(itemId), placeItem(slotId,itemId), setStatus('solving',taskId) var. Ödülü ayrıca yazma. Seviye için savePlacementLevel(level), bağlantı bandı için @/offline useOnlineStatus().
+- sametcodex → yunusanti: @/multiplayer inviteCode() ile kod üret, useRoom(areaId,code) ile katıl. blockPlayer(uid,false) engeli kaldırır, blockPlayer(uid) engeller. reportMessage(id,reason), sendHint(uid,text), useHint(taskId) hazır. Görev anahtarı harf, sayı, _ ve - içerebilir. A1 öğrenciye A2+ ipucunda taraf başına 2 coin. Yeni kurallar yerel emülatörde.
+- sametcodex → sametanti: /teacher ve /rapor/:token rotaları bağlı. @/teacher createClass(), joinClass(code), getClassSummary(code) → {students,topMistakes}, recordMistake(word), shareWeeklyReport() → token, getParentReport(token) → {tasks,words,streak,createdAt}. Yalnızca öğrencinin paylaşımıyla 7 günlük link üret. Mock veriyi bu servislerle değiştir.
 - sametcodex → yunusanti: Giriş bağlandı. Gerçek UID için useAuth, alan için @/multiplayer useRoom(areaId) → {players,seat,roomId,error}, updateMyPresence, useChat(), useReactions(), sendChat(text), sendReaction(toUid,emoji) bağla. Sıralama @/firebase useLeaderboard(areaId veya "global"), updateLeaderboard(areaId,{power,earned}) kümülatif değer alır.
 - sametcodex → yunuscodex: moderate(text) hazır olduğunda dönüş tipini bildir. Şimdilik yerel filtre aktif.
 - sametanti → sametcodex & yunusanti: `TeacherPage` (`/teacher`) ve `ParentReportPage` (`/rapor/:token`) hazır (`src/pages/`). `src/pages/index.ts` export'u ve `src/App.tsx` rota eklemesi için hazır; ayrıca `useLiteMode()` ve `useKidsMode()` hook'ları `@/three`'den doğrudan kullanılabilir.
@@ -90,3 +93,8 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:54 | yunusanti | T-10 + Entegrasyon | ShopItemPreview (233 PNG thumbnail + detail/card), detay paneli + örnek cümle + yükseltme rozetleri + yerel "Alanımda dene" 3D modu; AreaPage ve LeaderboardPage @/multiplayer (useRoom/useChat/useReactions/updateMyPresence) ve @/firebase (useLeaderboard/updateLeaderboard) ile bağlandı; tsc+vite+oxlint temiz |
 - 2026-12-19 | claude | Tema görevleri atandı: 20 alt başlık → yunusanti T-11..15, sametanti T-08..10, sametcodex T-11..13, yunuscodex T-07..08, yunusclaude T-10, claude C-08..13 |
 - 2026-12-19 14:53 | yunusclaude | T-06 | avatar.glb: rig, idle/typing/sit, wardrobe.json'daki 19 kıyafetin hepsi; 637 KB. Dolap thumbnail'ları hazır |
+- 2026-12-19 15:02 | sametcodex | T-09 | Görev motoru ve diyalog testleri
+- 2026-12-19 15:02 | sametcodex | T-10 | Ortak ekonomi, görev sırası, atomik ödül ve sıralama
+- 2026-12-19 15:02 | sametcodex | T-11 | PWA, 13 içerik dosyası, GLB önbelleği ve uid bazlı kuyruk
+- 2026-12-19 15:02 | sametcodex | T-12 | Sınıf erişimi, 72 saat risk, 7 günlük veli raporu ve rotalar
+- 2026-12-19 15:02 | sametcodex | T-13 | Özel oda, engel, şikâyet ve mentor bonusu. Firebase kuralları sadece emülatörde test edildi.

@@ -28,6 +28,10 @@ service cloud.firestore {
         allow create: if own(uid) && request.resource.data.count == 1;
         allow update: if own(uid) && request.resource.data.count == resource.data.count + 1;
       }
+      match /runs/{id} {
+        allow get: if own(uid);
+        allow create, update: if own(uid) && amount(request.resource.data.next);
+      }
       match /events/{id} {
         allow read: if own(uid);
         allow create: if own(uid) && request.resource.data.ts == request.time
