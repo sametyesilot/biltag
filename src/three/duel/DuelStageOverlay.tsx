@@ -56,14 +56,20 @@ export function DuelStageOverlay({ duel }: { duel: DuelStageState }) {
       <Html position={[midX, 2.55, 0.2]} center style={{ pointerEvents: 'none' }}>
         <div className="flex items-center gap-3 rounded-2xl border border-amber-400/50 bg-slate-950/90 px-4 py-2 text-xs text-white shadow-2xl backdrop-blur-md whitespace-nowrap">
           <div className="text-right">
-            <p className="font-semibold text-indigo-200">{duel.hostName}</p>
+            <p className="font-semibold text-indigo-200">
+              {duel.winner === 'host' ? '🏆 ' : ''}
+              {duel.hostName}
+            </p>
             <p className="font-mono text-base font-bold text-white">{duel.hostScore}</p>
           </div>
           <span className="rounded-lg bg-gradient-to-br from-amber-400 to-rose-500 px-2.5 py-1 font-mono text-xs font-black tracking-wider text-slate-950 shadow">
-            VS
+            {duel.winner === 'draw' ? 'BERABERE' : 'VS'}
           </span>
           <div className="text-left">
-            <p className="font-semibold text-pink-200">{duel.guestName}</p>
+            <p className="font-semibold text-pink-200">
+              {duel.guestName}
+              {duel.winner === 'guest' ? ' 🏆' : ''}
+            </p>
             <p className="font-mono text-base font-bold text-white">{duel.guestScore}</p>
           </div>
         </div>

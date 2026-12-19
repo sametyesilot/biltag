@@ -46,6 +46,15 @@ export function GuestAvatar({
     if (!groupRef.current) return
     const targetX = visible ? insideX : outsideX
     const targetZ = visible ? 1.15 : 2.15
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReducedMotion) {
+      groupRef.current.position.x = targetX
+      groupRef.current.position.z = targetZ
+      return
+    }
     groupRef.current.position.x = THREE.MathUtils.lerp(
       groupRef.current.position.x,
       targetX,

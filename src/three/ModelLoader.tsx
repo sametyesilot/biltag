@@ -110,9 +110,10 @@ function LoadedGltfMesh({
 }) {
   const gltf = useGLTF(url, true, true)
   const hiddenKey = hiddenNodes.join('|')
-  const cloned = useMemo(() => {
+  const { cloned, clonedMaterials } = useMemo(() => {
     const hiddenSet = new Set(hiddenKey ? hiddenKey.split('|') : [])
     const copy: Object3D = gltf.scene.clone(true)
+    const createdMats: THREE.Material[] = []
     copy.traverse((node) => {
       if (node.name && hiddenSet.has(node.name)) {
         node.visible = false
@@ -126,19 +127,29 @@ function LoadedGltfMesh({
               const clonedMat = m.clone()
               clonedMat.transparent = true
               clonedMat.opacity = 0.35
+              createdMats.push(clonedMat)
               return clonedMat
             })
           } else {
             const clonedMat = node.material.clone()
             clonedMat.transparent = true
             clonedMat.opacity = 0.35
+            createdMats.push(clonedMat)
             node.material = clonedMat
           }
         }
       }
     })
-    return copy
+    return { cloned: copy, clonedMaterials: createdMats }
   }, [gltf.scene, castShadow, receiveShadow, dimmed, hiddenKey])
+
+  useEffect(() => {
+    return () => {
+      for (const mat of clonedMaterials) {
+        mat.dispose()
+      }
+    }
+  }, [clonedMaterials])
 
   return <primitive object={cloned} />
 }
@@ -296,7 +307,7 @@ export function SafeModel({
   }
 
   return (
-    <ModelErrorBoundary fallback={fallback}>
+    <ModelErrorBoundary key={resolvedUrl} fallback={fallback}>
       <Suspense fallback={fallback}>
         <LoadedGltfMesh
           url={resolvedUrl}

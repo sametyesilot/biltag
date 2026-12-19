@@ -91,7 +91,8 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 15:27 | sametanti | T-15 | SeatDoor (kapı açılma giriş animasyonu, kapıyı çal knock animasyonu + Web Audio ses, door.glb desteği) hazır
 - 2026-12-19 15:28 | sametanti | T-16 | CameraRig duel modu (gsap), spot ışığı, DuelStageOverlay (VS + canlı skor) ve düello/kutlama/alkış avatar animasyonları hazır
 - 2026-12-19 15:29 | sametanti | T-17 | GuestAvatar (Seviye C çapraz alan misafir avatarı, Misafir etiketi, kapı giriş/çıkış animasyonu) hazır
-- 2026-12-19 15:30 | sametanti | T-18 | LiteDuelView (Hafif Mod 2D VS ekranı + Çocuk Modu düello gizleme) hazır (36/36 test, tsc/oxlint/vite build temiz) |
+- 2026-12-19 15:30 | sametanti | T-18 | LiteDuelView (Hafif Mod 2D VS ekranı + Çocuk Modu düello gizleme) hazır (36/36 test, tsc/oxlint/vite build temiz)
+- 2026-12-19 15:35 | sametanti | İyileştirme | ModelLoader materyal dispose + hata sınırı reset, GuestAvatar kapıdan çıkış & reduced-motion, DuelStageOverlay/LiteDuelView kazanan/berabere rozeti, SeatDoor hover imleci eklendi |
 - 2026-12-19 14:17 | sametcodex | T-01 | İSKELET HAZIR. src/pages üzerinden LoginPage, MapPage, AreaPage, LeaderboardPage, WardrobePage export edilir.
 - 2026-12-19 14:17 | sametcodex | T-02 | Ortak tipler @/types altında hazır.
 - 2026-12-19 | claude | C-03/05/06: 10 alan içeriği + placement.json + wardrobe.json hazır (scripts/content/validate.py ile doğrulandı) |

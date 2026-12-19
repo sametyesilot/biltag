@@ -205,9 +205,9 @@ export function RoomScene({
           })}
 
           {showDuel && <DuelStageOverlay duel={duel} />}
-          {showDuel && duel.isCrossAreaGuest && (
+          {duel.isCrossAreaGuest && !kidsMode && (
             <GuestAvatar
-              visible={duel.active}
+              visible={showDuel}
               hostSeat={duel.hostSeat}
               guestName={duel.guestName}
               guestAvatar={duel.guestAvatar}

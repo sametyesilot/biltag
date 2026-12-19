@@ -33,14 +33,20 @@ export function LiteDuelView({
       {/* Scoreboard Header */}
       <div className="mx-auto flex w-full max-w-2xl items-center justify-between rounded-2xl border border-amber-400/40 bg-slate-900/90 px-5 py-3 shadow-lg">
         <div>
-          <p className="text-xs font-semibold text-indigo-300">{duel.hostName}</p>
+          <p className="text-xs font-semibold text-indigo-300">
+            {duel.winner === 'host' ? '🏆 ' : ''}
+            {duel.hostName}
+          </p>
           <p className="font-mono text-2xl font-bold text-white">{duel.hostScore}</p>
         </div>
         <span className="rounded-xl bg-gradient-to-br from-amber-400 to-rose-500 px-3.5 py-1.5 font-mono text-sm font-black text-slate-950 shadow">
-          VS
+          {duel.winner === 'draw' ? 'BERABERE' : 'VS'}
         </span>
         <div className="text-right">
-          <p className="text-xs font-semibold text-pink-300">{duel.guestName}</p>
+          <p className="text-xs font-semibold text-pink-300">
+            {duel.guestName}
+            {duel.winner === 'guest' ? ' 🏆' : ''}
+          </p>
           <p className="font-mono text-2xl font-bold text-white">{duel.guestScore}</p>
         </div>
       </div>

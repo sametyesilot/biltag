@@ -65,6 +65,14 @@ export function SeatDoor({
     targetAngleRef.current = computeDoorSwingAngle(doorState.status, 1)
   }, [doorState.status])
 
+  useEffect(() => {
+    if (!hovered) return
+    document.body.style.cursor = 'pointer'
+    return () => {
+      document.body.style.cursor = 'auto'
+    }
+  }, [hovered])
+
   useFrame(({ clock }, delta) => {
     if (!leafRef.current) return
     const prefersReducedMotion =
