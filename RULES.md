@@ -45,6 +45,7 @@ Aracındaki güncel model adlarını kullan. Bir görev orta kademede iki kez ba
 - Ortak sözleşme dosyaları (`src/types/`) sadece sahibi tarafından değiştirilir; değişiklik isteği *İstekler*'e yazılır.
 - `package.json`'a paket ekleyebilirsin; önce pull, ekledikten sonra hemen commit+push.
 - Gizli anahtarlar (`.env*`) **asla** commit edilmez.
+- Aynı klasörde birden fazla ajan çalışabilir: **`git add -A` / `git add .` YASAK.** Sadece kendi dosyalarını yolla ekle (`git add agents/ben.md src/benim-klasorum/`).
 
 ## 2d. Takılınca / Bağımlılık
 - Bir görev başka ajanın işine bağlıysa ve o iş bitmediyse: `ILERLEME.md`'de durumunu `BEKLİYOR: <ajan> T-xx` yap ve bağımsız bir sonraki görevine geç. Boş bekleme.
