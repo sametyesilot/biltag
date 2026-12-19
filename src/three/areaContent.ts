@@ -103,6 +103,7 @@ export function resolveAreaWithMarkers(
   const markers: AreaMarkers = {
     seat: blenderData.markers?.seat ?? DEFAULT_MARKERS.seat,
     camera1p: blenderData.markers?.camera1p ?? DEFAULT_MARKERS.camera1p,
+    ...(baseDef.id === 'car' ? { pull3p: 2.2 } : {}),
   }
 
   return {

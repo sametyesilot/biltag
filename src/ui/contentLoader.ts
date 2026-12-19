@@ -10,6 +10,7 @@ export const AREA_ORDER: readonly AreaId[] = [
   'school',
   'library',
   'cafe',
+  'car',
   'pizzeria',
   'market',
   'gym',
@@ -69,6 +70,13 @@ export const AREA_ROUTE_META: Record<AreaId, AreaRouteMeta> = {
     periodLabel: 'Ara',
     tagline: 'Kahve siparişi, small talk ve buluşma',
     accent: '#fb923c',
+  },
+  car: {
+    id: 'car',
+    period: 'afternoon',
+    periodLabel: 'Akşamüstü',
+    tagline: 'Yol tarifi, şarj istasyonu, park ve yolculuk sohbeti',
+    accent: '#38bdf8',
   },
   pizzeria: {
     id: 'pizzeria',

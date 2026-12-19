@@ -16,6 +16,10 @@ import {
   preloadAreaModels,
   SafeModel,
 } from './ModelLoader.tsx'
+import { CarRoad, useCarBob } from './car/CarRoad.tsx'
+import { carTints, useCarStyle } from '../ui/carStyle.ts'
+
+const CAR_STATIC_NODES = ['shell', 'facade', 'street_lamp']
 import { InteractiveItem } from './ItemInteractive.tsx'
 import { AvatarModel } from './Avatar.tsx'
 import { CameraRig } from './CameraRig.tsx'
@@ -84,10 +88,14 @@ export function AreaContent({
     [areaDef, placed],
   )
 
+  const isCar = areaDef.id === 'car'
   const hiddenBaseNodes = useMemo(
-    () => resolveHiddenBaseNodes(areaDef.slots, placed),
-    [areaDef.slots, placed],
+    () => [...resolveHiddenBaseNodes(areaDef.slots, placed), ...(isCar ? CAR_STATIC_NODES : [])],
+    [areaDef.slots, placed, isCar],
   )
+  const carStyle = useCarStyle()
+  const carBody = useRef<THREE.Group>(null)
+  useCarBob(carBody, isCar && !dimmed)
 
   const prevPlacedRef = useRef<Record<string, string>>(placed)
   const [recentSlots, setRecentSlots] = useState<Record<string, boolean>>({})
@@ -114,7 +122,10 @@ export function AreaContent({
 
   return (
     <group position={position}>
+      {isCar && <CarRoad scenery={isOwnSeat && !lowDetail} moving={!dimmed} />}
+      <group ref={carBody}>
       <SafeModel
+        tints={isCar && isOwnSeat ? carTints(carStyle) : undefined}
         url={areaDef.baseModel}
         castShadow={!lowDetail}
         receiveShadow={!lowDetail}
@@ -122,6 +133,7 @@ export function AreaContent({
         hiddenNodes={hiddenBaseNodes}
         fallback={<BaseAreaPlaceholder dimmed={dimmed} />}
       />
+      </group>
 
       {resolvedItems.map(({ slot, item, fallbackModel, position: slotPos, rotation }) => {
         const isHighlighted =

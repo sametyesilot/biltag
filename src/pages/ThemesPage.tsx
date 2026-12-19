@@ -104,7 +104,7 @@ const SUB_THEMES: SubThemeCard[] = [
     code: '1.07',
     group: '1',
     title: 'Sanal Laboratuvar',
-    feature: '10 Gerçek Hayat Alanı',
+    feature: '11 Gerçek Hayat Alanı',
     description: 'Oda, mutfak, pizzacı, kütüphane, eczane gibi 3D ortamlarda güvenli İngilizce pratiği.',
     to: '/map',
     cta: 'Rotayı Gez',

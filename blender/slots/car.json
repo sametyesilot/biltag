@@ -1,0 +1,321 @@
+{
+  "areaId": "car",
+  "slots": [
+    {
+      "id": "dash-center",
+      "position": [
+        0.452,
+        0.918,
+        -0.8075
+      ],
+      "accepts": [
+        "dashboard"
+      ]
+    },
+    {
+      "id": "dash-left",
+      "position": [
+        -0.245,
+        0.918,
+        -0.8075
+      ],
+      "accepts": [
+        "dashboard"
+      ]
+    },
+    {
+      "id": "mirror",
+      "position": [
+        0.35,
+        1.2368,
+        -0.2805
+      ],
+      "accepts": [
+        "hanging"
+      ]
+    },
+    {
+      "id": "roof",
+      "position": [
+        0.35,
+        1.6863,
+        0.17
+      ],
+      "accepts": [
+        "roof"
+      ]
+    },
+    {
+      "id": "trunk",
+      "position": [
+        0.35,
+        0.952,
+        1.581
+      ],
+      "accepts": [
+        "cargo"
+      ]
+    },
+    {
+      "id": "passenger-seat",
+      "position": [
+        0.707,
+        0.578,
+        0.1445
+      ],
+      "rotation": [
+        0,
+        3.1416,
+        0
+      ],
+      "accepts": [
+        "seat"
+      ]
+    },
+    {
+      "id": "roadside",
+      "position": [
+        -1.5,
+        0.12,
+        0.3
+      ],
+      "accepts": [
+        "roadside"
+      ]
+    }
+  ],
+  "markers": {
+    "seat": [
+      -0.007,
+      0.578,
+      0.2295
+    ],
+    "camera1p": [
+      -0.007,
+      1.16,
+      0.1
+    ]
+  },
+  "items": [
+    {
+      "id": "phone-holder",
+      "category": "dashboard",
+      "anchor": "floor",
+      "model": "/models/items/car/phone-holder.glb",
+      "size": [
+        0.104,
+        0.207,
+        0.11
+      ]
+    },
+    {
+      "id": "dash-cam",
+      "category": "dashboard",
+      "anchor": "floor",
+      "model": "/models/items/car/dash-cam.glb",
+      "size": [
+        0.1,
+        0.127,
+        0.067
+      ]
+    },
+    {
+      "id": "gps-navigator",
+      "category": "dashboard",
+      "anchor": "floor",
+      "model": "/models/items/car/gps-navigator.glb",
+      "size": [
+        0.15,
+        0.169,
+        0.081
+      ]
+    },
+    {
+      "id": "bobblehead",
+      "category": "dashboard",
+      "anchor": "floor",
+      "model": "/models/items/car/bobblehead.glb",
+      "size": [
+        0.075,
+        0.169,
+        0.082
+      ]
+    },
+    {
+      "id": "air-freshener",
+      "category": "hanging",
+      "anchor": "ceiling",
+      "model": "/models/items/car/air-freshener.glb",
+      "size": [
+        0.11,
+        0.21,
+        0.002
+      ]
+    },
+    {
+      "id": "fuzzy-dice",
+      "category": "hanging",
+      "anchor": "ceiling",
+      "model": "/models/items/car/fuzzy-dice.glb",
+      "size": [
+        0.136,
+        0.161,
+        0.065
+      ]
+    },
+    {
+      "id": "nazar-charm",
+      "category": "hanging",
+      "anchor": "ceiling",
+      "model": "/models/items/car/nazar-charm.glb",
+      "size": [
+        0.072,
+        0.201,
+        0.017
+      ]
+    },
+    {
+      "id": "roof-box",
+      "category": "roof",
+      "anchor": "floor",
+      "model": "/models/items/car/roof-box.glb",
+      "size": [
+        0.82,
+        0.397,
+        1.9
+      ]
+    },
+    {
+      "id": "bike-rack",
+      "category": "roof",
+      "anchor": "floor",
+      "model": "/models/items/car/bike-rack.glb",
+      "size": [
+        0.5,
+        1.052,
+        1.764
+      ]
+    },
+    {
+      "id": "surfboard",
+      "category": "roof",
+      "anchor": "floor",
+      "model": "/models/items/car/surfboard.glb",
+      "size": [
+        0.7,
+        0.148,
+        2.1
+      ]
+    },
+    {
+      "id": "kayak",
+      "category": "roof",
+      "anchor": "floor",
+      "model": "/models/items/car/kayak.glb",
+      "size": [
+        0.8,
+        0.445,
+        3.0
+      ]
+    },
+    {
+      "id": "suitcase",
+      "category": "cargo",
+      "anchor": "floor",
+      "model": "/models/items/car/suitcase.glb",
+      "size": [
+        0.45,
+        0.807,
+        0.265
+      ]
+    },
+    {
+      "id": "picnic-cooler",
+      "category": "cargo",
+      "anchor": "floor",
+      "model": "/models/items/car/picnic-cooler.glb",
+      "size": [
+        0.619,
+        0.426,
+        0.35
+      ]
+    },
+    {
+      "id": "guitar-case",
+      "category": "cargo",
+      "anchor": "floor",
+      "model": "/models/items/car/guitar-case.glb",
+      "size": [
+        1.17,
+        0.13,
+        0.41
+      ]
+    },
+    {
+      "id": "neck-pillow",
+      "category": "seat",
+      "anchor": "floor",
+      "model": "/models/items/car/neck-pillow.glb",
+      "size": [
+        0.37,
+        0.11,
+        0.358
+      ]
+    },
+    {
+      "id": "seat-cushion",
+      "category": "seat",
+      "anchor": "floor",
+      "model": "/models/items/car/seat-cushion.glb",
+      "size": [
+        0.408,
+        0.064,
+        0.451
+      ]
+    },
+    {
+      "id": "travel-blanket",
+      "category": "seat",
+      "anchor": "floor",
+      "model": "/models/items/car/travel-blanket.glb",
+      "size": [
+        0.404,
+        0.106,
+        0.325
+      ]
+    },
+    {
+      "id": "traffic-cone",
+      "category": "roadside",
+      "anchor": "floor",
+      "model": "/models/items/car/traffic-cone.glb",
+      "size": [
+        0.34,
+        0.7,
+        0.34
+      ]
+    },
+    {
+      "id": "ev-charger",
+      "category": "roadside",
+      "anchor": "floor",
+      "model": "/models/items/car/ev-charger.glb",
+      "size": [
+        0.373,
+        1.34,
+        0.341
+      ]
+    },
+    {
+      "id": "speed-sign",
+      "category": "roadside",
+      "anchor": "floor",
+      "model": "/models/items/car/speed-sign.glb",
+      "size": [
+        0.6,
+        2.1,
+        0.14
+      ]
+    }
+  ]
+}

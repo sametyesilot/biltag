@@ -84,6 +84,7 @@ const ROUTE: Record<string, [string, string, string]> = {
   school: ['09:00', 'Okul', 'Derste soru sor, ödevini konuş, sunum yap.'],
   library: ['14:00', 'Kütüphane', 'Kart çıkar, kitap ödünç al, sınava hazırlan.'],
   cafe: ['16:00', 'Kafe', 'Kahveni sipariş et, arkadaşınla sohbet et.'],
+  car: ['17:00', 'Araba', 'Yol tarifi ver, şarj et, park et.'],
   market: ['17:30', 'Market', 'Listeni tamamla, fiyat sor, kasada öde.'],
   gym: ['18:30', 'Spor salonu', 'Antrenörünle konuş, hedefini anlat.'],
   pizzeria: ['19:30', 'Pizzacı', 'Menüyü oku, sipariş ver, hesabı böl.'],

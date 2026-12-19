@@ -1,0 +1,1377 @@
+{
+  "id": "car",
+  "name": "Araba / Yolculuk",
+  "nameEn": "Car Ride",
+  "timeOfDay": "17:00",
+  "tokenName": "Kilometre",
+  "baseModel": "/models/areas/car/base.glb",
+  "slots": [
+    {
+      "id": "dash-center",
+      "position": [
+        0.452,
+        0.918,
+        -0.8075
+      ],
+      "accepts": [
+        "dashboard"
+      ]
+    },
+    {
+      "id": "dash-left",
+      "position": [
+        -0.245,
+        0.918,
+        -0.8075
+      ],
+      "accepts": [
+        "dashboard"
+      ]
+    },
+    {
+      "id": "mirror",
+      "position": [
+        0.35,
+        1.2368,
+        -0.2805
+      ],
+      "accepts": [
+        "hanging"
+      ]
+    },
+    {
+      "id": "roof",
+      "position": [
+        0.35,
+        1.6863,
+        0.17
+      ],
+      "accepts": [
+        "roof"
+      ]
+    },
+    {
+      "id": "trunk",
+      "position": [
+        0.35,
+        0.952,
+        1.581
+      ],
+      "accepts": [
+        "cargo"
+      ]
+    },
+    {
+      "id": "passenger-seat",
+      "position": [
+        0.707,
+        0.578,
+        0.1445
+      ],
+      "rotation": [
+        0,
+        3.1416,
+        0
+      ],
+      "accepts": [
+        "seat"
+      ]
+    },
+    {
+      "id": "roadside",
+      "position": [
+        -1.5,
+        0.12,
+        0.3
+      ],
+      "accepts": [
+        "roadside"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "phone-holder",
+      "areaId": "car",
+      "nameEn": "phone holder",
+      "nameTr": "telefon tutucu",
+      "category": "dashboard",
+      "model": "/models/items/car/phone-holder.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "dash-cam",
+      "areaId": "car",
+      "nameEn": "dash cam",
+      "nameTr": "araç içi kamera",
+      "category": "dashboard",
+      "model": "/models/items/car/dash-cam.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 100,
+        "areaToken": 11
+      },
+      "power": 16,
+      "effect": {
+        "type": "extraTime",
+        "value": 5
+      }
+    },
+    {
+      "id": "gps-navigator",
+      "areaId": "car",
+      "nameEn": "GPS navigator",
+      "nameTr": "GPS navigasyon cihazı",
+      "category": "dashboard",
+      "model": "/models/items/car/gps-navigator.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 105,
+        "areaToken": 12
+      },
+      "power": 17,
+      "effect": {
+        "type": "dailyHint",
+        "value": 1
+      }
+    },
+    {
+      "id": "bobblehead",
+      "areaId": "car",
+      "nameEn": "bobblehead",
+      "nameTr": "başı sallanan figür",
+      "category": "dashboard",
+      "model": "/models/items/car/bobblehead.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "air-freshener",
+      "areaId": "car",
+      "nameEn": "air freshener",
+      "nameTr": "araba kokusu",
+      "category": "hanging",
+      "model": "/models/items/car/air-freshener.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "fuzzy-dice",
+      "areaId": "car",
+      "nameEn": "fuzzy dice",
+      "nameTr": "peluş zar",
+      "category": "hanging",
+      "model": "/models/items/car/fuzzy-dice.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "nazar-charm",
+      "areaId": "car",
+      "nameEn": "evil eye charm",
+      "nameTr": "nazar boncuğu",
+      "category": "hanging",
+      "model": "/models/items/car/nazar-charm.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 9
+      },
+      "power": 14,
+      "effect": {
+        "type": "tokenBoost",
+        "value": 0.1
+      }
+    },
+    {
+      "id": "roof-box",
+      "areaId": "car",
+      "nameEn": "roof box",
+      "nameTr": "tavan bagajı",
+      "category": "roof",
+      "model": "/models/items/car/roof-box.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 190,
+        "areaToken": 22
+      },
+      "power": 30
+    },
+    {
+      "id": "bike-rack",
+      "areaId": "car",
+      "nameEn": "bike rack",
+      "nameTr": "bisiklet taşıyıcı",
+      "category": "roof",
+      "model": "/models/items/car/bike-rack.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 95,
+        "areaToken": 10
+      },
+      "power": 15
+    },
+    {
+      "id": "surfboard",
+      "areaId": "car",
+      "nameEn": "surfboard",
+      "nameTr": "sörf tahtası",
+      "category": "roof",
+      "model": "/models/items/car/surfboard.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 170,
+        "areaToken": 20
+      },
+      "power": 28
+    },
+    {
+      "id": "kayak",
+      "areaId": "car",
+      "nameEn": "kayak",
+      "nameTr": "kano",
+      "category": "roof",
+      "model": "/models/items/car/kayak.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 330,
+        "areaToken": 43
+      },
+      "power": 62,
+      "unlock": {
+        "type": "streak",
+        "value": 7
+      }
+    },
+    {
+      "id": "suitcase",
+      "areaId": "car",
+      "nameEn": "suitcase",
+      "nameTr": "bavul",
+      "category": "cargo",
+      "model": "/models/items/car/suitcase.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "picnic-cooler",
+      "areaId": "car",
+      "nameEn": "picnic cooler",
+      "nameTr": "piknik buzluğu",
+      "category": "cargo",
+      "model": "/models/items/car/picnic-cooler.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 85,
+        "areaToken": 9
+      },
+      "power": 13
+    },
+    {
+      "id": "guitar-case",
+      "areaId": "car",
+      "nameEn": "guitar case",
+      "nameTr": "gitar kılıfı",
+      "category": "cargo",
+      "model": "/models/items/car/guitar-case.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 90,
+        "areaToken": 10
+      },
+      "power": 14
+    },
+    {
+      "id": "neck-pillow",
+      "areaId": "car",
+      "nameEn": "neck pillow",
+      "nameTr": "boyun yastığı",
+      "category": "seat",
+      "model": "/models/items/car/neck-pillow.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "seat-cushion",
+      "areaId": "car",
+      "nameEn": "seat cushion",
+      "nameTr": "koltuk minderi",
+      "category": "seat",
+      "model": "/models/items/car/seat-cushion.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "travel-blanket",
+      "areaId": "car",
+      "nameEn": "travel blanket",
+      "nameTr": "seyahat battaniyesi",
+      "category": "seat",
+      "model": "/models/items/car/travel-blanket.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 75,
+        "areaToken": 8
+      },
+      "power": 12
+    },
+    {
+      "id": "traffic-cone",
+      "areaId": "car",
+      "nameEn": "traffic cone",
+      "nameTr": "trafik konisi",
+      "category": "roadside",
+      "model": "/models/items/car/traffic-cone.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "ev-charger",
+      "areaId": "car",
+      "nameEn": "EV charger",
+      "nameTr": "elektrikli araç şarj istasyonu",
+      "category": "roadside",
+      "model": "/models/items/car/ev-charger.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 320,
+        "areaToken": 40
+      },
+      "power": 60,
+      "unlock": {
+        "type": "areaComplete",
+        "value": 1
+      }
+    },
+    {
+      "id": "speed-sign",
+      "areaId": "car",
+      "nameEn": "speed limit sign",
+      "nameTr": "hız sınırı tabelası",
+      "category": "roadside",
+      "model": "/models/items/car/speed-sign.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 160,
+        "areaToken": 18
+      },
+      "power": 26
+    }
+  ],
+  "vocabulary": [
+    {
+      "en": "phone holder",
+      "tr": "telefon tutucu",
+      "example": "I put my phone in the phone holder.",
+      "itemId": "phone-holder"
+    },
+    {
+      "en": "dash cam",
+      "tr": "araç içi kamera",
+      "example": "The dash cam recorded the whole trip.",
+      "itemId": "dash-cam"
+    },
+    {
+      "en": "GPS navigator",
+      "tr": "GPS navigasyon cihazı",
+      "example": "The GPS navigator says we arrive at six.",
+      "itemId": "gps-navigator"
+    },
+    {
+      "en": "bobblehead",
+      "tr": "başı sallanan figür",
+      "example": "The little bobblehead nods at every bump.",
+      "itemId": "bobblehead"
+    },
+    {
+      "en": "air freshener",
+      "tr": "araba kokusu",
+      "example": "The air freshener smells like lemon.",
+      "itemId": "air-freshener"
+    },
+    {
+      "en": "fuzzy dice",
+      "tr": "peluş zar",
+      "example": "He hung fuzzy dice from the mirror.",
+      "itemId": "fuzzy-dice"
+    },
+    {
+      "en": "evil eye charm",
+      "tr": "nazar boncuğu",
+      "example": "My grandmother gave me an evil eye charm for the car.",
+      "itemId": "nazar-charm"
+    },
+    {
+      "en": "roof box",
+      "tr": "tavan bagajı",
+      "example": "We packed the skis in the roof box.",
+      "itemId": "roof-box"
+    },
+    {
+      "en": "bike rack",
+      "tr": "bisiklet taşıyıcı",
+      "example": "Two bikes fit on the bike rack.",
+      "itemId": "bike-rack"
+    },
+    {
+      "en": "surfboard",
+      "tr": "sörf tahtası",
+      "example": "The surfboard is tied to the roof.",
+      "itemId": "surfboard"
+    },
+    {
+      "en": "kayak",
+      "tr": "kano",
+      "example": "They carried a kayak to the lake.",
+      "itemId": "kayak"
+    },
+    {
+      "en": "suitcase",
+      "tr": "bavul",
+      "example": "Put your suitcase in the trunk, please.",
+      "itemId": "suitcase"
+    },
+    {
+      "en": "picnic cooler",
+      "tr": "piknik buzluğu",
+      "example": "The picnic cooler keeps the drinks cold.",
+      "itemId": "picnic-cooler"
+    },
+    {
+      "en": "guitar case",
+      "tr": "gitar kılıfı",
+      "example": "Careful, there is a guitar case on the back seat.",
+      "itemId": "guitar-case"
+    },
+    {
+      "en": "neck pillow",
+      "tr": "boyun yastığı",
+      "example": "A neck pillow helps on long drives.",
+      "itemId": "neck-pillow"
+    },
+    {
+      "en": "seat cushion",
+      "tr": "koltuk minderi",
+      "example": "This seat cushion makes my back feel better.",
+      "itemId": "seat-cushion"
+    },
+    {
+      "en": "travel blanket",
+      "tr": "seyahat battaniyesi",
+      "example": "She slept under a travel blanket.",
+      "itemId": "travel-blanket"
+    },
+    {
+      "en": "traffic cone",
+      "tr": "trafik konisi",
+      "example": "A traffic cone blocks the left lane.",
+      "itemId": "traffic-cone"
+    },
+    {
+      "en": "EV charger",
+      "tr": "elektrikli araç şarj istasyonu",
+      "example": "The EV charger is next to the supermarket.",
+      "itemId": "ev-charger"
+    },
+    {
+      "en": "speed limit sign",
+      "tr": "hız sınırı tabelası",
+      "example": "The speed limit sign says fifty.",
+      "itemId": "speed-sign"
+    },
+    {
+      "en": "seat belt",
+      "tr": "emniyet kemeri",
+      "example": "Please fasten your seat belt."
+    },
+    {
+      "en": "steering wheel",
+      "tr": "direksiyon",
+      "example": "Keep both hands on the steering wheel."
+    },
+    {
+      "en": "junction",
+      "tr": "kavşak",
+      "example": "Turn left at the next junction."
+    },
+    {
+      "en": "charging cable",
+      "tr": "şarj kablosu",
+      "example": "I forgot my charging cable at home."
+    },
+    {
+      "en": "parking meter",
+      "tr": "park sayacı",
+      "example": "The parking meter only takes coins."
+    },
+    {
+      "en": "petrol station",
+      "tr": "benzin istasyonu",
+      "example": "There is a petrol station after the bridge."
+    },
+    {
+      "en": "motorway",
+      "tr": "otoyol",
+      "example": "The motorway is busy on Friday evenings."
+    },
+    {
+      "en": "toll",
+      "tr": "geçiş ücreti",
+      "example": "You have to pay a toll on this bridge."
+    },
+    {
+      "en": "lane",
+      "tr": "şerit",
+      "example": "Stay in the right lane."
+    },
+    {
+      "en": "windscreen",
+      "tr": "ön cam",
+      "example": "The windscreen is dirty."
+    },
+    {
+      "en": "speed limit",
+      "tr": "hız sınırı",
+      "example": "The speed limit in town is fifty."
+    },
+    {
+      "en": "driving licence",
+      "tr": "ehliyet",
+      "example": "Don't forget your driving licence."
+    },
+    {
+      "en": "roundabout",
+      "tr": "dönel kavşak",
+      "example": "Take the second exit at the roundabout."
+    },
+    {
+      "en": "fuel",
+      "tr": "yakıt",
+      "example": "We are almost out of fuel."
+    }
+  ],
+  "phrases": [
+    {
+      "en": "Turn left at the next junction.",
+      "tr": "Bir sonraki kavşakta sola dön.",
+      "context": "yol tarifi"
+    },
+    {
+      "en": "How far is it from here?",
+      "tr": "Buradan ne kadar uzak?",
+      "context": "yol tarifi"
+    },
+    {
+      "en": "Could you check the GPS, please?",
+      "tr": "GPS'e bakar mısın lütfen?",
+      "context": "navigasyon"
+    },
+    {
+      "en": "Is this charging point free?",
+      "tr": "Bu şarj noktası boş mu?",
+      "context": "şarj istasyonu"
+    },
+    {
+      "en": "How long will it take to charge?",
+      "tr": "Şarj olması ne kadar sürer?",
+      "context": "şarj istasyonu"
+    },
+    {
+      "en": "Where can I park around here?",
+      "tr": "Buralarda nereye park edebilirim?",
+      "context": "park etme"
+    },
+    {
+      "en": "Can I pay by card?",
+      "tr": "Kartla ödeyebilir miyim?",
+      "context": "ödeme"
+    },
+    {
+      "en": "Do you mind if I open the window?",
+      "tr": "Camı açsam sorun olur mu?",
+      "context": "ortak yolculuk"
+    },
+    {
+      "en": "Could you drop me off at ...?",
+      "tr": "Beni ...'da bırakabilir misin?",
+      "context": "ortak yolculuk"
+    },
+    {
+      "en": "I'd like to rent a car for ... days.",
+      "tr": "... günlüğüne araba kiralamak istiyorum.",
+      "context": "araç kiralama"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "car-directions-a1",
+      "areaId": "car",
+      "level": "A1",
+      "title": "Yolu sor",
+      "npc": {
+        "role": "passenger friend",
+        "name": "Aiko",
+        "persona": "Cheerful friend from Osaka sitting next to you, reads the GPS and gives short, simple directions."
+      },
+      "goal": "Arkadaşından yol tarifi iste ve GPS'teki yönleri anla.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Your friend reads the GPS. You do not know where to turn. What do you ask?",
+          "options": [
+            "Where do I turn, Aiko?",
+            "Where turn I am?",
+            "Aiko, turn where me?"
+          ],
+          "answer": 0,
+          "explanation": "'Where do I turn?' doğru soru sırasıdır.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Turn ___ at the traffic lights.",
+          "sentenceTr": "Trafik ışıklarında sağa dön.",
+          "hint": "“Sol”un karşıtı olan yön. Benzeri: “Turn ___ at the corner.”",
+          "answer": [
+            "right"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "phone-holder",
+          "answer": [
+            "phone holder",
+            "a phone holder",
+            "holder",
+            "phone stand"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The GPS says: go straight for two hundred metres, then turn left at the school.",
+          "question": "Where do you turn left?",
+          "options": [
+            "At the school",
+            "At the bank",
+            "At the park"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "Aiko is reading the GPS. Ask where to turn and how far it is.",
+          "successCriteria": [
+            "asks where to turn",
+            "asks about distance",
+            "says thank you"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hi! The GPS says we are five minutes from the restaurant.",
+              "choices": [
+                {
+                  "text": "Great! Where I turn now?",
+                  "correct": false,
+                  "feedback": "Yardımcı fiil eksik: 'Where do I turn?'"
+                },
+                {
+                  "text": "Great! Where do I turn now?",
+                  "correct": true,
+                  "feedback": "Doğru soru: 'Where do I turn?'"
+                },
+                {
+                  "text": "Great! Turn where is it?",
+                  "correct": false,
+                  "feedback": "Cümle sırası karışık."
+                }
+              ]
+            },
+            {
+              "npc": "Turn right at the next junction.",
+              "choices": [
+                {
+                  "text": "OK, right at the junction. Is it far from here?",
+                  "correct": true,
+                  "feedback": "Yönü tekrar edip mesafeyi sordun."
+                },
+                {
+                  "text": "OK. It is far for here?",
+                  "correct": false,
+                  "feedback": "'far from here' denir."
+                },
+                {
+                  "text": "OK. Far is it here?",
+                  "correct": false,
+                  "feedback": "'Is it far from here?' olmalı."
+                }
+              ]
+            },
+            {
+              "npc": "No, it's close. Look, there it is on the left!",
+              "choices": [
+                {
+                  "text": "Yes, I see. Thanks to you help.",
+                  "correct": false,
+                  "feedback": "'Thank you for your help' kalıbı kullanılır."
+                },
+                {
+                  "text": "I see it. You are good navigation.",
+                  "correct": false,
+                  "feedback": "'You're a great navigator!' daha doğal olur."
+                },
+                {
+                  "text": "Yes, I see it. Thank you for your help, Aiko!",
+                  "correct": true,
+                  "feedback": "Nazik bir teşekkür."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "car-charging-a2",
+      "areaId": "car",
+      "level": "A2",
+      "title": "Şarj istasyonunda",
+      "npc": {
+        "role": "charging station attendant",
+        "name": "Mateo",
+        "persona": "Friendly attendant from Valencia at an EV charging station, explains prices and charging times clearly."
+      },
+      "goal": "Elektrikli arabanı şarj et: boş noktayı sor, süreyi ve ücreti öğren.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You arrive at the station. Which sentence asks if a charging point is available?",
+          "options": [
+            "Is this charging point free?",
+            "Are you charging free me?",
+            "This charge point is you?"
+          ],
+          "answer": 0,
+          "explanation": "'Is this ... free?' boş mu diye sormanın doğal yoludur.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "How long will it ___ to charge the car?",
+          "sentenceTr": "Arabanın şarj olması ne kadar sürer?",
+          "hint": "Zaman süresi anlatan fiil. Benzeri: “It will ___ two hours.”",
+          "answer": [
+            "take"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "ev-charger",
+          "answer": [
+            "EV charger",
+            "an EV charger",
+            "charger",
+            "charging station",
+            "charging point",
+            "electric charger"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The fast charger is free now. It takes forty minutes to reach eighty percent and costs eight euros.",
+          "question": "How long does it take to reach eighty percent?",
+          "options": [
+            "Eighty minutes",
+            "Forty minutes",
+            "Eight minutes"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "You are at the charging station. Ask Mateo about a free point, time and price.",
+          "successCriteria": [
+            "asks about a free charger",
+            "asks how long it takes",
+            "asks about the price"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Good evening! Can I help you?",
+              "choices": [
+                {
+                  "text": "Yes. This charge place is empty you?",
+                  "correct": false,
+                  "feedback": "Kalıp bozuk: 'Is this point free?'"
+                },
+                {
+                  "text": "Yes. I am charge my car.",
+                  "correct": false,
+                  "feedback": "'I want to charge my car' olmalı."
+                },
+                {
+                  "text": "Yes, please. Is this charging point free?",
+                  "correct": true,
+                  "feedback": "Soru kalıbı ve nezaket doğru."
+                }
+              ]
+            },
+            {
+              "npc": "Yes, it's free. Use the fast charger on the left.",
+              "choices": [
+                {
+                  "text": "Thanks. How long will it take to charge?",
+                  "correct": true,
+                  "feedback": "Süreyi sormanın doğal yolu."
+                },
+                {
+                  "text": "Thanks. How many time to charge?",
+                  "correct": false,
+                  "feedback": "'How long will it take?' denir."
+                },
+                {
+                  "text": "Thanks. When my car is full of electric?",
+                  "correct": false,
+                  "feedback": "Doğal değil: 'How long will it take to charge?'"
+                }
+              ]
+            },
+            {
+              "npc": "About forty minutes. It's eight euros.",
+              "choices": [
+                {
+                  "text": "Can I pay by card?",
+                  "correct": true,
+                  "feedback": "Ödeme şeklini sordun."
+                },
+                {
+                  "text": "I pay with card can?",
+                  "correct": false,
+                  "feedback": "Soru sırası yanlış."
+                },
+                {
+                  "text": "Eight euro is a lot, no!",
+                  "correct": false,
+                  "feedback": "Kaba durur; kibarca sor."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "car-parking-a2",
+      "areaId": "car",
+      "level": "A2",
+      "title": "Park et ve öde",
+      "npc": {
+        "role": "parking attendant",
+        "name": "Priya",
+        "persona": "Helpful parking attendant from Mumbai, speaks quickly but repeats prices when asked."
+      },
+      "goal": "Park yeri bul, ücreti sor ve ödemeyi yap.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "You cannot find a space. What do you ask the attendant?",
+          "options": [
+            "Where can I park around here?",
+            "Where park I can here?",
+            "Where is parking me?"
+          ],
+          "answer": 0,
+          "explanation": "'Where can I park?' en doğal sorudur.",
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "You have to pay at the parking ___ before you leave.",
+          "sentenceTr": "Ayrılmadan önce park sayacında ödeme yapmalısın.",
+          "hint": "Park süresini ölçen ve ücret toplayan cihaz. Benzeri: “Put a coin in the parking ___.”",
+          "answer": [
+            "meter",
+            "machine",
+            "meters"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "speed-sign",
+          "answer": [
+            "speed limit sign",
+            "speed sign",
+            "a speed limit sign",
+            "speed limit",
+            "sign"
+          ],
+          "reward": {
+            "coin": 8,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "The car park is full on the ground floor, but there are free spaces on level two. It costs three pounds an hour.",
+          "question": "Where are the free spaces?",
+          "options": [
+            "On the ground floor",
+            "On level two",
+            "On the roof"
+          ],
+          "answer": 1,
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "You want to park for two hours. Talk to Priya about space and payment.",
+          "successCriteria": [
+            "asks where to park",
+            "asks about the price",
+            "asks about payment"
+          ],
+          "reward": {
+            "coin": 25,
+            "areaToken": 3
+          },
+          "script": [
+            {
+              "npc": "Hello! Are you looking for a space?",
+              "choices": [
+                {
+                  "text": "Yes. Where I can to park?",
+                  "correct": false,
+                  "feedback": "Sıra: 'Where can I park?'"
+                },
+                {
+                  "text": "Yes, please. Where can I park around here?",
+                  "correct": true,
+                  "feedback": "Kibar ve doğru kalıp."
+                },
+                {
+                  "text": "Yes. Parking is where you?",
+                  "correct": false,
+                  "feedback": "Cümle anlamsız oldu."
+                }
+              ]
+            },
+            {
+              "npc": "Level two has spaces. It's three pounds an hour.",
+              "choices": [
+                {
+                  "text": "OK. How much is it for two hours?",
+                  "correct": true,
+                  "feedback": "Toplam ücreti sormak mantıklı."
+                },
+                {
+                  "text": "OK. It is three for hour two?",
+                  "correct": false,
+                  "feedback": "Doğal değil: 'How much for two hours?'"
+                },
+                {
+                  "text": "Three pounds is too thief.",
+                  "correct": false,
+                  "feedback": "'Too expensive' denir, 'thief' değil."
+                }
+              ]
+            },
+            {
+              "npc": "Six pounds. You pay at the machine on your way out.",
+              "choices": [
+                {
+                  "text": "Thanks. Can I pay by card?",
+                  "correct": true,
+                  "feedback": "Ödeme yöntemi sorusu."
+                },
+                {
+                  "text": "Thanks. Card I pay can?",
+                  "correct": false,
+                  "feedback": "Kalıp bozuk: 'Can I pay by card?'"
+                },
+                {
+                  "text": "Thanks. I give card now you.",
+                  "correct": false,
+                  "feedback": "'Can I pay by card?' demek yeter."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "car-carpool-b1",
+      "areaId": "car",
+      "level": "B1",
+      "title": "Ortak yolculuk",
+      "npc": {
+        "role": "colleague",
+        "name": "Lars",
+        "persona": "Easygoing colleague from Gothenburg who shares the ride to work and likes small talk."
+      },
+      "goal": "İş arkadaşınla ortak yolculuk yap: sohbet et, nazikçe istekte bulun ve inişi planla.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "Lars is cold. He says: 'Do you mind if I turn the heating up?' What is the best reply?",
+          "options": [
+            "No, not at all. Go ahead.",
+            "Yes, go ahead.",
+            "No, I don't want the heating."
+          ],
+          "answer": 0,
+          "explanation": "'Do you mind...?' sorusuna 'No, not at all' demek 'sorun değil' anlamına gelir.",
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "Could you drop me ___ at the corner of Park Street?",
+          "sentenceTr": "Beni Park Sokağı'nın köşesinde bırakabilir misin?",
+          "hint": "“Yolcuyu indirmek” için kullanılan phrasal verb parçası. Benzeri: “Can you drop me ___ here?”",
+          "answer": [
+            "off"
+          ],
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "neck-pillow",
+          "answer": [
+            "neck pillow",
+            "a neck pillow",
+            "pillow",
+            "travel pillow"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Traffic is heavy this morning because of an accident on the ring road, so I suggest we take the old bridge. It adds ten minutes, but we will avoid the queue.",
+          "question": "Why does Lars suggest the old bridge?",
+          "options": [
+            "To avoid the queue",
+            "To save ten minutes",
+            "To buy petrol"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 12,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "You share a ride to work with Lars. Make small talk and agree on the drop-off point.",
+          "successCriteria": [
+            "asks politely",
+            "offers to share costs",
+            "arranges the drop-off"
+          ],
+          "reward": {
+            "coin": 30,
+            "areaToken": 4
+          },
+          "script": [
+            {
+              "npc": "Thanks for the lift. It's nice not to drive today.",
+              "choices": [
+                {
+                  "text": "No problem. Do you mind if I open the window a bit?",
+                  "correct": true,
+                  "feedback": "Nazik izin isteme kalıbı."
+                },
+                {
+                  "text": "No problem. I open the window, ok?",
+                  "correct": false,
+                  "feedback": "Biraz doğrudan; 'Do you mind if...' daha nazik."
+                },
+                {
+                  "text": "No problem. Window is open now by me.",
+                  "correct": false,
+                  "feedback": "Cümle doğal değil."
+                }
+              ]
+            },
+            {
+              "npc": "Sure, go ahead. By the way, how about we split the petrol this week?",
+              "choices": [
+                {
+                  "text": "Good idea. I could pay for half and you pay next week.",
+                  "correct": true,
+                  "feedback": "Teklifi kabul edip somut bir plan yaptın."
+                },
+                {
+                  "text": "Good idea. I paying half and you the other.",
+                  "correct": false,
+                  "feedback": "Fiil yapısı hatalı: 'I'll pay half'."
+                },
+                {
+                  "text": "No way, car is mine, you pay all.",
+                  "correct": false,
+                  "feedback": "Kaba ve işbirliğine kapalı."
+                }
+              ]
+            },
+            {
+              "npc": "Perfect. Where should I drop you off tonight?",
+              "choices": [
+                {
+                  "text": "Could you drop me off at the corner of Park Street?",
+                  "correct": true,
+                  "feedback": "Doğal ve nazik istek."
+                },
+                {
+                  "text": "Drop me down at Park Street corner.",
+                  "correct": false,
+                  "feedback": "'Drop off' denir, 'drop down' değil."
+                },
+                {
+                  "text": "You drop at Park Street me.",
+                  "correct": false,
+                  "feedback": "Sıra karışık: 'drop me off'."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "car-roadtrip-b2",
+      "areaId": "car",
+      "level": "B2",
+      "title": "Araç kirala, yola çık",
+      "npc": {
+        "role": "car rental agent",
+        "name": "Fatou Diallo",
+        "persona": "Professional rental agent from Dakar who explains insurance, deposits and mileage rules in detail and expects precise questions."
+      },
+      "goal": "Hafta sonu yolculuğu için araç kirala: sigorta, depozito ve kilometre koşullarını netleştir.",
+      "tasks": [
+        {
+          "type": "choice",
+          "question": "The agent says: 'The mileage is unlimited, but the deposit is non-refundable if you return the car late.' What does this mean?",
+          "options": [
+            "You can drive as far as you want, but you lose the deposit if you are late.",
+            "You must pay extra for each kilometre.",
+            "You get your deposit back even if you are late."
+          ],
+          "answer": 0,
+          "explanation": "'Unlimited mileage' sınırsız kilometre, 'non-refundable' iade edilmeyen demektir.",
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "fillBlank",
+          "sentence": "If I return the car a day late, will I be ___ for an extra day?",
+          "sentenceTr": "Arabayı bir gün geç getirirsem ek bir gün için ücretlendirilir miyim?",
+          "hint": "Ödeme yaptırılmak anlamına gelen edilgen sıfat. Benzeri: “You will be ___ twenty euros.”",
+          "answer": [
+            "charged"
+          ],
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "objectName",
+          "itemId": "roof-box",
+          "answer": [
+            "roof box",
+            "a roof box",
+            "roof rack",
+            "roof carrier",
+            "luggage box",
+            "cargo box"
+          ],
+          "reward": {
+            "coin": 10,
+            "areaToken": 1
+          }
+        },
+        {
+          "type": "listening",
+          "audioText": "Full insurance covers damage to the car, but not the tyres, the windscreen or lost keys. For those, you need the premium package, which is thirty euros extra per day.",
+          "question": "What does the premium package cover?",
+          "options": [
+            "Tyres, windscreen and lost keys",
+            "Only damage to the car",
+            "Fuel and tolls"
+          ],
+          "answer": 0,
+          "reward": {
+            "coin": 14,
+            "areaToken": 2
+          }
+        },
+        {
+          "type": "dialogue",
+          "prompt": "You are renting a car for a weekend trip. Clarify the insurance, deposit and mileage with Fatou.",
+          "successCriteria": [
+            "states the rental period",
+            "asks about insurance and deposit",
+            "confirms the conditions"
+          ],
+          "reward": {
+            "coin": 33,
+            "areaToken": 5
+          },
+          "script": [
+            {
+              "npc": "Welcome. What kind of car are you looking for?",
+              "choices": [
+                {
+                  "text": "I'd like to rent a compact car for three days, please.",
+                  "correct": true,
+                  "feedback": "Net, kibar ve eksiksiz."
+                },
+                {
+                  "text": "I want rent car for three day.",
+                  "correct": false,
+                  "feedback": "Eksik: 'I'd like to rent a car for three days.'"
+                },
+                {
+                  "text": "Give me car, three days, cheap.",
+                  "correct": false,
+                  "feedback": "Çok doğrudan ve kaba duruyor."
+                }
+              ]
+            },
+            {
+              "npc": "Certainly. Would you like to add full insurance?",
+              "choices": [
+                {
+                  "text": "Yes. Could you tell me exactly what it covers and what the deposit is?",
+                  "correct": true,
+                  "feedback": "İçerik ve depozito için ayrıntı istedin."
+                },
+                {
+                  "text": "Yes, insurance covers all? And deposit how much is?",
+                  "correct": false,
+                  "feedback": "Soru kalıpları bozuk."
+                },
+                {
+                  "text": "No, I never have an accident.",
+                  "correct": false,
+                  "feedback": "Riskli ve sorusuz bir yanıt."
+                }
+              ]
+            },
+            {
+              "npc": "It covers collision damage. The deposit is two hundred euros, refunded after inspection.",
+              "choices": [
+                {
+                  "text": "That sounds fair. And is the mileage unlimited, or is there a limit per day?",
+                  "correct": true,
+                  "feedback": "Kilometre koşulunu yerinde sordun."
+                },
+                {
+                  "text": "OK. How many kilometres can I driving?",
+                  "correct": false,
+                  "feedback": "'Can I drive' olmalı."
+                },
+                {
+                  "text": "Two hundred is too much, I leave.",
+                  "correct": false,
+                  "feedback": "Müzakere etmeden gitmek yapıcı değil."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

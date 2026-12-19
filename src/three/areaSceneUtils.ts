@@ -7,6 +7,8 @@ export type AreaSlotWithReplaces = AreaDef['slots'][number]
 export interface AreaMarkers {
   seat: [number, number, number]
   camera1p: [number, number, number]
+  /** 3. şahıs kamerasının uzaklık çarpanı (araba: daha geriden). */
+  pull3p?: number
 }
 
 export interface ResolvedSlotItem {

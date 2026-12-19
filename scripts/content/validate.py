@@ -4,7 +4,7 @@ import glob
 import json
 import sys
 
-AREAS = {'room', 'kitchen', 'transit', 'school', 'library', 'cafe', 'pizzeria', 'market', 'gym', 'pharmacy'}
+AREAS = {'room', 'kitchen', 'transit', 'school', 'library', 'cafe', 'pizzeria', 'market', 'gym', 'pharmacy', 'car'}
 RARITIES = {'common', 'rare', 'epic', 'legendary'}
 LEVELS = {'A1', 'A2', 'B1', 'B2'}
 EFFECTS = {'tokenBoost', 'extraTime', 'dailyHint', 'streakShield'}

@@ -2,7 +2,7 @@ import type { AreaId } from '@/types'
 
 /** Günün sırası. Ana sayfa ve harita halkası bunu kullanır; three.js yüklenmesin diye ayrı dosyada. */
 export const RING_ORDER: AreaId[] = [
-  'room', 'kitchen', 'transit', 'school', 'library', 'cafe', 'market', 'gym', 'pizzeria', 'pharmacy',
+  'room', 'kitchen', 'transit', 'school', 'library', 'cafe', 'car', 'market', 'gym', 'pizzeria', 'pharmacy',
 ]
 
 /** Sonsuz dönen halkada (eksi de olabilen) yerin 0..n-1 sırası. */

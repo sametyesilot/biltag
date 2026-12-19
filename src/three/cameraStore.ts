@@ -143,7 +143,7 @@ export function computeCameraPose(
 
   if (mode === 'laptop') {
     const [cx, cy, cz] = LAPTOP_SCREEN.center
-    const d = 0.44
+    const d = 0.40
     return {
       position: [seatX + cx, cy + Math.sin(-LAPTOP_SCREEN.tilt) * d, cz + Math.cos(LAPTOP_SCREEN.tilt) * d],
       target: [seatX + cx, cy, cz],
@@ -151,8 +151,9 @@ export function computeCameraPose(
   }
 
   if (mode === '3P') {
+    const k = markers.pull3p ?? 1
     return {
-      position: [seatX + seatPt[0] + 1.05, seatPt[1] + 1.25, seatPt[2] + 1.85],
+      position: [seatX + seatPt[0] + 1.05 * k, seatPt[1] + 1.25 * k, seatPt[2] + 1.85 * k],
       target: [seatX + seatPt[0], seatPt[1] + 0.35, seatPt[2] - 0.7],
     }
   }

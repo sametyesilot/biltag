@@ -1,0 +1,285 @@
+{
+  "areaId": "car",
+  "words": [
+    {
+      "en": "drive",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "araba sürmek",
+      "example": "I drive to work every day.",
+      "exampleTr": "Her gün işe araba sürerek giderim."
+    },
+    {
+      "en": "turn",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "dönmek",
+      "example": "Turn right at the shop.",
+      "exampleTr": "Dükkânda sağa dön."
+    },
+    {
+      "en": "park",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "park etmek",
+      "example": "You can park here.",
+      "exampleTr": "Buraya park edebilirsin."
+    },
+    {
+      "en": "stop",
+      "pos": "verb",
+      "level": "A1",
+      "tr": "durmak",
+      "example": "Please stop at the red light.",
+      "exampleTr": "Lütfen kırmızı ışıkta dur."
+    },
+    {
+      "en": "fast",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "hızlı",
+      "example": "This car is very fast.",
+      "exampleTr": "Bu araba çok hızlı."
+    },
+    {
+      "en": "slow",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "yavaş",
+      "example": "The traffic is slow today.",
+      "exampleTr": "Bugün trafik yavaş."
+    },
+    {
+      "en": "straight",
+      "pos": "adverb",
+      "level": "A1",
+      "tr": "dümdüz",
+      "example": "Go straight for two streets.",
+      "exampleTr": "İki sokak dümdüz git."
+    },
+    {
+      "en": "near",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "yakın",
+      "example": "The station is near here.",
+      "exampleTr": "İstasyon buraya yakın."
+    },
+    {
+      "en": "far",
+      "pos": "adjective",
+      "level": "A1",
+      "tr": "uzak",
+      "example": "Is it far from here?",
+      "exampleTr": "Buradan uzak mı?"
+    },
+    {
+      "en": "petrol",
+      "pos": "noun",
+      "level": "A1",
+      "tr": "benzin",
+      "example": "The car needs petrol.",
+      "exampleTr": "Arabanın benzine ihtiyacı var."
+    },
+    {
+      "en": "tyre",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "lastik",
+      "example": "One tyre is flat.",
+      "exampleTr": "Bir lastik inik."
+    },
+    {
+      "en": "engine",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "motor",
+      "example": "The engine makes a strange noise.",
+      "exampleTr": "Motor garip bir ses çıkarıyor."
+    },
+    {
+      "en": "speed",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "hız",
+      "example": "Watch your speed in town.",
+      "exampleTr": "Şehirde hızına dikkat et."
+    },
+    {
+      "en": "distance",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "mesafe",
+      "example": "The distance is about ten kilometres.",
+      "exampleTr": "Mesafe yaklaşık on kilometre."
+    },
+    {
+      "en": "charge",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "şarj etmek",
+      "example": "I need to charge my car tonight.",
+      "exampleTr": "Bu gece arabamı şarj etmem lazım."
+    },
+    {
+      "en": "rent",
+      "pos": "verb",
+      "level": "A2",
+      "tr": "kiralamak",
+      "example": "We rent a car every summer.",
+      "exampleTr": "Her yaz araba kiralıyoruz."
+    },
+    {
+      "en": "driver",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "sürücü",
+      "example": "The driver was very careful.",
+      "exampleTr": "Sürücü çok dikkatliydi."
+    },
+    {
+      "en": "accident",
+      "pos": "noun",
+      "level": "A2",
+      "tr": "kaza",
+      "example": "There was an accident on the road.",
+      "exampleTr": "Yolda bir kaza oldu."
+    },
+    {
+      "en": "insurance",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "sigorta",
+      "example": "Do you have car insurance?",
+      "exampleTr": "Araba sigortan var mı?"
+    },
+    {
+      "en": "deposit",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "depozito",
+      "example": "You must pay a deposit first.",
+      "exampleTr": "Önce depozito ödemelisin."
+    },
+    {
+      "en": "reverse",
+      "pos": "verb",
+      "level": "B1",
+      "tr": "geri geri gitmek",
+      "example": "Reverse slowly into the space.",
+      "exampleTr": "Boşluğa yavaşça geri geri gir."
+    },
+    {
+      "en": "battery",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "batarya",
+      "example": "The battery is almost empty.",
+      "exampleTr": "Batarya neredeyse bitti."
+    },
+    {
+      "en": "mileage",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "kat edilen kilometre",
+      "example": "This car has low mileage.",
+      "exampleTr": "Bu arabanın kilometresi düşük."
+    },
+    {
+      "en": "fine",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "trafik cezası",
+      "example": "He got a fine for speeding.",
+      "exampleTr": "Hız yaptığı için ceza yedi."
+    },
+    {
+      "en": "lift",
+      "pos": "noun",
+      "level": "B1",
+      "tr": "(arabayla) bırakma",
+      "example": "Can you give me a lift to the station?",
+      "exampleTr": "Beni istasyona bırakabilir misin?"
+    },
+    {
+      "en": "carpool",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "araç paylaşmak",
+      "example": "We carpool to work on Mondays.",
+      "exampleTr": "Pazartesi günleri işe araç paylaşarak gidiyoruz."
+    },
+    {
+      "en": "detour",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "dolambaçlı yol",
+      "example": "We took a detour because of roadworks.",
+      "exampleTr": "Yol çalışması yüzünden başka yola saptık."
+    },
+    {
+      "en": "congestion",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "trafik sıkışıklığı",
+      "example": "Congestion on the motorway delayed us.",
+      "exampleTr": "Otoyoldaki sıkışıklık bizi geciktirdi."
+    },
+    {
+      "en": "navigate",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "yön bulmak",
+      "example": "She navigated us through the old town.",
+      "exampleTr": "Bizi eski şehirde yönlendirdi."
+    },
+    {
+      "en": "accelerate",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "hızlanmak",
+      "example": "Don't accelerate near the school.",
+      "exampleTr": "Okulun yakınında hızlanma."
+    },
+    {
+      "en": "breakdown",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "arıza",
+      "example": "We had a breakdown on the highway.",
+      "exampleTr": "Otoyolda arızalandık."
+    },
+    {
+      "en": "refuel",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "yakıt almak",
+      "example": "We must refuel before the long trip.",
+      "exampleTr": "Uzun yolculuktan önce yakıt almalıyız."
+    },
+    {
+      "en": "emissions",
+      "pos": "noun",
+      "level": "B2",
+      "tr": "emisyon",
+      "example": "Electric cars produce no exhaust emissions.",
+      "exampleTr": "Elektrikli arabalar egzoz emisyonu üretmez."
+    },
+    {
+      "en": "tow",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "çekmek",
+      "example": "They had to tow our car to the garage.",
+      "exampleTr": "Arabamızı tamirhaneye çekmek zorunda kaldılar."
+    },
+    {
+      "en": "indicate",
+      "pos": "verb",
+      "level": "B2",
+      "tr": "sinyal vermek",
+      "example": "Always indicate before turning.",
+      "exampleTr": "Dönmeden önce her zaman sinyal ver."
+    }
+  ]
+}

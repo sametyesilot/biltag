@@ -1,0 +1,511 @@
+{
+  "areaId": "car",
+  "inviteLines": [
+    {
+      "en": "Would you like to practise a car ride conversation?",
+      "tr": "Araba yolculuğu İngilizcesi çalışmak ister misin?"
+    },
+    {
+      "en": "Shall we practise talking about directions on the road?",
+      "tr": "Yolda yön tarifi konuşmasını pratik edelim mi?"
+    },
+    {
+      "en": "Want to try an EV charging challenge?",
+      "tr": "Şarj istasyonu meydan okumasını denemek ister misin?"
+    },
+    {
+      "en": "Ready for a road trip English challenge?",
+      "tr": "Yol yolculuğu İngilizcesi meydan okumasına hazır mısın?"
+    }
+  ],
+  "acceptLines": [
+    {
+      "en": "Sure, let's hit the road!",
+      "tr": "Tabii, haydi yola çıkalım!"
+    },
+    {
+      "en": "Sounds good. I'll drive first.",
+      "tr": "Olur, ilk ben sürerim."
+    },
+    {
+      "en": "Yes, let's practise together.",
+      "tr": "Evet, birlikte pratik yapalım."
+    },
+    {
+      "en": "Absolutely. I'm ready.",
+      "tr": "Kesinlikle. Hazırım."
+    }
+  ],
+  "declineLines": [
+    {
+      "en": "Maybe later, thank you.",
+      "tr": "Belki sonra, teşekkürler."
+    },
+    {
+      "en": "Not right now, but thanks for asking.",
+      "tr": "Şu an olmaz ama sorduğun için sağ ol."
+    },
+    {
+      "en": "I can't practise now. Perhaps another time.",
+      "tr": "Şimdi pratik yapamam. Belki başka zaman."
+    },
+    {
+      "en": "Thanks, but I'll pass today.",
+      "tr": "Sağ ol ama bugün pas geçeyim."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "car-a1-01",
+      "level": "A1",
+      "situation": {
+        "en": "You are driving and your friend asks where to go.",
+        "tr": "Araba kullanıyorsun, arkadaşın nereye gideceğini soruyor."
+      },
+      "npc": "Where are we going?",
+      "options": [
+        {
+          "text": "To the cinema, please.",
+          "quality": 3,
+          "feedback": "Kısa, net ve kibar bir yanıt."
+        },
+        {
+          "text": "Cinema we go.",
+          "quality": 2,
+          "feedback": "Anlaşılır ama cümle eksik; 'We are going to the cinema.' de."
+        },
+        {
+          "text": "I like cars.",
+          "quality": 1,
+          "feedback": "Soruyla ilgisiz; varış yerini söylemelisin."
+        },
+        {
+          "text": "Not your business.",
+          "quality": 0,
+          "feedback": "Kaba bir yanıt, iletişimi kapatır."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "car-a1-02",
+      "level": "A1",
+      "situation": {
+        "en": "The traffic light turns red.",
+        "tr": "Trafik ışığı kırmızıya dönüyor."
+      },
+      "npc": "The light is red. What should we do?",
+      "options": [
+        {
+          "text": "Let's stop here.",
+          "quality": 3,
+          "feedback": "Doğru ve doğal bir öneri."
+        },
+        {
+          "text": "We stopping now.",
+          "quality": 2,
+          "feedback": "Anlaşılır; 'We should stop' daha doğru."
+        },
+        {
+          "text": "Go faster!",
+          "quality": 1,
+          "feedback": "Kırmızı ışıkta geçmek tehlikelidir."
+        },
+        {
+          "text": "I don't care.",
+          "quality": 0,
+          "feedback": "İlgisiz ve sorumsuz bir yanıt."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "car-a1-03",
+      "level": "A1",
+      "situation": {
+        "en": "Your friend wants to open the window.",
+        "tr": "Arkadaşın camı açmak istiyor."
+      },
+      "npc": "Can I open the window?",
+      "options": [
+        {
+          "text": "Yes, of course.",
+          "quality": 3,
+          "feedback": "Kısa ve nazik bir onay."
+        },
+        {
+          "text": "Yes, you open.",
+          "quality": 2,
+          "feedback": "Anlaşılır ama biraz kısa; 'Yes, go ahead.' daha doğal."
+        },
+        {
+          "text": "The window is blue.",
+          "quality": 1,
+          "feedback": "Soruya cevap vermiyor."
+        },
+        {
+          "text": "No, shut up.",
+          "quality": 0,
+          "feedback": "Kaba bir yanıt."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "car-a2-04",
+      "level": "A2",
+      "situation": {
+        "en": "You are looking for an EV charging point.",
+        "tr": "Elektrikli araç şarj noktası arıyorsun."
+      },
+      "npc": "Hi! Are you looking for a charger?",
+      "options": [
+        {
+          "text": "Yes, is this charging point free?",
+          "quality": 3,
+          "feedback": "Doğru kalıp ve net bir soru."
+        },
+        {
+          "text": "Yes, charger free?",
+          "quality": 2,
+          "feedback": "Anlaşılır ama kısa; tam cümle daha nazik."
+        },
+        {
+          "text": "No, I want a pizza.",
+          "quality": 1,
+          "feedback": "Konuyla ilgisiz bir yanıt."
+        },
+        {
+          "text": "Don't talk to me.",
+          "quality": 0,
+          "feedback": "Kaba bir yanıt."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "car-a2-05",
+      "level": "A2",
+      "situation": {
+        "en": "You need to pay for parking.",
+        "tr": "Park ücretini ödemen gerekiyor."
+      },
+      "npc": "That's six pounds for two hours.",
+      "options": [
+        {
+          "text": "Can I pay by card, please?",
+          "quality": 3,
+          "feedback": "Ödeme yöntemini nazikçe sordun."
+        },
+        {
+          "text": "I pay card.",
+          "quality": 2,
+          "feedback": "Anlaşılır ama kalıp eksik: 'Can I pay by card?'"
+        },
+        {
+          "text": "Six is a number.",
+          "quality": 1,
+          "feedback": "Konuya uygun bir cevap değil."
+        },
+        {
+          "text": "I'm not paying anything.",
+          "quality": 0,
+          "feedback": "Uygunsuz ve kaba bir tavır."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "car-a2-06",
+      "level": "A2",
+      "situation": {
+        "en": "Your passenger is lost and reads the GPS.",
+        "tr": "Yolcun kayboldu ve GPS'e bakıyor."
+      },
+      "npc": "The GPS says to turn left, but I don't see the road.",
+      "options": [
+        {
+          "text": "Could you check the GPS again, please?",
+          "quality": 3,
+          "feedback": "Nazik ve çözüm odaklı."
+        },
+        {
+          "text": "Look GPS again.",
+          "quality": 2,
+          "feedback": "Anlaşılır ama emir gibi duruyor."
+        },
+        {
+          "text": "Maybe we should buy a hat.",
+          "quality": 1,
+          "feedback": "Konuyla ilgisiz."
+        },
+        {
+          "text": "It's your problem.",
+          "quality": 0,
+          "feedback": "Yardımcı olmayan ve kaba."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "car-b1-07",
+      "level": "B1",
+      "situation": {
+        "en": "A colleague offers a lift to work.",
+        "tr": "Bir iş arkadaşın seni işe götürmeyi teklif ediyor."
+      },
+      "npc": "I'm driving to the office tomorrow. Would you like a lift?",
+      "options": [
+        {
+          "text": "That would be great, thanks. Do you mind if I chip in for petrol?",
+          "quality": 3,
+          "feedback": "Kabul edip yakıt masrafına katkı önerdin."
+        },
+        {
+          "text": "Yes, I go with you.",
+          "quality": 2,
+          "feedback": "Anlaşılır ama biraz eksik; teşekkür ekle."
+        },
+        {
+          "text": "I think trains are blue.",
+          "quality": 1,
+          "feedback": "Alakasız bir yanıt."
+        },
+        {
+          "text": "No, your car is ugly.",
+          "quality": 0,
+          "feedback": "Kaba ve saygısız."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "car-b1-08",
+      "level": "B1",
+      "situation": {
+        "en": "You want to be dropped off before the destination.",
+        "tr": "Hedeften önce inmek istiyorsun."
+      },
+      "npc": "Where should I drop you off?",
+      "options": [
+        {
+          "text": "Could you drop me off at the next corner, please?",
+          "quality": 3,
+          "feedback": "Doğru kalıp ve nazik."
+        },
+        {
+          "text": "Drop me there.",
+          "quality": 2,
+          "feedback": "Anlaşılır ama belirsiz ve kısa."
+        },
+        {
+          "text": "I will drop my phone.",
+          "quality": 1,
+          "feedback": "'Drop' kelimesini yanlış anlamda kullandın."
+        },
+        {
+          "text": "Stop now or I'll shout.",
+          "quality": 0,
+          "feedback": "Tehdit gibi duruyor."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "car-b1-09",
+      "level": "B1",
+      "situation": {
+        "en": "The road ahead is closed for repairs.",
+        "tr": "İleride yol onarım için kapalı."
+      },
+      "npc": "The road is closed. What do you suggest?",
+      "options": [
+        {
+          "text": "Let's take a detour through the old town.",
+          "quality": 3,
+          "feedback": "Çözüm öneren doğal bir cümle."
+        },
+        {
+          "text": "We go other road.",
+          "quality": 2,
+          "feedback": "Anlaşılır ama dil bilgisi eksik."
+        },
+        {
+          "text": "We should wait for the road to grow.",
+          "quality": 1,
+          "feedback": "Mantıksız bir öneri."
+        },
+        {
+          "text": "Not my job.",
+          "quality": 0,
+          "feedback": "Yardımcı olmayan bir yanıt."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "car-b2-10",
+      "level": "B2",
+      "situation": {
+        "en": "You are at the car rental desk.",
+        "tr": "Araç kiralama masasındasın."
+      },
+      "npc": "How long would you like to rent the car for?",
+      "options": [
+        {
+          "text": "I'd like to rent a car for five days, with unlimited mileage if possible.",
+          "quality": 3,
+          "feedback": "Süreyi ve koşulu net belirtiyor."
+        },
+        {
+          "text": "I want car five days.",
+          "quality": 2,
+          "feedback": "Anlaşılır ama kalıp eksik."
+        },
+        {
+          "text": "I rented my cousin once.",
+          "quality": 1,
+          "feedback": "Konuyla ilgisiz."
+        },
+        {
+          "text": "Just give me the keys.",
+          "quality": 0,
+          "feedback": "Kaba ve eksik bilgi veriyor."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "car-b2-11",
+      "level": "B2",
+      "situation": {
+        "en": "The agent explains the insurance options.",
+        "tr": "Görevli sigorta seçeneklerini anlatıyor."
+      },
+      "npc": "Basic insurance doesn't cover the tyres. Would you like to upgrade?",
+      "options": [
+        {
+          "text": "Could you explain what the upgrade includes and how much extra it costs?",
+          "quality": 3,
+          "feedback": "Ayrıntı ve maliyet soran yapıcı bir soru."
+        },
+        {
+          "text": "How much upgrade?",
+          "quality": 2,
+          "feedback": "Anlaşılır ama kısa ve kaba durabilir."
+        },
+        {
+          "text": "Tyres are made of rubber.",
+          "quality": 1,
+          "feedback": "Soruya cevap vermiyor."
+        },
+        {
+          "text": "I don't need your insurance.",
+          "quality": 0,
+          "feedback": "Gereksiz yere sert bir ifade."
+        }
+      ],
+      "timeLimitSec": 15
+    },
+    {
+      "id": "car-b2-12",
+      "level": "B2",
+      "situation": {
+        "en": "You get stuck in a traffic jam on a road trip.",
+        "tr": "Yolculukta trafik sıkışıklığına takılıyorsun."
+      },
+      "npc": "We're stuck in congestion. How will this affect our arrival time?",
+      "options": [
+        {
+          "text": "We'll probably be an hour late, so I'll let them know we're delayed.",
+          "quality": 3,
+          "feedback": "Tahmin yapıp somut bir adım önerdin."
+        },
+        {
+          "text": "We late one hour maybe.",
+          "quality": 2,
+          "feedback": "Anlaşılır ama dil bilgisi eksik."
+        },
+        {
+          "text": "I like long traffic jams.",
+          "quality": 1,
+          "feedback": "Soruyla ilgisiz."
+        },
+        {
+          "text": "Nothing matters now.",
+          "quality": 0,
+          "feedback": "Çözüm üretmeyen, olumsuz bir tavır."
+        }
+      ],
+      "timeLimitSec": 15
+    }
+  ],
+  "roleCards": [
+    {
+      "id": "car-a1-driver-passenger",
+      "level": "A1",
+      "durationSec": 60,
+      "openingLine": "Hi! Where are we going today?",
+      "roleA": {
+        "role": "Driver",
+        "goal": "Yolcuya GPS'e bakmasını söyle ve mesafeyi sor.",
+        "targetPhrases": [
+          "Could you check the GPS, please?",
+          "How far is it from here?"
+        ]
+      },
+      "roleB": {
+        "role": "Passenger",
+        "goal": "GPS'e bak ve sürücüye hangi yöne döneceğini söyle.",
+        "targetPhrases": [
+          "Turn left at the next junction.",
+          "How far is it from here?"
+        ]
+      }
+    },
+    {
+      "id": "car-a2-driver-attendant",
+      "level": "A2",
+      "durationSec": 75,
+      "openingLine": "Good evening! Can I help you?",
+      "roleA": {
+        "role": "Driver",
+        "goal": "Şarj noktasının boş olup olmadığını ve ne kadar süreceğini sor.",
+        "targetPhrases": [
+          "Is this charging point free?",
+          "How long will it take to charge?"
+        ]
+      },
+      "roleB": {
+        "role": "Station attendant",
+        "goal": "Noktayı göster, süreyi ve ödeme yöntemini anlat.",
+        "targetPhrases": [
+          "How long will it take to charge?",
+          "Can I pay by card?"
+        ]
+      }
+    },
+    {
+      "id": "car-b1-driver-colleague",
+      "level": "B1",
+      "durationSec": 90,
+      "openingLine": "Thanks for the lift this morning!",
+      "roleA": {
+        "role": "Driver",
+        "goal": "İş arkadaşına camı açıp açamayacağını sor ve inişi planla.",
+        "targetPhrases": [
+          "Do you mind if I open the window?",
+          "Could you drop me off at ...?"
+        ]
+      },
+      "roleB": {
+        "role": "Colleague",
+        "goal": "Nezaketle yanıt ver ve inmek istediğin yeri söyle.",
+        "targetPhrases": [
+          "Could you drop me off at ...?",
+          "Where can I park around here?"
+        ]
+      }
+    }
+  ]
+}

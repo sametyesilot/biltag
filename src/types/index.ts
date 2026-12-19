@@ -1,4 +1,4 @@
-export type AreaId = 'room'|'kitchen'|'transit'|'school'|'library'|'cafe'|'pizzeria'|'market'|'gym'|'pharmacy';
+export type AreaId = 'room'|'kitchen'|'transit'|'school'|'library'|'cafe'|'pizzeria'|'market'|'gym'|'pharmacy'|'car';
 export type Rarity = 'common'|'rare'|'epic'|'legendary';
 
 export interface AreaDef {            // content/areas/<id>.json

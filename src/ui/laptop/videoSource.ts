@@ -20,6 +20,7 @@ const TOPICS: Record<AreaId, { scene: string; song: string }> = {
   pizzeria: { scene: 'ordering pizza restaurant english conversation', song: 'pizza song english' },
   market: { scene: 'shopping at the supermarket english conversation', song: 'shopping song english' },
   gym: { scene: 'at the gym english conversation', song: 'exercise song english' },
+  car: { scene: 'driving a car asking for directions english conversation', song: 'road trip song english lyrics' },
   pharmacy: { scene: 'at the pharmacy english conversation', song: 'health song english' },
 }
 
@@ -42,6 +43,19 @@ function isoSeconds(iso: string): number {
   return m ? (+(m[1] ?? 0)) * 3600 + (+(m[2] ?? 0)) * 60 + +(m[3] ?? 0) : 0
 }
 
+const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+/** Başlıkta başka bir seviye yazan ya da seviyeye uymayan videoları eler (ör. B2 için "C1 Level"). */
+export function fitsLevel(title: string, level: Level): boolean {
+  const t = title.toUpperCase()
+  const named = LEVELS.filter((l) => new RegExp(`\\b${l}\\b`).test(t))
+  if (named.length && !named.includes(level)) return false
+  const rank = LEVELS.indexOf(level)
+  if (/ADVANCED|PROFICIEN|NATIVE SPEED/.test(t) && rank < 3) return false
+  if (/ADVANCED|PROFICIEN/.test(t) && rank === 3 && !/UPPER/.test(t)) return false
+  if (/BEGINNER|ABSOLUTE|KIDS|CHILDREN/.test(t) && rank >= 2) return false
+  return true
+}
+
 const cache = new Map<string, LaptopVideo[]>()
 
 /** YouTube Data API: gömülebilir, güvenli, altyazılı videolar. Her istek 100 + 1 kota birimi. */
@@ -49,10 +63,10 @@ export async function searchVideos(area: AreaId, level: Level, kind: 'scene' | '
   const key = youtubeKey()
   if (!key) throw new Error('YouTube anahtarı yok')
   const q = `${TOPICS[area][kind]} ${LEVEL_WORD[level]}`
-  const hit = cache.get(q) ?? JSON.parse(sessionStorage.getItem('yt:' + q) ?? 'null')
+  const hit = cache.get(q) ?? JSON.parse(sessionStorage.getItem('yt2:' + q) ?? 'null')
   if (hit) return hit
   const p = new URLSearchParams({
-    part: 'snippet', type: 'video', maxResults: '12', q, key,
+    part: 'snippet', type: 'video', maxResults: '20', q, key,
     videoEmbeddable: 'true', safeSearch: 'strict', videoCaption: 'closedCaption',
     relevanceLanguage: 'en', videoDuration: 'medium',
   })
@@ -66,9 +80,9 @@ export async function searchVideos(area: AreaId, level: Level, kind: 'scene' | '
   const list = ((await d.json()).items as V[])
     .filter((v) => v.status.embeddable)
     .map((v) => ({ id: v.id, title: v.snippet.title, channel: v.snippet.channelTitle, seconds: isoSeconds(v.contentDetails.duration) }))
-    .filter((v) => v.seconds >= SEGMENT_SECONDS)
+    .filter((v) => v.seconds >= SEGMENT_SECONDS && fitsLevel(v.title, level))
   cache.set(q, list)
-  sessionStorage.setItem('yt:' + q, JSON.stringify(list))
+  sessionStorage.setItem('yt2:' + q, JSON.stringify(list))
   return list
 }
 

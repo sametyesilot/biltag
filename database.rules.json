@@ -9,7 +9,7 @@
     "rooms": {
       "$area": {
         "$room": {
-          ".validate": "$area.matches(/^(room|kitchen|transit|school|library|cafe|pizzeria|market|gym|pharmacy)$/) && $room.matches(/^(room-1|private-[A-F0-9]{16})$/)",
+          ".validate": "$area.matches(/^(room|kitchen|transit|school|library|cafe|pizzeria|market|gym|pharmacy|car)$/) && $room.matches(/^(room-1|private-[A-F0-9]{16})$/)",
           "seats": {
             ".read": "auth != null",
             "$seat": {
@@ -213,7 +213,7 @@
         ".write": "auth != null && !data.exists() && newData.child('hostUid').val() === auth.uid && newData.child('guestUid').isString() && newData.child('guestUid').val() !== auth.uid && newData.child('status').val() === 'invited' && newData.child('round').val() === 0 && newData.child('createdAt').val() === now && newData.child('expiresAt').val() > now && newData.child('expiresAt').val() <= now + 16000 && !newData.child('answers').exists() && !newData.child('gone').exists() && !newData.child('results').exists() && !newData.child('winnerUid').exists() && !newData.child('roundStartedAt').exists() && newData.child('scores').child(auth.uid).val() === 0 && newData.child('scores').child(newData.child('guestUid').val()).val() === 0 && root.child('rooms').child(newData.child('hostAreaId').val()).child(newData.child('hostRoomId').val()).child('players').child(newData.child('hostUid').val()).exists() && root.child('rooms').child(newData.child('areaId').val()).child(newData.child('guestRoomId').val()).child('players').child(newData.child('guestUid').val()).child('status').val().matches(/^(idle|solving)$/) && ((!newData.child('hostRoomId').val().beginsWith('private-') && !newData.child('guestRoomId').val().beginsWith('private-')) || (newData.child('hostRoomId').val() === newData.child('guestRoomId').val() && newData.child('hostAreaId').val() === newData.child('areaId').val())) && root.child('rooms').child(newData.child('areaId').val()).child(newData.child('guestRoomId').val()).child('players').child(newData.child('guestUid').val()).child('dnd').val() !== true && root.child('duelPrefs').child(newData.child('guestUid').val()).child('dnd').val() !== true && !root.child('blocks').child(newData.child('guestUid').val()).child(auth.uid).exists() && !root.child('blocks').child(auth.uid).child(newData.child('guestUid').val()).exists() && newData.parent().parent().child('duelLimits').child(auth.uid).child(newData.child('limitSlot').val() + '').child('id').val() === $id && newData.parent().parent().child('duelLimits').child(auth.uid).child(newData.child('limitSlot').val() + '').child('ts').val() === now",
         ".validate": "newData.hasChildren(['areaId','mode','status','hostUid','guestUid','hostName','guestName','hostAreaId','hostRoomId','guestRoomId','roundIds','roundCount','round','scores','limitSlot','createdAt','expiresAt'])",
         "areaId": {
-          ".validate": "newData.isString() && newData.val().matches(/^(room|kitchen|transit|school|library|cafe|pizzeria|market|gym|pharmacy)$/)"
+          ".validate": "newData.isString() && newData.val().matches(/^(room|kitchen|transit|school|library|cafe|pizzeria|market|gym|pharmacy|car)$/)"
         },
         "mode": {
           ".validate": "newData.val() === 'quick' || newData.val() === 'chat'"
@@ -316,7 +316,7 @@
           }
         },
         "hostAreaId": {
-          ".validate": "newData.isString() && newData.val().matches(/^(room|kitchen|transit|school|library|cafe|pizzeria|market|gym|pharmacy)$/)"
+          ".validate": "newData.isString() && newData.val().matches(/^(room|kitchen|transit|school|library|cafe|pizzeria|market|gym|pharmacy|car)$/)"
         },
         "$other": {
           ".validate": false

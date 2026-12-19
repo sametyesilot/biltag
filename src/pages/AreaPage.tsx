@@ -56,6 +56,7 @@ import { PlayerCard } from '@/ui/room/PlayerCard'
 import { RoomChat } from '@/ui/room/RoomChat'
 import { RoomDock } from '@/ui/room/RoomDock'
 import { TryOnBar } from '@/ui/room/TryOnBar'
+import { CarGarage } from '@/ui/room/CarGarage'
 import { ShopPanel } from '@/ui/room/ShopPanel'
 import { RoomTopBar } from '@/ui/room/RoomTopBar'
 import type { RoomMenuItem } from '@/ui/room/RoomTopBar'
@@ -1007,6 +1008,7 @@ export function AreaPage() {
       )}
 
       <SubtitleBar top />
+      {areaId === 'car' && !laptopOpen && <CarGarage coin={coinBalance} />}
       {laptopOpen && (
         <button
           type="button"

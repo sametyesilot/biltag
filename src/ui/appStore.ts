@@ -315,9 +315,14 @@ function loadState(): PersistedAppState {
     if (!raw) return createInitialState()
     const parsed = JSON.parse(raw) as Partial<PersistedAppState>
     if (!parsed?.user || !parsed?.areas || !parsed?.rooms) return createInitialState()
+    const fresh = createInitialState()
     return {
-      ...createInitialState(),
+      ...fresh,
       ...parsed,
+      // Yeni eklenen mekânlar (ör. araba) eski kayıtta yok: varsayılanla tamamla.
+      areas: { ...fresh.areas, ...parsed.areas },
+      areaEarned: { ...fresh.areaEarned, ...parsed.areaEarned },
+      rooms: { ...fresh.rooms, ...parsed.rooms },
       talents: parsed.talents ?? DEFAULT_TALENTS,
       mood: parsed.mood ?? null,
       lastRewardBreakdown: parsed.lastRewardBreakdown ?? null,

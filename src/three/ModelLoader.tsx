@@ -110,16 +110,19 @@ function LoadedGltfMesh({
   receiveShadow = true,
   dimmed = false,
   hiddenNodes = [],
+  tints,
 }: {
   url: string
   castShadow?: boolean
   receiveShadow?: boolean
   dimmed?: boolean
   hiddenNodes?: string[]
+  tints?: Record<string, string>
 }) {
   ensureDracoDecoderPath()
   const gltf = useGLTF(url, true, true)
   const hiddenKey = hiddenNodes.join('|')
+  const tintKey = tints ? JSON.stringify(tints) : ''
   const { cloned, clonedMaterials } = useMemo(() => {
     const hiddenSet = new Set(hiddenKey ? hiddenKey.split('|') : [])
     const copy: Object3D = gltf.scene.clone(true)
@@ -131,6 +134,13 @@ function LoadedGltfMesh({
       if (node instanceof THREE.Mesh) {
         node.castShadow = castShadow
         node.receiveShadow = receiveShadow
+        const tint = tints && !Array.isArray(node.material) && tints[node.material.name.replace(/\.\d+$/, '')]
+        if (tint) {
+          const m = (node.material as THREE.MeshStandardMaterial).clone()
+          m.color.set(tint)
+          createdMats.push(m)
+          node.material = m
+        }
         if (dimmed && node.material) {
           if (Array.isArray(node.material)) {
             node.material = node.material.map((m) => {
@@ -151,7 +161,7 @@ function LoadedGltfMesh({
       }
     })
     return { cloned: copy, clonedMaterials: createdMats }
-  }, [gltf.scene, castShadow, receiveShadow, dimmed, hiddenKey])
+  }, [gltf.scene, castShadow, receiveShadow, dimmed, hiddenKey, tintKey])
 
   useEffect(() => {
     return () => {
@@ -292,7 +302,9 @@ export function SafeModel({
   receiveShadow = true,
   dimmed = false,
   hiddenNodes = [],
+  tints,
 }: {
+  tints?: Record<string, string>
   url?: string
   fallbackUrl?: string
   fallback: ReactNode
@@ -325,6 +337,7 @@ export function SafeModel({
           receiveShadow={receiveShadow}
           dimmed={dimmed}
           hiddenNodes={hiddenNodes}
+          tints={tints}
         />
       </Suspense>
     </ModelErrorBoundary>

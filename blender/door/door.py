@@ -230,7 +230,20 @@ def animate(leaves, slide):
             tr = ob.animation_data.nla_tracks.new(); tr.name = nm; st = tr.strips.new(nm, 0, act); st.name = nm; tr.mute = True
 
 
-ALL = dict(room=room, kitchen=kitchen, transit=transit, school=school, library=library, cafe=cafe, pizzeria=pizzeria, market=market, gym=gym, pharmacy=pharmacy)
+def car():
+    """Garaj kapısı: yatay oluklu metal kanat, çelik kasa, sarı-siyah eşik."""
+    p = mat("garage_grey", "#a9b0b6", .45, .6); d = mat("garage_dark", "#3a3f45", .5, .6); y = mat("hazard_yellow", "#f2b92c", .5)
+    b(.005, W - .005, .01, H, d, T * .6, bevel=0)
+    for i in range(14):
+        z = .03 + i * (H - .06) / 14; b(.01, W - .01, z, z + (H - .06) / 14 - .012, p, T, bevel=.006)
+    b(.08, .72, 1.55, 1.85, GLASS(), T + .004, bevel=0); b(.33, .47, .9, .96, d, T + .016, bevel=.005); hinges(d)
+    yield
+    frame(d, sill=y)
+    for i in range(5):
+        b(-.4 + i * .17, -.33 + i * .17, H + .03, H + .08, y if i % 2 else d, .12, bevel=0)
+
+
+ALL = dict(room=room, kitchen=kitchen, transit=transit, school=school, library=library, cafe=cafe, pizzeria=pizzeria, market=market, gym=gym, pharmacy=pharmacy, car=car)
 for area in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []) or ALL:
     reset(); bpy.context.scene.render.fps = FPS; leaves, name = [], "leaf"
     for nxt in ALL[area]():
