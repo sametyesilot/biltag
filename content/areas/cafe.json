@@ -108,6 +108,42 @@
         "seat",
         "plant"
       ]
+    },
+    {
+      "id": "window-sill",
+      "position": [
+        -1.4,
+        1.0,
+        -0.9
+      ],
+      "accepts": [
+        "window-decor",
+        "plant"
+      ]
+    },
+    {
+      "id": "floor-center",
+      "position": [
+        0,
+        0.01,
+        0.2
+      ],
+      "accepts": [
+        "rug",
+        "plant"
+      ]
+    },
+    {
+      "id": "counter-side",
+      "position": [
+        0.9,
+        1.0,
+        -0.9
+      ],
+      "accepts": [
+        "counter-item",
+        "appliance"
+      ]
     }
   ],
   "items": [
@@ -123,7 +159,8 @@
         "coin": 30,
         "areaToken": 0
       },
-      "power": 5
+      "power": 5,
+      "tier": 1
     },
     {
       "id": "coffee-cup",
@@ -137,7 +174,8 @@
         "coin": 25,
         "areaToken": 0
       },
-      "power": 4
+      "power": 4,
+      "tier": 1
     },
     {
       "id": "cafe-menu",
@@ -197,7 +235,9 @@
       "effect": {
         "type": "tokenBoost",
         "value": 0.1
-      }
+      },
+      "variantOf": "string-lights",
+      "tier": 2
     },
     {
       "id": "chalkboard-menu",
@@ -247,7 +287,9 @@
         "coin": 210,
         "areaToken": 24
       },
-      "power": 33
+      "power": 33,
+      "variantOf": "cafe-chair",
+      "tier": 3
     },
     {
       "id": "coffee-grinder",
@@ -293,6 +335,159 @@
       "unlock": {
         "type": "streak",
         "value": 7
+      }
+    },
+    {
+      "id": "ceramic-mug",
+      "areaId": "cafe",
+      "nameEn": "mug",
+      "nameTr": "kupa",
+      "category": "tableware",
+      "model": "/models/items/cafe/ceramic-mug.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 7,
+      "variantOf": "coffee-cup",
+      "tier": 2
+    },
+    {
+      "id": "string-lights",
+      "areaId": "cafe",
+      "nameEn": "string lights",
+      "nameTr": "ışık zinciri",
+      "category": "lighting",
+      "model": "/models/items/cafe/string-lights.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 6,
+      "tier": 1
+    },
+    {
+      "id": "herb-pot",
+      "areaId": "cafe",
+      "nameEn": "herb pot",
+      "nameTr": "bitki saksısı",
+      "category": "plant",
+      "model": "/models/items/cafe/herb-pot.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "cafe-rug",
+      "areaId": "cafe",
+      "nameEn": "rug",
+      "nameTr": "kilim",
+      "category": "rug",
+      "model": "/models/items/cafe/cafe-rug.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "glass-latte-cup",
+      "areaId": "cafe",
+      "nameEn": "latte glass",
+      "nameTr": "latte bardağı",
+      "category": "tableware",
+      "model": "/models/items/cafe/glass-latte-cup.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 85,
+        "areaToken": 9
+      },
+      "power": 14,
+      "variantOf": "coffee-cup",
+      "tier": 3
+    },
+    {
+      "id": "wicker-chair",
+      "areaId": "cafe",
+      "nameEn": "wicker chair",
+      "nameTr": "hasır sandalye",
+      "category": "seat",
+      "model": "/models/items/cafe/wicker-chair.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 9
+      },
+      "power": 13,
+      "variantOf": "cafe-chair",
+      "tier": 2
+    },
+    {
+      "id": "sheer-curtain",
+      "areaId": "cafe",
+      "nameEn": "sheer curtain",
+      "nameTr": "tül perde",
+      "category": "window-decor",
+      "model": "/models/items/cafe/sheer-curtain.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 75,
+        "areaToken": 8
+      },
+      "power": 12
+    },
+    {
+      "id": "gold-rim-cup",
+      "areaId": "cafe",
+      "nameEn": "gold-rim cup",
+      "nameTr": "altın yaldızlı fincan",
+      "category": "tableware",
+      "model": "/models/items/cafe/gold-rim-cup.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 170,
+        "areaToken": 19
+      },
+      "power": 27,
+      "variantOf": "coffee-cup",
+      "tier": 4
+    },
+    {
+      "id": "cake-stand",
+      "areaId": "cafe",
+      "nameEn": "cake stand",
+      "nameTr": "pasta standı",
+      "category": "counter-item",
+      "model": "/models/items/cafe/cake-stand.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 190,
+        "areaToken": 21
+      },
+      "power": 30
+    },
+    {
+      "id": "copper-coffee-roaster",
+      "areaId": "cafe",
+      "nameEn": "coffee roaster",
+      "nameTr": "kahve kavurma makinesi",
+      "category": "appliance",
+      "model": "/models/items/cafe/copper-coffee-roaster.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 330,
+        "areaToken": 43
+      },
+      "power": 60,
+      "unlock": {
+        "type": "areaComplete",
+        "value": 1
       }
     }
   ],
@@ -432,6 +627,66 @@
       "en": "receipt",
       "tr": "fiş",
       "example": "Can I have the receipt, please?"
+    },
+    {
+      "en": "mug",
+      "tr": "kupa",
+      "example": "Can I have my coffee in a mug, please?",
+      "itemId": "ceramic-mug"
+    },
+    {
+      "en": "string lights",
+      "tr": "ışık zinciri",
+      "example": "The string lights make the cafe cozy.",
+      "itemId": "string-lights"
+    },
+    {
+      "en": "herb pot",
+      "tr": "bitki saksısı",
+      "example": "There is a herb pot on the windowsill.",
+      "itemId": "herb-pot"
+    },
+    {
+      "en": "rug",
+      "tr": "kilim",
+      "example": "The rug by the door is soft.",
+      "itemId": "cafe-rug"
+    },
+    {
+      "en": "latte glass",
+      "tr": "latte bardağı",
+      "example": "I would like a latte in a glass, please.",
+      "itemId": "glass-latte-cup"
+    },
+    {
+      "en": "wicker chair",
+      "tr": "hasır sandalye",
+      "example": "Is this wicker chair comfortable?",
+      "itemId": "wicker-chair"
+    },
+    {
+      "en": "sheer curtain",
+      "tr": "tül perde",
+      "example": "The sheer curtain lets the light in.",
+      "itemId": "sheer-curtain"
+    },
+    {
+      "en": "gold-rim cup",
+      "tr": "altın yaldızlı fincan",
+      "example": "The tea came in a gold-rim cup.",
+      "itemId": "gold-rim-cup"
+    },
+    {
+      "en": "cake stand",
+      "tr": "pasta standı",
+      "example": "The cake stand is full of fresh slices.",
+      "itemId": "cake-stand"
+    },
+    {
+      "en": "coffee roaster",
+      "tr": "kahve kavurma makinesi",
+      "example": "They roast the beans in a copper coffee roaster.",
+      "itemId": "copper-coffee-roaster"
     }
   ],
   "phrases": [

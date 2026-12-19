@@ -96,6 +96,41 @@
         "vehicle",
         "utility"
       ]
+    },
+    {
+      "id": "planter-spot",
+      "position": [
+        -1.2,
+        0,
+        0.8
+      ],
+      "accepts": [
+        "greenery"
+      ]
+    },
+    {
+      "id": "kiosk-spot",
+      "position": [
+        1.2,
+        0,
+        0.6
+      ],
+      "accepts": [
+        "kiosk",
+        "machine"
+      ]
+    },
+    {
+      "id": "overhead",
+      "position": [
+        0,
+        2.4,
+        -0.5
+      ],
+      "accepts": [
+        "banner",
+        "lighting"
+      ]
     }
   ],
   "items": [
@@ -111,7 +146,8 @@
         "coin": 30,
         "areaToken": 0
       },
-      "power": 5
+      "power": 5,
+      "tier": 1
     },
     {
       "id": "bench",
@@ -125,7 +161,8 @@
         "coin": 40,
         "areaToken": 0
       },
-      "power": 6
+      "power": 6,
+      "tier": 1
     },
     {
       "id": "trash-bin",
@@ -139,7 +176,8 @@
         "coin": 25,
         "areaToken": 0
       },
-      "power": 4
+      "power": 4,
+      "tier": 1
     },
     {
       "id": "bike-rack",
@@ -203,7 +241,9 @@
       "effect": {
         "type": "extraTime",
         "value": 5
-      }
+      },
+      "variantOf": "bus-stop-sign",
+      "tier": 2
     },
     {
       "id": "street-lamp",
@@ -281,6 +321,158 @@
       "unlock": {
         "type": "areaComplete",
         "value": 1
+      }
+    },
+    {
+      "id": "recycling-bin",
+      "areaId": "transit",
+      "nameEn": "recycling bin",
+      "nameTr": "geri dönüşüm kutusu",
+      "category": "utility",
+      "model": "/models/items/transit/recycling-bin.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 5,
+      "variantOf": "trash-bin",
+      "tier": 2
+    },
+    {
+      "id": "flower-planter",
+      "areaId": "transit",
+      "nameEn": "flower planter",
+      "nameTr": "çiçeklik",
+      "category": "greenery",
+      "model": "/models/items/transit/flower-planter.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "newspaper-box",
+      "areaId": "transit",
+      "nameEn": "newspaper box",
+      "nameTr": "gazete kutusu",
+      "category": "kiosk",
+      "model": "/models/items/transit/newspaper-box.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "route-number-sign",
+      "areaId": "transit",
+      "nameEn": "route number sign",
+      "nameTr": "hat numarası tabelası",
+      "category": "signage",
+      "model": "/models/items/transit/route-number-sign.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "heated-bench",
+      "areaId": "transit",
+      "nameEn": "heated bench",
+      "nameTr": "ısıtmalı bank",
+      "category": "seating",
+      "model": "/models/items/transit/heated-bench.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 95,
+        "areaToken": 10
+      },
+      "power": 15,
+      "variantOf": "bench",
+      "tier": 2
+    },
+    {
+      "id": "coffee-kiosk",
+      "areaId": "transit",
+      "nameEn": "coffee kiosk",
+      "nameTr": "kahve büfesi",
+      "category": "kiosk",
+      "model": "/models/items/transit/coffee-kiosk.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 100,
+        "areaToken": 11
+      },
+      "power": 16
+    },
+    {
+      "id": "bus-stop-banner",
+      "areaId": "transit",
+      "nameEn": "bus stop banner",
+      "nameTr": "durak afişi",
+      "category": "banner",
+      "model": "/models/items/transit/bus-stop-banner.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 9
+      },
+      "power": 13
+    },
+    {
+      "id": "smart-bench",
+      "areaId": "transit",
+      "nameEn": "smart bench",
+      "nameTr": "akıllı bank",
+      "category": "seating",
+      "model": "/models/items/transit/smart-bench.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 190,
+        "areaToken": 22
+      },
+      "power": 30,
+      "variantOf": "bench",
+      "tier": 3
+    },
+    {
+      "id": "led-info-totem",
+      "areaId": "transit",
+      "nameEn": "LED information totem",
+      "nameTr": "LED bilgi totemi",
+      "category": "signage",
+      "model": "/models/items/transit/led-info-totem.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 200,
+        "areaToken": 23
+      },
+      "power": 32,
+      "variantOf": "bus-stop-sign",
+      "tier": 3
+    },
+    {
+      "id": "electric-tram",
+      "areaId": "transit",
+      "nameEn": "electric tram",
+      "nameTr": "elektrikli tramvay",
+      "category": "vehicle",
+      "model": "/models/items/transit/electric-tram.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 330,
+        "areaToken": 43
+      },
+      "power": 62,
+      "unlock": {
+        "type": "streak",
+        "value": 7
       }
     }
   ],
@@ -421,6 +613,66 @@
       "en": "top up",
       "tr": "karta bakiye yüklemek",
       "example": "I need to top up my travel card."
+    },
+    {
+      "en": "recycling bin",
+      "tr": "geri dönüşüm kutusu",
+      "example": "Please put the plastic bottle in the recycling bin.",
+      "itemId": "recycling-bin"
+    },
+    {
+      "en": "flower planter",
+      "tr": "çiçeklik",
+      "example": "A flower planter makes the bus stop look nice.",
+      "itemId": "flower-planter"
+    },
+    {
+      "en": "newspaper box",
+      "tr": "gazete kutusu",
+      "example": "I take a free newspaper from the newspaper box.",
+      "itemId": "newspaper-box"
+    },
+    {
+      "en": "route number sign",
+      "tr": "hat numarası tabelası",
+      "example": "Look at the route number sign. Our bus is number 34.",
+      "itemId": "route-number-sign"
+    },
+    {
+      "en": "heated bench",
+      "tr": "ısıtmalı bank",
+      "example": "A heated bench is great on a cold winter day.",
+      "itemId": "heated-bench"
+    },
+    {
+      "en": "coffee kiosk",
+      "tr": "kahve büfesi",
+      "example": "I buy a coffee at the kiosk while I wait for the bus.",
+      "itemId": "coffee-kiosk"
+    },
+    {
+      "en": "bus stop banner",
+      "tr": "durak afişi",
+      "example": "The banner at the stop advertises a new concert.",
+      "itemId": "bus-stop-banner"
+    },
+    {
+      "en": "smart bench",
+      "tr": "akıllı bank",
+      "example": "You can charge your phone on a smart bench.",
+      "itemId": "smart-bench"
+    },
+    {
+      "en": "LED information totem",
+      "tr": "LED bilgi totemi",
+      "example": "The information totem shows the next buses.",
+      "itemId": "led-info-totem"
+    },
+    {
+      "en": "electric tram",
+      "tr": "elektrikli tramvay",
+      "example": "The tram runs along the main street every ten minutes.",
+      "itemId": "electric-tram"
     }
   ],
   "phrases": [

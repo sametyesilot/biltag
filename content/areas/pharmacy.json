@@ -15,7 +15,8 @@
       ],
       "accepts": [
         "supplies",
-        "medicine"
+        "medicine",
+        "vitamins"
       ]
     },
     {
@@ -96,6 +97,42 @@
         "equipment",
         "seat"
       ]
+    },
+    {
+      "id": "ceiling-light",
+      "position": [
+        0,
+        2.6,
+        0
+      ],
+      "accepts": [
+        "lighting"
+      ]
+    },
+    {
+      "id": "window-display",
+      "position": [
+        -1.4,
+        1.2,
+        0.9
+      ],
+      "accepts": [
+        "display",
+        "vitamins",
+        "supplies"
+      ]
+    },
+    {
+      "id": "display-floor",
+      "position": [
+        -1.3,
+        0,
+        0.8
+      ],
+      "accepts": [
+        "display",
+        "shelf"
+      ]
     }
   ],
   "items": [
@@ -125,7 +162,8 @@
         "coin": 30,
         "areaToken": 0
       },
-      "power": 5
+      "power": 5,
+      "tier": 1
     },
     {
       "id": "pill-bottle",
@@ -139,7 +177,8 @@
         "coin": 25,
         "areaToken": 0
       },
-      "power": 4
+      "power": 4,
+      "tier": 1
     },
     {
       "id": "bandages",
@@ -267,6 +306,172 @@
       "unlock": {
         "type": "streak",
         "value": 7
+      }
+    },
+    {
+      "id": "face-masks",
+      "areaId": "pharmacy",
+      "nameEn": "face masks",
+      "nameTr": "yüz maskeleri",
+      "category": "supplies",
+      "model": "/models/items/pharmacy/face-masks.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "hand-sanitizer",
+      "areaId": "pharmacy",
+      "nameEn": "hand sanitizer",
+      "nameTr": "el dezenfektanı",
+      "category": "supplies",
+      "model": "/models/items/pharmacy/hand-sanitizer.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 28,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "vitamin-bottle",
+      "areaId": "pharmacy",
+      "nameEn": "vitamin bottle",
+      "nameTr": "vitamin şişesi",
+      "category": "vitamins",
+      "model": "/models/items/pharmacy/vitamin-bottle.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "cough-syrup",
+      "areaId": "pharmacy",
+      "nameEn": "cough syrup",
+      "nameTr": "öksürük şurubu",
+      "category": "medicine",
+      "model": "/models/items/pharmacy/cough-syrup.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "digital-thermometer",
+      "areaId": "pharmacy",
+      "nameEn": "digital thermometer",
+      "nameTr": "dijital ateş ölçer",
+      "category": "equipment",
+      "model": "/models/items/pharmacy/digital-thermometer.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 9
+      },
+      "power": 14,
+      "variantOf": "thermometer",
+      "tier": 2
+    },
+    {
+      "id": "pill-organizer",
+      "areaId": "pharmacy",
+      "nameEn": "pill organizer",
+      "nameTr": "haftalık ilaç kutusu",
+      "category": "medicine",
+      "model": "/models/items/pharmacy/pill-organizer.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 70,
+        "areaToken": 8
+      },
+      "power": 12,
+      "variantOf": "pill-bottle",
+      "tier": 2
+    },
+    {
+      "id": "hanging-lamp",
+      "areaId": "pharmacy",
+      "nameEn": "hanging lamp",
+      "nameTr": "sarkıt lamba",
+      "category": "lighting",
+      "model": "/models/items/pharmacy/hanging-lamp.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 85,
+        "areaToken": 9
+      },
+      "power": 14
+    },
+    {
+      "id": "eye-chart",
+      "areaId": "pharmacy",
+      "nameEn": "eye chart",
+      "nameTr": "göz muayene panosu",
+      "category": "wall-decor",
+      "model": "/models/items/pharmacy/eye-chart.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 75,
+        "areaToken": 8
+      },
+      "power": 12
+    },
+    {
+      "id": "infrared-thermometer",
+      "areaId": "pharmacy",
+      "nameEn": "infrared thermometer",
+      "nameTr": "kızılötesi ateş ölçer",
+      "category": "equipment",
+      "model": "/models/items/pharmacy/infrared-thermometer.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 170,
+        "areaToken": 20
+      },
+      "power": 28,
+      "variantOf": "thermometer",
+      "tier": 3
+    },
+    {
+      "id": "pill-dispenser-cabinet",
+      "areaId": "pharmacy",
+      "nameEn": "pill dispenser cabinet",
+      "nameTr": "ilaç dağıtım dolabı",
+      "category": "display",
+      "model": "/models/items/pharmacy/pill-dispenser-cabinet.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 190,
+        "areaToken": 22
+      },
+      "power": 30,
+      "variantOf": "pill-bottle",
+      "tier": 3
+    },
+    {
+      "id": "golden-mortar-pestle",
+      "areaId": "pharmacy",
+      "nameEn": "golden mortar and pestle",
+      "nameTr": "altın havan ve havaneli",
+      "category": "equipment",
+      "model": "/models/items/pharmacy/golden-mortar-pestle.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 320,
+        "areaToken": 42
+      },
+      "power": 60,
+      "unlock": {
+        "type": "areaComplete",
+        "value": 1
       }
     }
   ],
@@ -406,6 +611,72 @@
       "en": "allergic",
       "tr": "alerjisi olan",
       "example": "I'm allergic to pollen."
+    },
+    {
+      "en": "face masks",
+      "tr": "yüz maskeleri",
+      "example": "Please wear a face mask in the clinic.",
+      "itemId": "face-masks"
+    },
+    {
+      "en": "hand sanitizer",
+      "tr": "el dezenfektanı",
+      "example": "Use the hand sanitizer at the door.",
+      "itemId": "hand-sanitizer"
+    },
+    {
+      "en": "vitamin bottle",
+      "tr": "vitamin şişesi",
+      "example": "I take a vitamin every morning.",
+      "itemId": "vitamin-bottle"
+    },
+    {
+      "en": "cough syrup",
+      "tr": "öksürük şurubu",
+      "example": "This cough syrup tastes like cherries.",
+      "itemId": "cough-syrup"
+    },
+    {
+      "en": "digital thermometer",
+      "tr": "dijital ateş ölçer",
+      "example": "The digital thermometer beeps when it is ready.",
+      "itemId": "digital-thermometer"
+    },
+    {
+      "en": "pill organizer",
+      "tr": "haftalık ilaç kutusu",
+      "example": "I fill my pill organizer every Sunday.",
+      "itemId": "pill-organizer"
+    },
+    {
+      "en": "hanging lamp",
+      "tr": "sarkıt lamba",
+      "example": "A hanging lamp lights the whole counter.",
+      "itemId": "hanging-lamp"
+    },
+    {
+      "en": "eye chart",
+      "tr": "göz muayene panosu",
+      "example": "Read the bottom line of the eye chart.",
+      "itemId": "eye-chart"
+    },
+    {
+      "en": "infrared thermometer",
+      "tr": "kızılötesi ateş ölçer",
+      "example": "An infrared thermometer measures without touching.",
+      "itemId": "infrared-thermometer"
+    },
+    {
+      "en": "pill dispenser cabinet",
+      "tr": "ilaç dağıtım dolabı",
+      "example": "The pill dispenser cabinet is locked at night.",
+      "itemId": "pill-dispenser-cabinet"
+    },
+    {
+      "en": "golden mortar and pestle",
+      "tr": "altın havan ve havaneli",
+      "example": "The golden mortar and pestle is a pharmacy symbol.",
+      "itemId": "golden-mortar-pestle"
     }
   ],
   "phrases": [

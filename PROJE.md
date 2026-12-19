@@ -133,6 +133,7 @@ interface ItemDef {
   power: number;                // Güç Skoru katkısı
   effect?: { type: 'tokenBoost'|'extraTime'|'dailyHint'|'streakShield'; value: number };
   unlock?: { type: 'streak'|'areaComplete'; value: number };
+  variantOf?: string; tier?: 1|2|3|4;   // yükseltme zinciri: aynı objenin seviyeleri (tier 1 = taban)
 }
 interface ScenarioDef {
   id: string; areaId: AreaId; level: 'A1'|'A2'|'B1'|'B2'; title: string;

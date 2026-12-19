@@ -95,7 +95,54 @@
       ],
       "accepts": [
         "wall-decor",
+        "lighting",
+        "wall-light"
+      ]
+    },
+    {
+      "id": "window-sill",
+      "position": [
+        1.2,
+        1.0,
+        -0.95
+      ],
+      "accepts": [
+        "decor",
+        "plant"
+      ]
+    },
+    {
+      "id": "floor-center",
+      "position": [
+        0,
+        0,
+        0.2
+      ],
+      "accepts": [
+        "rug"
+      ]
+    },
+    {
+      "id": "ceiling",
+      "position": [
+        0,
+        2.6,
+        0
+      ],
+      "accepts": [
         "lighting"
+      ]
+    },
+    {
+      "id": "wall-left",
+      "position": [
+        -1.4,
+        1.8,
+        -0.5
+      ],
+      "accepts": [
+        "wall-decor",
+        "decor"
       ]
     }
   ],
@@ -112,7 +159,8 @@
         "coin": 30,
         "areaToken": 0
       },
-      "power": 5
+      "power": 5,
+      "tier": 1
     },
     {
       "id": "laptop",
@@ -126,7 +174,8 @@
         "coin": 50,
         "areaToken": 0
       },
-      "power": 8
+      "power": 8,
+      "tier": 1
     },
     {
       "id": "mouse-keyboard",
@@ -140,7 +189,8 @@
         "coin": 40,
         "areaToken": 0
       },
-      "power": 6
+      "power": 6,
+      "tier": 1
     },
     {
       "id": "succulent",
@@ -218,7 +268,9 @@
         "coin": 180,
         "areaToken": 20
       },
-      "power": 30
+      "power": 30,
+      "variantOf": "laptop",
+      "tier": 3
     },
     {
       "id": "gaming-chair",
@@ -232,7 +284,9 @@
         "coin": 220,
         "areaToken": 25
       },
-      "power": 35
+      "power": 35,
+      "variantOf": "basic-chair",
+      "tier": 3
     },
     {
       "id": "bookshelf",
@@ -257,7 +311,7 @@
       "areaId": "room",
       "nameEn": "LED strip",
       "nameTr": "LED şerit",
-      "category": "lighting",
+      "category": "wall-light",
       "model": "/models/items/room/led-strip.glb",
       "rarity": "epic",
       "price": {
@@ -282,6 +336,160 @@
       "unlock": {
         "type": "streak",
         "value": 7
+      }
+    },
+    {
+      "id": "coffee-mug",
+      "areaId": "room",
+      "nameEn": "mug",
+      "nameTr": "kupa bardak",
+      "category": "decor",
+      "model": "/models/items/room/coffee-mug.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 28,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "desk-calendar",
+      "areaId": "room",
+      "nameEn": "desk calendar",
+      "nameTr": "masa takvimi",
+      "category": "wall-decor",
+      "model": "/models/items/room/desk-calendar.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "round-rug",
+      "areaId": "room",
+      "nameEn": "round rug",
+      "nameTr": "yuvarlak halı",
+      "category": "rug",
+      "model": "/models/items/room/round-rug.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "photo-frame",
+      "areaId": "room",
+      "nameEn": "photo frame",
+      "nameTr": "fotoğraf çerçevesi",
+      "category": "decor",
+      "model": "/models/items/room/photo-frame.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "monitor-24",
+      "areaId": "room",
+      "nameEn": "24-inch monitor",
+      "nameTr": "24 inç monitör",
+      "category": "screen",
+      "model": "/models/items/room/monitor-24.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 90,
+        "areaToken": 10
+      },
+      "power": 15,
+      "variantOf": "laptop",
+      "tier": 2
+    },
+    {
+      "id": "office-chair",
+      "areaId": "room",
+      "nameEn": "office chair",
+      "nameTr": "ofis sandalyesi",
+      "category": "seat",
+      "model": "/models/items/room/office-chair.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 85,
+        "areaToken": 9
+      },
+      "power": 14,
+      "variantOf": "basic-chair",
+      "tier": 2
+    },
+    {
+      "id": "mechanical-keyboard",
+      "areaId": "room",
+      "nameEn": "mechanical keyboard",
+      "nameTr": "mekanik klavye",
+      "category": "input",
+      "model": "/models/items/room/mechanical-keyboard.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 100,
+        "areaToken": 11
+      },
+      "power": 17,
+      "variantOf": "mouse-keyboard",
+      "tier": 2
+    },
+    {
+      "id": "rgb-gaming-keyboard",
+      "areaId": "room",
+      "nameEn": "RGB gaming keyboard",
+      "nameTr": "RGB oyuncu klavyesi",
+      "category": "input",
+      "model": "/models/items/room/rgb-gaming-keyboard.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 170,
+        "areaToken": 19
+      },
+      "power": 27,
+      "variantOf": "mouse-keyboard",
+      "tier": 3
+    },
+    {
+      "id": "persian-rug",
+      "areaId": "room",
+      "nameEn": "Persian rug",
+      "nameTr": "Acem halısı",
+      "category": "rug",
+      "model": "/models/items/room/persian-rug.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 190,
+        "areaToken": 21
+      },
+      "power": 29
+    },
+    {
+      "id": "ultrawide-curved-monitor",
+      "areaId": "room",
+      "nameEn": "ultrawide curved monitor",
+      "nameTr": "ultra geniş kavisli monitör",
+      "category": "screen",
+      "model": "/models/items/room/ultrawide-curved-monitor.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 340,
+        "areaToken": 44
+      },
+      "power": 62,
+      "variantOf": "laptop",
+      "tier": 4,
+      "unlock": {
+        "type": "areaComplete",
+        "value": 1
       }
     }
   ],
@@ -419,6 +627,66 @@
       "en": "focus",
       "tr": "odaklanmak",
       "example": "I need to focus on my homework."
+    },
+    {
+      "en": "mug",
+      "tr": "kupa bardak",
+      "example": "I drink coffee from my favorite mug every morning.",
+      "itemId": "coffee-mug"
+    },
+    {
+      "en": "desk calendar",
+      "tr": "masa takvimi",
+      "example": "I mark my exams on the calendar.",
+      "itemId": "desk-calendar"
+    },
+    {
+      "en": "round rug",
+      "tr": "yuvarlak halı",
+      "example": "There is a soft round rug next to my bed.",
+      "itemId": "round-rug"
+    },
+    {
+      "en": "photo frame",
+      "tr": "fotoğraf çerçevesi",
+      "example": "My photo frame has a picture of my family.",
+      "itemId": "photo-frame"
+    },
+    {
+      "en": "24-inch monitor",
+      "tr": "24 inç monitör",
+      "example": "I connected my laptop to a bigger monitor.",
+      "itemId": "monitor-24"
+    },
+    {
+      "en": "office chair",
+      "tr": "ofis sandalyesi",
+      "example": "My office chair has wheels and can go up and down.",
+      "itemId": "office-chair"
+    },
+    {
+      "en": "mechanical keyboard",
+      "tr": "mekanik klavye",
+      "example": "I love the clicking sound of my mechanical keyboard.",
+      "itemId": "mechanical-keyboard"
+    },
+    {
+      "en": "RGB gaming keyboard",
+      "tr": "RGB oyuncu klavyesi",
+      "example": "My RGB gaming keyboard lights up in many colors.",
+      "itemId": "rgb-gaming-keyboard"
+    },
+    {
+      "en": "Persian rug",
+      "tr": "Acem halısı",
+      "example": "We bought a beautiful Persian rug for the living room.",
+      "itemId": "persian-rug"
+    },
+    {
+      "en": "ultrawide curved monitor",
+      "tr": "ultra geniş kavisli monitör",
+      "example": "An ultrawide curved monitor gives you a huge workspace.",
+      "itemId": "ultrawide-curved-monitor"
     }
   ],
   "phrases": [

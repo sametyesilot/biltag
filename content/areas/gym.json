@@ -95,6 +95,53 @@
         "weights",
         "accessory"
       ]
+    },
+    {
+      "id": "ceiling-hook",
+      "position": [
+        -0.5,
+        2.6,
+        0
+      ],
+      "accepts": [
+        "hanging"
+      ]
+    },
+    {
+      "id": "locker-wall",
+      "position": [
+        -1.4,
+        0,
+        -0.9
+      ],
+      "accepts": [
+        "storage",
+        "accessory"
+      ]
+    },
+    {
+      "id": "recovery-corner",
+      "position": [
+        1.3,
+        0,
+        0.9
+      ],
+      "accepts": [
+        "recovery",
+        "mat"
+      ]
+    },
+    {
+      "id": "window-ledge",
+      "position": [
+        1.45,
+        1.1,
+        0.0
+      ],
+      "accepts": [
+        "accessory",
+        "storage"
+      ]
     }
   ],
   "items": [
@@ -110,7 +157,8 @@
         "coin": 30,
         "areaToken": 0
       },
-      "power": 5
+      "power": 5,
+      "tier": 1
     },
     {
       "id": "dumbbells",
@@ -138,7 +186,8 @@
         "coin": 25,
         "areaToken": 0
       },
-      "power": 4
+      "power": 4,
+      "tier": 1
     },
     {
       "id": "towel",
@@ -166,7 +215,8 @@
         "coin": 70,
         "areaToken": 8
       },
-      "power": 12
+      "power": 12,
+      "tier": 1
     },
     {
       "id": "stopwatch",
@@ -202,7 +252,9 @@
       "effect": {
         "type": "tokenBoost",
         "value": 0.1
-      }
+      },
+      "variantOf": "jump-rope",
+      "tier": 2
     },
     {
       "id": "treadmill",
@@ -266,6 +318,172 @@
       "unlock": {
         "type": "areaComplete",
         "value": 1
+      }
+    },
+    {
+      "id": "resistance-band",
+      "areaId": "gym",
+      "nameEn": "resistance band",
+      "nameTr": "direnç bandı",
+      "category": "accessory",
+      "model": "/models/items/gym/resistance-band.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 28,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "lifting-gloves",
+      "areaId": "gym",
+      "nameEn": "lifting gloves",
+      "nameTr": "ağırlık eldiveni",
+      "category": "accessory",
+      "model": "/models/items/gym/lifting-gloves.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "gym-bag",
+      "areaId": "gym",
+      "nameEn": "gym bag",
+      "nameTr": "spor çantası",
+      "category": "storage",
+      "model": "/models/items/gym/gym-bag.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "protein-shaker",
+      "areaId": "gym",
+      "nameEn": "protein shaker",
+      "nameTr": "protein shaker",
+      "category": "accessory",
+      "model": "/models/items/gym/protein-shaker.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "insulated-bottle",
+      "areaId": "gym",
+      "nameEn": "insulated bottle",
+      "nameTr": "termos şişe",
+      "category": "accessory",
+      "model": "/models/items/gym/insulated-bottle.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 75,
+        "areaToken": 8
+      },
+      "power": 13,
+      "variantOf": "water-bottle",
+      "tier": 2
+    },
+    {
+      "id": "thick-exercise-mat",
+      "areaId": "gym",
+      "nameEn": "thick exercise mat",
+      "nameTr": "kalın egzersiz matı",
+      "category": "mat",
+      "model": "/models/items/gym/thick-exercise-mat.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 9
+      },
+      "power": 14,
+      "variantOf": "yoga-mat",
+      "tier": 2
+    },
+    {
+      "id": "foam-roller",
+      "areaId": "gym",
+      "nameEn": "foam roller",
+      "nameTr": "köpük rulo",
+      "category": "recovery",
+      "model": "/models/items/gym/foam-roller.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 75,
+        "areaToken": 8
+      },
+      "power": 12
+    },
+    {
+      "id": "punching-bag",
+      "areaId": "gym",
+      "nameEn": "punching bag",
+      "nameTr": "boks torbası",
+      "category": "hanging",
+      "model": "/models/items/gym/punching-bag.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 105,
+        "areaToken": 11
+      },
+      "power": 17
+    },
+    {
+      "id": "dumbbell-set",
+      "areaId": "gym",
+      "nameEn": "dumbbell set",
+      "nameTr": "dambıl seti",
+      "category": "weights",
+      "model": "/models/items/gym/dumbbell-set.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 160,
+        "areaToken": 19
+      },
+      "power": 27,
+      "variantOf": "jump-rope",
+      "tier": 3
+    },
+    {
+      "id": "smart-rack",
+      "areaId": "gym",
+      "nameEn": "smart weight rack",
+      "nameTr": "akıllı ağırlık rafı",
+      "category": "weights",
+      "model": "/models/items/gym/smart-rack.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 215,
+        "areaToken": 25
+      },
+      "power": 34,
+      "variantOf": "jump-rope",
+      "tier": 4
+    },
+    {
+      "id": "neon-fitness-sign",
+      "areaId": "gym",
+      "nameEn": "neon fitness sign",
+      "nameTr": "neon spor tabelası",
+      "category": "wall-decor",
+      "model": "/models/items/gym/neon-fitness-sign.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 300,
+        "areaToken": 40
+      },
+      "power": 60,
+      "unlock": {
+        "type": "streak",
+        "value": 7
       }
     }
   ],
@@ -405,6 +623,72 @@
       "en": "breathe",
       "tr": "nefes almak",
       "example": "Breathe in, breathe out."
+    },
+    {
+      "en": "resistance band",
+      "tr": "direnç bandı",
+      "example": "I use a resistance band for stretching.",
+      "itemId": "resistance-band"
+    },
+    {
+      "en": "lifting gloves",
+      "tr": "ağırlık eldiveni",
+      "example": "Lifting gloves protect my hands.",
+      "itemId": "lifting-gloves"
+    },
+    {
+      "en": "gym bag",
+      "tr": "spor çantası",
+      "example": "I put my towel in my gym bag.",
+      "itemId": "gym-bag"
+    },
+    {
+      "en": "protein shaker",
+      "tr": "protein shaker",
+      "example": "He mixes a protein shake after training.",
+      "itemId": "protein-shaker"
+    },
+    {
+      "en": "insulated bottle",
+      "tr": "termos şişe",
+      "example": "My insulated bottle keeps water cold all day.",
+      "itemId": "insulated-bottle"
+    },
+    {
+      "en": "thick exercise mat",
+      "tr": "kalın egzersiz matı",
+      "example": "A thick exercise mat is better for your knees.",
+      "itemId": "thick-exercise-mat"
+    },
+    {
+      "en": "foam roller",
+      "tr": "köpük rulo",
+      "example": "I use a foam roller after running.",
+      "itemId": "foam-roller"
+    },
+    {
+      "en": "punching bag",
+      "tr": "boks torbası",
+      "example": "He hits the punching bag every evening.",
+      "itemId": "punching-bag"
+    },
+    {
+      "en": "dumbbell set",
+      "tr": "dambıl seti",
+      "example": "The dumbbell set goes from two to twenty kilos.",
+      "itemId": "dumbbell-set"
+    },
+    {
+      "en": "smart weight rack",
+      "tr": "akıllı ağırlık rafı",
+      "example": "The smart rack counts every rep.",
+      "itemId": "smart-rack"
+    },
+    {
+      "en": "neon fitness sign",
+      "tr": "neon spor tabelası",
+      "example": "The neon fitness sign glows at night.",
+      "itemId": "neon-fitness-sign"
     }
   ],
   "phrases": [

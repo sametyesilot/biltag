@@ -106,6 +106,42 @@
       "accepts": [
         "gadget"
       ]
+    },
+    {
+      "id": "table-edge-left",
+      "position": [
+        -0.9,
+        0.75,
+        0.15
+      ],
+      "accepts": [
+        "tableware",
+        "condiment"
+      ]
+    },
+    {
+      "id": "table-edge-right",
+      "position": [
+        0.9,
+        0.75,
+        0.15
+      ],
+      "accepts": [
+        "drink",
+        "tableware"
+      ]
+    },
+    {
+      "id": "window-sill",
+      "position": [
+        -1.4,
+        1.0,
+        -0.9
+      ],
+      "accepts": [
+        "window-decor",
+        "gadget"
+      ]
     }
   ],
   "items": [
@@ -121,7 +157,8 @@
         "coin": 30,
         "areaToken": 0
       },
-      "power": 5
+      "power": 5,
+      "tier": 1
     },
     {
       "id": "pizza-menu",
@@ -241,7 +278,9 @@
         "coin": 210,
         "areaToken": 24
       },
-      "power": 34
+      "power": 34,
+      "variantOf": "pizzeria-chair",
+      "tier": 3
     },
     {
       "id": "neon-sign",
@@ -287,6 +326,162 @@
       "unlock": {
         "type": "streak",
         "value": 7
+      }
+    },
+    {
+      "id": "plain-plate",
+      "areaId": "pizzeria",
+      "nameEn": "plate",
+      "nameTr": "tabak",
+      "category": "tableware",
+      "model": "/models/items/pizzeria/plain-plate.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5,
+      "tier": 1
+    },
+    {
+      "id": "soda-glass",
+      "areaId": "pizzeria",
+      "nameEn": "glass",
+      "nameTr": "bardak",
+      "category": "drink",
+      "model": "/models/items/pizzeria/soda-glass.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5,
+      "tier": 1
+    },
+    {
+      "id": "basil-pot",
+      "areaId": "pizzeria",
+      "nameEn": "basil pot",
+      "nameTr": "fesleğen saksısı",
+      "category": "window-decor",
+      "model": "/models/items/pizzeria/basil-pot.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "string-lights",
+      "areaId": "pizzeria",
+      "nameEn": "string lights",
+      "nameTr": "ışık zinciri",
+      "category": "lighting",
+      "model": "/models/items/pizzeria/string-lights.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 6
+    },
+    {
+      "id": "trattoria-plate",
+      "areaId": "pizzeria",
+      "nameEn": "pasta plate",
+      "nameTr": "makarna tabağı",
+      "category": "tableware",
+      "model": "/models/items/pizzeria/trattoria-plate.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 85,
+        "areaToken": 9
+      },
+      "power": 14,
+      "variantOf": "plain-plate",
+      "tier": 2
+    },
+    {
+      "id": "wine-glass",
+      "areaId": "pizzeria",
+      "nameEn": "wine glass",
+      "nameTr": "şarap kadehi",
+      "category": "drink",
+      "model": "/models/items/pizzeria/wine-glass.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 9
+      },
+      "power": 13,
+      "variantOf": "soda-glass",
+      "tier": 2
+    },
+    {
+      "id": "padded-bench",
+      "areaId": "pizzeria",
+      "nameEn": "padded bench",
+      "nameTr": "minderli bank",
+      "category": "seat",
+      "model": "/models/items/pizzeria/padded-bench.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 90,
+        "areaToken": 10
+      },
+      "power": 15,
+      "variantOf": "pizzeria-chair",
+      "tier": 2
+    },
+    {
+      "id": "hand-painted-plate",
+      "areaId": "pizzeria",
+      "nameEn": "painted plate",
+      "nameTr": "el boyaması tabak",
+      "category": "tableware",
+      "model": "/models/items/pizzeria/hand-painted-plate.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 165,
+        "areaToken": 19
+      },
+      "power": 27,
+      "variantOf": "plain-plate",
+      "tier": 3
+    },
+    {
+      "id": "wine-decanter",
+      "areaId": "pizzeria",
+      "nameEn": "decanter",
+      "nameTr": "sürahi",
+      "category": "drink",
+      "model": "/models/items/pizzeria/wine-decanter.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 180,
+        "areaToken": 21
+      },
+      "power": 29,
+      "variantOf": "soda-glass",
+      "tier": 3
+    },
+    {
+      "id": "wood-fired-oven-mini",
+      "areaId": "pizzeria",
+      "nameEn": "wood-fired oven",
+      "nameTr": "odun fırını",
+      "category": "gadget",
+      "model": "/models/items/pizzeria/wood-fired-oven-mini.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 330,
+        "areaToken": 43
+      },
+      "power": 60,
+      "unlock": {
+        "type": "areaComplete",
+        "value": 1
       }
     }
   ],
@@ -427,6 +622,66 @@
       "en": "delicious",
       "tr": "çok lezzetli",
       "example": "This pizza is delicious!"
+    },
+    {
+      "en": "plate",
+      "tr": "tabak",
+      "example": "Could I have a clean plate, please?",
+      "itemId": "plain-plate"
+    },
+    {
+      "en": "glass",
+      "tr": "bardak",
+      "example": "Can I have a glass of water, please?",
+      "itemId": "soda-glass"
+    },
+    {
+      "en": "basil pot",
+      "tr": "fesleğen saksısı",
+      "example": "The basil pot smells wonderful.",
+      "itemId": "basil-pot"
+    },
+    {
+      "en": "string lights",
+      "tr": "ışık zinciri",
+      "example": "I love the string lights above our table.",
+      "itemId": "string-lights"
+    },
+    {
+      "en": "pasta plate",
+      "tr": "makarna tabağı",
+      "example": "He brought the pasta on a big plate.",
+      "itemId": "trattoria-plate"
+    },
+    {
+      "en": "wine glass",
+      "tr": "şarap kadehi",
+      "example": "She raised her wine glass for a toast.",
+      "itemId": "wine-glass"
+    },
+    {
+      "en": "padded bench",
+      "tr": "minderli bank",
+      "example": "Let us sit on the padded bench.",
+      "itemId": "padded-bench"
+    },
+    {
+      "en": "painted plate",
+      "tr": "el boyaması tabak",
+      "example": "The painted plate came from Italy.",
+      "itemId": "hand-painted-plate"
+    },
+    {
+      "en": "decanter",
+      "tr": "sürahi",
+      "example": "Could we have a decanter of water?",
+      "itemId": "wine-decanter"
+    },
+    {
+      "en": "wood-fired oven",
+      "tr": "odun fırını",
+      "example": "The pizza comes from the wood-fired oven.",
+      "itemId": "wood-fired-oven-mini"
     }
   ],
   "phrases": [

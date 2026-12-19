@@ -108,6 +108,42 @@
         "furniture",
         "teaching"
       ]
+    },
+    {
+      "id": "window-sill",
+      "position": [
+        1.3,
+        1.0,
+        -0.95
+      ],
+      "accepts": [
+        "plant",
+        "decor"
+      ]
+    },
+    {
+      "id": "bookshelf-corner",
+      "position": [
+        -1.3,
+        0,
+        -0.8
+      ],
+      "accepts": [
+        "book",
+        "sports"
+      ]
+    },
+    {
+      "id": "wall-right",
+      "position": [
+        1.4,
+        1.8,
+        -0.3
+      ],
+      "accepts": [
+        "wall-decor",
+        "decor"
+      ]
     }
   ],
   "items": [
@@ -137,7 +173,8 @@
         "coin": 30,
         "areaToken": 0
       },
-      "power": 5
+      "power": 5,
+      "tier": 1
     },
     {
       "id": "pencil-case",
@@ -151,7 +188,8 @@
         "coin": 25,
         "areaToken": 0
       },
-      "power": 4
+      "power": 4,
+      "tier": 1
     },
     {
       "id": "backpack",
@@ -247,7 +285,8 @@
         "coin": 170,
         "areaToken": 20
       },
-      "power": 28
+      "power": 28,
+      "tier": 1
     },
     {
       "id": "projector",
@@ -293,6 +332,158 @@
       "unlock": {
         "type": "streak",
         "value": 7
+      }
+    },
+    {
+      "id": "textbook",
+      "areaId": "school",
+      "nameEn": "textbook",
+      "nameTr": "ders kitabı",
+      "category": "book",
+      "model": "/models/items/school/textbook.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "potted-plant",
+      "areaId": "school",
+      "nameEn": "potted plant",
+      "nameTr": "saksı bitkisi",
+      "category": "plant",
+      "model": "/models/items/school/potted-plant.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "football",
+      "areaId": "school",
+      "nameEn": "football",
+      "nameTr": "futbol topu",
+      "category": "sports",
+      "model": "/models/items/school/football.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "calculator",
+      "areaId": "school",
+      "nameEn": "calculator",
+      "nameTr": "hesap makinesi",
+      "category": "stationery",
+      "model": "/models/items/school/calculator.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "colored-pencil-set",
+      "areaId": "school",
+      "nameEn": "colored pencil set",
+      "nameTr": "kuru boya seti",
+      "category": "stationery",
+      "model": "/models/items/school/colored-pencil-set.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 75,
+        "areaToken": 8
+      },
+      "power": 12,
+      "variantOf": "pencil-case",
+      "tier": 2
+    },
+    {
+      "id": "padded-chair",
+      "areaId": "school",
+      "nameEn": "padded chair",
+      "nameTr": "minderli sandalye",
+      "category": "seat",
+      "model": "/models/items/school/padded-chair.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 85,
+        "areaToken": 9
+      },
+      "power": 14,
+      "variantOf": "school-chair",
+      "tier": 2
+    },
+    {
+      "id": "periodic-table-poster",
+      "areaId": "school",
+      "nameEn": "periodic table poster",
+      "nameTr": "periyodik tablo posteri",
+      "category": "wall-decor",
+      "model": "/models/items/school/periodic-table-poster.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 90,
+        "areaToken": 10
+      },
+      "power": 14
+    },
+    {
+      "id": "art-supply-set",
+      "areaId": "school",
+      "nameEn": "art supply set",
+      "nameTr": "sanat malzemeleri seti",
+      "category": "stationery",
+      "model": "/models/items/school/art-supply-set.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 160,
+        "areaToken": 19
+      },
+      "power": 26,
+      "variantOf": "pencil-case",
+      "tier": 3
+    },
+    {
+      "id": "telescope",
+      "areaId": "school",
+      "nameEn": "telescope",
+      "nameTr": "teleskop",
+      "category": "teaching",
+      "model": "/models/items/school/telescope.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 190,
+        "areaToken": 21
+      },
+      "power": 29
+    },
+    {
+      "id": "interactive-smartboard",
+      "areaId": "school",
+      "nameEn": "interactive smartboard",
+      "nameTr": "etkileşimli akıllı tahta",
+      "category": "board",
+      "model": "/models/items/school/interactive-smartboard.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 330,
+        "areaToken": 43
+      },
+      "power": 62,
+      "variantOf": "whiteboard",
+      "tier": 2,
+      "unlock": {
+        "type": "areaComplete",
+        "value": 1
       }
     }
   ],
@@ -433,6 +624,66 @@
       "en": "pay attention",
       "tr": "dikkat etmek",
       "example": "Please pay attention to the board."
+    },
+    {
+      "en": "textbook",
+      "tr": "ders kitabı",
+      "example": "Open your textbook to page ten.",
+      "itemId": "textbook"
+    },
+    {
+      "en": "potted plant",
+      "tr": "saksı bitkisi",
+      "example": "The potted plant on the window sill needs water.",
+      "itemId": "potted-plant"
+    },
+    {
+      "en": "football",
+      "tr": "futbol topu",
+      "example": "We play football in the schoolyard at break time.",
+      "itemId": "football"
+    },
+    {
+      "en": "calculator",
+      "tr": "hesap makinesi",
+      "example": "You can use a calculator in the math exam.",
+      "itemId": "calculator"
+    },
+    {
+      "en": "colored pencil set",
+      "tr": "kuru boya seti",
+      "example": "I draw with my colored pencil set in art class.",
+      "itemId": "colored-pencil-set"
+    },
+    {
+      "en": "padded chair",
+      "tr": "minderli sandalye",
+      "example": "A padded chair is more comfortable for long lessons.",
+      "itemId": "padded-chair"
+    },
+    {
+      "en": "periodic table poster",
+      "tr": "periyodik tablo posteri",
+      "example": "There is a periodic table poster in the chemistry room.",
+      "itemId": "periodic-table-poster"
+    },
+    {
+      "en": "art supply set",
+      "tr": "sanat malzemeleri seti",
+      "example": "The art supply set has paints, brushes and pencils.",
+      "itemId": "art-supply-set"
+    },
+    {
+      "en": "telescope",
+      "tr": "teleskop",
+      "example": "We looked at the moon through the telescope.",
+      "itemId": "telescope"
+    },
+    {
+      "en": "interactive smartboard",
+      "tr": "etkileşimli akıllı tahta",
+      "example": "The teacher writes on the interactive smartboard with her finger.",
+      "itemId": "interactive-smartboard"
     }
   ],
   "phrases": [

@@ -101,6 +101,41 @@
         "produce",
         "appliance"
       ]
+    },
+    {
+      "id": "dining-table",
+      "position": [
+        1.0,
+        0.8,
+        0.8
+      ],
+      "accepts": [
+        "tableware"
+      ]
+    },
+    {
+      "id": "window-sill",
+      "position": [
+        -1.2,
+        1.0,
+        -0.95
+      ],
+      "accepts": [
+        "herb",
+        "produce"
+      ]
+    },
+    {
+      "id": "ceiling",
+      "position": [
+        0,
+        2.5,
+        0
+      ],
+      "accepts": [
+        "lighting",
+        "cookware"
+      ]
     }
   ],
   "items": [
@@ -130,7 +165,8 @@
         "coin": 30,
         "areaToken": 0
       },
-      "power": 5
+      "power": 5,
+      "tier": 1
     },
     {
       "id": "frying-pan",
@@ -144,7 +180,8 @@
         "coin": 40,
         "areaToken": 0
       },
-      "power": 7
+      "power": 7,
+      "tier": 1
     },
     {
       "id": "fruit-bowl",
@@ -172,7 +209,8 @@
         "coin": 75,
         "areaToken": 8
       },
-      "power": 13
+      "power": 13,
+      "tier": 1
     },
     {
       "id": "kitchen-timer",
@@ -240,7 +278,9 @@
         "coin": 150,
         "areaToken": 18
       },
-      "power": 25
+      "power": 25,
+      "variantOf": "frying-pan",
+      "tier": 3
     },
     {
       "id": "stand-mixer",
@@ -286,6 +326,156 @@
       "unlock": {
         "type": "areaComplete",
         "value": 1
+      }
+    },
+    {
+      "id": "toaster",
+      "areaId": "kitchen",
+      "nameEn": "toaster",
+      "nameTr": "ekmek kızartma makinesi",
+      "category": "appliance",
+      "model": "/models/items/kitchen/toaster.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 45,
+        "areaToken": 0
+      },
+      "power": 7
+    },
+    {
+      "id": "plate-set",
+      "areaId": "kitchen",
+      "nameEn": "plate set",
+      "nameTr": "tabak takımı",
+      "category": "tableware",
+      "model": "/models/items/kitchen/plate-set.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "basil-pot",
+      "areaId": "kitchen",
+      "nameEn": "basil plant",
+      "nameTr": "fesleğen saksısı",
+      "category": "herb",
+      "model": "/models/items/kitchen/basil-pot.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "salt-and-pepper-shakers",
+      "areaId": "kitchen",
+      "nameEn": "salt and pepper shakers",
+      "nameTr": "tuzluk ve biberlik",
+      "category": "tableware",
+      "model": "/models/items/kitchen/salt-and-pepper-shakers.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "cast-iron-skillet",
+      "areaId": "kitchen",
+      "nameEn": "cast iron skillet",
+      "nameTr": "dökme demir tava",
+      "category": "cookware",
+      "model": "/models/items/kitchen/cast-iron-skillet.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 85,
+        "areaToken": 9
+      },
+      "power": 14,
+      "variantOf": "frying-pan",
+      "tier": 2
+    },
+    {
+      "id": "butcher-block",
+      "areaId": "kitchen",
+      "nameEn": "butcher block",
+      "nameTr": "kasap blok tahta",
+      "category": "prep",
+      "model": "/models/items/kitchen/butcher-block.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 90,
+        "areaToken": 10
+      },
+      "power": 15,
+      "variantOf": "chopping-board",
+      "tier": 2
+    },
+    {
+      "id": "pendant-lights",
+      "areaId": "kitchen",
+      "nameEn": "pendant lights",
+      "nameTr": "sarkıt avizeler",
+      "category": "lighting",
+      "model": "/models/items/kitchen/pendant-lights.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 95,
+        "areaToken": 10
+      },
+      "power": 16
+    },
+    {
+      "id": "knife-block-set",
+      "areaId": "kitchen",
+      "nameEn": "knife block set",
+      "nameTr": "bıçak bloğu seti",
+      "category": "utensil",
+      "model": "/models/items/kitchen/knife-block-set.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 170,
+        "areaToken": 20
+      },
+      "power": 28,
+      "variantOf": "chef-knife",
+      "tier": 2
+    },
+    {
+      "id": "espresso-machine",
+      "areaId": "kitchen",
+      "nameEn": "espresso machine",
+      "nameTr": "espresso makinesi",
+      "category": "appliance",
+      "model": "/models/items/kitchen/espresso-machine.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 200,
+        "areaToken": 23
+      },
+      "power": 32
+    },
+    {
+      "id": "brick-pizza-oven",
+      "areaId": "kitchen",
+      "nameEn": "brick pizza oven",
+      "nameTr": "tuğla pizza fırını",
+      "category": "appliance",
+      "model": "/models/items/kitchen/brick-pizza-oven.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 330,
+        "areaToken": 42
+      },
+      "power": 60,
+      "unlock": {
+        "type": "streak",
+        "value": 7
       }
     }
   ],
@@ -426,6 +616,66 @@
       "en": "grate",
       "tr": "rendelemek",
       "example": "Grate the cheese for the pizza."
+    },
+    {
+      "en": "toaster",
+      "tr": "ekmek kızartma makinesi",
+      "example": "I put two slices of bread in the toaster.",
+      "itemId": "toaster"
+    },
+    {
+      "en": "plate set",
+      "tr": "tabak takımı",
+      "example": "Please put the plates on the table.",
+      "itemId": "plate-set"
+    },
+    {
+      "en": "basil plant",
+      "tr": "fesleğen saksısı",
+      "example": "I grow fresh basil on the window sill.",
+      "itemId": "basil-pot"
+    },
+    {
+      "en": "salt and pepper shakers",
+      "tr": "tuzluk ve biberlik",
+      "example": "Can you pass me the salt and pepper, please?",
+      "itemId": "salt-and-pepper-shakers"
+    },
+    {
+      "en": "cast iron skillet",
+      "tr": "dökme demir tava",
+      "example": "I cook steak in a cast iron skillet.",
+      "itemId": "cast-iron-skillet"
+    },
+    {
+      "en": "butcher block",
+      "tr": "kasap blok tahta",
+      "example": "He chops the vegetables on a thick butcher block.",
+      "itemId": "butcher-block"
+    },
+    {
+      "en": "pendant lights",
+      "tr": "sarkıt avizeler",
+      "example": "Pendant lights hang above the kitchen island.",
+      "itemId": "pendant-lights"
+    },
+    {
+      "en": "knife block set",
+      "tr": "bıçak bloğu seti",
+      "example": "The knife block set has six sharp knives.",
+      "itemId": "knife-block-set"
+    },
+    {
+      "en": "espresso machine",
+      "tr": "espresso makinesi",
+      "example": "I make a latte with the espresso machine.",
+      "itemId": "espresso-machine"
+    },
+    {
+      "en": "brick pizza oven",
+      "tr": "tuğla pizza fırını",
+      "example": "A brick pizza oven bakes a pizza in two minutes.",
+      "itemId": "brick-pizza-oven"
     }
   ],
   "phrases": [

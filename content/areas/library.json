@@ -107,6 +107,41 @@
         "furniture",
         "seat"
       ]
+    },
+    {
+      "id": "ceiling",
+      "position": [
+        0,
+        2.4,
+        -0.2
+      ],
+      "accepts": [
+        "ceiling-light",
+        "lighting"
+      ]
+    },
+    {
+      "id": "window-sill",
+      "position": [
+        -1.4,
+        1.0,
+        -0.9
+      ],
+      "accepts": [
+        "window-decor",
+        "plant"
+      ]
+    },
+    {
+      "id": "floor-center",
+      "position": [
+        0,
+        0.01,
+        0.1
+      ],
+      "accepts": [
+        "rug"
+      ]
     }
   ],
   "items": [
@@ -122,7 +157,8 @@
         "coin": 30,
         "areaToken": 0
       },
-      "power": 5
+      "power": 5,
+      "tier": 1
     },
     {
       "id": "book-stack",
@@ -136,7 +172,8 @@
         "coin": 25,
         "areaToken": 0
       },
-      "power": 4
+      "power": 4,
+      "tier": 1
     },
     {
       "id": "notebook-pen",
@@ -182,7 +219,8 @@
       "effect": {
         "type": "tokenBoost",
         "value": 0.1
-      }
+      },
+      "tier": 1
     },
     {
       "id": "globe",
@@ -274,7 +312,9 @@
         "coin": 220,
         "areaToken": 25
       },
-      "power": 35
+      "power": 35,
+      "variantOf": "library-chair",
+      "tier": 3
     },
     {
       "id": "stained-glass-window",
@@ -292,6 +332,163 @@
       "unlock": {
         "type": "areaComplete",
         "value": 1
+      }
+    },
+    {
+      "id": "bound-book-set",
+      "areaId": "library",
+      "nameEn": "set of books",
+      "nameTr": "kitap seti",
+      "category": "books",
+      "model": "/models/items/library/bound-book-set.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 45,
+        "areaToken": 0
+      },
+      "power": 8,
+      "variantOf": "book-stack",
+      "tier": 2
+    },
+    {
+      "id": "reading-rug",
+      "areaId": "library",
+      "nameEn": "rug",
+      "nameTr": "halı",
+      "category": "rug",
+      "model": "/models/items/library/reading-rug.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 40,
+        "areaToken": 0
+      },
+      "power": 6,
+      "tier": 1
+    },
+    {
+      "id": "pencil-cup",
+      "areaId": "library",
+      "nameEn": "pencil cup",
+      "nameTr": "kalemlik",
+      "category": "stationery",
+      "model": "/models/items/library/pencil-cup.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 30,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "windowsill-succulent",
+      "areaId": "library",
+      "nameEn": "succulent",
+      "nameTr": "sukulent",
+      "category": "plant",
+      "model": "/models/items/library/windowsill-succulent.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 35,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "cushioned-reading-chair",
+      "areaId": "library",
+      "nameEn": "cushioned chair",
+      "nameTr": "minderli sandalye",
+      "category": "seat",
+      "model": "/models/items/library/cushioned-reading-chair.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 80,
+        "areaToken": 9
+      },
+      "power": 13,
+      "variantOf": "library-chair",
+      "tier": 2
+    },
+    {
+      "id": "lace-curtain",
+      "areaId": "library",
+      "nameEn": "curtain",
+      "nameTr": "perde",
+      "category": "window-decor",
+      "model": "/models/items/library/lace-curtain.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 75,
+        "areaToken": 8
+      },
+      "power": 12
+    },
+    {
+      "id": "first-edition-collection",
+      "areaId": "library",
+      "nameEn": "first edition",
+      "nameTr": "ilk baskı kitap",
+      "category": "books",
+      "model": "/models/items/library/first-edition-collection.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 100,
+        "areaToken": 11
+      },
+      "power": 16,
+      "variantOf": "book-stack",
+      "tier": 3
+    },
+    {
+      "id": "brass-banker-lamp",
+      "areaId": "library",
+      "nameEn": "banker lamp",
+      "nameTr": "bankacı lambası",
+      "category": "lighting",
+      "model": "/models/items/library/brass-banker-lamp.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 170,
+        "areaToken": 20
+      },
+      "power": 27,
+      "variantOf": "reading-lamp",
+      "tier": 2
+    },
+    {
+      "id": "persian-rug",
+      "areaId": "library",
+      "nameEn": "Persian rug",
+      "nameTr": "İran halısı",
+      "category": "rug",
+      "model": "/models/items/library/persian-rug.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 190,
+        "areaToken": 21
+      },
+      "power": 30,
+      "variantOf": "reading-rug",
+      "tier": 2
+    },
+    {
+      "id": "crystal-chandelier",
+      "areaId": "library",
+      "nameEn": "chandelier",
+      "nameTr": "avize",
+      "category": "ceiling-light",
+      "model": "/models/items/library/crystal-chandelier.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 320,
+        "areaToken": 42
+      },
+      "power": 58,
+      "variantOf": "reading-lamp",
+      "tier": 3,
+      "unlock": {
+        "type": "streak",
+        "value": 7
       }
     }
   ],
@@ -429,6 +626,66 @@
       "en": "reserve",
       "tr": "ayırtmak / rezerve etmek",
       "example": "Can I reserve this book for next week?"
+    },
+    {
+      "en": "set of books",
+      "tr": "kitap seti",
+      "example": "I would like to borrow this set of books.",
+      "itemId": "bound-book-set"
+    },
+    {
+      "en": "rug",
+      "tr": "halı",
+      "example": "The rug makes the reading corner warm.",
+      "itemId": "reading-rug"
+    },
+    {
+      "en": "pencil cup",
+      "tr": "kalemlik",
+      "example": "Is there a pencil cup on the desk?",
+      "itemId": "pencil-cup"
+    },
+    {
+      "en": "succulent",
+      "tr": "sukulent",
+      "example": "The succulent on the windowsill needs little water.",
+      "itemId": "windowsill-succulent"
+    },
+    {
+      "en": "cushioned chair",
+      "tr": "minderli sandalye",
+      "example": "This cushioned chair is great for long reading.",
+      "itemId": "cushioned-reading-chair"
+    },
+    {
+      "en": "curtain",
+      "tr": "perde",
+      "example": "Please close the curtain, the sun is too bright.",
+      "itemId": "lace-curtain"
+    },
+    {
+      "en": "first edition",
+      "tr": "ilk baskı kitap",
+      "example": "This first edition is very valuable.",
+      "itemId": "first-edition-collection"
+    },
+    {
+      "en": "banker lamp",
+      "tr": "bankacı lambası",
+      "example": "The banker lamp gives a soft green light.",
+      "itemId": "brass-banker-lamp"
+    },
+    {
+      "en": "Persian rug",
+      "tr": "İran halısı",
+      "example": "They put a Persian rug under the table.",
+      "itemId": "persian-rug"
+    },
+    {
+      "en": "chandelier",
+      "tr": "avize",
+      "example": "The chandelier lights up the whole library.",
+      "itemId": "crystal-chandelier"
     }
   ],
   "phrases": [

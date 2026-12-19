@@ -22,9 +22,11 @@ def check(path):
         if it['category'] not in cats: e.append(f"{i} kategorisi '{it['category']}' hiçbir slota uymuyor")
         if 'effect' in it and it['effect']['type'] not in EFF: e.append(f'{i} effect')
     ne=sum('effect' in it for it in d['items'])
-    if not (8<=len(d['items'])<=14): e.append(f"eşya sayısı {len(d['items'])}")
+    if not (20<=len(d['items'])<=24): e.append(f"eşya sayısı {len(d['items'])}")
     if ne>3: e.append(f'işlevsel eşya fazla: {ne}')
-    if not any(it['rarity']=='legendary' for it in d['items']): e.append('legendary eşya yok')
+    if sum(it['rarity']=='legendary' for it in d['items'])!=2: e.append('tam 2 legendary olmalı')
+    for it in d['items']:
+        if it['rarity']=='legendary' and 'unlock' not in it: e.append(f"{it['id']} legendary unlock yok")
     for v in d['vocabulary']:
         if v.get('itemId') and v['itemId'] not in ids: e.append(f"vocab itemId {v['itemId']} yok")
     if len(d['vocabulary'])<20: e.append(f"kelime az: {len(d['vocabulary'])}")

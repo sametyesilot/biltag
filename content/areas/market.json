@@ -14,7 +14,8 @@
         -0.8
       ],
       "accepts": [
-        "grocery"
+        "grocery",
+        "bakery"
       ]
     },
     {
@@ -109,6 +110,54 @@
       "accepts": [
         "signage"
       ]
+    },
+    {
+      "id": "ceiling-hanger",
+      "position": [
+        0,
+        2.6,
+        0.2
+      ],
+      "accepts": [
+        "signage"
+      ]
+    },
+    {
+      "id": "bakery-table",
+      "position": [
+        -1.3,
+        0.9,
+        -0.2
+      ],
+      "accepts": [
+        "bakery",
+        "grocery"
+      ]
+    },
+    {
+      "id": "freezer-corner",
+      "position": [
+        1.35,
+        0,
+        0.1
+      ],
+      "accepts": [
+        "frozen",
+        "appliance"
+      ]
+    },
+    {
+      "id": "window-ledge",
+      "position": [
+        -1.4,
+        1.1,
+        0.9
+      ],
+      "accepts": [
+        "produce",
+        "bakery",
+        "grocery"
+      ]
     }
   ],
   "items": [
@@ -124,7 +173,8 @@
         "coin": 30,
         "areaToken": 0
       },
-      "power": 5
+      "power": 5,
+      "tier": 1
     },
     {
       "id": "apples",
@@ -138,7 +188,8 @@
         "coin": 25,
         "areaToken": 0
       },
-      "power": 4
+      "power": 4,
+      "tier": 1
     },
     {
       "id": "loaf-of-bread",
@@ -184,7 +235,8 @@
       "effect": {
         "type": "extraTime",
         "value": 5
-      }
+      },
+      "tier": 1
     },
     {
       "id": "weighing-scale",
@@ -216,7 +268,9 @@
         "coin": 90,
         "areaToken": 10
       },
-      "power": 15
+      "power": 15,
+      "variantOf": "shopping-basket",
+      "tier": 2
     },
     {
       "id": "produce-stand",
@@ -230,7 +284,9 @@
         "coin": 150,
         "areaToken": 18
       },
-      "power": 26
+      "power": 26,
+      "variantOf": "apples",
+      "tier": 3
     },
     {
       "id": "cash-register",
@@ -276,6 +332,175 @@
       "unlock": {
         "type": "streak",
         "value": 7
+      }
+    },
+    {
+      "id": "baguette",
+      "areaId": "market",
+      "nameEn": "baguette",
+      "nameTr": "baget ekmek",
+      "category": "bakery",
+      "model": "/models/items/market/baguette.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 28,
+        "areaToken": 0
+      },
+      "power": 5,
+      "tier": 1
+    },
+    {
+      "id": "frozen-peas",
+      "areaId": "market",
+      "nameEn": "frozen peas",
+      "nameTr": "dondurulmuş bezelye",
+      "category": "frozen",
+      "model": "/models/items/market/frozen-peas.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 28,
+        "areaToken": 0
+      },
+      "power": 5
+    },
+    {
+      "id": "bananas",
+      "areaId": "market",
+      "nameEn": "bananas",
+      "nameTr": "muz",
+      "category": "produce",
+      "model": "/models/items/market/bananas.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 25,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "paper-bag",
+      "areaId": "market",
+      "nameEn": "paper bag",
+      "nameTr": "kağıt poşet",
+      "category": "basket",
+      "model": "/models/items/market/paper-bag.glb",
+      "rarity": "common",
+      "price": {
+        "coin": 28,
+        "areaToken": 0
+      },
+      "power": 4
+    },
+    {
+      "id": "fruit-crate",
+      "areaId": "market",
+      "nameEn": "fruit crate",
+      "nameTr": "meyve kasası",
+      "category": "produce",
+      "model": "/models/items/market/fruit-crate.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 75,
+        "areaToken": 8
+      },
+      "power": 13,
+      "variantOf": "apples",
+      "tier": 2
+    },
+    {
+      "id": "bakery-rack",
+      "areaId": "market",
+      "nameEn": "bakery rack",
+      "nameTr": "fırın rafı",
+      "category": "bakery",
+      "model": "/models/items/market/bakery-rack.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 95,
+        "areaToken": 10
+      },
+      "power": 16,
+      "variantOf": "baguette",
+      "tier": 2
+    },
+    {
+      "id": "hanging-aisle-sign",
+      "areaId": "market",
+      "nameEn": "hanging aisle sign",
+      "nameTr": "asılı reyon tabelası",
+      "category": "signage",
+      "model": "/models/items/market/hanging-aisle-sign.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 100,
+        "areaToken": 11
+      },
+      "power": 17,
+      "variantOf": "price-sign",
+      "tier": 2
+    },
+    {
+      "id": "ice-cream-freezer",
+      "areaId": "market",
+      "nameEn": "ice cream freezer",
+      "nameTr": "dondurma dolabı",
+      "category": "frozen",
+      "model": "/models/items/market/ice-cream-freezer.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 85,
+        "areaToken": 9
+      },
+      "power": 14
+    },
+    {
+      "id": "smart-cart",
+      "areaId": "market",
+      "nameEn": "smart cart",
+      "nameTr": "akıllı alışveriş arabası",
+      "category": "cart",
+      "model": "/models/items/market/smart-cart.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 190,
+        "areaToken": 22
+      },
+      "power": 30,
+      "variantOf": "shopping-basket",
+      "tier": 3
+    },
+    {
+      "id": "glass-bakery-case",
+      "areaId": "market",
+      "nameEn": "glass bakery case",
+      "nameTr": "camlı pastane vitrini",
+      "category": "bakery",
+      "model": "/models/items/market/glass-bakery-case.glb",
+      "rarity": "epic",
+      "price": {
+        "coin": 170,
+        "areaToken": 20
+      },
+      "power": 28,
+      "variantOf": "baguette",
+      "tier": 3
+    },
+    {
+      "id": "golden-shopping-cart",
+      "areaId": "market",
+      "nameEn": "golden shopping cart",
+      "nameTr": "altın alışveriş arabası",
+      "category": "cart",
+      "model": "/models/items/market/golden-shopping-cart.glb",
+      "rarity": "legendary",
+      "price": {
+        "coin": 320,
+        "areaToken": 42
+      },
+      "power": 60,
+      "unlock": {
+        "type": "areaComplete",
+        "value": 1
       }
     }
   ],
@@ -415,6 +640,72 @@
       "en": "expiry date",
       "tr": "son kullanma tarihi",
       "example": "Always check the expiry date on the milk."
+    },
+    {
+      "en": "baguette",
+      "tr": "baget ekmek",
+      "example": "I bought a fresh baguette for dinner.",
+      "itemId": "baguette"
+    },
+    {
+      "en": "frozen peas",
+      "tr": "dondurulmuş bezelye",
+      "example": "We keep frozen peas in the freezer.",
+      "itemId": "frozen-peas"
+    },
+    {
+      "en": "bananas",
+      "tr": "muz",
+      "example": "Bananas are on sale today.",
+      "itemId": "bananas"
+    },
+    {
+      "en": "paper bag",
+      "tr": "kağıt poşet",
+      "example": "Could I have a paper bag, please?",
+      "itemId": "paper-bag"
+    },
+    {
+      "en": "fruit crate",
+      "tr": "meyve kasası",
+      "example": "The fruit crate is full of oranges.",
+      "itemId": "fruit-crate"
+    },
+    {
+      "en": "bakery rack",
+      "tr": "fırın rafı",
+      "example": "The bakery rack smells wonderful.",
+      "itemId": "bakery-rack"
+    },
+    {
+      "en": "hanging aisle sign",
+      "tr": "asılı reyon tabelası",
+      "example": "Look at the hanging aisle sign to find the dairy.",
+      "itemId": "hanging-aisle-sign"
+    },
+    {
+      "en": "ice cream freezer",
+      "tr": "dondurma dolabı",
+      "example": "The ice cream freezer is next to the checkout.",
+      "itemId": "ice-cream-freezer"
+    },
+    {
+      "en": "smart cart",
+      "tr": "akıllı alışveriş arabası",
+      "example": "The smart cart scans items as I put them in.",
+      "itemId": "smart-cart"
+    },
+    {
+      "en": "glass bakery case",
+      "tr": "camlı pastane vitrini",
+      "example": "The cakes in the glass bakery case look delicious.",
+      "itemId": "glass-bakery-case"
+    },
+    {
+      "en": "golden shopping cart",
+      "tr": "altın alışveriş arabası",
+      "example": "The winner gets a golden shopping cart.",
+      "itemId": "golden-shopping-cart"
     }
   ],
   "phrases": [
