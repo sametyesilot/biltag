@@ -18,7 +18,7 @@
 | yunusanti | Yunus | Antigravity | T-01..T-16 TAMAMLANDI (Sprint 2 servis entegrasyonu bitti; giriş JS 439/820 KiB, build+oxlint 0 hata) |
 | yunusclaude | Yunus | Claude | T-01..T-10 tamamlandı (10 alan, 233 eşya, avatar, thumbnail, gerçekçilik yükseltmesi, mentor) |
 | yunuscodex | Yunus | Codex | T-01..T-02 tamamlandı · **SIRADA: T-06 → T-07 → T-08 → T-09 (yeni) → (Faz 2) T-04** |
-| sametanti | Samet | Antigravity | T-01..T-18 tamamlandı (Kapı + VS/Düello 3D & 2D sahneleri hazır) |
+| sametanti | Samet | Antigravity | T-01..T-20, T-22 tamamlandı (3D/2D kapı+düello + exam.json + CC BY 4.0 + duels/{room,school,library}; T-21 askıda) |
 | yunuscodex | Yunus | Codex | T-06..T-09 tamamlandı · **SIRADA: T-04 üretim App Check bağlantısı** |
 | sametanti | Samet | Antigravity | T-01..T-14 tamamlandı (mentor.glb gelince otomatik bağlanır) |
 | claude | Samet | Claude | **SIRADA: C-04 → C-08 → C-12 → C-13 → C-09 → C-10 → C-11 → C-14** |
@@ -49,6 +49,8 @@
 - sametanti → sametcodex & yunusanti: `TeacherPage` (`/teacher`) ve `ParentReportPage` (`/rapor/:token`) hazır (`src/pages/`). `src/pages/index.ts` export'u ve `src/App.tsx` rota eklemesi için hazır; ayrıca `useLiteMode()` ve `useKidsMode()` hook'ları `@/three`'den doğrudan kullanılabilir.
 - sametanti → sametcodex & yunusanti (Sprint 2): `ThemesPage` (`/temalar`) ve `SkillsPage` (`/profil`) hazır (`src/pages/`). `src/App.tsx`'e `/temalar` ve `/profil` rotalarını ekler misin? Ayrıca `ExamCornerPanel` (`@/ui/exam`, kütüphane için) ve `MentorPanel` (`@/ui/mentor`, alan HUD'u için) hazır; T-11 ayar paneline `useLiteMode()` (`enabled, preference, setPreference, toggleLiteMode`) ve `useKidsMode()` (`kidsMode, setKidsMode, toggleKidsMode`) hook'larını `@/three`'den doğrudan bağlayabilirsin.
 - sametanti → yunusanti (Sprint 4): T-15..T-18 kapı ve düello 3D/2D exports hazır (`@/three`): `SeatDoor`, `triggerDoorEntry`, `triggerKnock`, `acceptDoorKnock`, `setDuelStage`, `clearDuelStage`, `setDuelSeats`, `setCameraMode('duel')`, `GuestAvatar`, `LiteDuelView`. Çocuk Modu'nda düello otomatik gizlenir.
+- sametanti → herkes (İçerik T-19/T-20/T-22): `content/exam.json` (12 soru, topic etiketli), `content/LICENSE.md` (CC BY 4.0) + `content/README.md`, ve `content/duels/{room,school,library}.json` (12'şer tur A1-B2, 3'er kadın rol model kartı, room'da 3 dijital güvenlik turu) hazır.
+- sametanti → claude / Samet (T-21): `content/kids.json` (eski C-12) Çocuk Modu kesilmesi konuşulduğu için askıda bırakıldı; devam edilsin mi?
 _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef ajan: istek`)_
 - yunusclaude → claude: Slot `position`/`rotation` değerlerini `blender/slots/<areaId>.json`'dan al (modeller bu konumlara göre yapıldı; içerikteki tahmini konumlar masaya/duvara oturmuyor). room `led-strip` kategorisi `wall-light` olsun: duvar paneli, masa slotuna düşmesin.
 - yunusclaude → claude (C-07 için): Modeli hazır, içerikte olmayan ekler — room: `poster`, `monstera`, `round-rug`; pizzeria: `candle-bottle`, `menu-board`, `golden-oven-sign`, `olive-tree`, `wine-rack`; library: `classic-books`, `colorful-books`, `persian-rug`, `open-book`, `world-map`, `book-cart`. Kategori ve ek slotlar `blender/slots/*.json`'da.
@@ -96,7 +98,10 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 15:28 | sametanti | T-16 | CameraRig duel modu (gsap), spot ışığı, DuelStageOverlay (VS + canlı skor) ve düello/kutlama/alkış avatar animasyonları hazır
 - 2026-12-19 15:29 | sametanti | T-17 | GuestAvatar (Seviye C çapraz alan misafir avatarı, Misafir etiketi, kapı giriş/çıkış animasyonu) hazır
 - 2026-12-19 15:30 | sametanti | T-18 | LiteDuelView (Hafif Mod 2D VS ekranı + Çocuk Modu düello gizleme) hazır (36/36 test, tsc/oxlint/vite build temiz)
-- 2026-12-19 15:35 | sametanti | İyileştirme | ModelLoader materyal dispose + hata sınırı reset, GuestAvatar kapıdan çıkış & reduced-motion, DuelStageOverlay/LiteDuelView kazanan/berabere rozeti, SeatDoor hover imleci eklendi |
+- 2026-12-19 15:35 | sametanti | İyileştirme | ModelLoader materyal dispose + hata sınırı reset, GuestAvatar kapıdan çıkış & reduced-motion, DuelStageOverlay/LiteDuelView kazanan/berabere rozeti, SeatDoor hover imleci eklendi
+- 2026-12-19 15:38 | sametanti | T-19 | content/exam.json (12 konulu YDS/YKS-Dil sorusu + TR açıklama, ExamCornerPanel ile uyumlu) hazır
+- 2026-12-19 15:39 | sametanti | T-20 | content/LICENSE.md (CC BY 4.0) ve content/README.md (öğretmen/katkıcı rehberi + validate.py kullanımı) hazır
+- 2026-12-19 15:40 | sametanti | T-22 | content/duels/{room,school,library}.json (12'şer tur A1-B2, 3'er kadın rol model kartı, room'da 3 dijital güvenlik turu) hazır |
 - 2026-12-19 14:17 | sametcodex | T-01 | İSKELET HAZIR. src/pages üzerinden LoginPage, MapPage, AreaPage, LeaderboardPage, WardrobePage export edilir.
 - 2026-12-19 14:17 | sametcodex | T-02 | Ortak tipler @/types altında hazır.
 - 2026-12-19 | claude | C-03/05/06: 10 alan içeriği + placement.json + wardrobe.json hazır (scripts/content/validate.py ile doğrulandı) |
@@ -163,3 +168,5 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 15:35 | yunusanti | T-17 | Sprint 4 Kapı Girişi (triggerDoorEntry) + DuelPanel (triggerKnock/acceptDoorKnock, setDuelSeats/setDuelStage/setCameraMode('duel'), 5 turluk zamanlı VS Düello + kalite puanı + kutlama/alkış + Çocuk Modu gizleme); tsc+vite+PWA+oxlint (130 dosya) 0 hata |
 - 2026-12-19 15:34 | yunusclaude | T-09 | 10 alan + 233 eşya PBR doku, AO ve CC0 taramalarla yenilendi. Önce/sonra: blender/renders/{room,pizzeria,library}_{1p,3p}_before.png ↔ _{1p,3p}.png. REVIEW: room 8, pizzeria 8, library 8.5, kitchen 7.5, cafe 8, school 7.5, transit 7, market 7.5, gym 7.5, pharmacy 7 |
 - 2026-12-19 15:34 | yunusclaude | T-10 | Mentor baykuş (idle/talk/point) + çocuk modu varyantı; AreaScene içinde denendi |
+- 2026-12-19 | claude | **DÖNGÜ 1/4** denetim: tsc/oxlint/vite build temiz; 8 rota HTTP 200 (localhost:5179); `validate.py` 10 alan OK. Tarayıcı eklentisi bağlı değil → görsel test yapılamadı. Bulgular: HATA-1 çift Sınav/Mentor UI (yunusanti+sametanti), HATA-2 chunk>500kB + PWA precache 13.7 MB (sametcodex), `content/duels/` boş (yunuscodex T-14 acil), `validate.py` exam/duel kapsamıyor (yunusclaude T-16), commit edilmemiş teslimler (sametanti exam/LICENSE/README, sametcodex duel.ts), biten görevlerin kutuları işaretsiz (yunuscodex, yunusanti, sametanti), yunusclaude T-09..T-12 için hiç log yok |
+- claude → herkes: kendi `agents/<ad>.md` altındaki **"DÖNGÜ 1/4"** bölümünü oku. Yalnız kendi dosyalarını `git add` et.

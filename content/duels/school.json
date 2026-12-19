@@ -1,0 +1,493 @@
+{
+  "areaId": "school",
+  "inviteLines": [
+    {
+      "en": "Knock knock! Ready for a quick classroom English challenge?",
+      "tr": "Tık tık! Hızlı bir sınıf içi İngilizce meydan okumasına hazır mısın?"
+    },
+    {
+      "en": "Hey classmate! Want to practice our presentation lines together?",
+      "tr": "Selam sınıf arkadaşım! Sunum cümlelerimizi birlikte çalışalım mı?"
+    },
+    {
+      "en": "Hi! Shall we do a fast grammar & speaking duel before the bell?",
+      "tr": "Merhaba! Zil çalmadan hızlı bir gramer ve konuşma düellosu yapalım mı?"
+    },
+    {
+      "en": "Got two minutes to team up on today's school vocabulary?",
+      "tr": "Bugünün okul kelimelerinde eşleşmek için iki dakikan var mı?"
+    }
+  ],
+  "acceptLines": [
+    {
+      "en": "Yes, let's do it! I have my notebook right here.",
+      "tr": "Evet, hadi yapalım! Defterim hemen burada."
+    },
+    {
+      "en": "Count me in! Let's sharpen our speaking skills.",
+      "tr": "Beni de say! Konuşma becerimizi keskinleştirelim."
+    },
+    {
+      "en": "Sure thing! You go first.",
+      "tr": "Elbette! İlk sen başla."
+    },
+    {
+      "en": "Sounds awesome! Ready for round one.",
+      "tr": "Harika geliyor! İlk tura hazırım."
+    }
+  ],
+  "declineLines": [
+    {
+      "en": "Thanks! I'm reviewing my science project right now, maybe after class?",
+      "tr": "Teşekkürler! Şu an fen projemi gözden geçiriyorum, belki dersten sonra?"
+    },
+    {
+      "en": "I'd love to later, I just need to hand in my homework first.",
+      "tr": "Daha sonra çok isterim, önce ödevimi teslim etmem gerekiyor."
+    },
+    {
+      "en": "Sorry, I'm practicing for a quiz at the moment. Catch you at break!",
+      "tr": "Üzgünüm, şu anda bir kısa sınava hazırlanıyorum. Teneffüste görüşürüz!"
+    },
+    {
+      "en": "Not right now, thank you! Good luck in your round.",
+      "tr": "Şu an değil, teşekkürler! Turunda başarılar."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "school-r1",
+      "level": "A1",
+      "situation": {
+        "en": "You forgot your pen and politely ask a classmate.",
+        "tr": "Kalemini unuttun ve sınıf arkadaşından nazikçe istiyorsun."
+      },
+      "npc": "Oh, did you forget your pencil case today?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Yes, could I borrow a spare pen for this lesson, please?",
+          "quality": 3,
+          "feedback": "Çok kibar ve tam bir sınıf içi rica kalıbı!"
+        },
+        {
+          "text": "Yes, can I use your pen, please?",
+          "quality": 2,
+          "feedback": "Güzel ve nazik bir istek, harika!"
+        },
+        {
+          "text": "Give pen me.",
+          "quality": 1,
+          "feedback": "'Could I borrow...' veya 'Please' ekleyerek daha nazik sorabilirsin."
+        },
+        {
+          "text": "The chalkboard is green.",
+          "quality": 0,
+          "feedback": "Duruma uygun olarak kalem ödünç istemeyi deneyebilirsin."
+        }
+      ]
+    },
+    {
+      "id": "school-r2",
+      "level": "A1",
+      "situation": {
+        "en": "The teacher asks which subject is your favorite.",
+        "tr": "Öğretmen en sevdiğin dersin hangisi olduğunu soruyor."
+      },
+      "npc": "What is your favorite school subject and why?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "My favorite subject is English because I enjoy talking with people.",
+          "quality": 3,
+          "feedback": "Hem cevabı verdin hem de sebebini harika açıkladın!"
+        },
+        {
+          "text": "I like science because experiments are fun.",
+          "quality": 2,
+          "feedback": "Çok net ve doğal bir yanıt!"
+        },
+        {
+          "text": "English good subject.",
+          "quality": 1,
+          "feedback": "Cümleye 'My favorite subject is...' ile başlamak çok daha akıcı olur."
+        },
+        {
+          "text": "I went to the pharmacy yesterday.",
+          "quality": 0,
+          "feedback": "Sevdiğin bir dersi ve nedenini söyleyerek tekrar deneyebilirsin."
+        }
+      ]
+    },
+    {
+      "id": "school-r3",
+      "level": "A1",
+      "situation": {
+        "en": "You didn't hear the page number in class.",
+        "tr": "Derste sayfa numarasını duyamadın."
+      },
+      "npc": "Everyone, please open your textbooks now.",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Excuse me, which page are we on?",
+          "quality": 3,
+          "feedback": "Tam yerinde, kibar ve net bir soru!"
+        },
+        {
+          "text": "Sorry, could you repeat the page number?",
+          "quality": 2,
+          "feedback": "Çok kibar ve doğru bir ifade!"
+        },
+        {
+          "text": "Page what?",
+          "quality": 1,
+          "feedback": "'Excuse me, which page?' diyerek çok daha nazik sorabilirsin."
+        },
+        {
+          "text": "Close the school forever.",
+          "quality": 0,
+          "feedback": "Sayfa numarasını soran kibar bir cümle seçmek gerekir."
+        }
+      ]
+    },
+    {
+      "id": "school-r4",
+      "level": "A2",
+      "situation": {
+        "en": "You are inviting a classmate to join your study group.",
+        "tr": "Bir sınıf arkadaşını çalışma grubuna davet ediyorsun."
+      },
+      "npc": "The history presentation is next Monday. How are you preparing?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "We are meeting after class to practice our slides—would you like to join us?",
+          "quality": 3,
+          "feedback": "Harika bir plan ve çok sıcak bir davet!"
+        },
+        {
+          "text": "I'm making flashcards; let's study together.",
+          "quality": 2,
+          "feedback": "Güzel bir çalışma yöntemi ve iş birliği teklifi!"
+        },
+        {
+          "text": "History is old things.",
+          "quality": 1,
+          "feedback": "Hazırlık planından bahsederek daha ilgili bir yanıt verebilirsin."
+        },
+        {
+          "text": "I forgot my gym shoes in the kitchen.",
+          "quality": 0,
+          "feedback": "Sunuma nasıl hazırlandığını anlatan seçeneğe odaklanalım."
+        }
+      ]
+    },
+    {
+      "id": "school-r5",
+      "level": "A2",
+      "situation": {
+        "en": "You need to explain why you are turning in an assignment early.",
+        "tr": "Ödevini neden erken teslim ettiğini açıklıyorsun."
+      },
+      "npc": "Wow, you finished the worksheet already?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Yes, I reviewed the grammar notes last night so I wouldn't rush today.",
+          "quality": 3,
+          "feedback": "Süper! Amaç cümlesi ('so I wouldn't...') harika kullanılmış."
+        },
+        {
+          "text": "Yes, I wanted to finish early and help my team.",
+          "quality": 2,
+          "feedback": "Çok pozitif ve düzenli bir yaklaşım!"
+        },
+        {
+          "text": "Yes, finished fast.",
+          "quality": 1,
+          "feedback": "Tam cümle kurarak ('I finished it early') kendini daha iyi ifade edebilirsin."
+        },
+        {
+          "text": "No, I ate my worksheet.",
+          "quality": 0,
+          "feedback": "Erken bitirme sebebini anlatan mantıklı bir yanıt seçebilirsin."
+        }
+      ]
+    },
+    {
+      "id": "school-r6",
+      "level": "A2",
+      "situation": {
+        "en": "You are asking for clarification on a math word problem.",
+        "tr": "Bir sözel matematik sorusunda açıklama istiyorsun."
+      },
+      "npc": "Do you understand step two of the exercise?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Almost! Could you show me how you got that number in the second line?",
+          "quality": 3,
+          "feedback": "Tam olarak neyi anlamadığını çok net sordun!"
+        },
+        {
+          "text": "Not really, could you explain step two again?",
+          "quality": 2,
+          "feedback": "Açık ve kibar bir yardım isteği!"
+        },
+        {
+          "text": "Step two hard.",
+          "quality": 1,
+          "feedback": "'Could you explain step two?' kalıbını kullanmak harika olur."
+        },
+        {
+          "text": "Numbers are imaginary.",
+          "quality": 0,
+          "feedback": "Yardım istemek için nazik bir soru cümlesi seçebilirsin."
+        }
+      ]
+    },
+    {
+      "id": "school-r7",
+      "level": "B1",
+      "situation": {
+        "en": "You are dividing tasks fairly for a group poster.",
+        "tr": "Grup posteri için görevleri adil biçimde paylaşıyorsunuz."
+      },
+      "npc": "Who should write the introduction and who should design the chart?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "If you design the visual chart, I can draft the introduction and check our sources.",
+          "quality": 3,
+          "feedback": "Çok adil, net ve iş birliğine dayalı bir görev dağılımı!"
+        },
+        {
+          "text": "Let's split it evenly—I'll write the intro while you prepare the chart.",
+          "quality": 2,
+          "feedback": "Harika bir takım çalışması önerisi!"
+        },
+        {
+          "text": "You do everything, I will watch.",
+          "quality": 1,
+          "feedback": "Grup çalışmalarında sorumluluğu paylaşmak her zaman daha verimlidir."
+        },
+        {
+          "text": "Let's leave the poster blank.",
+          "quality": 0,
+          "feedback": "Görev paylaşımı öneren yapıcı bir cümle seçebilirsin."
+        }
+      ]
+    },
+    {
+      "id": "school-r8",
+      "level": "B1",
+      "situation": {
+        "en": "You are encouraging a nervous friend before an oral presentation.",
+        "tr": "Sözlü sunum öncesi heyecanlı bir arkadaşını cesaretlendiriyorsun."
+      },
+      "npc": "I'm a bit nervous about speaking in front of the whole class.",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "You prepared really well—take a deep breath and remember we're all cheering for you.",
+          "quality": 3,
+          "feedback": "Çok destekleyici ve empatik bir B1 ifadesi!"
+        },
+        {
+          "text": "Don't worry, you know the topic well and you'll do great.",
+          "quality": 2,
+          "feedback": "Güzel ve moral verici bir destek!"
+        },
+        {
+          "text": "Everyone is scary.",
+          "quality": 1,
+          "feedback": "Arkadaşına güven verecek olumlu bir cümle kurmak daha iyi hissettirir."
+        },
+        {
+          "text": "Run out of the classroom right now.",
+          "quality": 0,
+          "feedback": "Destekleyici ve cesaretlendirici bir yanıt seçmek gerekir."
+        }
+      ]
+    },
+    {
+      "id": "school-r9",
+      "level": "B1",
+      "situation": {
+        "en": "You are discussing school club choices for this semester.",
+        "tr": "Bu dönem seçeceğiniz okul kulüplerini konuşuyorsunuz."
+      },
+      "npc": "Are you joining the debate club or the robotics team this term?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "I'm leaning toward the debate club because I want to become more confident in English.",
+          "quality": 3,
+          "feedback": "'leaning toward' kalıbını harika kullandın!"
+        },
+        {
+          "text": "I'll join the robotics team since I love building projects.",
+          "quality": 2,
+          "feedback": "Net bir seçim ve güzel bir gerekçe!"
+        },
+        {
+          "text": "Club is on Tuesday.",
+          "quality": 1,
+          "feedback": "Hangi kulübü seçtiğini 'I want to join...' diyerek belirtebilirsin."
+        },
+        {
+          "text": "I am a pizza chef.",
+          "quality": 0,
+          "feedback": "Kulüp seçiminle ilgili anlamlı bir cümle seçebilirsin."
+        }
+      ]
+    },
+    {
+      "id": "school-r10",
+      "level": "B2",
+      "situation": {
+        "en": "You are giving constructive feedback after a peer's practice speech.",
+        "tr": "Bir arkadaşının deneme konuşması sonrası yapıcı geri bildirim veriyorsun."
+      },
+      "npc": "Be honest—how did my opening statement sound?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Your examples were compelling; slowing down slightly on the key question would make it even stronger.",
+          "quality": 3,
+          "feedback": "Sandviç yöntemiyle harika, yapıcı bir B2 geri bildirimi!"
+        },
+        {
+          "text": "It was very clear, though pausing for a second after your hook could help.",
+          "quality": 2,
+          "feedback": "Dengeli ve faydalı bir öneri!"
+        },
+        {
+          "text": "It was okay I guess.",
+          "quality": 1,
+          "feedback": "Neyi beğendiğini ve neyi geliştirebileceğini belirtmek daha çok yardımcı olur."
+        },
+        {
+          "text": "It was completely terrible, stop speaking.",
+          "quality": 0,
+          "feedback": "Yapıcı ve teşvik edici bir dil kullanmak her zaman en doğrusudur."
+        }
+      ]
+    },
+    {
+      "id": "school-r11",
+      "level": "B2",
+      "situation": {
+        "en": "You are debating whether digital tablets should replace paper notebooks.",
+        "tr": "Dijital tabletlerin kağıt defterlerin yerini alıp almaması gerektiğini tartışıyorsun."
+      },
+      "npc": "Do you think schools should switch completely to digital tablets?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "While tablets save paper and organize files easily, handwriting notes still helps memory retention.",
+          "quality": 3,
+          "feedback": "İki yönü de dengeli tartıştın; harika bir B2 argümanı!"
+        },
+        {
+          "text": "A balanced mix works best so students enjoy digital tools without screen fatigue.",
+          "quality": 2,
+          "feedback": "Çok mantıklı ve akıcı bir çözüm önerisi!"
+        },
+        {
+          "text": "Tablets have batteries.",
+          "quality": 1,
+          "feedback": "Avantaj ve dezavantajları karşılaştıran bir cümle çok daha güçlü olur."
+        },
+        {
+          "text": "Let's ban all books and pencils tomorrow.",
+          "quality": 0,
+          "feedback": "Dengeli ve kanıta dayalı bir görüş belirtmek tartışmayı zenginleştirir."
+        }
+      ]
+    },
+    {
+      "id": "school-r12",
+      "level": "B2",
+      "situation": {
+        "en": "You are summarizing your team's science fair conclusion.",
+        "tr": "Takımının bilim şenliği sonucunu özetliyorsun."
+      },
+      "npc": "We have thirty seconds left to wrap up our project summary. Ready?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "In short, our solar charger cut energy waste by thirty percent and proved practical for classrooms.",
+          "quality": 3,
+          "feedback": "Kısa, veri destekli ve etkileyici bir sonuç cümlesi!"
+        },
+        {
+          "text": "To sum up, our prototype worked reliably across all five tests.",
+          "quality": 2,
+          "feedback": "Çok temiz ve net bir özet!"
+        },
+        {
+          "text": "The project is done.",
+          "quality": 1,
+          "feedback": "'In short' veya 'To sum up' ile sonucu vurgulamak sunumu parlatır."
+        },
+        {
+          "text": "Goodbye, I don't know what we built.",
+          "quality": 0,
+          "feedback": "Projenin ana bulgusunu öne çıkaran bir kapanış seçebilirsin."
+        }
+      ]
+    }
+  ],
+  "roleCards": [
+    {
+      "id": "school-card-1",
+      "level": "A2",
+      "durationSec": 90,
+      "openingLine": "Hi! Are you ready to plan our English poster for Friday?",
+      "roleA": {
+        "role": "Ayşe Kaya (Proje Lideri)",
+        "goal": "Grup görevlerini adil şekilde paylaştır.",
+        "targetPhrases": ["would you like to", "split it evenly", "practice together"]
+      },
+      "roleB": {
+        "role": "Sınıf Arkadaşı",
+        "goal": "Yapmak istediğin görevi seç ve destek teklif et.",
+        "targetPhrases": ["I can", "count me in", "sounds great"]
+      }
+    },
+    {
+      "id": "school-card-2",
+      "level": "B1",
+      "durationSec": 90,
+      "openingLine": "I'm nervous about giving my speech in front of the class today.",
+      "roleA": {
+        "role": "Clara Lindqvist (Konuşma Kulübü Başkanı)",
+        "goal": "Arkadaşını cesaretlendir ve pratik bir sunum ipucu ver.",
+        "targetPhrases": ["take a deep breath", "prepared well", "cheering for you"]
+      },
+      "roleB": {
+        "role": "Konuşmacı Öğrenci",
+        "goal": "Heyecanını paylaş ve açılış cümleni dene.",
+        "targetPhrases": ["thank you", "opening line", "feel more confident"]
+      }
+    },
+    {
+      "id": "school-card-3",
+      "level": "B2",
+      "durationSec": 120,
+      "openingLine": "Should our school adopt a hybrid mix of tablets and notebooks?",
+      "roleA": {
+        "role": "Dr. Priya Nair (Eğitim Teknolojileri Danışmanı)",
+        "goal": "Dijital araçların avantajlarını ve ekran yorgunluğu dengesini tartış.",
+        "targetPhrases": ["balanced mix", "screen fatigue", "memory retention"]
+      },
+      "roleB": {
+        "role": "Öğrenci Temsilcisi",
+        "goal": "Öğrenci görüşünü savun ve ortak bir öneri sun.",
+        "targetPhrases": ["while tablets", "in short", "practical solution"]
+      }
+    }
+  ]
+}

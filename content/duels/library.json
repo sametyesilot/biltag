@@ -1,0 +1,493 @@
+{
+  "areaId": "library",
+  "inviteLines": [
+    {
+      "en": "Psst! Up for a quiet reading & vocabulary duel at the study table?",
+      "tr": "Pışt! Çalışma masasında sessiz bir okuma ve kelime düellosuna var mısın?"
+    },
+    {
+      "en": "Hello! Would you like to test our YDS & academic words together?",
+      "tr": "Merhaba! Akademik kelimelerimizi ve YDS bilgimizi birlikte test edelim mi?"
+    },
+    {
+      "en": "Knock knock! Shall we challenge each other on library expressions?",
+      "tr": "Tık tık! Kütüphane kalıplarında birbirimize meydan okuyalım mı?"
+    },
+    {
+      "en": "Hi! Want to do a quick research-themed English duel?",
+      "tr": "Selam! Araştırma temalı hızlı bir İngilizce düellosu yapalım mı?"
+    }
+  ],
+  "acceptLines": [
+    {
+      "en": "Yes, let's whisper-duel right here at the quiet corner!",
+      "tr": "Evet, sessiz köşede hemen başlayalım!"
+    },
+    {
+      "en": "I'd love to! Let's see how sharp our vocabulary is.",
+      "tr": "Çok isterim! Kelime dağarcığımız ne kadar keskin görelim."
+    },
+    {
+      "en": "Sounds great! I just finished scanning the index.",
+      "tr": "Harika geliyor! Dizini taramayı yeni bitirdim."
+    },
+    {
+      "en": "Sure! Ready for the first question.",
+      "tr": "Elbette! İlk soru için hazırım."
+    }
+  ],
+  "declineLines": [
+    {
+      "en": "Thanks for inviting me! I need to finish this chapter first.",
+      "tr": "Davetin için teşekkürler! Önce bu bölümü bitirmem gerekiyor."
+    },
+    {
+      "en": "Sorry, I'm taking a timed exam practice right now. Maybe later!",
+      "tr": "Üzgünüm, şu an süreli bir deneme çözüyorum. Belki sonra!"
+    },
+    {
+      "en": "I appreciate it, let's team up after I return these books.",
+      "tr": "Teşekkür ederim, bu kitapları iade ettikten sonra eşleşelim."
+    },
+    {
+      "en": "Not this minute, thank you! Enjoy your reading session.",
+      "tr": "Şu dakika değil, teşekkürler! Keyifli okumalar."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "library-r1",
+      "level": "A1",
+      "situation": {
+        "en": "You want to borrow a book at the library front desk.",
+        "tr": "Kütüphane danışma masasından bir kitap ödünç almak istiyorsun."
+      },
+      "npc": "Good afternoon! How can I help you today?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Hello! I would like to borrow this book with my library card, please.",
+          "quality": 3,
+          "feedback": "Çok nazik ve tam bir kütüphane kalıbı!"
+        },
+        {
+          "text": "Can I borrow this book, please?",
+          "quality": 2,
+          "feedback": "Açık ve kibar bir istek!"
+        },
+        {
+          "text": "I take book.",
+          "quality": 1,
+          "feedback": "'I would like to borrow...' diyerek çok daha nazik ifade edebilirsin."
+        },
+        {
+          "text": "Can I order a pepperoni pizza?",
+          "quality": 0,
+          "feedback": "Kütüphane danışmasında kitap ödünç alma kalıbını kullanmak gerekir."
+        }
+      ]
+    },
+    {
+      "id": "library-r2",
+      "level": "A1",
+      "situation": {
+        "en": "You are asking where the English dictionaries are kept.",
+        "tr": "İngilizce sözlüklerin nerede bulunduğunu soruyorsun."
+      },
+      "npc": "Are you looking for a specific section?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Yes, could you tell me where the English dictionaries are?",
+          "quality": 3,
+          "feedback": "Kibar ve kusursuz bir yer sorma cümlesi!"
+        },
+        {
+          "text": "Where can I find the dictionaries, please?",
+          "quality": 2,
+          "feedback": "Çok net ve doğru bir soru!"
+        },
+        {
+          "text": "Dictionary where?",
+          "quality": 1,
+          "feedback": "'Where are the dictionaries?' şeklinde tam soru cümlesi kurabilirsin."
+        },
+        {
+          "text": "I am a dictionary.",
+          "quality": 0,
+          "feedback": "Aradığın bölümü soran bir cümle seçmek çok daha doğru olur."
+        }
+      ]
+    },
+    {
+      "id": "library-r3",
+      "level": "A1",
+      "situation": {
+        "en": "You want to know when the library closes today.",
+        "tr": "Kütüphanenin bugün saat kaçta kapandığını öğrenmek istiyorsun."
+      },
+      "npc": "Feel free to stay and read as long as you need.",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Thank you! What time does the library close today?",
+          "quality": 3,
+          "feedback": "Teşekkür ve soruyu harika birleştirdin!"
+        },
+        {
+          "text": "When do you close?",
+          "quality": 2,
+          "feedback": "Kısa ve anlaşılır bir soru!"
+        },
+        {
+          "text": "Close time what?",
+          "quality": 1,
+          "feedback": "'What time do you close?' kalıbı tam aradığın ifade."
+        },
+        {
+          "text": "Yesterday was Tuesday.",
+          "quality": 0,
+          "feedback": "Kapanış saatini soran seçeneği tercih edebilirsin."
+        }
+      ]
+    },
+    {
+      "id": "library-r4",
+      "level": "A2",
+      "situation": {
+        "en": "You are asking how long you may keep a borrowed novel.",
+        "tr": "Ödünç aldığın romanı ne kadar süre tutabileceğini soruyorsun."
+      },
+      "npc": "Here is your stamped receipt inside the cover.",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Thanks! How many days can I keep this book before returning it?",
+          "quality": 3,
+          "feedback": "Çok doğal ve tam ihtiyaç duyulan bir soru!"
+        },
+        {
+          "text": "When is the due date for this book?",
+          "quality": 2,
+          "feedback": "'due date' terimini harika kullandın!"
+        },
+        {
+          "text": "Book stay how long?",
+          "quality": 1,
+          "feedback": "'How long can I keep it?' diyerek cümleyi akıcı hale getirebilirsin."
+        },
+        {
+          "text": "I will never bring it back.",
+          "quality": 0,
+          "feedback": "İade süresini soran nazik bir ifade seçmek gerekir."
+        }
+      ]
+    },
+    {
+      "id": "library-r5",
+      "level": "A2",
+      "situation": {
+        "en": "You remind a friend politely about the silent study zone rule.",
+        "tr": "Bir arkadaşına sessiz çalışma alanı kuralını nazikçe hatırlatıyorsun."
+      },
+      "npc": "Oh! Did my phone just ring out loud?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Yes, no worries—just switch it to silent mode since we're in the quiet zone.",
+          "quality": 3,
+          "feedback": "Çok kibar, anlayışlı ve çözüm sunan bir tepki!"
+        },
+        {
+          "text": "Could you please mute your phone here?",
+          "quality": 2,
+          "feedback": "Kibar ve net bir hatırlatma!"
+        },
+        {
+          "text": "Phone loud, stop.",
+          "quality": 1,
+          "feedback": "'Please mute your phone' diyerek çok daha nazik uyarabilirsin."
+        },
+        {
+          "text": "Answer it on speakerphone!",
+          "quality": 0,
+          "feedback": "Sessiz çalışma alanında telefonların sessize alınması gerekir."
+        }
+      ]
+    },
+    {
+      "id": "library-r6",
+      "level": "A2",
+      "situation": {
+        "en": "You want to renew a book online because you haven't finished it.",
+        "tr": "Henüz bitiremediğin bir kitabın süresini uzatmak istiyorsun."
+      },
+      "npc": "Your science book is due tomorrow. Have you finished reading it?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Not yet—is it possible to renew it for one more week?",
+          "quality": 3,
+          "feedback": "'renew' kelimesini tam yerinde kullandın!"
+        },
+        {
+          "text": "Almost finished; can I extend the loan for a few days?",
+          "quality": 2,
+          "feedback": "Çok güzel ve nazik bir uzatma isteği!"
+        },
+        {
+          "text": "I want more days book.",
+          "quality": 1,
+          "feedback": "'Can I renew this book?' kalıbı kütüphanelerde çok sık kullanılır."
+        },
+        {
+          "text": "Let's hide the book under the chair.",
+          "quality": 0,
+          "feedback": "Süre uzatma talebini kibar bir dille sormak en doğrusu."
+        }
+      ]
+    },
+    {
+      "id": "library-r7",
+      "level": "B1",
+      "situation": {
+        "en": "You are searching for a reliable article for an essay.",
+        "tr": "Bir kompozisyon için güvenilir bir makale arıyorsun."
+      },
+      "npc": "Are you using the library's academic database or a general search engine?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "I'm searching the library database so I can cite peer-reviewed sources in my essay.",
+          "quality": 3,
+          "feedback": "Harika! 'academic database' ve 'peer-reviewed sources' çok güçlü ifadeler."
+        },
+        {
+          "text": "The library database, because the articles there are more trustworthy.",
+          "quality": 2,
+          "feedback": "Doğru ve bilinçli bir araştırma tercihi!"
+        },
+        {
+          "text": "I pick the first link I see.",
+          "quality": 1,
+          "feedback": "Akademik ödevlerde kaynakların güvenilirliğini kontrol etmek önemli bir artıdır."
+        },
+        {
+          "text": "I don't need any sources, I'll make up numbers.",
+          "quality": 0,
+          "feedback": "Güvenilir kaynaklara dayalı araştırma yapmak her zaman esastır."
+        }
+      ]
+    },
+    {
+      "id": "library-r8",
+      "level": "B1",
+      "situation": {
+        "en": "You are recommending a book from the reading shelf.",
+        "tr": "Okuma rafından bir kitap öneriyorsun."
+      },
+      "npc": "I'm looking for an inspiring biography in easy English. Any suggestions?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "You should try this biography of Marie Curie—the chapters are short and very engaging.",
+          "quality": 3,
+          "feedback": "Harika bir öneri ve ikna edici detaylar!"
+        },
+        {
+          "text": "I really enjoyed this one; the vocabulary is clear and motivating.",
+          "quality": 2,
+          "feedback": "Çok yardımcı ve samimi bir tavsiye!"
+        },
+        {
+          "text": "That blue book has pages.",
+          "quality": 1,
+          "feedback": "Kitabın konusundan veya dil seviyesinden bahsederek daha iyi önerebilirsin."
+        },
+        {
+          "text": "Never read biographies, only menus.",
+          "quality": 0,
+          "feedback": "Arkadaşının istediği türe uygun bir öneri sunabilirsin."
+        }
+      ]
+    },
+    {
+      "id": "library-r9",
+      "level": "B1",
+      "situation": {
+        "en": "You are reserving a group study room for an exam review.",
+        "tr": "Sınav tekrarı için grup çalışma odası ayırtıyorsun."
+      },
+      "npc": "Would you like to book Study Room B for tomorrow afternoon?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Yes, please reserve it from three to four o'clock for four students.",
+          "quality": 3,
+          "feedback": "Saat ve kişi sayısını eksiksiz verdin, mükemmel!"
+        },
+        {
+          "text": "Yes, three o'clock works well for our group.",
+          "quality": 2,
+          "feedback": "Net ve nazik bir onay!"
+        },
+        {
+          "text": "Room B okay.",
+          "quality": 1,
+          "feedback": "Saati ve süreyi ekleyerek rezervasyonu kesinleştirebilirsin."
+        },
+        {
+          "text": "Book it for the year 2099.",
+          "quality": 0,
+          "feedback": "Uygun bir saat aralığı belirterek rezervasyon yapabilirsin."
+        }
+      ]
+    },
+    {
+      "id": "library-r10",
+      "level": "B2",
+      "situation": {
+        "en": "You are explaining how you analyze mistakes after a mock YDS test.",
+        "tr": "Bir YDS denemesinden sonra hatalarını nasıl analiz ettiğini anlatıyorsun."
+      },
+      "npc": "What do you do right after finishing a timed practice exam?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "I group my mistakes by topic—like prepositions or tenses—and review the exact rule for each one.",
+          "quality": 3,
+          "feedback": "Çok bilinçli bir sınav stratejisi ve kusursuz B2 anlatımı!"
+        },
+        {
+          "text": "I check every wrong answer and write the tricky words into my notebook.",
+          "quality": 2,
+          "feedback": "Harika bir pekiştirme alışkanlığı!"
+        },
+        {
+          "text": "I look at the score and close it.",
+          "quality": 1,
+          "feedback": "Yanlışların sebebini incelemek puanı çok daha hızlı yükseltir."
+        },
+        {
+          "text": "I tear the test paper into confetti.",
+          "quality": 0,
+          "feedback": "Hatalardan öğrenmeyi sağlayan yapıcı bir yöntem seçebilirsin."
+        }
+      ]
+    },
+    {
+      "id": "library-r11",
+      "level": "B2",
+      "situation": {
+        "en": "You are paraphrasing a paragraph in your own words without plagiarizing.",
+        "tr": "Bir paragrafı intihal yapmadan kendi cümlelerinle yeniden ifade ediyorsun."
+      },
+      "npc": "How can we include this author's idea in our report properly?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Let's summarize the main point in our own words and cite the author clearly in brackets.",
+          "quality": 3,
+          "feedback": "Akademik dürüstlük ve B2 ifade gücü bir arada!"
+        },
+        {
+          "text": "We should paraphrase it carefully and add the reference at the end.",
+          "quality": 2,
+          "feedback": "Çok doğru bir akademik yazım kuralı!"
+        },
+        {
+          "text": "Copy and paste without the name.",
+          "quality": 1,
+          "feedback": "Kaynak göstermeden kopyalamak akademik kurallara aykırıdır; özetleyip atıf yapalım."
+        },
+        {
+          "text": "Pretend we wrote the whole book ourselves.",
+          "quality": 0,
+          "feedback": "Yazarın emeğine saygı duyup kaynak göstermek her zaman doğrudur."
+        }
+      ]
+    },
+    {
+      "id": "library-r12",
+      "level": "B2",
+      "situation": {
+        "en": "You are reflecting on why public libraries matter for equal opportunity.",
+        "tr": "Halk kütüphanelerinin fırsat eşitliği için neden önemli olduğunu değerlendiriyorsun."
+      },
+      "npc": "Why do you think free libraries remain essential even in the digital age?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "They give every learner equal access to quiet space, books, and guidance regardless of income.",
+          "quality": 3,
+          "feedback": "Derinlikli, akıcı ve çok güçlü bir değerlendirme!"
+        },
+        {
+          "text": "Because anyone can study there for free and find trustworthy resources.",
+          "quality": 2,
+          "feedback": "Çok net ve anlamlı bir bakış açısı!"
+        },
+        {
+          "text": "Libraries have tables and chairs.",
+          "quality": 1,
+          "feedback": "Erişim eşitliği ve ücretsiz kaynak boyutunu vurgulayarak fikrini güçlendirebilirsin."
+        },
+        {
+          "text": "Nobody reads anything anymore.",
+          "quality": 0,
+          "feedback": "Kütüphanelerin toplumsal faydasını öne çıkaran bir yanıt seçebilirsin."
+        }
+      ]
+    }
+  ],
+  "roleCards": [
+    {
+      "id": "library-card-1",
+      "level": "A2",
+      "durationSec": 90,
+      "openingLine": "Good afternoon! Welcome to the BilTAG Library desk. How may I help you?",
+      "roleA": {
+        "role": "Selin Aksoy (Kütüphane Uzmanı)",
+        "goal": "Öğrenciye kitap ödünç alma ve iade süresi hakkında yardımcı ol.",
+        "targetPhrases": ["library card", "due date", "renew online"]
+      },
+      "roleB": {
+        "role": "Kitap Ödünç Alan Öğrenci",
+        "goal": "Bir kitap iste ve iade tarihini sor.",
+        "targetPhrases": ["borrow this book", "how many days", "thank you"]
+      }
+    },
+    {
+      "id": "library-card-2",
+      "level": "B1",
+      "durationSec": 90,
+      "openingLine": "I'm writing an essay on renewable energy—where should I look for reliable facts?",
+      "roleA": {
+        "role": "Prof. Leyla Karahan (Araştırma Rehberi)",
+        "goal": "Akademik veritabanı ve güvenilir kaynak seçimini anlat.",
+        "targetPhrases": ["academic database", "peer-reviewed", "quiet zone"]
+      },
+      "roleB": {
+        "role": "Araştırmacı Öğrenci",
+        "goal": "Kaynakları nasıl alıntılayacağını sor.",
+        "targetPhrases": ["cite sources", "trustworthy", "reserve a room"]
+      }
+    },
+    {
+      "id": "library-card-3",
+      "level": "B2",
+      "durationSec": 120,
+      "openingLine": "Let's review your timed exam results and turn every mistake into progress!",
+      "roleA": {
+        "role": "Dr. Maya Chen (Sınav Stratejisti)",
+        "goal": "Konu bazlı hata analizi ve kendi cümleleriyle özetleme yöntemini öğret.",
+        "targetPhrases": ["group mistakes by topic", "paraphrase", "equal access"]
+      },
+      "roleB": {
+        "role": "YKS-Dil Adayı",
+        "goal": "Zorlandığın konuları paylaş ve çalışma planı oluştur.",
+        "targetPhrases": ["prepositions", "review the rule", "timed practice"]
+      }
+    }
+  ]
+}

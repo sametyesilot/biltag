@@ -1,0 +1,493 @@
+{
+  "areaId": "room",
+  "inviteLines": [
+    {
+      "en": "Knock knock! Would you like to practice English together?",
+      "tr": "Tık tık! Birlikte İngilizce pratik yapmak ister misin?"
+    },
+    {
+      "en": "Hey, up for a quick English duel at your desk?",
+      "tr": "Selam, masanda hızlı bir İngilizce düellosuna var mısın?"
+    },
+    {
+      "en": "Hi there! Shall we test our vocabulary in a friendly round?",
+      "tr": "Merhaba! Kelime bilgimizi dostça bir turda deneyelim mi?"
+    },
+    {
+      "en": "May I come in for a five-minute speaking challenge?",
+      "tr": "Beş dakikalık bir konuşma meydan okuması için girebilir miyim?"
+    }
+  ],
+  "acceptLines": [
+    {
+      "en": "Sure, come on in! Let's get started.",
+      "tr": "Elbette, içeri gel! Hadi başlayalım."
+    },
+    {
+      "en": "I'd love to! Ready when you are.",
+      "tr": "Çok isterim! Sen hazır olduğunda başlayalım."
+    },
+    {
+      "en": "Sounds fun! Pull up a chair and let's go.",
+      "tr": "Kulağa eğlenceli geliyor! Bir sandalye çek ve başlayalım."
+    },
+    {
+      "en": "Great timing! I just finished my warm-up.",
+      "tr": "Harika zamanlama! Isınmamı yeni bitirdim."
+    }
+  ],
+  "declineLines": [
+    {
+      "en": "Thanks for asking, I'm finishing a task right now. Maybe later!",
+      "tr": "Sorduğun için teşekkürler, şu an bir görevi bitiriyorum. Belki sonra!"
+    },
+    {
+      "en": "I appreciate the invite, could we do a round in ten minutes?",
+      "tr": "Davetin için teşekkürler, on dakika sonra bir tur yapabilir miyiz?"
+    },
+    {
+      "en": "Sorry, I'm focusing on my notes today. Catch you next time!",
+      "tr": "Üzgünüm, bugün notlarıma odaklanıyorum. Bir dahaki sefere görüşürüz!"
+    },
+    {
+      "en": "Not this time, thank you! Good luck with your next practice.",
+      "tr": "Bu sefer değil, teşekkür ederim! Sonraki pratiğinde başarılar."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "room-r1",
+      "level": "A1",
+      "situation": {
+        "en": "Your study partner asks how your workspace is organized.",
+        "tr": "Çalışma arkadaşın masanın nasıl düzenlendiğini soruyor."
+      },
+      "npc": "Hi! Where do you keep your English notebook on your desk?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "I keep it next to my desk lamp so I can find it easily.",
+          "quality": 3,
+          "feedback": "Harika, net ve doğal bir yer tarifi verdin!"
+        },
+        {
+          "text": "It is on the desk near the lamp.",
+          "quality": 2,
+          "feedback": "Güzel ve anlaşılır bir yanıt, çok iyi!"
+        },
+        {
+          "text": "My notebook is desk.",
+          "quality": 1,
+          "feedback": "İyi deneme; 'on the desk' diyerek cümleyi tamamlayabilirsin."
+        },
+        {
+          "text": "Yes, I am sleeping yesterday.",
+          "quality": 0,
+          "feedback": "Soruyu tekrar okuyup eşyanın yerini söyleyerek tekrar deneyebilirsin."
+        }
+      ]
+    },
+    {
+      "id": "room-r2",
+      "level": "A1",
+      "situation": {
+        "en": "You are welcoming a friend into your virtual room.",
+        "tr": "Bir arkadaşını sanal odana buyur ediyorsun."
+      },
+      "npc": "Thanks for inviting me! Your room looks super cozy.",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Thank you! Feel free to look around and sit down.",
+          "quality": 3,
+          "feedback": "Çok kibar ve samimi bir karşılama cümlesi!"
+        },
+        {
+          "text": "Thanks, please sit here.",
+          "quality": 2,
+          "feedback": "Kısa ve nazik bir yanıt, tebrikler!"
+        },
+        {
+          "text": "Room is good, you welcome.",
+          "quality": 1,
+          "feedback": "Güzel niyet; 'You are welcome!' kalıbı tam oturur."
+        },
+        {
+          "text": "I don't know the bus stop.",
+          "quality": 0,
+          "feedback": "Konuyla uyumlu bir teşekkür cümlesi seçmek harika olur."
+        }
+      ]
+    },
+    {
+      "id": "room-r3",
+      "level": "A1",
+      "situation": {
+        "en": "Digital Safety (Password): A teammate asks for your account password.",
+        "tr": "Dijital Güvenlik (Şifre): Bir takım arkadaşın hesap şifreni soruyor."
+      },
+      "npc": "Hey, can you send me your login password so I can check your score?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Sorry, I never share my password with anyone. Let me show you my screen instead.",
+          "quality": 3,
+          "feedback": "Mükemmel! Şifreni korudun ve güvenli bir alternatif sundun."
+        },
+        {
+          "text": "No, passwords should stay private.",
+          "quality": 2,
+          "feedback": "Doğru ve güvenli bir sınır koydun, harika!"
+        },
+        {
+          "text": "Maybe I can give you half of my password.",
+          "quality": 1,
+          "feedback": "Dikkatli ol; şifrenin hiçbir kısmını paylaşmamak en güvenlisidir."
+        },
+        {
+          "text": "Sure, my password is password123.",
+          "quality": 0,
+          "feedback": "Şifreleri kimseyle paylaşmamak ve güçlü şifre seçmek güvenliğimiz için şarttır."
+        }
+      ]
+    },
+    {
+      "id": "room-r4",
+      "level": "A2",
+      "situation": {
+        "en": "You are explaining your daily study routine at your setup.",
+        "tr": "Masanın başında günlük çalışma rutinini anlatıyorsun."
+      },
+      "npc": "How long do you usually practice English in the evening?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "I usually practice for twenty minutes after dinner before checking my messages.",
+          "quality": 3,
+          "feedback": "Süre ve zaman zarfını harika birleştirdin!"
+        },
+        {
+          "text": "I study for twenty minutes every evening.",
+          "quality": 2,
+          "feedback": "Çok açık ve doğru bir rutin ifadesi!"
+        },
+        {
+          "text": "Twenty minutes I do.",
+          "quality": 1,
+          "feedback": "Mesajın anlaşılıyor; fiili başa alarak 'I practice for twenty minutes' diyebilirsin."
+        },
+        {
+          "text": "I ate pizza at twenty minutes.",
+          "quality": 0,
+          "feedback": "Çalışma süreni 'for ... minutes' kalıbıyla ifade etmek çok işine yarar."
+        }
+      ]
+    },
+    {
+      "id": "room-r5",
+      "level": "A2",
+      "situation": {
+        "en": "Digital Safety (Phishing): A strange pop-up promises free coins if you click.",
+        "tr": "Dijital Güvenlik (Oltalama): Şüpheli bir pencere tıklarsan bedava jeton vaat ediyor."
+      },
+      "npc": "Whoa, I got a weird message saying 'Click this unknown link for 5,000 free coins!' Should I open it?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "No, don't click it! It looks like a phishing link trying to steal your account.",
+          "quality": 3,
+          "feedback": "Harika! Oltalama (phishing) tuzağını anında fark ettin."
+        },
+        {
+          "text": "Never click unknown links; let's close and report it.",
+          "quality": 2,
+          "feedback": "Çok doğru ve bilinçli bir dijital güvenlik tepkisi!"
+        },
+        {
+          "text": "Click it once just to see if it works.",
+          "quality": 1,
+          "feedback": "Şüpheli bağlantılara bir kez bile tıklamak riskli olabilir, dikkatli olalım."
+        },
+        {
+          "text": "Yes, type your email and password right away!",
+          "quality": 0,
+          "feedback": "Bilinmeyen bağlantılara asla kişisel bilgi girilmemelidir."
+        }
+      ]
+    },
+    {
+      "id": "room-r6",
+      "level": "A2",
+      "situation": {
+        "en": "You want to turn on your desk lamp because the room is getting dark.",
+        "tr": "Oda karardığı için masa lambanı açmak istiyorsun."
+      },
+      "npc": "It's getting a bit hard to read the notes on your screen.",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "You're right, let me switch on the desk lamp so we can see better.",
+          "quality": 3,
+          "feedback": "Çok doğal ve çözüm odaklı bir yanıt!"
+        },
+        {
+          "text": "I'll turn on the light right now.",
+          "quality": 2,
+          "feedback": "Kısa, net ve doğru bir ifade!"
+        },
+        {
+          "text": "Lamp open now.",
+          "quality": 1,
+          "feedback": "Işıklar için 'open' yerine 'turn on' veya 'switch on' kullanmak daha doğrudur."
+        },
+        {
+          "text": "Let's throw the lamp out the window.",
+          "quality": 0,
+          "feedback": "Duruma uygun olarak lambayı açmayı teklif etmek daha iyi olur."
+        }
+      ]
+    },
+    {
+      "id": "room-r7",
+      "level": "B1",
+      "situation": {
+        "en": "You are giving feedback on a friend's desk setup.",
+        "tr": "Bir arkadaşının masa düzeni hakkında yorum yapıyorsun."
+      },
+      "npc": "I just added a second monitor and a small plant to my desk. What do you think?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "It looks really balanced! The plant adds warmth while the second screen boosts productivity.",
+          "quality": 3,
+          "feedback": "Hem iltifat ettin hem de sebebini harika açıkladın!"
+        },
+        {
+          "text": "It looks great and very comfortable for studying.",
+          "quality": 2,
+          "feedback": "Güzel ve destekleyici bir geri bildirim!"
+        },
+        {
+          "text": "Plant is green and monitor is big.",
+          "quality": 1,
+          "feedback": "Doğru gözlem; 'adds a nice touch' gibi kalıplarla cümleyi zenginleştirebilirsin."
+        },
+        {
+          "text": "I prefer buying groceries at the market.",
+          "quality": 0,
+          "feedback": "Arkadaşının yeni masa düzenine odaklanan bir yorum seçebilirsin."
+        }
+      ]
+    },
+    {
+      "id": "room-r8",
+      "level": "B1",
+      "situation": {
+        "en": "Digital Safety (Fake News): Your friend shares a shocking headline from an unknown blog.",
+        "tr": "Dijital Güvenlik (Sahte Haber): Arkadaşın bilinmeyen bir blogdan şok edici bir başlık paylaşıyor."
+      },
+      "npc": "Did you see this? A random post claims the exam was canceled tomorrow!",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Hold on, let's check the official school website before believing or sharing it.",
+          "quality": 3,
+          "feedback": "Süper! Sahte habere karşı kaynak doğrulaması önerdin."
+        },
+        {
+          "text": "That might be fake news; we should verify it with a trusted source.",
+          "quality": 2,
+          "feedback": "Çok yerinde bir doğrulama alışkanlığı!"
+        },
+        {
+          "text": "Maybe it's true, let's ask everyone in the chat.",
+          "quality": 1,
+          "feedback": "Doğrulanmamış bilgiyi yaymadan önce resmi kaynağı kontrol etmek daha güvenlidir."
+        },
+        {
+          "text": "Awesome, let's repost it everywhere immediately!",
+          "quality": 0,
+          "feedback": "Kaynak kontrolü yapmadan sansasyonel haberleri paylaşmamak gerekir."
+        }
+      ]
+    },
+    {
+      "id": "room-r9",
+      "level": "B1",
+      "situation": {
+        "en": "You are suggesting a short break using the Pomodoro technique.",
+        "tr": "Pomodoro tekniğiyle kısa bir mola öneriyorsun."
+      },
+      "npc": "We have been solving vocabulary tasks for twenty-five minutes straight.",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Let's take a five-minute stretch break so we stay focused for the next session.",
+          "quality": 3,
+          "feedback": "Akıcı bir öneri ve harika bir neden-sonuç bağı!"
+        },
+        {
+          "text": "Shall we rest for five minutes and drink some water?",
+          "quality": 2,
+          "feedback": "Çok nazik ve sağlıklı bir öneri!"
+        },
+        {
+          "text": "Stop now five minute.",
+          "quality": 1,
+          "feedback": "Önerini 'Let's take a five-minute break' şeklinde yumuşatabilirsin."
+        },
+        {
+          "text": "Let's run ten kilometers inside the room.",
+          "quality": 0,
+          "feedback": "Kısa ve gerçekçi bir mola önerisi çok daha uygun olur."
+        }
+      ]
+    },
+    {
+      "id": "room-r10",
+      "level": "B2",
+      "situation": {
+        "en": "You are discussing how environment design affects concentration.",
+        "tr": "Ortam tasarımının odaklanmayı nasıl etkilediğini tartışıyorsun."
+      },
+      "npc": "Do you think keeping a tidy desk actually improves how fast you learn?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Definitely—reducing visual clutter helps my mind stay calm and retain new phrases longer.",
+          "quality": 3,
+          "feedback": "Harika kelime seçimi ('visual clutter', 'retain') ve ikna edici argüman!"
+        },
+        {
+          "text": "Yes, a clean workspace makes it much easier to concentrate without distractions.",
+          "quality": 2,
+          "feedback": "Çok net ve akıcı bir B2 açıklaması!"
+        },
+        {
+          "text": "Clean desk is good because messy is bad for eyes.",
+          "quality": 1,
+          "feedback": "Fikrin doğru; 'distractions' veya 'focus' gibi sözcüklerle güçlendirebilirsin."
+        },
+        {
+          "text": "I never clean my desk because desks are made of pizza.",
+          "quality": 0,
+          "feedback": "Konuyla ilgili ciddi ve akıcı bir görüş paylaşmak puana katkı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "room-r11",
+      "level": "B2",
+      "situation": {
+        "en": "You are resolving a polite disagreement about which background sound helps study.",
+        "tr": "Çalışırken hangi arka plan sesinin yardımcı olduğu konusunda nazikçe fikir ayrılığını çözüyorsun."
+      },
+      "npc": "I prefer studying in total silence, whereas you like soft rain sounds.",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "I see your point; how about wearing headphones so we both enjoy our preferred setup?",
+          "quality": 3,
+          "feedback": "Mükemmel uzlaşma dili ve empati!"
+        },
+        {
+          "text": "That's fair—I can mute my audio while we work together.",
+          "quality": 2,
+          "feedback": "Çok düşünceli ve iş birliğine açık bir yaklaşım!"
+        },
+        {
+          "text": "Rain is better than silence, you should try.",
+          "quality": 1,
+          "feedback": "Farklı tercihlere alan açan bir çözüm sunmak iletişimi güçlendirir."
+        },
+        {
+          "text": "Turn up the drums to maximum volume!",
+          "quality": 0,
+          "feedback": "Sessizliği tercih eden arkadaşına saygılı bir orta yol bulabilirsin."
+        }
+      ]
+    },
+    {
+      "id": "room-r12",
+      "level": "B2",
+      "situation": {
+        "en": "You are wrapping up a successful co-study session.",
+        "tr": "Verimli bir ortak çalışma oturumunu kapatıyorsun."
+      },
+      "npc": "We covered twenty new words today! What's our plan for tomorrow?",
+      "timeLimitSec": 15,
+      "options": [
+        {
+          "text": "Let's review today's tricky words first, then move on to a listening challenge.",
+          "quality": 3,
+          "feedback": "Stratejik, net ve motive edici bir kapanış planı!"
+        },
+        {
+          "text": "Tomorrow we can practice these words in a short dialogue.",
+          "quality": 2,
+          "feedback": "Harika bir sonraki adım önerisi!"
+        },
+        {
+          "text": "Tomorrow same time maybe.",
+          "quality": 1,
+          "feedback": "Planı bir fiille tamamlayarak ('Let's meet at the same time') netleştirebilirsin."
+        },
+        {
+          "text": "I will forget everything on purpose.",
+          "quality": 0,
+          "feedback": "Öğrendiklerini pekiştirecek pozitif bir plan seçmek harika olur."
+        }
+      ]
+    }
+  ],
+  "roleCards": [
+    {
+      "id": "room-card-1",
+      "level": "A2",
+      "durationSec": 90,
+      "openingLine": "Welcome to my study desk! What item helps you focus the most?",
+      "roleA": {
+        "role": "Dr. Zeynep Demir (Odaklanma Koçu)",
+        "goal": "Arkadaşına verimli bir çalışma masası kurmasında rehberlik et.",
+        "targetPhrases": ["desk lamp", "stay focused", "take a short break"]
+      },
+      "roleB": {
+        "role": "Misafir Öğrenci",
+        "goal": "Çalışma alışkanlıklarını anlat ve bir öneri iste.",
+        "targetPhrases": ["every evening", "next to", "sounds helpful"]
+      }
+    },
+    {
+      "id": "room-card-2",
+      "level": "B1",
+      "durationSec": 90,
+      "openingLine": "I just received a strange message promising free rewards. Should I be careful?",
+      "roleA": {
+        "role": "Elif Yılmaz (Dijital Güvenlik Mentorü)",
+        "goal": "Şüpheli bağlantılara ve şifre paylaşımına karşı güvenli adımları açıkla.",
+        "targetPhrases": ["unknown link", "keep private", "verify the source"]
+      },
+      "roleB": {
+        "role": "Meraklı Öğrenci",
+        "goal": "Mesajın neden riskli olduğunu sor ve nasıl korunacağını öğren.",
+        "targetPhrases": ["phishing", "official website", "good idea"]
+      }
+    },
+    {
+      "id": "room-card-3",
+      "level": "B2",
+      "durationSec": 120,
+      "openingLine": "Let's design a distraction-free 25-minute English sprint together!",
+      "roleA": {
+        "role": "Prof. Amara Okafor (Eğitim Tasarımcısı)",
+        "goal": "Ortak çalışma kuralları ve tekrar stratejisi öner.",
+        "targetPhrases": ["visual clutter", "retain vocabulary", "preferred setup"]
+      },
+      "roleB": {
+        "role": "Çalışma Ortağı",
+        "goal": "Kendi öğrenme tercihini paylaş ve ortak plana katıl.",
+        "targetPhrases": ["I see your point", "review first", "sounds like a plan"]
+      }
+    }
+  ]
+}

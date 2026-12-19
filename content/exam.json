@@ -1,0 +1,174 @@
+{
+  "title": "BilTAG Sınav Köşesi — YDS / YKS-Dil Deneme Seti",
+  "description": "Kelime, gramer, cümle tamamlama ve okuma sorularından oluşan konu etiketli ücretsiz pratik seti.",
+  "questions": [
+    {
+      "id": "yds-1",
+      "topic": "Tense",
+      "level": "B1",
+      "question": "By the time the librarian arrived at the desk, the students ___ all the reference books.",
+      "options": [
+        "already found",
+        "had already found",
+        "have already been finding",
+        "will already find"
+      ],
+      "answer": 1,
+      "explanation": "Geçmişteki bir olaydan daha önce tamamlanmış eylem için Past Perfect (had + V3) kullanılır."
+    },
+    {
+      "id": "yds-2",
+      "topic": "Vocabulary",
+      "level": "B1",
+      "question": "Could you tell me whether this rare dictionary is ___ for overnight borrowing?",
+      "options": [
+        "available",
+        "avoidable",
+        "ambitious",
+        "accurate"
+      ],
+      "answer": 0,
+      "explanation": "\"available\" ödünç alınabilir veya kullanıma müsait anlamında kullanılır."
+    },
+    {
+      "id": "yds-3",
+      "topic": "Preposition",
+      "level": "A2",
+      "question": "The silent study corner is ___ the second floor, right next to the science shelf.",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "by"
+      ],
+      "answer": 1,
+      "explanation": "Bina katlarından bahsederken \"on the second floor\" edatı kullanılır."
+    },
+    {
+      "id": "yds-4",
+      "topic": "Phrasal Verb",
+      "level": "B2",
+      "question": "Please ___ the registration form before Friday so that we can renew your membership card.",
+      "options": [
+        "fill in",
+        "put off",
+        "turn down",
+        "break into"
+      ],
+      "answer": 0,
+      "explanation": "\"fill in\" bir formu doldurmak anlamındaki deyimsel fiildir."
+    },
+    {
+      "id": "yds-5",
+      "topic": "Conjunction",
+      "level": "B1",
+      "question": "___ the weather was rainy, the students walked to the library to finish their group project.",
+      "options": [
+        "Although",
+        "Because",
+        "Therefore",
+        "Unless"
+      ],
+      "answer": 0,
+      "explanation": "Zıtlık bildiren bir yan cümleyi bağlamak için \"Although\" (rağmen) kullanılır."
+    },
+    {
+      "id": "yds-6",
+      "topic": "Sentence Completion",
+      "level": "B1",
+      "question": "If you practice speaking English for ten minutes every day, ___.",
+      "options": [
+        "your fluency will noticeably improve over time",
+        "you had forgotten the basic rules last week",
+        "nobody was listening to the announcement",
+        "the library had been closed yesterday"
+      ],
+      "answer": 0,
+      "explanation": "First Conditional (If + Present Simple) yapısı gelecek zamanlı sonuç cümlesiyle (will + V1) tamamlanır."
+    },
+    {
+      "id": "yds-7",
+      "topic": "Relative Clause",
+      "level": "B2",
+      "question": "The mentor ___ helped us prepare the presentation is an experienced linguist.",
+      "options": [
+        "which",
+        "who",
+        "whose",
+        "where"
+      ],
+      "answer": 1,
+      "explanation": "İnsan öznesini niteleyen ilgi cümleciğinde özne konumunda \"who\" kullanılır."
+    },
+    {
+      "id": "yds-8",
+      "topic": "Modal",
+      "level": "A2",
+      "question": "You ___ return borrowed books on time; otherwise, other students cannot use them.",
+      "options": [
+        "must",
+        "might not",
+        "could have",
+        "used to"
+      ],
+      "answer": 0,
+      "explanation": "Zorunluluk ve kural ifade etmek için \"must\" kip belirteci kullanılır."
+    },
+    {
+      "id": "yds-9",
+      "topic": "Vocabulary",
+      "level": "B2",
+      "question": "Reading bilingual stories regularly can ___ your vocabulary and reading speed.",
+      "options": [
+        "expand",
+        "decline",
+        "postpone",
+        "interrupt"
+      ],
+      "answer": 0,
+      "explanation": "\"expand\" kelime dağarcığını genişletmek ve geliştirmek anlamında kullanılır."
+    },
+    {
+      "id": "yds-10",
+      "topic": "Reading",
+      "level": "B1",
+      "question": "\"Silent zone: Keep devices muted and avoid phone calls.\" What does this notice ask visitors to do?",
+      "options": [
+        "Leave their bags at the main gate",
+        "Turn off sound on phones and refrain from calling",
+        "Read aloud with their study partners",
+        "Return all laptops before midday"
+      ],
+      "answer": 1,
+      "explanation": "\"Keep devices muted\" cihazların sesini kapatmayı, \"avoid phone calls\" ise telefon görüşmesi yapmamayı ifade eder."
+    },
+    {
+      "id": "yds-11",
+      "topic": "Sentence Completion",
+      "level": "B2",
+      "question": "Not only did she finish the reading assignment early, ___.",
+      "options": [
+        "but she also summarized the key arguments clearly",
+        "so she never opened the notebook again",
+        "while the library was closing last month",
+        "or the exam had already started"
+      ],
+      "answer": 0,
+      "explanation": "\"Not only ... but also ...\" paralel yapıyı tamamlayan bağlaç kalıbıdır."
+    },
+    {
+      "id": "yds-12",
+      "topic": "Preposition",
+      "level": "B1",
+      "question": "Students are encouraged to collaborate ___ their peers during the afternoon workshop.",
+      "options": [
+        "with",
+        "against",
+        "amongst to",
+        "from"
+      ],
+      "answer": 0,
+      "explanation": "\"collaborate with\" biriyle iş birliği yapmak anlamında kullanılan sabit edatlı fiildir."
+    }
+  ]
+}
