@@ -449,12 +449,17 @@
       "roleA": {
         "role": "Selin Aksoy (Kütüphane Uzmanı)",
         "goal": "Öğrenciye kitap ödünç alma ve iade süresi hakkında yardımcı ol.",
-        "targetPhrases": ["library card", "due date", "renew online"]
+        "targetPhrases": [
+          "Would you mind keeping your voice down?"
+        ]
       },
       "roleB": {
         "role": "Kitap Ödünç Alan Öğrenci",
         "goal": "Bir kitap iste ve iade tarihini sor.",
-        "targetPhrases": ["borrow this book", "how many days", "thank you"]
+        "targetPhrases": [
+          "How long can I borrow this book?",
+          "When is it due?"
+        ]
       }
     },
     {
@@ -465,12 +470,16 @@
       "roleA": {
         "role": "Prof. Leyla Karahan (Araştırma Rehberi)",
         "goal": "Akademik veritabanı ve güvenilir kaynak seçimini anlat.",
-        "targetPhrases": ["academic database", "peer-reviewed", "quiet zone"]
+        "targetPhrases": [
+          "Would you mind keeping your voice down?"
+        ]
       },
       "roleB": {
         "role": "Araştırmacı Öğrenci",
         "goal": "Kaynakları nasıl alıntılayacağını sor.",
-        "targetPhrases": ["cite sources", "trustworthy", "reserve a room"]
+        "targetPhrases": [
+          "Where can I find the science section?"
+        ]
       }
     },
     {
@@ -481,12 +490,17 @@
       "roleA": {
         "role": "Dr. Maya Chen (Sınav Stratejisti)",
         "goal": "Konu bazlı hata analizi ve kendi cümleleriyle özetleme yöntemini öğret.",
-        "targetPhrases": ["group mistakes by topic", "paraphrase", "equal access"]
+        "targetPhrases": [
+          "Is this seat taken?"
+        ]
       },
       "roleB": {
         "role": "YKS-Dil Adayı",
         "goal": "Zorlandığın konuları paylaş ve çalışma planı oluştur.",
-        "targetPhrases": ["prepositions", "review the rule", "timed practice"]
+        "targetPhrases": [
+          "Can you recommend a good novel?",
+          "Can I renew it online?"
+        ]
       }
     }
   ]

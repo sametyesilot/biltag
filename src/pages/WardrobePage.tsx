@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'motion/react'
 import { Check, Lock } from 'lucide-react'
 import type { WardrobeItem } from '@/types'
+import { wearWardrobeItem } from '@/firebase'
 import { AvatarPreview } from '@/three'
 import { RARITY_META } from '@/styles/tailwind-theme'
 import { getWardrobeItems } from '@/ui/contentLoader'
@@ -28,6 +29,7 @@ export function WardrobePage() {
   const catalog = useMemo(() => getWardrobeItems(), [])
   const [slotFilter, setSlotFilter] = useState<SlotFilter>('all')
   const [pose, setPose] = useState<'idle' | 'solving'>('idle')
+  const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null)
 
   useEffect(() => {
@@ -49,8 +51,21 @@ export function WardrobePage() {
 
   const styleScore = useMemo(() => computeWardrobeStyleScore(user.avatar), [user.avatar])
 
-  function handleSelectItem(item: WardrobeItem) {
+  async function handleSelectItem(item: WardrobeItem) {
     const owned = user.ownedWardrobe.includes(item.id)
+    if (user.authMode === 'google') {
+      if (busy) return
+      setBusy(true)
+      try {
+        await wearWardrobeItem(item, user.avatar, catalog)
+        setNotice({ ok: true, text: `${item.nameTr} ${owned ? 'giyildi!' : 'satın alındı ve giyildi!'}` })
+      } catch (error) {
+        setNotice({ ok: false, text: error instanceof Error ? error.message : 'Satın alınamadı.' })
+      } finally {
+        setBusy(false)
+      }
+      return
+    }
     if (owned) {
       appActions.equipWardrobeItem(item)
       setNotice({ ok: true, text: `${item.nameTr} giyildi!` })
@@ -210,8 +225,8 @@ export function WardrobePage() {
                     ) : (
                       <button
                         type="button"
-                        disabled={!isOwned && (!lock.unlocked || missingCoin > 0)}
-                        onClick={() => handleSelectItem(item)}
+                        disabled={busy || (!isOwned && (!lock.unlocked || missingCoin > 0))}
+                        onClick={() => void handleSelectItem(item)}
                         aria-label={`${item.nameTr}: ${isOwned ? t('wardrobe.equip') : lock.unlocked ? t('shop.buy') : 'locked'}`}
                         className={`min-h-11 cursor-pointer rounded-full px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-slate-300 ${
                           isOwned

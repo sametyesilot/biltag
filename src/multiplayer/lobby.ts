@@ -23,6 +23,26 @@ export function selectCandidates(
     .sort((a, b) => Number(b.invitable) - Number(a.invitable) || a.displayName.localeCompare(b.displayName, 'tr'))
 }
 
+/** How many people are in the open rooms of each area right now. */
+export function useAreaCounts(): Partial<Record<AreaId, number>> {
+  const uid = useAuth().user?.uid
+  const [counts, setCounts] = useState<Partial<Record<AreaId, number>>>({})
+  useEffect(() => {
+    setCounts({})
+    if (!uid) return
+    return onValue(
+      ref(services().realtime, 'areaPlayers'),
+      (s) => {
+        const next: Partial<Record<AreaId, number>> = {}
+        for (const { areaId } of Object.values((s.val() ?? {}) as Record<string, Entry>)) next[areaId] = (next[areaId] ?? 0) + 1
+        setCounts(next)
+      },
+      (error) => console.warn('Oda sayıları okunamadı', error.message),
+    )
+  }, [uid])
+  return counts
+}
+
 /** Idle players in every open room of one area, or of all areas when `areaId` is omitted. */
 export function usePlayersInArea(areaId?: AreaId): DuelCandidate[] {
   const uid = useAuth().user?.uid

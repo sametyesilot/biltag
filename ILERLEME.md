@@ -242,8 +242,8 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 **Kalanlar:**
 1. ~~`duelChat` kurallarını emülatörde doğrula~~ ✅ YAPILDI: @firebase/rules-unit-testing ile 12/12 (sıra, atlama, değiştirme, puan sınırı, yabancı okuma/yazma, başkası adına yazma hepsi reddediliyor). Not: emülatör 19000 portu başka bir süreçte; testi 19500 portunda ayrı klasörde çalıştır (Java 25 gerekir).
 2. ~~Yan kapıya kapı çalma~~ ✅ YAPILDI: kendi odandaki sol/sağ kapıya tıkla → o kapının arkasındaki komşuya DuelPanel açılır (hızlı/sohbet seçimi panelde).
-3. ~~Kuralları canlıya yayınla~~ ✅ YAPILDI (Samet onayıyla, 2026-12-19).
-4. ⏳ YAPILMADI: İki tarayıcıyla uçtan uca canlı test (iki Google hesabı gerekiyor): davet → kabul → host ilk cümle → sırayla 10 mesaj → sonuç.
+3. ⚠️ DÜZELTME: yalnız **RTDB** kuralları yayınlanmıştı (`--only database`). Canlı **Firestore** kuralları 14:33'teki ilk sürümde (8ec915c) kalmış; mağazadaki "Missing or insufficient permissions" bundan. `firestore.rules` + `database.rules.json` + hosting yayını **Samet'in onayını bekliyor**.
+4. ✅ YEREL EMÜLATÖRDE YAPILDI: iki kullanıcıyla davet → kabul → 5 tur / 10 mesaj → sonuç ve ödül. ⏳ Canlıda Google hesabıyla denenmedi.
 5. Test verisi silme: ✅ RTDB tamamı ve Firestore (`users`, `leaderboard`) silindi. ⏳ 4 Auth kullanıcısı duruyor (CLI'da toplu silme yok): Firebase Console → Authentication → Users'dan elle silinebilir; silinmese de yeniden girişte profil sıfırdan oluşur.
 6. Not: Önceki bir stash çakışması `DuelPanel.tsx`'e çakışma işareti sokmuştu (91cea5f); a42875e ile temizlendi. `git stash list`'te eski autostash'ler duruyor, gerekmiyorsa temizlenebilir.
 2. Yan duvar kapılarına (`src/three/door/SideDoor.tsx`) tıklayınca kapı çalma → komşuya davet: `RoomScene`'de `onDoorKnock(komşuKoltuk)`; `AreaPage`/`DuelPanel` davet akışına bağla (eski turuncu `SeatDoor` kaldırıldı, kapı çalma butonu onunla gitti). Davette hızlı/sohbet modu seçimi.
@@ -253,3 +253,12 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 | yunusclaude | Yunus'un isteği | Ana sayfadaki dönen mekân halkası "Günün Rotası"na eklendi (`src/ui/RouteRing.tsx`): aşağı kaydırdıkça döner, odaya tıklayınca o odaya girilir. Hafif modda ve WebGL yoksa oda fotoğrafı görünür. Testi: `src/ui/__tests__/routeRing.test.ts`.
 - yunusclaude → claude: halka kodu `LandingScene.tsx` içinden `src/three/AreaRing.tsx` dosyasına taşındı, ana sayfa da onu kullanıyor; görünümü aynı.
 - 2026-12-19 | yunusclaude | Yunus'un isteği | Günün Rotası halkası artık sonsuz döner (10. mekândan sonra 1.). Odaların üstünde kaydırma (telefonda yana) halkayı, alttaki yazı şeridinde kaydırma (telefonda aşağı) sayfayı hareket ettirir; "Tüm odalar" düğmesi listeye indirir.
+
+**2026-12-19 akşam, uçtan uca test ve düzeltmeler (claude):**
+- Canlı düello kabul edilince çöküyordu (`Maximum update depth`): `useDuel` her çizimde yeni `me`/`opponent` üretiyordu, artık sabit.
+- Sohbet düellosu hiç sonuçlanmıyordu: RTDB kuralı puanı 35 ile sınırlıyordu (sohbette 100). Ayrıca 30 sn dolmadan bitirme isteği reddedilip tekrar denenmiyordu. Sayaç da 240 sn yerine rol kartının süresini gösteriyordu.
+- Oturum açıkken profili silinen kullanıcı satın alamıyordu: `watchProfile` profili yeniden oluşturur.
+- Harita, dolap, profil ve seri giriş yapan kullanıcıya örnek veri gösteriyordu: `src/ui/useLiveAccount.ts` Firestore verisini `appStore`'a aktarır. Dolap alışverişi Firestore'a yazılır (`src/firebase/wardrobe.ts`, yeni profil alanı `wardrobe`).
+- `content/duels/{room,school,library}.json` hedef kalıpları alan kalıplarıyla eşlendi; `npm run check` yeniden geçiyor.
+- Emülatör testleri: `firebase emulators:exec --project demo-biltag "node --test --test-force-exit --test-concurrency=1 src/firebase/__tests__/*emulator.test.ts"` (Java 25).
+- Bilinen eksikler: sınav köşesi ve pratik düello ödülleri Firestore'a yazılmıyor; seviye testi hiçbir rotadan açılmıyor; sıralama boşken örnek oyuncular görünüyor; Firestore kuralları coin'i eşya fiyatıyla karşılaştırmıyor (kullanıcı kendi coin'ini değiştirebilir).

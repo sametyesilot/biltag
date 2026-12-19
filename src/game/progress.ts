@@ -9,7 +9,7 @@ import { writeStats, commitResult, recordTaskResult, type PendingResult } from '
 import { buyItem, placeItem, computePower } from './economy.ts'
 import { useEffect, useState } from 'react'
 import { writeBatch, doc, getDoc, onSnapshot, runTransaction, serverTimestamp } from 'firebase/firestore'
-import { services, useAuth } from '../firebase/client.ts'
+import { services, useAuth, watchProfile } from '../firebase/client.ts'
 import { totals } from '../firebase/leaderboard.ts'
 import { updateMyPresence, useSession } from '../multiplayer/room.ts'
 import { awaitVerdict, opponentOf, serverNow } from '../multiplayer/duel.ts'
@@ -300,14 +300,14 @@ export function useAreaProgress(areaId: AreaId) {
   useEffect(() => {
     setProfile(undefined)
     setArea(emptyArea())
-    if (!uid) return
+    if (!user || !uid) return
     const ref = doc(services().db, 'users', uid)
     const visit = () => {
       if (navigator.onLine) void visitArea(uid, areaId).catch(setError)
     }
     visit()
     window.addEventListener('online', visit)
-    const stop = onSnapshot(ref, (s) => setProfile(s.data() as UserProfile), setError)
+    const stop = watchProfile(user, setProfile, setError)
     const stopArea = onSnapshot(
       doc(ref, 'areas', areaId),
       (s) => setArea((s.data() as UserArea) ?? emptyArea()),
@@ -318,7 +318,7 @@ export function useAreaProgress(areaId: AreaId) {
       stopArea()
       window.removeEventListener('online', visit)
     }
-  }, [uid, areaId])
+  }, [user, uid, areaId])
   useEffect(() => {
     if (room?.areaId === areaId && room.uid === uid && profile) {
       void updateMyPresence({ power: area.power, placed: area.placed, level: profile.level }).catch(

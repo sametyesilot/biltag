@@ -12,6 +12,7 @@ import type {
   ScenarioDef,
   TaskDef,
   UserArea,
+  UserProfile,
   WardrobeItem,
 } from '@/types'
 import {
@@ -393,6 +394,40 @@ const ECONOMY_ERROR_TR: Record<string, string> = {
 }
 
 export const appActions = {
+  /** Live profile replaces the sample user. */
+  syncProfile(uid: string, profile: UserProfile) {
+    const dressed = profile.avatar?.outfitIds?.length > 0
+    state = syncUserToRooms({
+      ...state,
+      user: {
+        uid,
+        displayName: profile.displayName,
+        level: profile.level,
+        coin: profile.coin,
+        streak: profile.streak,
+        authMode: 'google',
+        avatar: dressed ? profile.avatar : DEFAULT_AVATAR,
+        ownedWardrobe: [
+          ...getWardrobeItems().filter((item) => item.default).map((item) => item.id),
+          ...(profile.wardrobe ?? []),
+        ],
+      },
+    })
+    emit()
+  },
+
+  /** Live areas replace the sample ones; an area never visited is empty. */
+  syncAreas(live: Partial<Record<AreaId, UserArea>>) {
+    const areas = { ...state.areas }
+    const areaEarned = { ...state.areaEarned }
+    for (const id of AREA_ORDER) {
+      areas[id] = live[id] ?? { tokens: 0, power: 0, placed: {}, owned: [], completedScenarios: [] }
+      areaEarned[id] = areas[id].tokens
+    }
+    state = syncUserToRooms({ ...state, areas, areaEarned })
+    emit()
+  },
+
   signIn(mode: 'guest' | 'google', displayName?: string) {
     const trimmed = displayName?.trim()
     const nextName =

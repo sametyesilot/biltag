@@ -5,6 +5,7 @@ import { useGSAP } from '@gsap/react'
 import { AREA_ROUTE_META, getAllAreas } from '@/ui/contentLoader'
 import { useAppStore } from '@/ui/appStore'
 import { useAdaptiveUser } from '@/firebase'
+import { useAreaCounts } from '@/multiplayer/lobby'
 import { recommendNext } from '@/game/adaptive'
 import { isReducedMotionPreferred } from '@/ui/accessibility'
 import { useI18n } from '@/ui/i18n'
@@ -29,6 +30,7 @@ const PERIOD_FILTER_KEYS = [
 export function MapPage() {
   const state = useAppStore()
   const adaptiveUser = useAdaptiveUser()
+  const onlineCounts = useAreaCounts()
   const { t } = useI18n()
   const containerRef = useRef<HTMLDivElement>(null)
   const [period, setPeriod] = useState<PeriodFilter>('all')
@@ -140,7 +142,7 @@ export function MapPage() {
           <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
             {filteredAreas.map((area, idx) => {
               const userArea = state.areas[area.id]
-              const onlineCount = state.rooms[area.id]?.players.filter((p) => p.online).length ?? 1
+              const onlineCount = onlineCounts[area.id] ?? 0
               const placedCount = Object.keys(userArea?.placed ?? {}).length
               return (
                 <Link

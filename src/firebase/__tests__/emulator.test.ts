@@ -48,10 +48,12 @@ import {
   serverTimestamp,
   goOffline,
 } from 'firebase/database'
-import { loginAsGuest, ensureProfile, updateLeaderboard } from '../index.ts'
+import { ensureProfile, updateLeaderboard } from '../index.ts'
 import { claimSeat, joinRoom, leaveRoom, sendChat, sendReaction } from '../../multiplayer/index.ts'
 
 const port = (name: string, fallback: number) => Number(process.env[name]?.split(':').pop() ?? fallback)
+// Guest login is closed in the app; tests still need a throwaway account.
+const loginAsGuest = async () => ensureProfile((await signInAnonymously(getAuth())).user)
 const enabled = process.env.GCLOUD_PROJECT === 'demo-biltag'
 test(
   'Firebase ownership, concurrent seats, disconnect, chat and totals',

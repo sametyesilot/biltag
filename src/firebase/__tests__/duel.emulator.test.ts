@@ -11,9 +11,12 @@ import {
 } from '../../multiplayer/index.ts'
 import type { AreaDef } from '../../types/index.ts'
 import type { DuelDef, DuelSession } from '../../types/duel.ts'
-import { loginAsGuest } from '../index.ts'
+import { ensureProfile } from '../index.ts'
 
-// Run: npx firebase-tools emulators:exec --project demo-biltag --only auth,firestore,database "npx tsx --test <this file>"
+// Run: npx firebase-tools emulators:exec --project demo-biltag --only auth,firestore,database "node --test --test-force-exit <this file>"
+// Guest login is closed in the app; tests still need a throwaway account.
+const loginAsGuest = async () => ensureProfile((await signInAnonymously(getAuth())).user)
+const port = (name: string, fallback: number) => Number(process.env[name]?.split(':').pop() ?? fallback)
 const enabled = process.env.GCLOUD_PROJECT === 'demo-biltag'
 const read = (path: string) => JSON.parse(readFileSync(new URL('../../../content/' + path, import.meta.url), 'utf8'))
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -27,9 +30,9 @@ test('Duel: invite, rules, forfeit, agreement, limits (6 clients)', { skip: !ena
       i ? 'duel' + i : '[DEFAULT]',
     )
     const auth = getAuth(app), db = getFirestore(app), rt = getDatabase(app)
-    connectAuthEmulator(auth, 'http://127.0.0.1:19099', { disableWarnings: true })
-    connectFirestoreEmulator(db, '127.0.0.1', 18080)
-    connectDatabaseEmulator(rt, '127.0.0.1', 19000)
+    connectAuthEmulator(auth, `http://127.0.0.1:${port('FIREBASE_AUTH_EMULATOR_HOST', 19099)}`, { disableWarnings: true })
+    connectFirestoreEmulator(db, '127.0.0.1', port('FIRESTORE_EMULATOR_HOST', 18080))
+    connectDatabaseEmulator(rt, '127.0.0.1', port('FIREBASE_DATABASE_EMULATOR_HOST', 19000))
     return { app, auth, db, rt, get uid() { return auth.currentUser!.uid } }
   })
   t.after(() => Promise.all(clients.map((c) => deleteApp(c.app))))
@@ -266,6 +269,30 @@ test('Duel: invite, rules, forfeit, agreement, limits (6 clients)', { skip: !ena
     const ninth = await win(near[1], 0)
     assert.deepEqual([ninth.awarded, ninth.limit, ninth.reward], [true, 'daily', { coin: 12, areaToken: 5 }])
     assert.equal(await coins(), paid + 12)
+  })
+
+  await t.test('a chat duel may end with more than 35 points, up to 100', async () => {
+    const host = near[1], id = 'chatcap', slot = 1
+    const room = (await get(ref(host.rt, 'areaPlayers/' + a.uid + '/roomId'))).val()
+    await update(ref(host.rt), {
+      ['duels/' + id]: { areaId: 'cafe', mode: 'chat', expiresAt: Date.now() + 14_000, status: 'invited', hostUid: host.uid, guestUid: a.uid, hostName: 'Rakip',
+        hostAreaId: 'cafe', guestName: 'Misafir', hostRoomId: seats[clients.indexOf(host) - 1].roomId, guestRoomId: room, roundIds: [def.roleCards[0].id],
+        roundCount: 1, round: 0, scores: { [host.uid]: 0, [a.uid]: 0 }, limitSlot: slot, createdAt: serverTimestamp() },
+      ['duelLimits/' + host.uid + '/' + slot]: { id, ts: serverTimestamp() },
+    })
+    await respondInvite(id, true)
+    await sleep(3100)
+    await update(at(host, id), { status: 'active', roundStartedAt: serverTimestamp() })
+    const finish = (points: number) =>
+      update(at(host, id), { status: 'finished', scores: { [host.uid]: 64, [a.uid]: points }, winnerUid: a.uid })
+    await assert.rejects(finish(81)) // not within the first 30 seconds
+    // The emulator's owner token skips the rules: move the start back instead of waiting.
+    const moved = await fetch(`http://127.0.0.1:${port('FIREBASE_DATABASE_EMULATOR_HOST', 19000)}/duels/${id}/roundStartedAt.json?ns=demo-biltag-default-rtdb`,
+      { method: 'PUT', headers: { Authorization: 'Bearer owner' }, body: String(Date.now() - 31_000) })
+    assert.ok(moved.ok)
+    await assert.rejects(finish(101))
+    await finish(81)
+    assert.equal((await load(id)).scores[a.uid], 81)
   })
 
   await t.test('records cannot be forged', async () => {

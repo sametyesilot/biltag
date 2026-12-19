@@ -57,6 +57,7 @@ export interface UserProfile {
   streak: number
   lastActiveAt: import('firebase/firestore').Timestamp
   avatar: Avatar
+  wardrobe?: string[]           // satın alınan kıyafetler (varsayılanlar hariç)
 }
 
 export interface UserArea {

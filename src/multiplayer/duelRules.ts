@@ -31,10 +31,15 @@ export function normalizeDuel(id: string, value: Partial<DuelSession>): DuelSess
   }
 }
 
+/** The database rules refuse to close a chat duel earlier than this. */
+export const CHAT_MIN_MS = 30_000
+/** Time limit of a chat duel: enough for ten messages in turn, whatever the role card says. */
+export const chatSeconds = (cardSec = 60) => Math.max(240, cardSec)
+
 function roundSeconds(duel: DuelSession, def: DuelDef) {
   const id = duel.roundIds[duel.round]
   return duel.mode === 'chat'
-    ? Math.max(240, def.roleCards.find((card) => card.id === id)?.durationSec ?? 60) // sırayla 10 mesaja yetecek süre
+    ? chatSeconds(def.roleCards.find((card) => card.id === id)?.durationSec)
     : (def.rounds.find((round) => round.id === id)?.timeLimitSec ?? 15)
 }
 

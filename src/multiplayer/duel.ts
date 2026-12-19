@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { get, onDisconnect, onValue, push, ref, remove, serverTimestamp, set, update } from 'firebase/database'
 import { services, useAuth } from '../firebase/client.ts'
 import type { DuelOutcome } from '../game/duelRewards.ts'
@@ -420,13 +420,15 @@ export function useDuel(duelId: string | null | undefined) {
     return watchDuel(duelId, setDuel, setError)
   }, [uid, duelId])
   const session = duel && duel.id === duelId ? duel : null
-  return {
-    session,
-    me: session && uid ? sideOf(session, uid) : null,
-    opponent: session && uid ? sideOf(session, opponentOf(session, uid)) : null,
-    isHost: session?.hostUid === uid,
-    error,
-  }
+  // Same objects until the duel changes: effects depend on them, and fresh ones every render loop forever.
+  const sides = useMemo(
+    () => ({
+      me: session && uid ? sideOf(session, uid) : null,
+      opponent: session && uid ? sideOf(session, opponentOf(session, uid)) : null,
+    }),
+    [session, uid],
+  )
+  return { session, ...sides, isHost: session?.hostUid === uid, error }
 }
 
 /** Live, unexpired invitations for the signed-in player, newest first. */

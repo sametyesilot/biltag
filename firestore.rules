@@ -15,7 +15,8 @@ service cloud.firestore {
         && (resource != null || (request.resource.data.coin == 100 && request.resource.data.level == null
           && request.resource.data.streak == 0));
       function validProfile(d) {
-        return d.keys().hasOnly(['displayName','coin','level','streak','lastActiveAt','avatar','comebackFrom'])
+        return d.keys().hasOnly(['displayName','coin','level','streak','lastActiveAt','avatar','comebackFrom','wardrobe'])
+          && d.get('wardrobe',[]) is list && d.get('wardrobe',[]).size() <= 100
           && (d.get('comebackFrom',null) == null || d.comebackFrom is timestamp)
           && named(d) && amount(d.coin) && amount(d.streak)
           && d.level in [null,'A1','A2','B1','B2'] && d.lastActiveAt is timestamp

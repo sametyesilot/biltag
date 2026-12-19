@@ -2,7 +2,7 @@ import { shouldShowInactivityReminder } from '../game/streak.ts'
 import { getApps, initializeApp } from 'firebase/app'
 import { getAI, GoogleAIBackend } from 'firebase/ai'
 import { connectAuthEmulator, getAuth, GoogleAuthProvider, onAuthStateChanged, getRedirectResult, signInWithPopup, signInWithRedirect, signOut, type User } from 'firebase/auth'
-import { connectFirestoreEmulator, setDoc, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getFirestore, doc, runTransaction, serverTimestamp } from 'firebase/firestore'
+import { connectFirestoreEmulator, setDoc, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getFirestore, doc, onSnapshot, runTransaction, serverTimestamp } from 'firebase/firestore'
 import { connectDatabaseEmulator, getDatabase } from 'firebase/database'
 import { useEffect, useState } from 'react'
 import type { UserProfile } from '../types/index.ts'
@@ -62,6 +62,17 @@ export async function ensureProfile(user: User) {
   void setDoc(doc(target,'summary','current'),{lastActiveAt:serverTimestamp()},{merge:true})
     .catch(error => { if (error.code !== 'permission-denied') console.warn(error.code) })
   return user
+}
+
+/**
+ * Follows the signed-in user's profile. A session can outlive its profile document (login is the only
+ * other place that creates it), so a missing one is recreated here instead of breaking every write.
+ */
+export function watchProfile(user: User, next: (profile: UserProfile | undefined) => void, fail: (error: Error) => void) {
+  return onSnapshot(doc(services().db, 'users', user.uid), snapshot => {
+    next(snapshot.data() as UserProfile | undefined)
+    if (!snapshot.exists()) void ensureProfile(user).catch(fail)
+  }, fail)
 }
 
 export async function loginWithGoogle() {

@@ -13,6 +13,9 @@
 - [x] **C-05:** `content/placement.json` — seviye testi (12 soru, A1→B2).
 - [x] **C-06:** `content/wardrobe.json` — kıyafet/saç/aksesuar kataloğu.
 
+- [x] **C-19 (Samet'in isteği):** Uçtan uca test; Firebase, düello ve dolap hatalarının düzeltilmesi (ayrıntı: ILERLEME → DEVİR NOTU).
+  > Model: Opus 5.5 — Samet oturumu bu modelle açtı; kural, ağ ve React döngüsü hataları zor hata sınıfında.
+
 ### Tema içerikleri
 - [ ] ~~**C-08**~~ → **DEVREDİLDİ: sametanti T-19.** (eski tanım) **C-08 (2.02):** `content/exam.json` — Sınav Köşesi: 3 deneme seti × 20 soru (YDS/YKS-Dil tarzı: kelime, gramer, okuma, cümle tamamlama), konu etiketli.
 - [ ] ~~**C-09**~~ → **ASKIDA** (Meslek Modu: konsepte uymuyor önerisi, Samet kararı bekliyor). (eski tanım) **C-09 (2.07):** Meslek Modu — her alana 1 "çalışan rolü" senaryosu (barista, kasiyer, eczane teknisyeni, kütüphaneci, garson, şoför, antrenör, öğretmen asistanı, aşçı, BT destek) `scenarios` içine `role: "worker"` etiketiyle.

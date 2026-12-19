@@ -29,6 +29,7 @@ import {
   cancelInvite,
   forfeitDuel,
   sendInvite,
+  chatSeconds,
   serverNow,
   submitAnswer,
   useDuel,
@@ -359,7 +360,7 @@ export function DuelPanel({
       status === 'countdown'
         ? 3
         : sessionMode === 'chat'
-          ? (activeRoleCard?.durationSec ?? 60)
+          ? chatSeconds(activeRoleCard?.durationSec)
           : (liveRound?.timeLimitSec ?? 15)
 
     function tick() {

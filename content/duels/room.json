@@ -449,12 +449,16 @@
       "roleA": {
         "role": "Dr. Zeynep Demir (Odaklanma Koçu)",
         "goal": "Arkadaşına verimli bir çalışma masası kurmasında rehberlik et.",
-        "targetPhrases": ["desk lamp", "stay focused", "take a short break"]
+        "targetPhrases": [
+          "I'm working from home today."
+        ]
       },
       "roleB": {
         "role": "Misafir Öğrenci",
         "goal": "Çalışma alışkanlıklarını anlat ve bir öneri iste.",
-        "targetPhrases": ["every evening", "next to", "sounds helpful"]
+        "targetPhrases": [
+          "Can you help me set it up?"
+        ]
       }
     },
     {
@@ -465,12 +469,16 @@
       "roleA": {
         "role": "Elif Yılmaz (Dijital Güvenlik Mentorü)",
         "goal": "Şüpheli bağlantılara ve şifre paylaşımına karşı güvenli adımları açıkla.",
-        "targetPhrases": ["unknown link", "keep private", "verify the source"]
+        "targetPhrases": [
+          "I'm working from home today."
+        ]
       },
       "roleB": {
         "role": "Meraklı Öğrenci",
         "goal": "Mesajın neden riskli olduğunu sor ve nasıl korunacağını öğren.",
-        "targetPhrases": ["phishing", "official website", "good idea"]
+        "targetPhrases": [
+          "Can you help me set it up?"
+        ]
       }
     },
     {
@@ -481,12 +489,17 @@
       "roleA": {
         "role": "Prof. Amara Okafor (Eğitim Tasarımcısı)",
         "goal": "Ortak çalışma kuralları ve tekrar stratejisi öner.",
-        "targetPhrases": ["visual clutter", "retain vocabulary", "preferred setup"]
+        "targetPhrases": [
+          "Can you help me set it up?"
+        ]
       },
       "roleB": {
         "role": "Çalışma Ortağı",
         "goal": "Kendi öğrenme tercihini paylaş ve ortak plana katıl.",
-        "targetPhrases": ["I see your point", "review first", "sounds like a plan"]
+        "targetPhrases": [
+          "I'm working from home today.",
+          "I'm running late!"
+        ]
       }
     }
   ]

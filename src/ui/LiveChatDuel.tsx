@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { finishDuel } from '@/multiplayer/duel'
+import { CHAT_MIN_MS, finishDuel, serverNow } from '@/multiplayer/duel'
 import { CHAT_MAX_LEN, CHAT_TURNS, chatScores, sendChatLine, speakerAt, useDuelChat } from '@/multiplayer/duelChat'
 import type { DuelSession } from '@/types/duel'
 
@@ -39,12 +39,23 @@ export function LiveChatDuel({
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' })
   }, [n])
 
-  // Son mesaj yazılınca ev sahibi düelloyu bitirir (kurallar en az 30 sn sonra izin verir; olmazsa süre dolunca biter).
+  // Son mesaj yazılınca ev sahibi düelloyu bitirir. Kurallar ilk 30 sn içinde bitirmeyi reddeder: hızlı sohbette o ana kadar bekle.
+  const startedAt = duel.roundStartedAt ?? 0
   useEffect(() => {
     if (!done || !isHost) return
-    const t = window.setTimeout(() => { void finishDuel(duel.id).catch(() => {}) }, 800)
-    return () => window.clearTimeout(t)
-  }, [done, isHost, duel.id])
+    let cancelled = false
+    let t: number | undefined
+    void serverNow().then((now) => {
+      if (cancelled) return
+      t = window.setTimeout(() => {
+        void finishDuel(duel.id).catch(() => {})
+      }, Math.max(800, startedAt + CHAT_MIN_MS + 500 - now))
+    })
+    return () => {
+      cancelled = true
+      window.clearTimeout(t)
+    }
+  }, [done, isHost, duel.id, startedAt])
 
   async function send() {
     if (!myTurn || busy) return

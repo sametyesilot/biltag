@@ -449,12 +449,18 @@
       "roleA": {
         "role": "Ayşe Kaya (Proje Lideri)",
         "goal": "Grup görevlerini adil şekilde paylaştır.",
-        "targetPhrases": ["would you like to", "split it evenly", "practice together"]
+        "targetPhrases": [
+          "Shall we study together?",
+          "When is the homework due?"
+        ]
       },
       "roleB": {
         "role": "Sınıf Arkadaşı",
         "goal": "Yapmak istediğin görevi seç ve destek teklif et.",
-        "targetPhrases": ["I can", "count me in", "sounds great"]
+        "targetPhrases": [
+          "Shall we study together?",
+          "Could you repeat that, please?"
+        ]
       }
     },
     {
@@ -465,12 +471,17 @@
       "roleA": {
         "role": "Clara Lindqvist (Konuşma Kulübü Başkanı)",
         "goal": "Arkadaşını cesaretlendir ve pratik bir sunum ipucu ver.",
-        "targetPhrases": ["take a deep breath", "prepared well", "cheering for you"]
+        "targetPhrases": [
+          "Could you repeat that, please?"
+        ]
       },
       "roleB": {
         "role": "Konuşmacı Öğrenci",
         "goal": "Heyecanını paylaş ve açılış cümleni dene.",
-        "targetPhrases": ["thank you", "opening line", "feel more confident"]
+        "targetPhrases": [
+          "May I ask a question?",
+          "I didn't get that."
+        ]
       }
     },
     {
@@ -481,12 +492,18 @@
       "roleA": {
         "role": "Dr. Priya Nair (Eğitim Teknolojileri Danışmanı)",
         "goal": "Dijital araçların avantajlarını ve ekran yorgunluğu dengesini tartış.",
-        "targetPhrases": ["balanced mix", "screen fatigue", "memory retention"]
+        "targetPhrases": [
+          "May I ask a question?",
+          "Shall we study together?"
+        ]
       },
       "roleB": {
         "role": "Öğrenci Temsilcisi",
         "goal": "Öğrenci görüşünü savun ve ortak bir öneri sun.",
-        "targetPhrases": ["while tablets", "in short", "practical solution"]
+        "targetPhrases": [
+          "May I ask a question?",
+          "Could you repeat that, please?"
+        ]
       }
     }
   ]

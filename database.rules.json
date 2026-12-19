@@ -255,7 +255,7 @@
           ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid && newData.exists() && data.parent().child('status').val() === 'active' && (newData.parent().child('status').val() === 'finished' || newData.parent().child('round').val() === data.parent().child('round').val() + 1)",
           ".validate": "newData.hasChildren([newData.parent().child('hostUid').val(), newData.parent().child('guestUid').val()])",
           "$uid": {
-            ".validate": "($uid === newData.parent().parent().child('hostUid').val() || $uid === newData.parent().parent().child('guestUid').val()) && newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 35 * (newData.parent().parent().child('round').val() + (newData.parent().parent().child('status').val() === 'finished' ? 1 : 0))"
+            ".validate": "($uid === newData.parent().parent().child('hostUid').val() || $uid === newData.parent().parent().child('guestUid').val()) && newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= (newData.parent().parent().child('mode').val() === 'chat' ? 100 : 35 * (newData.parent().parent().child('round').val() + (newData.parent().parent().child('status').val() === 'finished' ? 1 : 0)))"
           }
         },
         "winnerUid": {
