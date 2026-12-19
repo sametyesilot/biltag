@@ -1,0 +1,131 @@
+import { Suspense, useMemo } from 'react'
+import type { ReactNode } from 'react'
+import { Canvas } from '@react-three/fiber'
+import { ContactShadows, Environment, Html } from '@react-three/drei'
+import * as THREE from 'three'
+import type { AreaDef, AreaId, RoomPlayer } from '@/types'
+import { resolveAreaDef } from './areaContent.ts'
+import { getEnvironmentPresetForTime } from './areaSceneUtils.ts'
+import { AreaContent } from './AreaScene.tsx'
+import { CameraRig } from './CameraRig.tsx'
+import { buildRoomSeats } from './roomSceneUtils.ts'
+
+export interface RoomSceneProps {
+  areaId?: AreaId
+  areaDef?: AreaDef
+  seats?: number
+  players?: RoomPlayer[]
+  activeSeat?: number
+  className?: string
+  highlightedItemId?: string | null
+  recentlyPlacedItemId?: string | null
+  onItemClick?: (itemId: string) => void
+  onItemHover?: (itemId: string | null) => void
+  renderSeatOverlay?: (seatIndex: number, player: RoomPlayer | null) => ReactNode
+  controls?: ReactNode
+}
+
+export function RoomScene({
+  areaId,
+  areaDef: explicitAreaDef,
+  seats = 5,
+  players = [],
+  activeSeat = 0,
+  className = 'h-full w-full',
+  highlightedItemId = null,
+  recentlyPlacedItemId = null,
+  onItemClick,
+  onItemHover,
+  renderSeatOverlay,
+  controls,
+}: RoomSceneProps) {
+  const areaDef = useMemo(
+    () => resolveAreaDef(areaId, explicitAreaDef),
+    [areaId, explicitAreaDef],
+  )
+  const seatViews = useMemo(
+    () => buildRoomSeats(seats, players),
+    [seats, players],
+  )
+  const envPreset = getEnvironmentPresetForTime(areaDef.timeOfDay)
+
+  return (
+    <div className={className}>
+      <Canvas
+        shadows
+        dpr={[1, 2]}
+        camera={{
+          position: [activeSeat * 6, 1.8, 3.4],
+          fov: 50,
+          near: 0.1,
+          far: 150,
+        }}
+        gl={{
+          antialias: true,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.05,
+        }}
+      >
+        <color attach="background" args={['#0b1120']} />
+        <ambientLight intensity={0.35} />
+        <directionalLight
+          position={[8, 10, 8]}
+          intensity={1.3}
+          castShadow
+          shadow-mapSize={[1024, 1024]}
+          shadow-bias={-0.0005}
+        />
+
+        <Suspense fallback={null}>
+          <Environment preset={envPreset} />
+
+          {seatViews.map(({ seatIndex, position, player, isEmpty }) => {
+            const isOwnOrActiveSeat = seatIndex === activeSeat
+            const distance = Math.abs(seatIndex - activeSeat)
+
+            return (
+              <AreaContent
+                key={seatIndex}
+                areaId={areaId}
+                areaDef={areaDef}
+                placed={player?.placed ?? {}}
+                position={position}
+                dimmed={isEmpty}
+                lowDetail={distance > 1}
+                highlightedItemId={isOwnOrActiveSeat ? highlightedItemId : null}
+                recentlyPlacedItemId={recentlyPlacedItemId}
+                onItemClick={isOwnOrActiveSeat ? onItemClick : undefined}
+                onItemHover={isOwnOrActiveSeat ? onItemHover : undefined}
+              >
+                {player && (
+                  <Html
+                    position={[0, 2.2, -0.4]}
+                    center
+                    distanceFactor={8}
+                    style={{ pointerEvents: 'none' }}
+                  >
+                    <div className="rounded-full bg-slate-900/80 px-2.5 py-0.5 text-xs font-medium text-white shadow ring-1 ring-white/15 whitespace-nowrap">
+                      {player.displayName} · ⚡{player.power}
+                      {player.status === 'solving' ? ' ✏️' : ''}
+                    </div>
+                  </Html>
+                )}
+                {renderSeatOverlay?.(seatIndex, player)}
+              </AreaContent>
+            )
+          })}
+
+          <ContactShadows
+            position={[((seats - 1) * 6) / 2, 0.002, 0]}
+            opacity={0.38}
+            scale={seats * 7}
+            blur={2.2}
+            far={4}
+          />
+        </Suspense>
+
+        {controls ?? <CameraRig ownSeat={activeSeat} totalSeats={seats} />}
+      </Canvas>
+    </div>
+  )
+}

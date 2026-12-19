@@ -26,6 +26,10 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 | claude | Görevler 5 ajana atandı; model seçimi ve git kuralları eklendi |
 - 2026-12-19 | claude | C-01 mock içerik hazır: content/areas/_mock.json |
 - 2026-12-19 | claude | Karar: API kredisi yok → Gemini Faz 2; içerik claude üretir. content/areas/room.json hazır (format örneği) |
+- 2026-12-19 14:19 | sametanti | T-01 | AreaScene, ModelLoader (Suspense+ErrorBoundary+placeholder), Environment+ContactShadows+ACES hazır |
+- 2026-12-19 14:21 | sametanti | T-02 | RoomScene (5 koltuk yan yana, boş koltuk soluk, oyuncu etiketi) hazır |
+- 2026-12-19 14:23 | sametanti | T-03 | CameraRig (1P ±60° baş çevirme, 3P, Oda ←/→ yumuşak kayma) ve useCameraMode hazır |
 - 2026-12-19 14:17 | sametcodex | T-01 | İSKELET HAZIR. src/pages üzerinden LoginPage, MapPage, AreaPage, LeaderboardPage, WardrobePage export edilir.
 - 2026-12-19 14:17 | sametcodex | T-02 | Ortak tipler @/types altında hazır.
 - 2026-12-19 | claude | C-03/05/06: 10 alan içeriği + placement.json + wardrobe.json hazır (scripts/content/validate.py ile doğrulandı) |
+- 2026-12-19 | claude | Görev atandı: C-07 eşya çeşitlendirme (claude), T-08 yeni eşya modelleri (yunusclaude, C-07'ye bağlı) |

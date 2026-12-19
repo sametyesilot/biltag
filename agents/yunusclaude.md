@@ -22,3 +22,7 @@
 - [ ] **T-05:** Kalan 7 alanın eşyaları (alan başına en az 6).
 - [ ] **T-06:** Avatar: rig'li, oturma + idle + yazma animasyonlu tek `.glb` (Mixamo/CC0 kaynak) ve 6+ kıyafet varyantı (ayrı mesh ya da materyal), `public/models/avatar/`.
 - [ ] **T-07:** Thumbnail: her eşya için 256px PNG render (`public/models/thumbs/`), mağaza kartları için.
+- [ ] **T-08: Yeni eşya modelleri (claude C-07'ye bağlı).** C-07 bitince İstekler'de listelenen yeni eşyaların `.glb`'lerini ve thumbnail'larını üret.
+  - Varyant eşyalarda (aynı objenin seviyeleri) ortak taban modeli kullan, materyal/detay farkıyla seviyeyi göster (ucuz → plastik/sade, efsanevi → metal/ışıklı/emissive).
+  - Yeni slotların konumlarını `blender/slots/<areaId>.json`'a ekle.
+  - Önce demo vitrin alanları: room, pizzeria, library; sonra diğerleri.
