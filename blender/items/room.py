@@ -5,8 +5,6 @@ from lib import *
 from shared import *
 import lib
 
-BLACK = lambda: mat("black_plastic", "#17181b", .45)
-ALU = lambda: mat("aluminium", "#b9bdc4", .32, .9)
 
 
 def monitor():

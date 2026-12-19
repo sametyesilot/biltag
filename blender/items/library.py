@@ -6,8 +6,6 @@ from shared import *
 import lib
 
 WOOD = lambda: mat("mahogany", rough=.38, tex=tex_wood("#45210f", "#7e4526", 43, n=256), scale=.7)
-GOLD = lambda: mat("gold", "#e2ad45", .22, 1)
-BRASS = lambda: mat("brass", "#c79a4b", .28, 1)
 
 
 def banker_lamp():
@@ -274,22 +272,6 @@ def succulent():
     for ring, (k, L, p) in enumerate(((9, .07, .3), (7, .055, .75), (5, .035, 1.2))):
         for i in range(k):
             leaf(L, .03, (0, 0, .066 + ring * .004), g, yaw=2 * PI * i / k + ring * .4, pitch=p, droop=-.5)
-
-
-def curtain():
-    """Pencereyi çerçeveleyen dantel perde; denizlik ortasına oturur."""
-    b = BRASS(); tube([(-.56, .06, 1.24), (.56, .06, 1.24)], .01, b)
-    n = 256; y, x = np.mgrid[0:n, 0:n]; k = np.sin(x * PI / 16) * np.sin(y * PI / 16); im = canvas(n, n, "#f7f1e4"); im[k > .55] = rgb("#e3d8c0"); im[np.abs(k) < .06] = rgb("#ffffff"); m = mat("lace", tex=im, rough=1, scale=.22)
-    for s in (-1, 1):
-        sphere(.02, (s * .57, .06, 1.24), b, seg=12, rings=8); bm = bmesh.new(); rows = []
-        for j in range(15):
-            t = j / 14; z = 1.23 * (1 - t); pinch = 1 - .55 * math.exp(-((t - .62) / .16) ** 2); w = .36 * pinch
-            rows.append([bm.verts.new((s * (.53 - w * i / 28), .06 + .016 * math.sin(i * 1.35) * (.5 + pinch / 2), z)) for i in range(29)])
-        for p, q in zip(rows, rows[1:]):
-            for i in range(28):
-                bm.faces.new((p[i], p[i + 1], q[i + 1], q[i]))
-        from lib import _finish
-        _finish(bm, m, (0, 0, 0), (0, 0, 0), smooth=80); tube([(s * .55, .035, .47), (s * .46, .03, .455), (s * .36, .035, .47)], .008, b, seg=6)
 
 
 def reading_rug():

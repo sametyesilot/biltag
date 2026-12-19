@@ -6,7 +6,6 @@ from shared import *
 import lib
 
 WOOD = lambda: mat("walnut", rough=.42, tex=tex_wood("#4a2b18", "#8a5a36", 31, n=256), scale=.6)
-GOLD = lambda: mat("gold", "#e2ad45", .22, 1)
 
 
 def cloth():
@@ -251,9 +250,6 @@ def jukebox():
     box((.8, .5, .07), (0, 0, .035), c, bevel=.015)
 
 
-GLASS = lambda: mat("glass", "#cfe6ea", .04, alpha=.16)
-
-
 def soda():
     lathe([(0, 0), (.028, 0), (.03, .004), (.037, .135)], (0, 0, 0), GLASS(), 28)
     lathe([(0, .011), (.0275, .011), (.0333, .112), (0, .112)], (0, 0, 0), mat("cola", "#3a140a", .15), 28)
@@ -293,23 +289,6 @@ def painted_plate():
     f = (r - .775) ** 2 / .0135 + (np.abs((a / (2 * PI) * 12) % 1 - .5) * 2) ** 2 / .42; im[f < 1] = rgb("#f2c23a"); im[f < .45] = rgb("#e2662c")
     ring(.58, .62, "#e0a92f"); pet = .36 * np.abs(np.cos(a * 4)) ** .6 + .12; im[r < pet] = rgb("#1f4f9c"); im[r < pet * .72] = rgb("#3fa7a0"); im[r < .13] = rgb("#f2c23a")
     plate(im, .135)
-
-
-def basil():
-    pot(.06, .1, mat("terracotta", "#b8674a", .8)); g = mat("basil", "#3f8a35", .5)
-    for i in range(9):
-        a = i * 2.4; R = .01 + .032 * (i / 9) ** .5; h = random.uniform(.15, .22); top = (R * 1.5 * math.cos(a), R * 1.5 * math.sin(a), h); tube([(R * math.cos(a) * .6, R * math.sin(a) * .6, .085), top], .0018, g, seg=4)
-        for z, L in ((h, .05), (h - .035, .055)):
-            for k in range(4):
-                leaf(L, .036, (top[0], top[1], z), g, yaw=a + k * PI / 2 + z * 30, pitch=.35, droop=1., seg=3)
-
-
-def string_lights():
-    wire, cap, bulb = mat("wire", "#1f1f22", .6), mat("cap", "#2b2b2e", .5), mat("bulb", "#ffcf7a", .4, emit=5)
-    for k in range(3):
-        x0 = -1.8 + k * 1.2; pts = [(x0 + 1.2 * i / 12, 0, -.004 - .26 * (1 - (i / 6 - 1) ** 2)) for i in range(13)]; tube(pts, .004, wire, seg=5)
-        for i in (1, 3, 5, 7, 9, 11):
-            p = pts[i]; cyl(.011, .03, (p[0], 0, p[2] - .032), cap, seg=10); sphere(.024, (p[0], 0, p[2] - .055), bulb, scale=(1, 1, 1.2), seg=12, rings=8)
 
 
 def padded_bench():

@@ -1,0 +1,388 @@
+{
+  "areaId": "kitchen",
+  "slots": [
+    {
+      "id": "stove-top",
+      "position": [
+        -0.75,
+        0.905,
+        -1.68
+      ],
+      "accepts": [
+        "cookware"
+      ]
+    },
+    {
+      "id": "counter-center",
+      "position": [
+        0.05,
+        0.9,
+        -1.68
+      ],
+      "accepts": [
+        "appliance"
+      ]
+    },
+    {
+      "id": "counter-right",
+      "position": [
+        0.75,
+        0.9,
+        -1.68
+      ],
+      "accepts": [
+        "utensil",
+        "prep"
+      ]
+    },
+    {
+      "id": "counter-left",
+      "position": [
+        -1.5,
+        0.9,
+        -1.62
+      ],
+      "accepts": [
+        "gadget",
+        "produce",
+        "appliance"
+      ]
+    },
+    {
+      "id": "island-top",
+      "position": [
+        -0.35,
+        0.95,
+        -0.15
+      ],
+      "accepts": [
+        "prep",
+        "produce",
+        "gadget"
+      ]
+    },
+    {
+      "id": "wall-shelf",
+      "position": [
+        0.5,
+        1.6,
+        -1.89
+      ],
+      "accepts": [
+        "storage",
+        "book"
+      ]
+    },
+    {
+      "id": "wall-hooks",
+      "position": [
+        -0.55,
+        1.6,
+        -1.89
+      ],
+      "accepts": [
+        "utensil"
+      ]
+    },
+    {
+      "id": "floor-right",
+      "position": [
+        1.55,
+        0.0,
+        -1.62
+      ],
+      "accepts": [
+        "furniture"
+      ]
+    },
+    {
+      "id": "dining-table",
+      "position": [
+        1.35,
+        0.75,
+        0.0
+      ],
+      "accepts": [
+        "tableware"
+      ]
+    },
+    {
+      "id": "window-sill",
+      "position": [
+        -1.45,
+        1.135,
+        -1.85
+      ],
+      "accepts": [
+        "herb"
+      ]
+    },
+    {
+      "id": "ceiling",
+      "position": [
+        -0.35,
+        2.66,
+        0.0
+      ],
+      "accepts": [
+        "lighting"
+      ]
+    }
+  ],
+  "markers": {
+    "seat": [
+      -0.35,
+      0.67,
+      0.55
+    ],
+    "camera1p": [
+      -0.35,
+      1.42,
+      0.55
+    ]
+  },
+  "items": [
+    {
+      "id": "wooden-spoon",
+      "category": "utensil",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/wooden-spoon.glb",
+      "size": [
+        0.129,
+        0.349,
+        0.125
+      ]
+    },
+    {
+      "id": "chopping-board",
+      "category": "prep",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/chopping-board.glb",
+      "size": [
+        0.34,
+        0.039,
+        0.22
+      ]
+    },
+    {
+      "id": "frying-pan",
+      "category": "cookware",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/frying-pan.glb",
+      "size": [
+        0.46,
+        0.069,
+        0.26
+      ]
+    },
+    {
+      "id": "fruit-bowl",
+      "category": "produce",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/fruit-bowl.glb",
+      "size": [
+        0.3,
+        0.194,
+        0.3
+      ]
+    },
+    {
+      "id": "chef-knife",
+      "category": "utensil",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/chef-knife.glb",
+      "size": [
+        0.36,
+        0.029,
+        0.1
+      ]
+    },
+    {
+      "id": "kitchen-timer",
+      "category": "gadget",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/kitchen-timer.glb",
+      "size": [
+        0.093,
+        0.09,
+        0.093
+      ]
+    },
+    {
+      "id": "spice-rack",
+      "category": "storage",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/spice-rack.glb",
+      "size": [
+        0.415,
+        0.26,
+        0.1
+      ]
+    },
+    {
+      "id": "recipe-book",
+      "category": "book",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/recipe-book.glb",
+      "size": [
+        0.2,
+        0.276,
+        0.135
+      ]
+    },
+    {
+      "id": "copper-pot-set",
+      "category": "cookware",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/copper-pot-set.glb",
+      "size": [
+        0.484,
+        0.176,
+        0.34
+      ]
+    },
+    {
+      "id": "stand-mixer",
+      "category": "appliance",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/stand-mixer.glb",
+      "size": [
+        0.2,
+        0.38,
+        0.362
+      ]
+    },
+    {
+      "id": "refrigerator",
+      "category": "furniture",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/refrigerator.glb",
+      "size": [
+        0.7,
+        1.8,
+        0.72
+      ]
+    },
+    {
+      "id": "professional-range",
+      "category": "appliance",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/professional-range.glb",
+      "size": [
+        0.74,
+        0.45,
+        0.568
+      ]
+    },
+    {
+      "id": "toaster",
+      "category": "appliance",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/toaster.glb",
+      "size": [
+        0.296,
+        0.218,
+        0.17
+      ]
+    },
+    {
+      "id": "plate-set",
+      "category": "tableware",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/plate-set.glb",
+      "size": [
+        0.352,
+        0.1,
+        0.26
+      ]
+    },
+    {
+      "id": "basil-pot",
+      "category": "herb",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/basil-pot.glb",
+      "size": [
+        0.204,
+        0.206,
+        0.197
+      ]
+    },
+    {
+      "id": "salt-and-pepper-shakers",
+      "category": "tableware",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/salt-and-pepper-shakers.glb",
+      "size": [
+        0.116,
+        0.096,
+        0.052
+      ]
+    },
+    {
+      "id": "cast-iron-skillet",
+      "category": "cookware",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/cast-iron-skillet.glb",
+      "size": [
+        0.48,
+        0.069,
+        0.28
+      ]
+    },
+    {
+      "id": "butcher-block",
+      "category": "prep",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/butcher-block.glb",
+      "size": [
+        0.44,
+        0.093,
+        0.3
+      ]
+    },
+    {
+      "id": "pendant-lights",
+      "category": "lighting",
+      "anchor": "ceiling",
+      "model": "/models/items/kitchen/pendant-lights.glb",
+      "size": [
+        0.96,
+        0.703,
+        0.24
+      ]
+    },
+    {
+      "id": "knife-block-set",
+      "category": "utensil",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/knife-block-set.glb",
+      "size": [
+        0.13,
+        0.324,
+        0.241
+      ]
+    },
+    {
+      "id": "espresso-machine",
+      "category": "appliance",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/espresso-machine.glb",
+      "size": [
+        0.34,
+        0.425,
+        0.411
+      ]
+    },
+    {
+      "id": "brick-pizza-oven",
+      "category": "appliance",
+      "anchor": "floor",
+      "model": "/models/items/kitchen/brick-pizza-oven.glb",
+      "size": [
+        0.62,
+        0.52,
+        0.585
+      ]
+    }
+  ]
+}
