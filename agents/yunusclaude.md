@@ -15,9 +15,12 @@
 - Eşya/slot isimleri ve konumları `content/areas/<id>.json` ile aynı olmalı (claude üretir). JSON henüz yoksa önce `content/areas/_mock.json`'u kullan; slot konumlarını `blender/slots/<areaId>.json` olarak dışa aktar ki claude içeriğe işlesin.
 
 ## Görevler
-- [ ] **T-01:** Ortak araç `blender/lib.py`: sahne temizleme, PBR materyal yardımcıları, glb dışa aktarım (Draco), slot boşluklarını (empty) JSON'a yazma.
-- [ ] **T-02:** Öncelikli 3 alan (demo vitrini): **room** (boş masa + sandalye + oda kabuğu), **pizzeria** (müşteri masası, duvar, pencere), **library** (çalışma masası, raf duvarı). Her birinde 6–10 slot.
+- [x] **T-01:** Ortak araç `blender/lib.py`: sahne temizleme, PBR materyal yardımcıları, glb dışa aktarım (Draco), slot boşluklarını (empty) JSON'a yazma.
+  > Model: Claude Opus 5.5 — oturum zaten bu modelde açık; tüm alanların dayanacağı 3D araç mimarisi ilk seferde doğru olmalı.
+- [x] **T-02:** Öncelikli 3 alan (demo vitrini): **room** (boş masa + sandalye + oda kabuğu), **pizzeria** (müşteri masası, duvar, pencere), **library** (çalışma masası, raf duvarı). Her birinde 6–10 slot.
+  > Model: Claude Opus 5.5 — demo vitrini, karmaşık prosedürel 3D.
 - [ ] **T-03:** Bu 3 alanın mağaza eşyaları (alan başına 8–12): ör. room → monitör, klavye, lamba, bitki, poster, kulaklık...
+  > Model: Claude Opus 5.5 — T-02 ile aynı bağlam, vitrin eşyaları.
 - [ ] **T-04:** Kalan 7 alanın base modeli + slotları (kitchen, transit, school, cafe, market, gym, pharmacy).
 - [ ] **T-05:** Kalan 7 alanın eşyaları (alan başına en az 6).
 - [ ] **T-06:** Avatar: rig'li, oturma + idle + yazma animasyonlu tek `.glb` (Mixamo/CC0 kaynak) ve 6+ kıyafet varyantı (ayrı mesh ya da materyal), `public/models/avatar/`.

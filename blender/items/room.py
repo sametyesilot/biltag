@@ -1,0 +1,210 @@
+import sys; from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lib import *
+
+from shared import *
+import lib
+
+_parts_ = lambda: lib._parts
+
+BLACK = lambda: mat("black_plastic", "#17181b", .45)
+ALU = lambda: mat("aluminium", "#b9bdc4", .32, .9)
+
+
+def monitor():
+    n = 360; y, x = np.mgrid[0:n, 0:640]
+    s = mix("#151a33", "#3b2a6b", (x + y) / (n + 640))
+    for i, (w, c) in enumerate(zip((210, 330, 270, 150, 300, 240, 360, 180), ("#ff7a90", "#7fd6ff", "#ffd479", "#8ef0b0") * 2)):
+        s[300 - i * 32:310 - i * 32, 60 + (i % 3) * 30:60 + (i % 3) * 30 + w] = rgb(c)
+    s[330:] = rgb("#0e1124"); s[40:310, 480:610] = rgb("#222a52"); s[180:290, 495:595] = rgb("#46c2b3")
+    box((.62, .022, .365), (0, -.02, .36), BLACK(), bevel=.008)
+    box((.34, .03, .2), (0, 0, .35), BLACK(), bevel=.012)
+    panel(.602, .339, (0, -.0318, .364), mat("screen", tex=s, emit=1.2, rough=.2))
+    box((.05, .018, .3), (0, .03, .16), ALU(), bevel=.006); box((.05, .04, .04), (0, .018, .34), ALU())
+    box((.25, .19, .012), (0, .01, .006), ALU(), bevel=.005)
+
+
+def mouse_keyboard():
+    box((.44, .145, .018), (0, 0, .009), ALU(), bevel=.006)
+    key, acc = mat("keycap", "#e9eaee", .6), mat("keycap_accent", "#ff8a5c", .55)
+    rows = [[1] * 15, [1.5] + [1] * 12 + [1.5], [1.8] + [1] * 11 + [2.2], [2.3] + [1] * 10 + [2.7], [1.3, 1.3, 1.3, 6.2, 1.3, 1.2, 1.2, 1.2]]
+    for r, row in enumerate(rows):
+        x = -.21
+        for i, u in enumerate(row):
+            w = u * .028
+            box((w - .003, .0225, .011), (x + w / 2, .052 - r * .026, .0225), acc if (r, i) in ((0, 0), (2, 12), (4, 3)) else key, bevel=.0025, seg=1)
+            x += w
+    for ob in _parts_():
+        ob.data.transform(Matrix.Translation((-.11, 0, 0)))
+    _mouse(.23)
+
+
+def _mouse(x):
+    box((.2, .18, .003), (x, 0, .0015), mat("mousepad", "#2b3245", .95), bevel=.001, seg=1)
+    R, w = 18, [(.0, .03), (.4, .031), (.75, .025), (.93, .014), (1., .003)]          # yarım elipsoid kabuk
+    lathe([(r * .03, z) for r, z in reversed(w)], (0, 0, 0), mat("mouse_shell", "#eceef2", .35, coat=.4), R, smooth=80).data.transform(
+        Matrix.Translation((x, 0, 0)) @ Matrix.Diagonal((1, 1.75, 1, 1)))
+    cyl(.007, .006, (x - .003, -.026, .0285), mat("wheel", "#ff8a5c", .5), rot=(0, PI / 2, 0), seg=14)
+
+
+def laptop():
+    n = 320; y, x = np.mgrid[0:n, 0:512]; im = mix("#ffb88a", "#6a5acd", y / n)
+    im[60:250, 70:330] = rgb("#f6f4f0"); im[226:250, 70:330] = rgb("#e07a4f")
+    for i in range(6):
+        im[200 - i * 22:207 - i * 22, 90:300 - (i % 3) * 45] = rgb("#9aa0ac")
+    disc(im, .8, .36, .07, "#ffe9c9")
+    a = ALU(); box((.33, .225, .014), (0, 0, .007), a, bevel=.005)
+    box((.29, .1, .001), (0, .035, .0143), BLACK(), bevel=0)
+    for r in range(5):
+        for c in range(13):
+            box((.0195, .0165, .002), (-.132 + c * .022, .073 - r * .0192, .0155), mat("lkey", "#2e3036", .6), bevel=0)
+    box((.1, .06, .0008), (0, -.068, .0143), mat("trackpad", "#a5a9b1", .3, .7), bevel=0)
+    t = -.32; c, sn = math.cos(t), math.sin(t)
+    P = lambda v, d: (0, .108 - sn * v + d * c, .014 + c * v + d * sn)
+    box((.33, .007, .222), P(.113, 0), a, rot=(t, 0, 0), bevel=.003)
+    panel(.312, .2, P(.115, -.0042), mat("screen", tex=im, emit=1.1, rough=.2), rot=(t, 0, 0))
+
+
+def basic_chair():
+    w, c = mat("beech", rough=.5, tex=tex_wood("#b98a58", "#e6c79a", 51, n=256), scale=.5), mat("seat_pad", rough=.95, tex=tex_fabric("#3f8f8a"), scale=.1)
+    box((.43, .42, .03), (0, 0, .44), w, bevel=.012, seg=3); box((.39, .37, .035), (0, 0, .47), c, bevel=.016, seg=3)
+    for s in (-1, 1):
+        tube([(s * .2, .2, 0), (s * .165, .165, .43)], .016, w); tube([(s * .2, -.22, 0), (s * .165, -.175, .43), (s * .17, -.25, .86)], .016, w)
+        tube([(s * .19, .19, .2), (s * .19, -.205, .2)], .009, w)
+    for z, y in ((.62, -.208), (.73, -.228), (.83, -.246)):
+        box((.34, .018, .07), (0, y, z), w, rot=(.17, 0, 0), bevel=.008)
+
+
+def neon_sign():
+    box((.8, .012, .42), (0, -.006, 0), mat("acrylic", "#191525", .15, coat=1), bevel=.005)
+    pink, blue = mat("neon_pink", "#ff4fa3", .4, emit=5), mat("neon_blue", "#4fd8ff", .4, emit=5)
+    text("HELLO", .21, (0, -.03, .035), pink, depth=.012)
+    tube([(-.3, -.03, -.1), (-.1, -.03, -.13), (.1, -.03, -.1), (.3, -.03, -.13)], .006, blue)
+    tube([(-.37, -.022, -.18), (.37, -.022, -.18), (.37, -.022, .18), (-.37, -.022, .18)], .005, blue, closed=True)
+    for x in (-.35, .35):
+        for z in (-.16, .16):
+            cyl(.008, .02, (x, -.01, z), ALU(), seg=12, rot=(PI / 2, 0, 0))
+
+
+def led_strip():
+    """Duvarda altıgen LED paneller (arkası y=0)."""
+    cols = ["#ff5f8f", "#b06bff", "#5f8bff", "#4fe0d0", "#ffb35f"]
+    for i, (x, z) in enumerate(((-.36, 0), (-.18, .104), (0, 0), (.18, .104), (.36, 0))):
+        R = (PI / 2, 0, 0)
+        cyl(.115, .016, (x, 0, z), mat("led_body", "#f2f2f4", .5), seg=6, rot=R)
+        cyl(.104, .006, (x, -.0145, z), mat(f"led{i}", cols[i], .5, emit=2.2), seg=6, rot=R)
+
+
+def desk_lamp():
+    m = mat("lamp_enamel", "#e8a13a", .35, .1, coat=.5); s = ALU()
+    cyl(.085, .02, (0, 0, 0), m, seg=32, bevel=.008)
+    a, b, c = (0, 0, .02), (-.06, .05, .24), (.07, -.03, .42)
+    for p, q in ((a, b), (b, c)):
+        tube([(p[0], p[1] - .008, p[2]), (q[0], q[1] - .008, q[2])], .0045, s); tube([(p[0], p[1] + .008, p[2]), (q[0], q[1] + .008, q[2])], .0045, s)
+    for p in (b, c):
+        sphere(.014, p, m, seg=14, rings=8)
+    R = (.3, -.35, 0)
+    lathe([(.075, -.1), (.07, -.085), (.035, -.01), (.018, .025), (0, .028)], (.1, -.045, .425), m, 28, R)
+    lathe([(.073, -.099), (.067, -.085), (.032, -.012), (0, -.01)], (.1, -.045, .425), mat("lamp_inner", "#fff3d8", .6), 28, R)
+    sphere(.026, (.118, -.062, .365), mat("bulb", "#ffe2a8", .4, emit=5), seg=14, rings=8)
+
+
+def succulent():
+    pot(.055, .085, mat("ceramic", "#f0ece4", .35, coat=.4))
+    g = mat("succulent", "#6fa287", .55)
+    for ring, (k, L, p) in enumerate(((9, .075, .35), (7, .06, .8), (5, .04, 1.2))):
+        for i in range(k):
+            leaf(L, .032, (0, 0, .076 + ring * .004), g, yaw=2 * PI * i / k + ring * .4, pitch=p, droop=-.5)
+
+
+def headphones():
+    b, p = mat("hp_body", "#2c2f3a", .4), mat("hp_pad", "#4a4350", .85)
+    cyl(.05, .01, (0, 0, 0), ALU(), seg=28); tube([(0, .03, .008), (0, .03, .24), (0, 0, .262)], .006, ALU())
+    tube(arc((0, 0, .17), .088, -8, 188, 20), .009, b, seg=8)
+    tube(arc((0, 0, .172), .08, 40, 140, 10), .009, p, seg=8)
+    for s in (-1, 1):
+        cyl(.04, .022, (s * .08, 0, .155), b, seg=24, rot=(0, s * PI / 2, 0), bevel=.006)
+        cyl(.038, .02, (s * .08, 0, .155), p, seg=24, rot=(0, -s * PI / 2, 0), bevel=.008)
+        cyl(.02, .003, (s * .102, 0, .155), mat("hp_accent", "#ff8a5c", .4), seg=20, rot=(0, s * PI / 2, 0), bevel=.001)
+
+
+def poster():
+    im = canvas(640, 448, "#f4d9a8")
+    disc(im, .5, .82, .27, "#ef6a4c"); H, W = im.shape[:2]; x = np.arange(W)
+    for base, amp, f, c in ((300, 70, .011, "#8a5a7d"), (215, 55, .017, "#57406e"), (125, 40, .023, "#2c2a4d")):
+        top = base + amp * np.sin(x * f + base) + amp * .4 * np.sin(x * f * 2.7)
+        im[np.arange(H)[:, None] < top[None]] = rgb(c)
+    framed(.5, .7, im, mat("frame_black", "#1d1d20", .4))
+    text("DREAM BIG", .058, (0, -.015, -.27), mat("print", "#f7e6c4", .7), depth=.001)
+
+
+def wall_clock():
+    clock(.16, mat("clock_rim", "#e07a4f", .4, coat=.4))
+
+
+def gaming_chair():
+    f, a = mat("gc_fabric", rough=.85, tex=tex_fabric("#23262f"), scale=.1), mat("gc_accent", "#ff6b4a", .55); b = BLACK()
+    for i in range(5):
+        t = 2 * PI * i / 5 + PI / 2; c, s = math.cos(t), math.sin(t)
+        box((.29, .045, .03), (c * .155, s * .155, .085), b, rot=(0, .08, t), bevel=.01)
+        cyl(.028, .04, (c * .29 - s * .02, s * .29 + c * .02, .028), b, seg=14, rot=(PI / 2, 0, t))
+    cyl(.03, .3, (0, 0, .08), ALU(), seg=18); box((.24, .24, .03), (0, 0, .385), b)
+    box((.46, .46, .09), (0, .01, .445), f, bevel=.035, seg=3)
+    for s in (-1, 1):
+        box((.08, .42, .1), (s * .225, .01, .47), a, rot=(0, -s * .3, 0), bevel=.03, seg=3)
+        box((.075, .08, .5), (s * .2, -.255, .84), a, rot=(.14, 0, 0), bevel=.03, seg=3)
+        box((.03, .05, .2), (s * .3, -.02, .52), b); box((.075, .26, .03), (s * .3, .01, .63), b, bevel=.012)
+    box((.36, .07, .74), (0, -.265, .87), f, rot=(.14, 0, 0), bevel=.03, seg=3)
+    box((.24, .06, .13), (0, -.25, 1.13), a, rot=(.14, 0, 0), bevel=.028, seg=3)
+    box((.28, .06, .15), (0, -.2, .64), a, rot=(.14, 0, 0), bevel=.028, seg=3)
+
+
+def bookshelf():
+    w = mat("shelf_oak", rough=.5, tex=tex_wood("#a87848", "#dcb483", 21, n=256), scale=.9)
+    for s in (-1, 1):
+        box((.025, .3, 1.5), (s * .35, 0, .75), w)
+    box((.69, .012, 1.46), (0, .143, .75), w, bevel=0)
+    for z in (.06, .42, .78, 1.14, 1.487):
+        box((.69, .29, .025), (0, 0, z), w)
+    pal = ["#c6553e", "#2f5d73", "#e3b04b", "#4f7a5b", "#7a4b6d", "#e8e0d0"]
+    for z, (a, b) in zip((.4325, .7925, 1.1525), ((-.32, .12), (-.1, .32), (-.32, .0))):
+        x, i = a, int(z * 10)
+        while x < b - .04:
+            t, h = random.uniform(.025, .045), random.uniform(.2, .28)
+            box((t - .001, .19, h), (x + t / 2, -.02, z + h / 2), mat(f"cover{i % 6}", pal[i % 6], .6), bevel=.003, seg=1); x += t; i += 1
+    sphere(.07, (.2, -.02, .502), mat("vase", "#e9ddc9", .35, coat=.4), seg=18, rings=12)
+    box((.28, .22, .17), (-.14, -.02, .16), mat("basket", rough=1, tex=tex_fabric("#b08a5a"), scale=.15), bevel=.02)
+    cyl(.05, .12, (.2, -.02, 1.153), mat("candle", "#d98d6c", .6), seg=20)
+
+
+def round_rug():
+    n = 512; y, x = np.mgrid[0:n, 0:n]; r = np.hypot(x - n / 2, y - n / 2) / (n / 2)
+    im = canvas(n, n, "#e9dfce")
+    for a, b, c in ((.86, .93, "#d97b53"), (.66, .72, "#5f8f8a"), (.4, .6, "#e3b98c"), (0, .2, "#d97b53")):
+        im[(r >= a) & (r < b)] = rgb(c)
+    im *= (.88 + .2 * noise(n, .5, 9))[..., None]
+    cyl(.8, .012, (0, 0, 0), mat("rug_edge", "#cdbfa8", 1), seg=64, bevel=.005)
+    bm = bmesh.new(); L = bm.loops.layers.uv.verify()
+    f = bm.faces.new([bm.verts.new((.79 * math.cos(2 * PI * i / 64), .79 * math.sin(2 * PI * i / 64), .0125)) for i in range(64)])
+    for l in f.loops:
+        l[L].uv = (l.vert.co.x / 1.6 + .5, l.vert.co.y / 1.6 + .5)
+    from lib import _finish
+    _finish(bm, mat("rug", tex=np.clip(im, 0, 1), rough=1), (0, 0, 0), (0, 0, 0), uv=None)
+
+
+def monstera():
+    pot(.17, .3, mat("terracotta", "#b8674a", .8))
+    g, st = mat("leaf_green", "#2f6b40", .5), mat("stem", "#5d7a3c", .7)
+    for i in range(13):
+        a = i * 2.4; h = .55 + .6 * (i / 13); R = .1 + .2 * random.random()
+        p = (R * math.cos(a), R * math.sin(a), h)
+        tube([(.02 * math.cos(a), .02 * math.sin(a), .25), (p[0] * .5, p[1] * .5, h * .7), p], .006, st, seg=6)
+        leaf(.34, .25, p, g, yaw=a, pitch=.5, droop=1.5, seg=6)
+
+
+export_items("room", [
+    ("basic-chair", "seat", "floor", basic_chair), ("laptop", "screen", "floor", laptop), ("mouse-keyboard", "input", "floor", mouse_keyboard),
+    ("succulent", "plant", "floor", succulent), ("desk-lamp", "lighting", "floor", desk_lamp), ("headphones", "gadget", "floor", headphones),
+    ("wall-clock", "wall-decor", "wall", wall_clock), ("monitor-27", "screen", "floor", monitor), ("gaming-chair", "seat", "floor", gaming_chair),
+    ("bookshelf", "furniture", "floor", bookshelf), ("led-strip", "wall-light", "wall", led_strip), ("neon-sign", "wall-decor", "wall", neon_sign),
+    ("poster", "wall-decor", "wall", poster), ("monstera", "big-plant", "floor", monstera), ("round-rug", "rug", "floor", round_rug)])

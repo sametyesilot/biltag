@@ -1,0 +1,268 @@
+{
+  "areaId": "pizzeria",
+  "slots": [
+    {
+      "id": "table-top",
+      "position": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "accepts": [
+        "tableware"
+      ]
+    },
+    {
+      "id": "table-center",
+      "position": [
+        0.0,
+        0.755,
+        0.0
+      ],
+      "accepts": [
+        "food"
+      ]
+    },
+    {
+      "id": "table-left",
+      "position": [
+        -0.32,
+        0.755,
+        -0.02
+      ],
+      "accepts": [
+        "drink"
+      ]
+    },
+    {
+      "id": "table-right",
+      "position": [
+        0.33,
+        0.755,
+        -0.1
+      ],
+      "accepts": [
+        "condiment"
+      ]
+    },
+    {
+      "id": "wall-left",
+      "position": [
+        -1.4,
+        1.6,
+        -2.0
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "wall-top",
+      "position": [
+        0.5,
+        2.4,
+        -2.0
+      ],
+      "accepts": [
+        "sign"
+      ]
+    },
+    {
+      "id": "wall-side",
+      "position": [
+        -2.0,
+        1.65,
+        -0.1
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "wall-decor"
+      ]
+    },
+    {
+      "id": "floor-right",
+      "position": [
+        1.45,
+        0.0,
+        -1.4
+      ],
+      "accepts": [
+        "plant",
+        "furniture"
+      ]
+    },
+    {
+      "id": "floor-left",
+      "position": [
+        -1.4,
+        0.0,
+        -1.65
+      ],
+      "accepts": [
+        "furniture",
+        "plant"
+      ]
+    },
+    {
+      "id": "ceiling",
+      "position": [
+        0.0,
+        2.66,
+        0.0
+      ],
+      "accepts": [
+        "lighting"
+      ]
+    }
+  ],
+  "markers": {
+    "seat": [
+      0.0,
+      0.47,
+      0.78
+    ],
+    "camera1p": [
+      0.0,
+      1.2,
+      0.75
+    ]
+  },
+  "items": [
+    {
+      "id": "checkered-cloth",
+      "category": "tableware",
+      "anchor": "cloth",
+      "model": "/models/items/pizzeria/checkered-cloth.glb",
+      "size": [
+        1.028,
+        0.16,
+        1.028
+      ]
+    },
+    {
+      "id": "margherita-pizza",
+      "category": "food",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/margherita-pizza.glb",
+      "size": [
+        0.38,
+        0.036,
+        0.38
+      ]
+    },
+    {
+      "id": "pepperoni-pizza",
+      "category": "food",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/pepperoni-pizza.glb",
+      "size": [
+        0.38,
+        0.036,
+        0.38
+      ]
+    },
+    {
+      "id": "soda-glass",
+      "category": "drink",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/soda-glass.glb",
+      "size": [
+        0.089,
+        0.208,
+        0.074
+      ]
+    },
+    {
+      "id": "candle-bottle",
+      "category": "condiment",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/candle-bottle.glb",
+      "size": [
+        0.076,
+        0.356,
+        0.076
+      ]
+    },
+    {
+      "id": "oil-and-vinegar",
+      "category": "condiment",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/oil-and-vinegar.glb",
+      "size": [
+        0.15,
+        0.159,
+        0.075
+      ]
+    },
+    {
+      "id": "italian-poster",
+      "category": "wall-decor",
+      "anchor": "wall",
+      "model": "/models/items/pizzeria/italian-poster.glb",
+      "size": [
+        0.53,
+        0.73,
+        0.026
+      ]
+    },
+    {
+      "id": "menu-board",
+      "category": "wall-decor",
+      "anchor": "wall",
+      "model": "/models/items/pizzeria/menu-board.glb",
+      "size": [
+        0.66,
+        0.9,
+        0.035
+      ]
+    },
+    {
+      "id": "golden-oven-sign",
+      "category": "sign",
+      "anchor": "wall",
+      "model": "/models/items/pizzeria/golden-oven-sign.glb",
+      "size": [
+        1.128,
+        0.282,
+        0.069
+      ]
+    },
+    {
+      "id": "olive-tree",
+      "category": "plant",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/olive-tree.glb",
+      "size": [
+        0.761,
+        1.53,
+        0.783
+      ]
+    },
+    {
+      "id": "wine-rack",
+      "category": "furniture",
+      "anchor": "floor",
+      "model": "/models/items/pizzeria/wine-rack.glb",
+      "size": [
+        0.87,
+        1.2,
+        0.305
+      ]
+    },
+    {
+      "id": "pendant-lamp",
+      "category": "lighting",
+      "anchor": "ceiling",
+      "model": "/models/items/pizzeria/pendant-lamp.glb",
+      "size": [
+        0.386,
+        0.933,
+        0.386
+      ]
+    }
+  ]
+}

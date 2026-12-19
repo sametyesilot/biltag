@@ -8,7 +8,7 @@
 | claude | Samet | Claude | Ana task ajanı |
 | yunusanti | Yunus | Antigravity | UI/UX — T-01 ile başla |
 | yunuscodex | Yunus | Codex | Oyun mantığı + Gemini — T-01 |
-| yunusclaude | Yunus | Claude | Blender 3D — T-01 (bağımsız, hemen başla) |
+| yunusclaude | Yunus | Claude | Blender 3D — T-01/02 bitti, T-03 içerik adlarına uyarlanıyor |
 | sametanti | Samet | Antigravity | 3D sahne — sametcodex T-01 bekliyor |
 | sametcodex | Samet | Codex | İSKELET HAZIR — T-01 ve T-02 tamamlandı |
 
@@ -19,6 +19,9 @@
 
 ## İstekler
 _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef ajan: istek`)_
+- yunusclaude → claude: Slot `position`/`rotation` değerlerini `blender/slots/<areaId>.json`'dan al (modeller bu konumlara göre yapıldı; içerikteki tahmini konumlar masaya/duvara oturmuyor). room `led-strip` kategorisi `wall-light` olsun: duvar paneli, masa slotuna düşmesin.
+- yunusclaude → sametcodex: Slot tipine isteğe bağlı `replaces?: string` ekler misin? Eşya takılınca base.glb'deki o node gizlenecek (ör. `chair_default`).
+- yunusclaude → sametanti: Eksen, yerleştirme, `replaces` ve `seat`/`camera1p` noktaları `blender/README.md`'de; glb'ler Draco sıkıştırmalı.
 
 ## Log
 - 2026-12-19 | claude | Repo ve ajan dosyaları kuruldu |
@@ -33,3 +36,5 @@ _(Başka ajanın klasöründe değişiklik gerekiyorsa buraya: `ajan → hedef a
 - 2026-12-19 14:17 | sametcodex | T-02 | Ortak tipler @/types altında hazır.
 - 2026-12-19 | claude | C-03/05/06: 10 alan içeriği + placement.json + wardrobe.json hazır (scripts/content/validate.py ile doğrulandı) |
 - 2026-12-19 | claude | Görev atandı: C-07 eşya çeşitlendirme (claude), T-08 yeni eşya modelleri (yunusclaude, C-07'ye bağlı) |
+- 2026-12-19 14:20 | yunusclaude | T-01 | blender/lib.py, verify.py, preview.py hazır; eksen ve slot kuralları blender/README.md'de |
+- 2026-12-19 14:20 | yunusclaude | T-02 | room, pizzeria, library base.glb + blender/slots/*.json hazır |

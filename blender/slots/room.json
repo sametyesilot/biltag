@@ -1,0 +1,306 @@
+{
+  "areaId": "room",
+  "slots": [
+    {
+      "id": "desk-center",
+      "position": [
+        -0.35,
+        0.74,
+        -1.76
+      ],
+      "accepts": [
+        "screen"
+      ]
+    },
+    {
+      "id": "desk-front",
+      "position": [
+        -0.35,
+        0.74,
+        -1.42
+      ],
+      "accepts": [
+        "input"
+      ]
+    },
+    {
+      "id": "desk-left",
+      "position": [
+        -0.96,
+        0.74,
+        -1.7
+      ],
+      "accepts": [
+        "lighting",
+        "plant"
+      ]
+    },
+    {
+      "id": "desk-right",
+      "position": [
+        0.28,
+        0.74,
+        -1.68
+      ],
+      "accepts": [
+        "gadget",
+        "plant"
+      ]
+    },
+    {
+      "id": "chair",
+      "position": [
+        -0.35,
+        0.0,
+        -0.95
+      ],
+      "accepts": [
+        "seat"
+      ],
+      "replaces": "chair_default"
+    },
+    {
+      "id": "wall-back",
+      "position": [
+        -0.35,
+        1.9,
+        -2.0
+      ],
+      "accepts": [
+        "wall-decor",
+        "wall-light"
+      ]
+    },
+    {
+      "id": "wall-side",
+      "position": [
+        -2.0,
+        1.65,
+        -0.1
+      ],
+      "rotation": [
+        0,
+        1.5708,
+        0
+      ],
+      "accepts": [
+        "wall-decor",
+        "wall-light"
+      ]
+    },
+    {
+      "id": "floor-left",
+      "position": [
+        -1.6,
+        0.0,
+        -1.78
+      ],
+      "accepts": [
+        "furniture",
+        "big-plant"
+      ]
+    },
+    {
+      "id": "floor-right",
+      "position": [
+        1.4,
+        0.0,
+        -1.5
+      ],
+      "accepts": [
+        "furniture",
+        "big-plant"
+      ]
+    },
+    {
+      "id": "rug",
+      "position": [
+        -0.35,
+        0.0,
+        -0.2
+      ],
+      "accepts": [
+        "rug"
+      ]
+    }
+  ],
+  "markers": {
+    "seat": [
+      -0.35,
+      0.48,
+      -0.95
+    ],
+    "camera1p": [
+      -0.35,
+      1.18,
+      -0.98
+    ]
+  },
+  "items": [
+    {
+      "id": "basic-chair",
+      "category": "seat",
+      "anchor": "floor",
+      "model": "/models/items/room/basic-chair.glb",
+      "size": [
+        0.432,
+        0.867,
+        0.482
+      ]
+    },
+    {
+      "id": "laptop",
+      "category": "screen",
+      "anchor": "floor",
+      "model": "/models/items/room/laptop.glb",
+      "size": [
+        0.33,
+        0.227,
+        0.293
+      ]
+    },
+    {
+      "id": "mouse-keyboard",
+      "category": "input",
+      "anchor": "floor",
+      "model": "/models/items/room/mouse-keyboard.glb",
+      "size": [
+        0.66,
+        0.036,
+        0.18
+      ]
+    },
+    {
+      "id": "succulent",
+      "category": "plant",
+      "anchor": "floor",
+      "model": "/models/items/room/succulent.glb",
+      "size": [
+        0.125,
+        0.13,
+        0.127
+      ]
+    },
+    {
+      "id": "desk-lamp",
+      "category": "lighting",
+      "anchor": "floor",
+      "model": "/models/items/room/desk-lamp.glb",
+      "size": [
+        0.288,
+        0.455,
+        0.173
+      ]
+    },
+    {
+      "id": "headphones",
+      "category": "gadget",
+      "anchor": "floor",
+      "model": "/models/items/room/headphones.glb",
+      "size": [
+        0.21,
+        0.267,
+        0.1
+      ]
+    },
+    {
+      "id": "wall-clock",
+      "category": "wall-decor",
+      "anchor": "wall",
+      "model": "/models/items/room/wall-clock.glb",
+      "size": [
+        0.32,
+        0.32,
+        0.048
+      ]
+    },
+    {
+      "id": "monitor-27",
+      "category": "screen",
+      "anchor": "floor",
+      "model": "/models/items/room/monitor-27.glb",
+      "size": [
+        0.62,
+        0.543,
+        0.19
+      ]
+    },
+    {
+      "id": "gaming-chair",
+      "category": "seat",
+      "anchor": "floor",
+      "model": "/models/items/room/gaming-chair.glb",
+      "size": [
+        0.675,
+        1.236,
+        0.665
+      ]
+    },
+    {
+      "id": "bookshelf",
+      "category": "furniture",
+      "anchor": "floor",
+      "model": "/models/items/room/bookshelf.glb",
+      "size": [
+        0.725,
+        1.5,
+        0.3
+      ]
+    },
+    {
+      "id": "led-strip",
+      "category": "wall-light",
+      "anchor": "wall",
+      "model": "/models/items/room/led-strip.glb",
+      "size": [
+        0.95,
+        0.303,
+        0.021
+      ]
+    },
+    {
+      "id": "neon-sign",
+      "category": "wall-decor",
+      "anchor": "wall",
+      "model": "/models/items/room/neon-sign.glb",
+      "size": [
+        0.8,
+        0.42,
+        0.036
+      ]
+    },
+    {
+      "id": "poster",
+      "category": "wall-decor",
+      "anchor": "wall",
+      "model": "/models/items/room/poster.glb",
+      "size": [
+        0.53,
+        0.73,
+        0.026
+      ]
+    },
+    {
+      "id": "monstera",
+      "category": "big-plant",
+      "anchor": "floor",
+      "model": "/models/items/room/monstera.glb",
+      "size": [
+        0.983,
+        1.176,
+        0.951
+      ]
+    },
+    {
+      "id": "round-rug",
+      "category": "rug",
+      "anchor": "floor",
+      "model": "/models/items/room/round-rug.glb",
+      "size": [
+        1.6,
+        0.013,
+        1.6
+      ]
+    }
+  ]
+}
