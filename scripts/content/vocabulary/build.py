@@ -3,9 +3,10 @@
 
   python3 scripts/content/vocabulary/build.py <ham_klasör> [--review]
 
-Seviye CEFR-J'den, örnek cümle ve Türkçesi Tatoeba'dan, dinleme bağlantısı VOA Let's Learn English'ten gelir.
+Seviye CEFR-J'den (C1-C2: Octanove), örnek cümle ve Türkçesi Tatoeba'dan, dinleme bağlantısı VOA Let's Learn English'ten gelir.
 Ham veriler depoya girmez; <ham_klasör> içinde beklenenler:
   cefrj/cefrj-vocabulary-profile-1.5.csv        github.com/openlanguageprofiles/olp-en-cefrj
+  cefrj/octanove-vocabulary-profile-c1c2-1.0.csv aynı depo; yalnızca C1-C2, CEFR-J'de olmayan kelimeler
   tatoeba/{eng,tur}_sentences_detailed.tsv.bz2, eng-tur_links.tsv.bz2   downloads.tatoeba.org/exports/per_language
   voa/lessons.json                              [{url, title, text}]  learningenglish.voanews.com ders sayfaları
 candidates.txt hangi kelimelerin adayı olduğunu, overrides.json elle seçilen cümle numaralarını tutar."""
@@ -15,8 +16,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 RAW, REVIEW = Path(sys.argv[1]), "--review" in sys.argv
-LEVELS = ["A1", "A2", "B1", "B2"]
-PER_LEVEL = 10
+LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
+PER_LEVEL = {"C1": 5, "C2": 5}
 VOA = "https://learningenglish.voanews.com"
 
 IRREGULAR = {
@@ -61,6 +62,13 @@ def load_levels():
                 level[k] = min(level.get(k, "Z"), r["CEFR"])
                 for form in forms(w.strip()):
                     anyform[form] = min(anyform.get(form, "Z"), r["CEFR"])
+    known = {word for word, _ in level}
+    with open(RAW / "cefrj/octanove-vocabulary-profile-c1c2-1.0.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            for w in (x.strip() for x in r["headword"].lower().split("/")):
+                if w not in known:
+                    k = (w, r["pos"])
+                    level[k] = min(level.get(k, "Z"), r["CEFR"])
     return level, anyform
 
 
@@ -117,7 +125,7 @@ def score(text, en, pos, level, area_words, anyform):
     """Yüksek puan = kısa, seviyeye uygun, kelime doğru türde, mekânla ilgili."""
     tokens = TOKEN.findall(text.lower()); limit = max(level, "A2"); s = 0
     s -= sum(anyform.get(t, "A1") > limit for t in tokens if t not in forms(en)) * 3
-    s -= abs(len(tokens) - {"A1": 5, "A2": 6, "B1": 7, "B2": 8}[level]) * .6
+    s -= abs(len(tokens) - {"A1": 5, "A2": 6, "B1": 7}.get(level, 8)) * .6
     s += min(2, len(area_words.intersection(tokens) - forms(en))) * 1.5
     s -= 1.2 * len(re.findall(r"\b(Tom|Mary|Boston|John|Layla|Sami|Ziri|Yanni|Jane|Bob)\b", text))
     at = next((i for i, t in enumerate(tokens) if t in forms(en)), None)
@@ -139,16 +147,19 @@ def main():
             index[t].append(p)
 
     used, report, done = set(), [], collections.defaultdict(list)
+    # Temel listesi bu betikle üretilmemiş alanda (car) eldeki A1-B2 kelimeleri korunur.
+    for area in {section.rstrip(" +") for section in areas} - set(areas):
+        done[area] = [w for w in json.loads((ROOT / f"content/vocabulary/{area}.json").read_text())["words"] if w["level"][0] != "C"]
     sentences = {str(v[0]) for v in overrides.values() if v != "skip"}
     for section, cands in areas.items():
-        area = section.removesuffix(" +")
+        area = section.rstrip(" +")
         existing = {v["en"].lower() for v in json.loads((ROOT / f"content/areas/{area}.json").read_text())["vocabulary"]}
         area_words = {f for c in cands for f in forms(c["en"])}; picked = collections.defaultdict(list)
         for c in cands:
             key = (c["en"].lower(), c["pos"]); level = levels.get(key)
-            if level not in LEVELS or key[0] in existing or key[0] in used or overrides.get(f"{area}/{c['en']}") == "skip":
+            if level not in LEVELS or (level[0] == "C") != section.endswith("++") or key[0] in existing or key[0] in used or overrides.get(f"{area}/{c['en']}") == "skip":
                 report.append(f"  ELENDİ {area}/{c['en']} ({'CEFR-J yok' if level is None else 'tekrar/atla'})"); continue
-            if len(picked[level]) >= PER_LEVEL:
+            if len(picked[level]) >= PER_LEVEL.get(level, 10):
                 continue
             if " " in c["en"]:
                 pool = [p for p in pairs if re.search(rf"\b{re.escape(c['en'])}s?\b", p[1].lower())]
@@ -178,7 +189,7 @@ def main():
                 v = min(lines, key=lambda v: (-score(v[1], c["en"], c["pos"], level, area_words, anyform), v[3]))
                 entry["voa"] = {"line": v[1], "lesson": v[2], "url": v[3]}
             picked[level].append(entry)
-        report.append(f"{section}: " + " ".join(f"{lv}={len(picked[lv])}" for lv in LEVELS))
+        report.append(f"{section}: " + " ".join(f"{lv}={len(picked[lv])}" for lv in LEVELS if picked[lv]))
         if not REVIEW:
             done[area] += [e for lv in LEVELS for e in picked[lv]]
             words = sorted(done[area], key=lambda e: LEVELS.index(e["level"]))

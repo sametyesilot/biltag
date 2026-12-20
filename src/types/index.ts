@@ -45,7 +45,7 @@ export interface WardrobeItem {        // content/wardrobe.json → items[]
   default?: boolean;            // başlangıçta verilir
   unlock?: { type: 'streak'|'areaComplete'; value: number };
 }
-/** A learner's level. Stories and word lists stop at B2 (src/game/level.ts). */
+/** A learner's level; word lists have it too. Stories and duels stop at B2 (src/game/level.ts). */
 export type UserLevel = 'A1'|'A2'|'B1'|'B2'|'C1'|'C2'
 
 export interface PlacementChoice { level: UserLevel; question: string; options: string[]; answer: number }

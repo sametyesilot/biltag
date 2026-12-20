@@ -280,6 +280,146 @@
       "tr": "sinyal vermek",
       "example": "Always indicate before turning.",
       "exampleTr": "Dönmeden önce her zaman sinyal ver."
+    },
+    {
+      "en": "swap",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "değiş tokuş etmek",
+      "example": "Would you like to swap jobs?",
+      "exampleTr": "İşleri değiştirmek ister misin?",
+      "tatoeba": {
+        "en": 954710,
+        "enBy": "CK",
+        "tr": 1340319,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "malfunction",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "arızalanmak",
+      "example": "This clock seems to be malfunctioning.",
+      "exampleTr": "Bu saat arızalı görünüyor.",
+      "tatoeba": {
+        "en": 58925,
+        "enBy": "CK",
+        "tr": 1730267,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "radiator",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "radyatör",
+      "example": "I must add water to the radiator.",
+      "exampleTr": "Radyatöre su eklemeliyim.",
+      "tatoeba": {
+        "en": 1788279,
+        "enBy": "Amastan",
+        "tr": 3172879,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "clutch",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "debriyaj",
+      "example": "Take your foot off the clutch.",
+      "exampleTr": "Ayağını debriyajdan kaldır.",
+      "tatoeba": {
+        "en": 2463824,
+        "enBy": "MethodGT",
+        "tr": 4484941,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "terrain",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "arazi",
+      "example": "Unfamiliar terrain can be difficult to traverse.",
+      "exampleTr": "Alışık olunmayan araziyi geçmek zor olabiliyor.",
+      "tatoeba": {
+        "en": 4232506,
+        "enBy": "janms",
+        "tr": 4235499,
+        "trBy": "tornado"
+      }
+    },
+    {
+      "en": "pressurize",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "basınç uygulamak, baskı yapmak",
+      "example": "This area is pressurized.",
+      "exampleTr": "Bu alan basınç altındadır.",
+      "tatoeba": {
+        "en": 3808062,
+        "enBy": "corvard",
+        "tr": 5527884,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "hamper",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "engellemek",
+      "example": "The heavy rain hampered Peter's journey back home.",
+      "exampleTr": "Şiddetli yağmur, Peter' ın eve dönüş yolculuğunu zorlaştırdı.",
+      "tatoeba": {
+        "en": 14009807,
+        "enBy": "OA",
+        "tr": 14009827,
+        "trBy": "OA"
+      }
+    },
+    {
+      "en": "menace",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "tehdit, tehlike",
+      "example": "You're a menace.",
+      "exampleTr": "Sen bir tehditsin.",
+      "tatoeba": {
+        "en": 2218031,
+        "enBy": "CK",
+        "tr": 2630501,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "loiter",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "aylak aylak dolaşmak",
+      "example": "The girl loitered in front of the house.",
+      "exampleTr": "Kız evin önünde oyalandı.",
+      "tatoeba": {
+        "en": 6029456,
+        "enBy": "Huskion",
+        "tr": 6030824,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "automate",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "otomatikleştirmek",
+      "example": "The more jobs are automated, the better.",
+      "exampleTr": "İşler ne kadar çok otomatikleştirilirse, o kadar iyi olur.",
+      "tatoeba": {
+        "en": 5780401,
+        "enBy": "mailohilohi",
+        "tr": 5782506,
+        "trBy": "duran"
+      }
     }
   ]
 }

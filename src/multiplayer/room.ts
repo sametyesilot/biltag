@@ -1,3 +1,4 @@
+import { contentLevel } from '../game/level.ts'
 import {visitArea} from '../firebase/visit.ts'
 import { privateRoomId } from './safety.ts'
 import { useEffect, useState, useSyncExternalStore } from 'react'
@@ -38,6 +39,9 @@ function within<T>(work: Promise<T>, ms = 10_000): Promise<T> {
     new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('Sunucuya bağlanılamadı.')), ms) }),
   ]).finally(() => clearTimeout(timer))
 }
+
+// Rooms know levels up to B2 (database.rules.json); duels and hints need no finer one.
+const roomLevel = (level: UserProfile['level']) => level && contentLevel(level)
 
 const listingOf = (areaId: AreaId, roomId: string, player: Presence) => ({
   areaId, roomId, displayName: player.displayName, level: player.level ?? null, status: player.status, dnd: player.dnd ?? false,
@@ -160,7 +164,7 @@ function settle(session: Session) {
   const account = doc(db, 'users', uid)
   const stopProfile = onSnapshot(account, snap => {
     const profile = snap.data() as UserProfile | undefined
-    if (profile) mirror({ displayName: profile.displayName, avatar: wornAvatar(profile.avatar), level: profile.level })
+    if (profile) mirror({ displayName: profile.displayName, avatar: wornAvatar(profile.avatar), level: roomLevel(profile.level) })
   }, () => {})
   const stopArea = onSnapshot(doc(account, 'areas', areaId), snap => {
     const area = snap.data() as UserArea | undefined
@@ -188,7 +192,7 @@ async function enter(areaId: AreaId, invite?: string) {
   const dnd = await get(ref(realtime,'duelPrefs/' + user.uid + '/dnd')).then(s => s.val() === true,() => false)
   const session = await claimSeat(realtime, areaId, user.uid, {
     displayName: profile.displayName, avatar: wornAvatar(profile.avatar), power: area?.power ?? 0,
-    placed: area?.placed ?? {}, status: 'idle', online: true, level:profile.level, dnd,
+    placed: area?.placed ?? {}, status: 'idle', online: true, level: roomLevel(profile.level), dnd,
   },invite)
   settle(session)
   return session
@@ -221,9 +225,9 @@ export async function setDuelPresence(on: boolean, hostUid?: string) {
 type Editable = Partial<Pick<Presence,'avatar'|'placed'|'power'|'status'|'displayName'|'taskId'|'level'|'dnd'>>
 export function updateMyPresence(partial: Editable, fromDuel = false) {
   const { path, uid, roomId } = requireSession()
-  let wanted = partial
+  let wanted = 'level' in partial ? { ...partial, level: roomLevel(partial.level ?? null) } : partial
   if (partial.status && duelling && !fromDuel) {
-    const { status, taskId, ...rest } = partial
+    const { status, taskId, ...rest } = wanted
     resting = { status, taskId }
     wanted = rest
   }

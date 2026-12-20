@@ -869,6 +869,146 @@
         "tr": 1069056,
         "trBy": "duran"
       }
+    },
+    {
+      "en": "craving",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "canı çekme, aşerme",
+      "example": "I have a craving for fresh fruit.",
+      "exampleTr": "Canım taze meyve istiyor.",
+      "tatoeba": {
+        "en": 269322,
+        "enBy": "CK",
+        "tr": 1606786,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "apprentice",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "çırak",
+      "example": "Every apprentice must do their own work.",
+      "exampleTr": "Her çırak kendi işini yapmalı.",
+      "tatoeba": {
+        "en": 5062662,
+        "enBy": "Adelpa",
+        "tr": 5064451,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "voracious",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "obur, doymak bilmez",
+      "example": "Piranhas are big, voracious fish with sharp teeth.",
+      "exampleTr": "Piranhalar büyük, obur ve keskin dişlidirler.",
+      "tatoeba": {
+        "en": 2947425,
+        "enBy": "Hybrid",
+        "tr": 3079032,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "hostess",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "ev sahibesi, hostes",
+      "example": "Tom danced with the hostess of the party.",
+      "exampleTr": "Tom partinin hostesiyle dans etti.",
+      "tatoeba": {
+        "en": 2982290,
+        "enBy": "Hybrid",
+        "tr": 3071066,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "flattery",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "dalkavukluk, övgü",
+      "example": "Imitation is the sincerest form of flattery.",
+      "exampleTr": "Taklit en samimi yağcılık biçimidir.",
+      "tatoeba": {
+        "en": 3501312,
+        "enBy": "CK",
+        "tr": 4089559,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "impeccable",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "kusursuz",
+      "example": "The timing was impeccable.",
+      "exampleTr": "Zamanlama kusursuzdu.",
+      "tatoeba": {
+        "en": 4502644,
+        "enBy": "CK",
+        "tr": 4523717,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "delicatessen",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "şarküteri",
+      "example": "Sorry, where can I find a delicatessen?",
+      "exampleTr": "Affedersiniz, nerede bir şarküteri bulabilirim?",
+      "tatoeba": {
+        "en": 756719,
+        "enBy": "CM",
+        "tr": 3971988,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "indulgence",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "düşkünlük, hoşgörü",
+      "example": "Excessive indulgence spoiled the child.",
+      "exampleTr": "Aşırı düşkünlük çocuğu şımarttı.",
+      "tatoeba": {
+        "en": 23607,
+        "enBy": "auxitt",
+        "tr": 2194710,
+        "trBy": "navigare"
+      }
+    },
+    {
+      "en": "reconcile",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "barıştırmak, uzlaştırmak",
+      "example": "My mother tried to reconcile the couple.",
+      "exampleTr": "Annem çifti barıştırmaya çalıştı.",
+      "tatoeba": {
+        "en": 706408,
+        "enBy": "papabear",
+        "tr": 4432611,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "malicious",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "kötü niyetli",
+      "example": "Such things are often accidental rather than malicious.",
+      "exampleTr": "Bu tür şeyler kötülükten daha ziyade kazaradır.",
+      "tatoeba": {
+        "en": 4128149,
+        "enBy": "AlanF_US",
+        "tr": 4266067,
+        "trBy": "duran"
+      }
     }
   ]
 }

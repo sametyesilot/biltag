@@ -269,3 +269,19 @@ describe('T-35 Random Scenario & Dynamic Word Generator', () => {
     }
   })
 })
+
+it('C1 and C2 words come to C1 and C2 learners only', () => {
+  const read = (path: string) => JSON.parse(readFileSync(new URL(`../../../content/${path}`, import.meta.url), 'utf8'))
+  const words = read('vocabulary/kitchen.json').words as { en: string; tr: string; level: string }[]
+  const hard = words.filter((w) => w.level.startsWith('C'))
+  const shown = (userLevel: 'A1' | 'B2' | 'C1' | 'C2') => {
+    let text = ''
+    for (let set = 0; set < 60; set += 1)
+      text += JSON.stringify(generateRandomScenario({ areaDef: read('areas/kitchen.json'), levelWords: words as never, userLevel }).tasks)
+    return new Set(hard.filter((w) => text.includes(`"${w.tr}"`) || text.includes(`"${w.en}"`)).map((w) => w.level))
+  }
+  assert.deepEqual([...shown('A1')], [])
+  assert.deepEqual([...shown('B2')], [])
+  assert.deepEqual([...shown('C1')], ['C1'])
+  assert.deepEqual([...shown('C2')].sort(), ['C1', 'C2'])
+})

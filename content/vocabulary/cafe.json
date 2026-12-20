@@ -865,6 +865,146 @@
         "tr": 1903518,
         "trBy": "freefighter"
       }
+    },
+    {
+      "en": "spontaneous",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "kendiliğinden olan",
+      "example": "Teaching spontaneous thinking is difficult in schools.",
+      "exampleTr": "Doğal düşünmeyi öğretmek okullarda zordur.",
+      "tatoeba": {
+        "en": 21603,
+        "enBy": "auxitt",
+        "tr": 4647682,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "grumble",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "söylenmek, yakınmak",
+      "example": "He grumbled about the way they treated him.",
+      "exampleTr": "Onların ona davranış tarzı hakkında söylendi.",
+      "tatoeba": {
+        "en": 302916,
+        "enBy": "CK",
+        "tr": 1823574,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "confide",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "sırrını açmak",
+      "example": "I'm glad I have a friend like you to confide in.",
+      "exampleTr": "Senin gibi güvenebileceğim bir dostum olduğu için mutluyum.",
+      "tatoeba": {
+        "en": 4896475,
+        "enBy": "slyfin",
+        "tr": 4900522,
+        "trBy": "tornado"
+      }
+    },
+    {
+      "en": "tactful",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "nazik, düşünceli",
+      "example": "Sometimes it's hard to be tactful and honest at the same time.",
+      "exampleTr": "Bazen aynı zamanda düşünceli ve dürüst olmak zor.",
+      "tatoeba": {
+        "en": 625168,
+        "enBy": "darinmex",
+        "tr": 5705018,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "sarcastic",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "alaycı",
+      "example": "Tom knew Mary was being sarcastic.",
+      "exampleTr": "Tom Mary'nin alaycı olduğunu biliyordu.",
+      "tatoeba": {
+        "en": 3023520,
+        "enBy": "CK",
+        "tr": 3043680,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "ironic",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "ironik",
+      "example": "I'm not sure if this is ironic or not.",
+      "exampleTr": "Bunun ironik olup olmadığından emin değilim.",
+      "tatoeba": {
+        "en": 2485153,
+        "enBy": "Hybrid",
+        "tr": 4036504,
+        "trBy": "konserve"
+      }
+    },
+    {
+      "en": "knack",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "özel beceri",
+      "example": "Tom has a knack for math.",
+      "exampleTr": "Tom matematikte çok yetenekli.",
+      "tatoeba": {
+        "en": 6976238,
+        "enBy": "soliloquist",
+        "tr": 6976248,
+        "trBy": "soliloquist"
+      }
+    },
+    {
+      "en": "allude",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "üstü kapalı değinmek",
+      "example": "The article alludes to an event now forgotten.",
+      "exampleTr": "Makale şimdi unutulmuş bir olayı ima ediyor.",
+      "tatoeba": {
+        "en": 48773,
+        "enBy": "CM",
+        "tr": 4471853,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "babble",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "saçma sapan konuşmak",
+      "example": "What are you babbling about?",
+      "exampleTr": "Ne hakkında gevezelik ediyorsun?",
+      "tatoeba": {
+        "en": 3826983,
+        "enBy": "CK",
+        "tr": 3973493,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "huddle",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "bir araya toplanmak",
+      "example": "The penguins huddled together to stay warm.",
+      "exampleTr": "Penguenler sıcak kalmak için birbirlerine sokuldu.",
+      "tatoeba": {
+        "en": 4490946,
+        "enBy": "Hybrid",
+        "tr": 4491139,
+        "trBy": "tornado"
+      }
     }
   ]
 }

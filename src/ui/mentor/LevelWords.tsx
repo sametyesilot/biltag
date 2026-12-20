@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
-import { contentLevel } from '@/game/level'
-import type { AreaDef } from '@/types'
+import { LEVELS } from '@/game/level'
+import type { AreaDef, UserLevel } from '@/types'
 import { useAppStore } from '../appStore'
 import { Listen, Segmented } from '../room/kit'
 
-const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const
-type WordLevel = (typeof LEVELS)[number]
+type WordLevel = UserLevel
 
 /** content/vocabulary/<areaId>.json → words[] (kaynaklar: content/vocabulary/README.md) */
 interface LevelWord {
@@ -28,7 +27,7 @@ export function LevelWords({ areaDef }: { areaDef: AreaDef }) {
   const userLevel = useAppStore().user.level
   const [picked, setPicked] = useState<WordLevel | 'area' | null>(null)
   const [loaded, setLoaded] = useState<{ areaId: string; words: LevelWord[] | null } | null>(null)
-  const tab = picked ?? contentLevel(userLevel)
+  const tab = picked ?? userLevel ?? 'A1'
 
   useEffect(() => {
     let active = true
@@ -54,11 +53,7 @@ export function LevelWords({ areaDef }: { areaDef: AreaDef }) {
         value={tab}
         onChange={setPicked}
       />
-      {tab === contentLevel(userLevel) && (
-        <p className="text-sm text-white/65">
-          {userLevel && userLevel !== tab ? `Seviyen ${userLevel}, en yakın liste ${tab}` : 'Senin seviyen'}
-        </p>
-      )}
+      {tab === userLevel && <p className="text-sm text-white/65">Senin seviyen</p>}
 
       {tab === 'area' ? (
         areaDef.vocabulary.map((word, i) => <WordCard key={`${word.en}-${i}`} {...word} />)
@@ -77,7 +72,16 @@ export function LevelWords({ areaDef }: { areaDef: AreaDef }) {
           ))}
           <p className="pt-2 text-xs leading-relaxed text-white/60">
             Seviyeler: The CEFR-J Wordlist Version 1.5, Yukio Tono, Tokyo University of Foreign
-            Studies. Örnek cümleler:{' '}
+            Studies; C1-C2:{' '}
+            <a
+              className={LINK}
+              href="https://github.com/openlanguageprofiles/olp-en-cefrj"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Octanove Vocabulary Profile
+            </a>{' '}
+            (CC BY-SA 4.0). Örnek cümleler:{' '}
             <a className={LINK} href="https://tatoeba.org" target="_blank" rel="noreferrer">
               Tatoeba
             </a>{' '}

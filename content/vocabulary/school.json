@@ -883,6 +883,146 @@
         "tr": 1936607,
         "trBy": "Tamy2"
       }
+    },
+    {
+      "en": "knowledgeable",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "bilgili",
+      "example": "You seem to be very knowledgeable about this.",
+      "exampleTr": "Bu konuda çok bilgili görünüyorsun.",
+      "tatoeba": {
+        "en": 5936570,
+        "enBy": "CK",
+        "tr": 5941942,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "collaborate",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "iş birliği yapmak",
+      "example": "We should collaborate on the project.",
+      "exampleTr": "Proje üzerinde işbirliği yapmalıyız.",
+      "tatoeba": {
+        "en": 1488323,
+        "enBy": "marco87",
+        "tr": 4632736,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "conscientious",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "vicdanlı, özenli",
+      "example": "You're very conscientious.",
+      "exampleTr": "Sen çok vicdanlısın.",
+      "tatoeba": {
+        "en": 5938615,
+        "enBy": "CK",
+        "tr": 5940438,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "intellect",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "zekâ, akıl",
+      "example": "Chess is the gymnastic school of the intellect.",
+      "exampleTr": "Satranç, aklın jimnastik okuludur.",
+      "tatoeba": {
+        "en": 2943825,
+        "enBy": "carlosalberto",
+        "tr": 5320592,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "criteria",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "ölçütler",
+      "example": "That's our criteria.",
+      "exampleTr": "Bu bizim kriterimiz.",
+      "tatoeba": {
+        "en": 5754379,
+        "enBy": "CM",
+        "tr": 5775255,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "hypothesis",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "varsayım",
+      "example": "The facts bear out this hypothesis.",
+      "exampleTr": "Gerçekler bu hipotezi doğrulamaktadır.",
+      "tatoeba": {
+        "en": 267169,
+        "enBy": "CK",
+        "tr": 1079400,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "aptitude",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "yatkınlık, yetenek",
+      "example": "He has an aptitude for painting.",
+      "exampleTr": "O, ressamlık için yeteneklidir.",
+      "tatoeba": {
+        "en": 294701,
+        "enBy": "shekitten",
+        "tr": 1212324,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "eminent",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "seçkin, ünlü",
+      "example": "Mr Smith is an eminent violinist.",
+      "exampleTr": "Bay Smith seçkin bir kemancıdır.",
+      "tatoeba": {
+        "en": 51539,
+        "enBy": "AlanF_US",
+        "tr": 8831557,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "vocational",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "mesleki",
+      "example": "She went through a long and arduous vocational course.",
+      "exampleTr": "O uzun ve zorlu bir meslek kursundan geçti.",
+      "tatoeba": {
+        "en": 2462875,
+        "enBy": "Houshang",
+        "tr": 5455286,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "methodology",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "yöntem bilimi",
+      "example": "His methodology is very amateurish.",
+      "exampleTr": "Onun metodolojisi çok amatörce.",
+      "tatoeba": {
+        "en": 5295027,
+        "enBy": "mailohilohi",
+        "tr": 5297438,
+        "trBy": "deyta"
+      }
     }
   ]
 }

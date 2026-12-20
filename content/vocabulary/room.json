@@ -907,6 +907,146 @@
         "tr": 5724604,
         "trBy": "duran"
       }
+    },
+    {
+      "en": "spacious",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "ferah, geniş",
+      "example": "The room is spacious and light.",
+      "exampleTr": "Oda geniş ve aydınlıktır.",
+      "tatoeba": {
+        "en": 44206,
+        "enBy": "CM",
+        "tr": 5352479,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "stuffy",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "havasız",
+      "example": "It's hot and stuffy in here.",
+      "exampleTr": "Burası sıcak ve havasız.",
+      "tatoeba": {
+        "en": 3248407,
+        "enBy": "Hybrid",
+        "tr": 5363707,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "misplace",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "yanlış yere koymak",
+      "example": "I misplaced your blue pen.",
+      "exampleTr": "Mavi kalemini yanlış yere koydum.",
+      "tatoeba": {
+        "en": 70498,
+        "enBy": "CK",
+        "tr": 1296894,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "daydream",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "hayallere dalmak",
+      "example": "Daydreaming is the moonlight of thought.",
+      "exampleTr": "Hayal kurmak düşüncenin mehtabıdır.",
+      "tatoeba": {
+        "en": 5442724,
+        "enBy": "mailohilohi",
+        "tr": 5498243,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "tranquil",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "sakin, huzurlu",
+      "example": "The forest was very tranquil.",
+      "exampleTr": "Orman çok sakindi.",
+      "tatoeba": {
+        "en": 5099624,
+        "enBy": "chris3spice",
+        "tr": 5100685,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "solitude",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "yalnızlık",
+      "example": "Solitude is the school of wisdom.",
+      "exampleTr": "Yalnızlık bilgeliğin okuludur.",
+      "tatoeba": {
+        "en": 2983546,
+        "enBy": "carlosalberto",
+        "tr": 4803521,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "nostalgic",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "nostaljik",
+      "example": "What's something that makes you feel nostalgic?",
+      "exampleTr": "Sende nostalji uyandıran şey nedir?",
+      "tatoeba": {
+        "en": 12784244,
+        "enBy": "CK",
+        "tr": 13030268,
+        "trBy": "futurk"
+      }
+    },
+    {
+      "en": "meticulous",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "titiz",
+      "example": "Tom is so meticulous about the food he eats.",
+      "exampleTr": "Tom yediği yemekler konusunda çok titizdir.",
+      "tatoeba": {
+        "en": 2522695,
+        "enBy": "martinnicholson",
+        "tr": 3982332,
+        "trBy": "yasinbalci"
+      }
+    },
+    {
+      "en": "melancholy",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "melankoli, hüzün",
+      "example": "In winter, I often suffer from melancholy.",
+      "exampleTr": "Kışın sık sık melankoliden muzdarip olurum.",
+      "tatoeba": {
+        "en": 4297066,
+        "enBy": "AlanF_US",
+        "tr": 5339680,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "prone",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "yatkın",
+      "example": "I'm prone to forget names.",
+      "exampleTr": "İsimleri unutmaya eğilimliyim.",
+      "tatoeba": {
+        "en": 3000178,
+        "enBy": "lalala",
+        "tr": 3996056,
+        "trBy": "duran"
+      }
     }
   ]
 }

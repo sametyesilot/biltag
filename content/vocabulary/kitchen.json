@@ -910,6 +910,146 @@
         "tr": 6954435,
         "trBy": "soliloquist"
       }
+    },
+    {
+      "en": "appliance",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "ev aleti",
+      "example": "The appliance is wonderfully simple to operate.",
+      "exampleTr": "Cihazı çalıştırmak mükemmelce basittir.",
+      "tatoeba": {
+        "en": 4472299,
+        "enBy": "fekundulo",
+        "tr": 4477880,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "crumb",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "kırıntı",
+      "example": "There is a crumb in his beard.",
+      "exampleTr": "Onun sakalında bir kırıntı var.",
+      "tatoeba": {
+        "en": 4457946,
+        "enBy": "LB",
+        "tr": 4769721,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "gourmet",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "gurme",
+      "example": "Tom is a gourmet cook.",
+      "exampleTr": "Tom bir gurme aşçı.",
+      "tatoeba": {
+        "en": 4496938,
+        "enBy": "CK",
+        "tr": 7829945,
+        "trBy": "soliloquist"
+      }
+    },
+    {
+      "en": "dispense",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "dağıtmak, vermek",
+      "example": "The Red Cross dispensed food and medical supplies to the victims.",
+      "exampleTr": "Kızıl Haç kurbanlara yiyecek ve tıbbi malzemeler dağıttı.",
+      "tatoeba": {
+        "en": 272439,
+        "enBy": "CM",
+        "tr": 5669881,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "batter",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "sulu hamur",
+      "example": "Do you think I should add more milk to the batter?",
+      "exampleTr": "Hamura daha fazla süt eklemem gerektiğini düşünüyor musun?",
+      "tatoeba": {
+        "en": 6713327,
+        "enBy": "CK",
+        "tr": 6856176,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "meager",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "yetersiz, az",
+      "example": "It was difficult to live on his meager earnings.",
+      "exampleTr": "Onun yetersiz kazançlarıyla yaşamak zordu.",
+      "tatoeba": {
+        "en": 285469,
+        "enBy": "CM",
+        "tr": 6192376,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "hinder",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "engel olmak",
+      "example": "Bad communication always hinders the progress of a team.",
+      "exampleTr": "Kötü iletişim, bir ekibin ilerlemesini her zaman engeller.",
+      "tatoeba": {
+        "en": 14009812,
+        "enBy": "OA",
+        "tr": 14009821,
+        "trBy": "OA"
+      }
+    },
+    {
+      "en": "diminish",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "azalmak",
+      "example": "Personal liberty is diminishing nowadays.",
+      "exampleTr": "Günümüzde kişisel özgürlükler azalıyor.",
+      "tatoeba": {
+        "en": 244321,
+        "enBy": "CM",
+        "tr": 12117137,
+        "trBy": "vvv123"
+      }
+    },
+    {
+      "en": "deficient",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "yetersiz, eksik",
+      "example": "Tom's diet is deficient in protein.",
+      "exampleTr": "Tom'un diyeti proteinden yoksun.",
+      "tatoeba": {
+        "en": 1023856,
+        "enBy": "CK",
+        "tr": 1121676,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "adhere",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "yapışmak, bağlı kalmak",
+      "example": "This glue does not adhere to plastic.",
+      "exampleTr": "Bu yapıştırıcı plastiğe yapışmaz.",
+      "tatoeba": {
+        "en": 60719,
+        "enBy": "CK",
+        "tr": 1714618,
+        "trBy": "duran"
+      }
     }
   ]
 }

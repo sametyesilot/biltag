@@ -1,8 +1,9 @@
 import { DRILL_REWARDS } from '../game/earnings.ts'
 import { isSpeakable } from './speechMatch.ts'
-import type { AreaDef, DuelRound, ScenarioDef, TaskDef } from '../types/index.ts'
+import { contentLevel, levelRank } from '../game/level.ts'
+import type { AreaDef, DuelRound, ScenarioDef, TaskDef, UserLevel } from '../types/index.ts'
 
-export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2'
+export type CefrLevel = UserLevel
 
 export interface LevelVocabWord {
   en: string
@@ -438,6 +439,15 @@ function makeObjectNameTask(
   }
 }
 
+/** Words of the level; a short list (C1, C2) is filled up with the levels below it. */
+function wordsNear(words: readonly UnifiedVocab[], level: CefrLevel): readonly UnifiedVocab[] {
+  for (let low = levelRank(level); low >= 0; low -= 1) {
+    const near = words.filter((w) => levelRank(w.level) <= levelRank(level) && levelRank(w.level) >= low)
+    if (near.length >= 8) return near
+  }
+  return words
+}
+
 export function generateRandomScenario({
   areaDef,
   levelWords = [],
@@ -449,10 +459,11 @@ export function generateRandomScenario({
   speaking = false,
   rng = Math.random,
 }: GenerateRandomScenarioInput): GeneratedScenario {
-  const allVocab = buildUnifiedVocab(areaDef, levelWords)
+  // C1 and C2 words would be too hard for everyone below those levels.
+  const hardest = Math.max(levelRank('B2'), levelRank(userLevel))
+  const allVocab = buildUnifiedVocab(areaDef, levelWords.filter((w) => levelRank(w.level) <= hardest))
   // Prefer words near user's level (or mix all so there's always plenty of variety)
-  const levelMatched = allVocab.filter((w) => w.level === userLevel)
-  const vocabPool = levelMatched.length >= 8 ? levelMatched : allVocab
+  const vocabPool = wordsNear(allVocab, userLevel)
 
   // Reset history gently if almost everything has been seen so endless play never stalls
   const totalPoolSize =
@@ -511,7 +522,7 @@ export function generateRandomScenario({
   return {
     id: `random-${areaDef.id}-${setNumber}-${stamp}`,
     areaId: areaDef.id,
-    level: userLevel,
+    level: contentLevel(userLevel),
     title: `${titlePrefix} #${setNumber}`,
     npc: fallbackNpc,
     goal: `${areaDef.name} alanında rastgele seçilen yeni kelimeler, dinleme ve gerçek hayat durumlarını çöz!`,

@@ -749,3 +749,179 @@ relieve|verb|hafifletmek|hafifle/rahatla/dindir
 scar|noun|yara izi|yara
 hygiene|noun|hijyen|hijyen/temizli
 ointment|noun|merhem|merhem
+[room ++]
+spacious|adjective|ferah, geniş|geniş/ferah
+stuffy|adjective|havasız|havasız/basık
+clutter|noun|dağınıklık|dağın/karışık/kalabalık
+misplace|verb|yanlış yere koymak|yanlış/kaybet/koy
+daydream|verb|hayallere dalmak|hayal
+tranquil|adjective|sakin, huzurlu|sakin/huzur/sessiz
+monotonous|adjective|tekdüze|monoton/tekdüze
+solitude|noun|yalnızlık|yalnız
+nostalgic|adjective|nostaljik|nostalji
+meticulous|adjective|titiz|titiz/dikkat
+melancholy|noun|melankoli, hüzün|melankoli/hüz
+prone|adjective|yatkın|yatkın/eğilim
+solitary|adjective|tek başına, yalnız|yalnız/tek
+[kitchen ++]
+utensil|noun|mutfak gereci|gereç/alet/kap
+appliance|noun|ev aleti|alet/cihaz/eşya
+crumb|noun|kırıntı|kırıntı
+gourmet|adjective|gurme|gurme
+dispense|verb|dağıtmak, vermek|dağıt/ver
+batter|noun|sulu hamur|hamur
+flask|noun|termos, matara|termos/matara/şişe
+portable|adjective|taşınabilir|taşınabilir/portatif
+residue|noun|kalıntı|kalıntı/artık
+splinter|noun|kıymık|kıymık
+meager|adjective|yetersiz, az|yetersiz/az/kıt
+dampen|verb|nemlendirmek|neml/ıslat
+hinder|verb|engel olmak|engel
+intrinsic|adjective|özünde olan|öz/iç/asıl
+diminish|verb|azalmak|azal
+deficient|adjective|yetersiz, eksik|eksik/yetersiz/yoksun
+adhere|verb|yapışmak, bağlı kalmak|yapış/bağlı/uy
+trifle|noun|önemsiz şey|önemsiz/ufak/küçük/değmez
+scroll|noun|parşömen|parşömen
+echo|verb|yankılanmak|yankı
+extravagant|adjective|savurgan|savurgan
+[transit ++]
+itinerary|noun|seyahat planı|program/plan/güzergah/rota
+embark|verb|yola çıkmak, binmek|çık/bin/başla
+transatlantic|adjective|Atlantik ötesi|atlantik/okyanus
+charter|verb|kiralamak|kirala
+circulate|verb|dolaşmak|dolaş/yayıl
+suburban|adjective|banliyö|banliyö
+stray|adjective|başıboş|başıboş/sokak/sahipsiz
+locomotive|noun|lokomotif|lokomotif
+collide|verb|çarpışmak|çarp
+vicinity|noun|civar|civar/yakın/çevre
+disperse|verb|dağılmak|dağıl/dağıt
+vandalize|verb|tahrip etmek|tahrip/zarar
+prolong|verb|uzatmak|uzat
+[school ++]
+knowledgeable|adjective|bilgili|bilgili
+collaborate|verb|iş birliği yapmak|iş bir/işbir
+conscientious|adjective|vicdanlı, özenli|vicdan/özen/dürüst/titiz
+intellect|noun|zekâ, akıl|zeka/zekâ/akıl/akl
+criteria|noun|ölçütler|kriter/ölçüt
+elaborate|adjective|ayrıntılı|ayrıntı/detay/özen
+precision|noun|kesinlik, hassasiyet|kesin/hassas
+hypothesis|noun|varsayım|hipotez/varsayım
+aptitude|noun|yatkınlık, yetenek|yetenek/yatkın/kabiliyet
+eminent|adjective|seçkin, ünlü|seçkin/ünlü/saygın/tanın
+vocational|adjective|mesleki|mesle
+methodology|noun|yöntem bilimi|metod/yöntem/metot
+jargon|noun|jargon|jargon
+[library ++]
+mythology|noun|mitoloji|mitoloji
+protagonist|noun|başkahraman|kahraman/karakter
+irony|noun|ironi|ironi
+obscure|adjective|az bilinen, anlaşılmaz|belirsiz/anlaşılm/karanlık/bilinm
+plausible|adjective|akla yatkın|akla/mantık/makul/inandırıcı
+sequel|noun|devam kitabı, devam filmi|devam
+anthropology|noun|antropoloji|antropoloji
+hypothetical|adjective|varsayımsal|varsayım/farazi
+euphemism|noun|örtmece|örtmece/örtülü/hüsn/kibar
+colloquial|adjective|konuşma diline ait|konuşma/günlük/gündelik
+artifact|noun|eser, kalıntı|eser
+idiomatic|adjective|deyimsel|deyim
+allusion|noun|gönderme|gönderme/kinaye/ima
+rhetorical|adjective|retorik|retorik
+[cafe ++]
+spontaneous|adjective|kendiliğinden olan|spontane/kendiliğinden/doğal
+grumble|verb|söylenmek, yakınmak|söylen/homurdan/yakın/şikayet
+confide|verb|sırrını açmak|sır/güven/açıl
+tactful|adjective|nazik, düşünceli|nazik/ince/düşünceli/dikkat/patavat
+sarcastic|adjective|alaycı|alay/iğnele
+reminisce|verb|eski günleri anmak|anı/hatıra/eski
+candid|adjective|samimi, açık sözlü|samimi/açık/içten
+ironic|adjective|ironik|ironi
+knack|noun|özel beceri|beceri/yetenek/ustalık
+allude|verb|üstü kapalı değinmek|ima/değin/bahset
+babble|verb|saçma sapan konuşmak|gevezelik/saçma/mırılda
+huddle|verb|bir araya toplanmak|toplan/sokul/araya
+unnerve|verb|huzursuz etmek|sinir/huzur/ürküt
+[pizzeria ++]
+craving|noun|canı çekme, aşerme|can/aşer/istek/arzu
+apprentice|noun|çırak|çırak
+voracious|adjective|obur, doymak bilmez|obur/doym/aç
+hostess|noun|ev sahibesi, hostes|hostes/ev sahib
+compliment|noun|iltifat|iltifat
+flattery|noun|dalkavukluk, övgü|iltifat/dalkavuk/pohpoh/yağ
+refreshing|adjective|ferahlatıcı|ferah/serin/tazele/canlan
+agreeable|adjective|hoş, uygun|hoş/uygun/uyumlu/kabul
+impeccable|adjective|kusursuz|kusursuz/mükemmel
+delicatessen|noun|şarküteri|şarküteri/mezeci
+indulgence|noun|düşkünlük, hoşgörü|düşkün/hoşgörü/zevk
+reconcile|verb|barıştırmak, uzlaştırmak|barış/uzlaş/bağdaş
+merit|noun|değer, erdem|değer/erdem/liyakat/hak
+cater|verb|yemek sağlamak|yemek
+malicious|adjective|kötü niyetli|kötü
+condone|verb|göz yummak|göz yum
+contrive|verb|becermek, tasarlamak|becer/tasarla/başar
+hitch|noun|aksaklık|aksa/sorun/pürüz
+[market ++]
+haggle|verb|pazarlık etmek|pazarlık
+invoice|noun|fatura|fatura
+durable|adjective|dayanıklı|dayanıklı
+discard|verb|atmak, elden çıkarmak|at/çıkar
+squander|verb|çarçur etmek|çarçur/israf/harca
+bulky|adjective|hantal, hacimli|hantal/büyük/hacim
+extravagance|noun|savurganlık|savurgan/israf
+commodity|noun|ticari mal|mal/emtia/ürün
+superfluous|adjective|gereksiz, fazla|gereksiz/fazla/lüzum
+materialistic|adjective|maddiyatçı|maddiyat/materyalist
+subsidize|verb|sübvanse etmek, desteklemek|sübvanse/destekle
+fluctuate|verb|dalgalanmak|dalgalan/değiş/inip
+[gym ++]
+calorie|noun|kalori|kalori
+stamina|noun|dayanıklılık|dayan/güç/enerji
+exert|verb|(çaba, güç) harcamak|harca/uygula/çaba/zorla/göster
+muscular|adjective|kaslı|kas
+posture|noun|duruş|duruş/duruş
+exhilarating|adjective|heyecan verici|heyecan/canlan/coştur
+trampoline|noun|trambolin|trambolin
+resilient|adjective|çabuk toparlanan, dirençli|direnç/dayanık/esnek
+versatile|adjective|çok yönlü|yönlü
+agile|adjective|çevik|çevik/atik
+tenacious|adjective|azimli, inatçı|azim/inat/direng/kararlı
+elated|adjective|çok sevinçli|sevin/mutlu/coş
+adept|adjective|usta, becerikli|usta/becerikli/yetenek/uzman
+uncanny|adjective|tuhaf, olağanüstü|tuhaf/esrar/olağan/tekin
+topple|verb|devirmek, devrilmek|devir/devril/yık
+hoist|verb|yukarı çekmek|kaldır/çek
+slither|verb|kayarak ilerlemek|kay/sürün
+[pharmacy ++]
+blister|noun|su toplaması|su top/kabar
+alleviate|verb|hafifletmek|hafiflet/azalt/dindir
+fatigue|noun|yorgunluk|yorgun/bitkin
+numb|adjective|uyuşmuş|uyuş/hissiz
+trauma|noun|travma|travma
+lethargic|adjective|uyuşuk, halsiz|uyuşuk/halsiz/bitkin
+psychiatric|adjective|psikiyatrik|psikiyatri
+antidote|noun|panzehir|panzehir
+resuscitate|verb|hayata döndürmek|hayata/canlandır/dirilt
+recuperate|verb|iyileşmek, toparlanmak|iyileş/toparlan
+hysterical|adjective|histerik|histeri/isteri
+induce|verb|neden olmak, ikna etmek|neden/ikna/sebep/yol aç
+practitioner|noun|pratisyen, uygulayıcı|pratisyen/uygula/hekim
+stabilize|verb|dengelemek|denge/stabil/sabit
+succumb|verb|yenik düşmek|yenik/yenil/teslim
+[car ++]
+swap|verb|değiş tokuş etmek|değiş/takas
+malfunction|verb|arızalanmak|arıza/bozul
+radiator|noun|radyatör|radyatör/kalorifer/petek
+clutch|noun|debriyaj|debriyaj
+terrain|noun|arazi|arazi
+startling|adjective|şaşırtıcı, ürkütücü|şaşırt/ürkü
+battered|adjective|hırpalanmış, eski|hırpa/eski/hurda
+bypass|verb|etrafından dolaşmak|atla/dolaş/geç
+pressurize|verb|basınç uygulamak, baskı yapmak|basınç/baskı
+hamper|verb|engellemek|engel/zorlaş/aksat
+menace|noun|tehdit, tehlike|tehdit/tehlike
+loiter|verb|aylak aylak dolaşmak|aylak/oyalan/dolan/dolaş
+automate|verb|otomatikleştirmek|otomat
+infallible|adjective|yanılmaz|yanıl/hatasız/şaşmaz
+calamity|noun|felaket|felaket/afet
+combustion|noun|yanma|yan

@@ -905,6 +905,146 @@
         "tr": 5423362,
         "trBy": "duran"
       }
+    },
+    {
+      "en": "calorie",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "kalori",
+      "example": "How many calories are in 100 grams of butter?",
+      "exampleTr": "100 gram tere yağında kaç kalori var?",
+      "tatoeba": {
+        "en": 953338,
+        "enBy": "CK",
+        "tr": 1883673,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "stamina",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "dayanıklılık",
+      "example": "What you lack is stamina.",
+      "exampleTr": "Yoksun olduğun şey dayanma gücü.",
+      "tatoeba": {
+        "en": 2921309,
+        "enBy": "AlanF_US",
+        "tr": 5040504,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "muscular",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "kaslı",
+      "example": "My muscular strength has weakened from lack of exercise.",
+      "exampleTr": "Egzersiz eksikliğinden kas gücüm zayıfladı.",
+      "tatoeba": {
+        "en": 26540,
+        "enBy": "gin",
+        "tr": 4280130,
+        "trBy": "maydoo"
+      }
+    },
+    {
+      "en": "posture",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "duruş",
+      "example": "Proper posture is necessary to maintain good health.",
+      "exampleTr": "Uygun duruş iyi sağlığı korumak için gereklidir.",
+      "tatoeba": {
+        "en": 5338848,
+        "enBy": "mailohilohi",
+        "tr": 5347328,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "exhilarating",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "heyecan verici",
+      "example": "He took an exhilarating walk along the riverside.",
+      "exampleTr": "Nehir kenarı boyunca canlandırıcı bir yürüyüş yaptı.",
+      "tatoeba": {
+        "en": 5426278,
+        "enBy": "Adelpa",
+        "tr": 5506002,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "agile",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "çevik",
+      "example": "When I was young, I was more agile.",
+      "exampleTr": "Gençken daha çeviktim.",
+      "tatoeba": {
+        "en": 5111939,
+        "enBy": "WM3DAS",
+        "tr": 5113054,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "tenacious",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "azimli, inatçı",
+      "example": "Metaphors are much more tenacious than facts.",
+      "exampleTr": "Mecazlar gerçeklerden çok daha inatçıdırlar.",
+      "tatoeba": {
+        "en": 709193,
+        "enBy": "Scott",
+        "tr": 5310925,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "elated",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "çok sevinçli",
+      "example": "I was extremely elated.",
+      "exampleTr": "Ben son derece sevinçliydim.",
+      "tatoeba": {
+        "en": 5747590,
+        "enBy": "CM",
+        "tr": 5901467,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "uncanny",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "tuhaf, olağanüstü",
+      "example": "The resemblance between these two men is uncanny.",
+      "exampleTr": "Bu iki erkek arasındaki benzerlik esrarengiz.",
+      "tatoeba": {
+        "en": 2724058,
+        "enBy": "Hybrid",
+        "tr": 5408458,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "topple",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "devirmek, devrilmek",
+      "example": "Those books look as if they're going to topple over any minute.",
+      "exampleTr": "Şu kitaplar her an devrileceklermiş gibi görünüyor.",
+      "tatoeba": {
+        "en": 33044,
+        "enBy": "CK",
+        "tr": 1217653,
+        "trBy": "duran"
+      }
     }
   ]
 }

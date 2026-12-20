@@ -13,12 +13,13 @@ function load(folder) {
     .map((name) => JSON.parse(readFileSync(new URL(name, dir), 'utf8')))
 }
 
-export function collectTexts() {
+/** C1-C2 kelimelerinin kaydı yok (kredi); okunduklarında tarayıcı sesi kullanılır. `advanced` onları da toplar. */
+export function collectTexts({ advanced = false } = {}) {
   const areas = load('areas')
   const duels = load('duels')
   const vocabulary = load('vocabulary')
   const tasks = areas.flatMap((a) => a.scenarios.flatMap((s) => s.tasks))
-  const words = vocabulary.flatMap((v) => v.words)
+  const words = vocabulary.flatMap((v) => v.words).filter((w) => advanced || !w.level.startsWith('C'))
   const script = tasks.flatMap((t) => t.script ?? [])
 
   // Kredi biterse en çok dinlenenler hazır olsun diye sıra önemlidir.

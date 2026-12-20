@@ -844,6 +844,146 @@
         "tr": 4769558,
         "trBy": "deyta"
       }
+    },
+    {
+      "en": "mythology",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "mitoloji",
+      "example": "I have a bestseller about Greek mythology.",
+      "exampleTr": "Yunan mitolojisi hakkında bir bestsellerim var.",
+      "tatoeba": {
+        "en": 2871508,
+        "enBy": "mervert1",
+        "tr": 5385711,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "protagonist",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "başkahraman",
+      "example": "So what happens to the protagonist at the end?",
+      "exampleTr": "Peki sonda kahramana ne oluyor?",
+      "tatoeba": {
+        "en": 3765019,
+        "enBy": "cromwellt",
+        "tr": 5408562,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "irony",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "ironi",
+      "example": "Tom doesn't understand irony or sarcasm.",
+      "exampleTr": "Tom ironiyi ya da alaycılığı anlamıyor.",
+      "tatoeba": {
+        "en": 5788732,
+        "enBy": "Eccles17",
+        "tr": 5808570,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "obscure",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "az bilinen, anlaşılmaz",
+      "example": "The meaning is still obscure to me.",
+      "exampleTr": "Anlam benim için hâlâ anlaşılmaz.",
+      "tatoeba": {
+        "en": 249809,
+        "enBy": "CM",
+        "tr": 5617469,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "plausible",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "akla yatkın",
+      "example": "Two theories occur to me; both seem plausible.",
+      "exampleTr": "Aklıma iki teori geliyor; her ikisi de makul görünüyor.",
+      "tatoeba": {
+        "en": 8988461,
+        "enBy": "shekitten",
+        "tr": 9029553,
+        "trBy": "drowsykush"
+      }
+    },
+    {
+      "en": "hypothetical",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "varsayımsal",
+      "example": "Sci-fi readers are adept at hypothetical scenarios.",
+      "exampleTr": "Bilimkurgu okurları varsayımsal senaryolarda ustadırlar.",
+      "tatoeba": {
+        "en": 3979254,
+        "enBy": "nonong",
+        "tr": 5272115,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "euphemism",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "örtmece",
+      "example": "Is that a euphemism for something?",
+      "exampleTr": "Bu bir şeyin üstü örtülü söylenmiş hâli mi?",
+      "tatoeba": {
+        "en": 2063198,
+        "enBy": "CK",
+        "tr": 8357372,
+        "trBy": "soliloquist"
+      }
+    },
+    {
+      "en": "colloquial",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "konuşma diline ait",
+      "example": "He traveled to France to brush up his colloquial French.",
+      "exampleTr": "O, konuşma dili Fransızcayı tazelemek için Fransa'ya seyahat etti.",
+      "tatoeba": {
+        "en": 1996684,
+        "enBy": "Eldad",
+        "tr": 5150799,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "artifact",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "eser, kalıntı",
+      "example": "The museum has a fascinating collection of Celtic artifacts.",
+      "exampleTr": "Müze Kelt eserlerinden büyüleyici bir koleksiyona sahiptir.",
+      "tatoeba": {
+        "en": 44498,
+        "enBy": "Lumi_alt",
+        "tr": 5352719,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "idiomatic",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "deyimsel",
+      "example": "Is this an idiomatic sentence?",
+      "exampleTr": "Bu bir deyimsel cümle mi?",
+      "tatoeba": {
+        "en": 6011142,
+        "enBy": "mailohilohi",
+        "tr": 6011468,
+        "trBy": "duran"
+      }
     }
   ]
 }

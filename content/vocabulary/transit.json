@@ -845,6 +845,146 @@
         "tr": 5243602,
         "trBy": "duran"
       }
+    },
+    {
+      "en": "embark",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "yola çıkmak, binmek",
+      "example": "Tom and Mary embarked on a road trip.",
+      "exampleTr": "Tom ve Mary bir yol gezisine başladılar.",
+      "tatoeba": {
+        "en": 1498791,
+        "enBy": "Spamster",
+        "tr": 5550807,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "charter",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "kiralamak",
+      "example": "They chartered a bus for the firm's outing.",
+      "exampleTr": "Firmanın gezileri için bir otobüs kiraladılar.",
+      "tatoeba": {
+        "en": 22412,
+        "enBy": "CK",
+        "tr": 5824603,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "circulate",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "dolaşmak",
+      "example": "He circulated from table to table at the reception.",
+      "exampleTr": "Kabulde masadan masaya dolaştı.",
+      "tatoeba": {
+        "en": 294924,
+        "enBy": "CM",
+        "tr": 867166,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "suburban",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "banliyö",
+      "example": "Cars are unavoidable for suburban life.",
+      "exampleTr": "Arabalar banliyö hayatı için kaçınılmazdır.",
+      "tatoeba": {
+        "en": 8782565,
+        "enBy": "moman",
+        "tr": 509518,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "stray",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "başıboş",
+      "example": "Have you been bitten by a stray dog?",
+      "exampleTr": "Bir sokak köpeği tarafından ısırıldın mı?",
+      "tatoeba": {
+        "en": 1278045,
+        "enBy": "corvard",
+        "tr": 4837761,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "locomotive",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "lokomotif",
+      "example": "The locomotive is at the end of the train.",
+      "exampleTr": "Lokomotif trenin sonundadır.",
+      "tatoeba": {
+        "en": 1849234,
+        "enBy": "Eldad",
+        "tr": 5612031,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "collide",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "çarpışmak",
+      "example": "At 2:30 PM, the train collided with the bus.",
+      "exampleTr": "Saat 14.30'da tren otobüsle çarpıştı.",
+      "tatoeba": {
+        "en": 5790391,
+        "enBy": "Eccles17",
+        "tr": 5791790,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "vicinity",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "civar",
+      "example": "We live in the vicinity of the school.",
+      "exampleTr": "Okula yakın oturuyoruz.",
+      "tatoeba": {
+        "en": 1042308,
+        "enBy": "yessoos",
+        "tr": 2482550,
+        "trBy": "User20656"
+      }
+    },
+    {
+      "en": "disperse",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "dağılmak",
+      "example": "The police dispersed the crowd.",
+      "exampleTr": "Polisler kalabalığı dağıttı.",
+      "tatoeba": {
+        "en": 2268449,
+        "enBy": "_undertoad",
+        "tr": 4231825,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "vandalize",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "tahrip etmek",
+      "example": "They vandalized my BMW!",
+      "exampleTr": "Onlar benim BMW'yi tahrip ettiler.",
+      "tatoeba": {
+        "en": 521666,
+        "enBy": "FeuDRenais",
+        "tr": 1096866,
+        "trBy": "duran"
+      }
     }
   ]
 }

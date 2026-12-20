@@ -911,6 +911,146 @@
         "tr": 1728795,
         "trBy": "duran"
       }
+    },
+    {
+      "en": "haggle",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "pazarlık etmek",
+      "example": "We can haggle over price later.",
+      "exampleTr": "Daha sonra fiyat üzerine pazarlık yapabiliriz.",
+      "tatoeba": {
+        "en": 3147894,
+        "enBy": "CK",
+        "tr": 4413975,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "invoice",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "fatura",
+      "example": "I am sending the invoice by fax.",
+      "exampleTr": "Faturayı faksla gönderiyorum.",
+      "tatoeba": {
+        "en": 1665920,
+        "enBy": "Amastan",
+        "tr": 4777697,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "durable",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "dayanıklı",
+      "example": "These trousers are made of durable cloth.",
+      "exampleTr": "Bu pantolonlar, dayanıklı kumaştan imal edildi.",
+      "tatoeba": {
+        "en": 60953,
+        "enBy": "CM",
+        "tr": 5333299,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "discard",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "atmak, elden çıkarmak",
+      "example": "I'll discard my old jacket.",
+      "exampleTr": "Eski ceketimi atacağım.",
+      "tatoeba": {
+        "en": 239851,
+        "enBy": "CM",
+        "tr": 1311643,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "squander",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "çarçur etmek",
+      "example": "Don't squander your newly earned money!",
+      "exampleTr": "Yeni kazandığın parayı israf etme!",
+      "tatoeba": {
+        "en": 3553355,
+        "enBy": "Objectivesea",
+        "tr": 5410223,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "commodity",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "ticari mal",
+      "example": "In spite of the depression, the prices of commodities are still high.",
+      "exampleTr": "Ekonomik durgunluğa karşın, ticari ürün fiyatları hala yüksek.",
+      "tatoeba": {
+        "en": 318599,
+        "enBy": "CK",
+        "tr": 1493363,
+        "trBy": "myasinpak"
+      }
+    },
+    {
+      "en": "superfluous",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "gereksiz, fazla",
+      "example": "All the comments are superfluous.",
+      "exampleTr": "Tüm yorumlar gereksizdir.",
+      "tatoeba": {
+        "en": 2209120,
+        "enBy": "winterstream",
+        "tr": 5623305,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "materialistic",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "maddiyatçı",
+      "example": "He has a very materialistic outlook on life.",
+      "exampleTr": "Onun hayata çok materyalist bir bakış açısı vardır.",
+      "tatoeba": {
+        "en": 934450,
+        "enBy": "LittleBoy",
+        "tr": 4841548,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "subsidize",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "sübvanse etmek, desteklemek",
+      "example": "It is not uncommon for the government to subsidize agriculture.",
+      "exampleTr": "Hükümetin tarımı sübvanse etmesi sıra dışı değildir.",
+      "tatoeba": {
+        "en": 5249147,
+        "enBy": "Zurich899",
+        "tr": 5249526,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "fluctuate",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "dalgalanmak",
+      "example": "The consumer price index has been fluctuating wildly.",
+      "exampleTr": "Tüketici fiyat endeksi çılgınca dalgalanıyor.",
+      "tatoeba": {
+        "en": 268150,
+        "enBy": "CM",
+        "tr": 5686447,
+        "trBy": "duran"
+      }
     }
   ]
 }

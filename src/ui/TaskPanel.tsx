@@ -11,7 +11,6 @@ import { CHOICE, CHOICE_IDLE, CHOICE_RIGHT, CHOICE_WRONG, FIELD, Listen, PRIMARY
 import type { AreaDef, DuelRound, Reward, ScenarioDef, TaskDef, UserArea } from '@/types'
 import { applyBonuses, explainReward, MAX_AREA_TOKEN_BOOST } from '@/game/economy'
 import { HINT_COST, WRONG_ANSWER_COST, coinsLost } from '@/game/earnings'
-import { contentLevel } from '@/game/level'
 import { checkAnswer, normalizeAnswer } from '@/game/tasks'
 import { useHint } from '@/multiplayer/safety'
 import { appActions, useAppStore } from './appStore'
@@ -86,7 +85,7 @@ export function TaskPanel({
     generateRandomScenario({
       areaDef,
       speaking: canListen(),
-      userLevel: preferEasy ? 'A1' : contentLevel(state.user.level),
+      userLevel: preferEasy ? 'A1' : (state.user.level ?? 'A1'),
       usedKeys: usedRandomKeysRef.current,
       setNumber: 1,
     }),
@@ -180,7 +179,7 @@ export function TaskPanel({
   useEffect(() => {
     let alive = true
     usedRandomKeysRef.current = new Set()
-    const level = preferEasy ? 'A1' : contentLevel(state.user.level)
+    const level = preferEasy ? 'A1' : (state.user.level ?? 'A1')
     reached.current = {}
     setRandomSetNumber(1)
     // An unfinished story goes on where it was left; otherwise start with a fresh random set.
@@ -236,7 +235,7 @@ export function TaskPanel({
       speaking: canListen(),
       levelWords: pool.levelWords,
       duelRounds: pool.duelRounds,
-      userLevel: preferEasy ? 'A1' : contentLevel(state.user.level),
+      userLevel: preferEasy ? 'A1' : (state.user.level ?? 'A1'),
       usedKeys: usedRandomKeysRef.current,
       setNumber: setNum,
     })

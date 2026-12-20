@@ -900,6 +900,146 @@
         "tr": 5670129,
         "trBy": "duran"
       }
+    },
+    {
+      "en": "blister",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "su toplaması",
+      "example": "I have a blister on my foot.",
+      "exampleTr": "Ayağımın üzerinde bir kabarcığım var.",
+      "tatoeba": {
+        "en": 6710799,
+        "enBy": "CK",
+        "tr": 6741219,
+        "trBy": "deyta"
+      }
+    },
+    {
+      "en": "alleviate",
+      "pos": "verb",
+      "level": "C1",
+      "tr": "hafifletmek",
+      "example": "When I have migraines, aspirin doesn't alleviate the pain for me.",
+      "exampleTr": "Migrenim tutunca aspirin ağrımı hafifletmiyor.",
+      "tatoeba": {
+        "en": 1930,
+        "enBy": "Zifre",
+        "tr": 7116439,
+        "trBy": "soliloquist"
+      }
+    },
+    {
+      "en": "fatigue",
+      "pos": "noun",
+      "level": "C1",
+      "tr": "yorgunluk",
+      "example": "Tom showed signs of fatigue.",
+      "exampleTr": "Tom yorgunluk belirtileri gösterdi.",
+      "tatoeba": {
+        "en": 5738303,
+        "enBy": "CM",
+        "tr": 6002296,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "numb",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "uyuşmuş",
+      "example": "My fingers are so cold they've gone numb.",
+      "exampleTr": "Parmaklarım o kadar üşümüş ki onlar uyuşmuş.",
+      "tatoeba": {
+        "en": 10276707,
+        "enBy": "CK",
+        "tr": 5123682,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "lethargic",
+      "pos": "adjective",
+      "level": "C1",
+      "tr": "uyuşuk, halsiz",
+      "example": "Mary becomes lethargic in the summer heat.",
+      "exampleTr": "Mary yaz sıcaklarında uyuşuk olur.",
+      "tatoeba": {
+        "en": 3658123,
+        "enBy": "janms",
+        "tr": 5431037,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "antidote",
+      "pos": "noun",
+      "level": "C2",
+      "tr": "panzehir",
+      "example": "I have to find the antidote.",
+      "exampleTr": "Panzehiri bulmalıyım.",
+      "tatoeba": {
+        "en": 2360465,
+        "enBy": "CK",
+        "tr": 2829301,
+        "trBy": "User20656"
+      }
+    },
+    {
+      "en": "resuscitate",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "hayata döndürmek",
+      "example": "The EMTs are trying to resuscitate Tom.",
+      "exampleTr": "Acil tıp teknisyenleri Tom'u hayata döndürmeye çalışıyor.",
+      "tatoeba": {
+        "en": 3448975,
+        "enBy": "CK",
+        "tr": 4095068,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "recuperate",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "iyileşmek, toparlanmak",
+      "example": "He was sent home to Algeria to recuperate.",
+      "exampleTr": "İyileşmesi için Cezayir'e gönderildi.",
+      "tatoeba": {
+        "en": 8230555,
+        "enBy": "Amastan",
+        "tr": 9027995,
+        "trBy": "drowsykush"
+      }
+    },
+    {
+      "en": "hysterical",
+      "pos": "adjective",
+      "level": "C2",
+      "tr": "histerik",
+      "example": "There's no need to get hysterical.",
+      "exampleTr": "İsterik olmaya gerek yok.",
+      "tatoeba": {
+        "en": 4915869,
+        "enBy": "CK",
+        "tr": 4921090,
+        "trBy": "duran"
+      }
+    },
+    {
+      "en": "stabilize",
+      "pos": "verb",
+      "level": "C2",
+      "tr": "dengelemek",
+      "example": "The authorities managed to stabilize the currency.",
+      "exampleTr": "Otoriteler dövizi dengede tutmayı başardı.",
+      "tatoeba": {
+        "en": 279891,
+        "enBy": "CK",
+        "tr": 2055128,
+        "trBy": "duran"
+      }
     }
   ]
 }

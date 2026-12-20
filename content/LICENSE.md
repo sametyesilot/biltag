@@ -16,4 +16,4 @@ Bu lisansa uyduğunuz sürece aşağıdaki haklara sahipsiniz:
 Tam lisans metni için: https://creativecommons.org/licenses/by/4.0/legalcode
 
 ## İstisna: `content/vocabulary/`
-Bu klasördeki kelime seviyeleri (CEFR-J), örnek cümleler (Tatoeba, CC BY 2.0 FR) ve VOA replikleri kendi kaynaklarının koşullarına tabidir. Ayrıntı ve atıf metinleri: [vocabulary/README.md](./vocabulary/README.md)
+Bu klasördeki kelime seviyeleri (CEFR-J; C1-C2 Octanove, CC BY-SA 4.0), örnek cümleler (Tatoeba, CC BY 2.0 FR) ve VOA replikleri kendi kaynaklarının koşullarına tabidir. Ayrıntı ve atıf metinleri: [vocabulary/README.md](./vocabulary/README.md)

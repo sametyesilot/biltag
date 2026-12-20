@@ -116,7 +116,7 @@
             "$student": {
               "$task": {
                 ".read": "auth != null && auth.uid === $student && data.parent().parent().parent().child('players').child($student).exists()",
-                ".write": "auth != null && auth.uid !== $student && !data.exists() && !root.child('blocks').child($student).child(auth.uid).exists() && data.parent().parent().parent().child('players').child(auth.uid).child('level').val().matches(/^(A2|B1|B2|C1|C2)$/) && data.parent().parent().parent().child('players').child($student).child('level').val() === 'A1' && data.parent().parent().parent().child('players').child($student).child('status').val() === 'solving' && data.parent().parent().parent().child('players').child($student).child('taskId').val() === $task",
+                ".write": "auth != null && auth.uid !== $student && !data.exists() && !root.child('blocks').child($student).child(auth.uid).exists() && data.parent().parent().parent().child('players').child(auth.uid).child('level').val().matches(/^(A2|B1|B2)$/) && data.parent().parent().parent().child('players').child($student).child('level').val() === 'A1' && data.parent().parent().parent().child('players').child($student).child('status').val() === 'solving' && data.parent().parent().parent().child('players').child($student).child('taskId').val() === $task",
                 ".validate": "newData.child('from').val() === auth.uid && newData.child('ts').val() === now && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 200"
               }
             }
