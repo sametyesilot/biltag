@@ -7,7 +7,8 @@ import type { AreaDef, AreaId, RoomPlayer } from '@/types'
 import { resolveAreaWithMarkers } from './areaContent.ts'
 import { resolvePlacedItems } from './areaSceneUtils.ts'
 import { getEnvironmentPresetForTime, SEAT_SPACING } from './areaSceneUtils.ts'
-import { focusSeat, LAPTOP_SCREEN } from './cameraStore.ts'
+import { BoardAvatar, BoardRoom } from './BoardAvatar.tsx'
+import { boardScreen, focusSeat, LAPTOP_SCREEN } from './cameraStore.ts'
 import { AreaContent } from './AreaScene.tsx'
 import { AvatarModel } from './Avatar.tsx'
 import { CameraRig } from './CameraRig.tsx'
@@ -48,6 +49,9 @@ export interface RoomSceneProps {
   onItemClick?: (itemId: string) => void
   /** Masadaki laptopun ekranına çizilen etkileşimli arayüz. */
   laptopScreen?: ReactNode
+  /** Akıllı tahtanın ekranı; tahtanın üstünde gösterilir. */
+  /** Akıllı tahta sohbeti açık: Mia tahtanın önünde durur. */
+  boardOpen?: boolean
   onItemHover?: (itemId: string | null) => void
   onKidsSpeak?: (word: string) => void
   onDoorKnock?: (seatIndex: number) => void
@@ -68,6 +72,7 @@ export function RoomScene({
   recentlyPlacedItemId = null,
   onItemClick,
   laptopScreen,
+  boardOpen,
   onItemHover,
   onKidsSpeak,
   onDoorKnock,
@@ -329,6 +334,21 @@ export function RoomScene({
               winner={duel.winner}
             />
           )}
+
+          {boardOpen &&
+            (() => {
+              const b = boardScreen()
+              return (
+                <group position={[activeSeat * SEAT_SPACING + b.center[0], b.center[1], b.center[2]]}>
+                  <group position={[0, -b.height / 2, 0.04]}>
+                    <Suspense fallback={null}>
+                      <BoardAvatar height={b.height * 0.96} />
+                      <BoardRoom width={b.width} height={b.height} />
+                    </Suspense>
+                  </group>
+                </group>
+              )
+            })()}
 
           {laptopScreen && (
             <group

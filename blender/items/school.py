@@ -98,6 +98,14 @@ def smartboard():
         box((.06, .05, .7), (s * .94, -.03, 0), M("#2b2d31", .5), bevel=.012)
 
 
+def basic_smartboard():
+    """Ucuz akıllı tahta: küçük ekran, düz gri çerçeve, ışık şeridi yok."""
+    n, W = 320, 544; y, x = np.mgrid[0:n, 0:W]; im = mix("#1d2c44", "#2b4f7a", (x + y) / (n + W)); im[:30] = rgb("#16223a"); im[52:250, 30:300] = rgb("#eef2f6"); im[52:250, 320:514] = rgb("#9fd3c7")
+    for i in range(5):
+        im[210 - i * 30:220 - i * 30, 50:270 - (i % 2) * 70] = rgb("#a9b7c6")
+    box((1.36, .04, .82), (0, -.02, 0), M("#5d6470", .6), bevel=.01); panel(1.3, .76, (0, -.0412, .01), mat("basic_screen", tex=im, emit=.9, rough=.25)); text("HELLO!", .08, (0, -.0425, .3), M("#ffffff", .5, emit=1.2), depth=.001, res=1)
+
+
 def projector():
     w = M("#eef0f0", .4); cyl(.06, .02, (0, 0, -.02), w, seg=24); cyl(.018, .26, (0, 0, -.28), w, seg=14); box((.34, .27, .11), (0, 0, -.335), w, bevel=.025, seg=4); cyl(.045, .03, (.07, .13, -.335), BLACK(), seg=28, rot=(-PI / 2, 0, 0)); cyl(.034, .006, (.07, .157, -.335), M("#bfe4ff", .1, emit=5), seg=24, rot=(-PI / 2, 0, 0))
     for i in range(6):
@@ -191,4 +199,4 @@ export_items("school", [
     ("whiteboard", "board", "wall", whiteboard), ("projector", "gadget", "ceiling", projector), ("microscope", "teaching", "floor", microscope), ("trophy-cabinet", "furniture", "floor", trophy_cabinet),
     ("textbook", "book", "floor", textbook), ("potted-plant", "plant", "floor", potted_plant), ("football", "sports", "floor", football), ("calculator", "stationery", "floor", calculator),
     ("colored-pencil-set", "stationery", "floor", color_pencils), ("padded-chair", "seat", "floor", lambda: school_chair(True)), ("periodic-table-poster", "wall-decor", "wall", periodic),
-    ("art-supply-set", "stationery", "floor", art_set), ("telescope", "teaching", "floor", telescope), ("interactive-smartboard", "board", "wall", smartboard)])
+    ("art-supply-set", "stationery", "floor", art_set), ("telescope", "teaching", "floor", telescope), ("interactive-smartboard", "board", "wall", smartboard), ("basic-smartboard", "board", "wall", basic_smartboard)])

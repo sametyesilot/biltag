@@ -309,8 +309,7 @@
         "coin": 170,
         "areaToken": 20
       },
-      "power": 28,
-      "tier": 1
+      "power": 28
     },
     {
       "id": "projector",
@@ -503,12 +502,27 @@
         "areaToken": 43
       },
       "power": 62,
-      "variantOf": "whiteboard",
+      "variantOf": "basic-smartboard",
       "tier": 2,
       "unlock": {
         "type": "areaComplete",
         "value": 1
       }
+    },
+    {
+      "id": "basic-smartboard",
+      "areaId": "school",
+      "nameEn": "smartboard",
+      "nameTr": "akıllı tahta",
+      "category": "board",
+      "model": "/models/items/school/basic-smartboard.glb",
+      "rarity": "rare",
+      "price": {
+        "coin": 90,
+        "areaToken": 10
+      },
+      "power": 18,
+      "tier": 1
     }
   ],
   "vocabulary": [
@@ -708,6 +722,12 @@
       "tr": "etkileşimli akıllı tahta",
       "example": "The teacher writes on the interactive smartboard with her finger.",
       "itemId": "interactive-smartboard"
+    },
+    {
+      "en": "smartboard",
+      "tr": "akıllı tahta",
+      "example": "We watch a short video on the smartboard.",
+      "itemId": "basic-smartboard"
     }
   ],
   "phrases": [

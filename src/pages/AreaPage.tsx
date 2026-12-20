@@ -21,6 +21,7 @@ import {
   useKidsMode,
 } from '@/three'
 import type { CameraMode } from '@/three'
+import { isSmartboard, setBoardItem } from '@/three/cameraStore'
 import { firebaseConfigured, useAuth } from '@/firebase'
 import { DEFAULT_AVATAR } from '@/game/avatar'
 import { calculateDuelReward } from '@/game/duelRewards'
@@ -45,6 +46,7 @@ import { blockPlayer, reportMessage, sendHint, useBlocked } from '@/multiplayer/
 import { getAreaById, isValidAreaId } from '@/ui/contentLoader'
 import { appActions, useAppStore } from '@/ui/appStore'
 import { LaptopScreen } from '@/ui/laptop/LaptopScreen'
+import { BoardScreen } from '@/ui/board/BoardScreen'
 import { accessibilityActions } from '@/ui/accessibility'
 import { useI18n } from '@/ui/i18n'
 import { AreaErrorBoundary } from '@/ui/AreaErrorBoundary'
@@ -135,10 +137,15 @@ export function AreaPage() {
   const [highlightedItemId, setHighlightedItemId] = useState<string | null>(null)
   const [clicked3DItemId, setClicked3DItemId] = useState<string | null>(null)
   const [laptopOpen, setLaptopOpen] = useState(false)
+  const [boardOpen, setBoardOpen] = useState(false)
   const prevCameraMode = useRef<CameraMode>('1P')
   const closeLaptop = useCallback(() => {
     setLaptopOpen(false)
     setCameraMode(prevCameraMode.current === 'laptop' ? '1P' : prevCameraMode.current)
+  }, [setCameraMode])
+  const closeBoard = useCallback(() => {
+    setBoardOpen(false)
+    setCameraMode(prevCameraMode.current === 'board' ? '1P' : prevCameraMode.current)
   }, [setCameraMode])
   const [recentlyPlacedItemId, setRecentlyPlacedItemId] = useState<string | null>(null)
   const [coinBurst, setCoinBurst] = useState<CoinBurstEvent | null>(null)
@@ -659,6 +666,12 @@ export function AreaPage() {
               recentlyPlacedItemId={recentlyPlacedItemId}
               onItemClick={(itemId) => {
                 setClicked3DItemId(itemId)
+                if (isSmartboard(itemId) && !boardOpen && !laptopOpen) {
+                  prevCameraMode.current = mode
+                  setBoardItem(itemId)
+                  setCameraMode('board')
+                  setBoardOpen(true)
+                }
                 if (itemId.includes('laptop') && !laptopOpen) {
                   prevCameraMode.current = mode
                   setCameraMode('laptop')
@@ -673,6 +686,7 @@ export function AreaPage() {
                 setDuelOpponent(target)
               }}
               onKidsSpeak={(word) => accessibilityActions.speak(word, { force: true })}
+              boardOpen={boardOpen}
               laptopScreen={
                 laptopOpen ? (
                   <LaptopScreen
@@ -763,7 +777,7 @@ export function AreaPage() {
 
       {/* RIGHT: TASKS, OR THE WINDOW OPENED OVER THEM. Tasks stay mounted so an answer in progress is kept. */}
       {taskPanelOpen && !duelActive && (
-        <div className={`${SIDE} ${laptopOpen || panel || (tryOnPreview && isNarrow()) ? 'hidden' : 'flex'}`} style={{ zIndex: 'var(--z-panel)' }}>
+        <div className={`${SIDE} ${laptopOpen || boardOpen || panel || (tryOnPreview && isNarrow()) ? 'hidden' : 'flex'}`} style={{ zIndex: 'var(--z-panel)' }}>
           <AreaErrorBoundary label="Görev paneli">
             <TaskPanel
               key={`${areaId}-${useLiveProgress}`}
@@ -865,7 +879,7 @@ export function AreaPage() {
       )}
 
       {/* LEFT: CHAT */}
-      {chatOpen && !laptopOpen && (
+      {chatOpen && !laptopOpen && !boardOpen && (
         <div
           className="fixed inset-x-2 bottom-[5.25rem] flex max-h-[min(20rem,50dvh)] flex-col sm:inset-x-auto sm:left-4 sm:bottom-20 sm:w-72"
           style={{ zIndex: 'var(--z-panel)' }}
@@ -933,7 +947,7 @@ export function AreaPage() {
         )}
       </div>
 
-      {!laptopOpen && (
+      {!laptopOpen && !boardOpen && (
         <RoomDock
           players={activePlayers}
           mySeat={mySeat}
@@ -1009,6 +1023,7 @@ export function AreaPage() {
 
       <SubtitleBar top />
       {areaId === 'car' && !laptopOpen && <CarGarage coin={coinBalance} />}
+      {boardOpen && <BoardScreen level={state.user.level ?? 'A1'} onClose={closeBoard} />}
       {laptopOpen && (
         <button
           type="button"

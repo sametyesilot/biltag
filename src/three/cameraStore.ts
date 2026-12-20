@@ -2,7 +2,7 @@ import type { AreaMarkers } from './areaSceneUtils.ts'
 import { SEAT_SPACING } from './areaSceneUtils.ts'
 import { computeDuelCameraPose } from './duel/duelUtils.ts'
 
-export type CameraMode = '1P' | '3P' | 'room' | 'duel' | 'laptop'
+export type CameraMode = '1P' | '3P' | 'room' | 'duel' | 'laptop' | 'board'
 
 /** Masadaki laptopun ekran merkezi (oda içi yerel), eğimi ve boyutu. blender/items/room.py laptop() ile aynı. */
 export const LAPTOP_SCREEN = {
@@ -10,6 +10,24 @@ export const LAPTOP_SCREEN = {
   tilt: -0.32,
   width: 0.312,
   height: 0.2,
+}
+
+/** Okul odasının tahta duvarı (content/areas/school.json board-wall) ve akıllı tahtaların ekranları. blender/items/school.py ile aynı. */
+export const BOARD_WALL: [number, number, number] = [-0.05, 1.62, -2.0]
+export const BOARD_SCREENS: Record<string, { width: number; height: number; dy: number; dz: number }> = {
+  'basic-smartboard': { width: 1.3, height: 0.76, dy: 0.01, dz: 0.046 },
+  'interactive-smartboard': { width: 1.74, height: 0.98, dy: 0.015, dz: 0.056 },
+}
+export const isSmartboard = (itemId: string) => itemId in BOARD_SCREENS
+
+/** Kamera hangi tahtaya bakıyor (board modunda). */
+let boardItem = 'basic-smartboard'
+export function setBoardItem(itemId: string) {
+  if (isSmartboard(itemId)) boardItem = itemId
+}
+export function boardScreen(itemId = boardItem) {
+  const s = BOARD_SCREENS[itemId] ?? BOARD_SCREENS['basic-smartboard']
+  return { ...s, center: [BOARD_WALL[0], BOARD_WALL[1] + s.dy, BOARD_WALL[2] + s.dz] as [number, number, number] }
 }
 
 export const MAX_1P_YAW_RAD = (60 * Math.PI) / 180
@@ -147,6 +165,17 @@ export function computeCameraPose(
     return {
       position: [seatX + cx, cy + Math.sin(-LAPTOP_SCREEN.tilt) * d, cz + Math.cos(LAPTOP_SCREEN.tilt) * d],
       target: [seatX + cx, cy, cz],
+    }
+  }
+
+  if (mode === 'board') {
+    const b = boardScreen()
+    // Çerçeve görünsün ve alttaki sohbet çubuğu ekranı kapatmasın: biraz geri ve aşağı bak.
+    const d = b.width * 1.25
+    const dy = b.height * 0.14
+    return {
+      position: [seatX + b.center[0], b.center[1] - dy, b.center[2] + d],
+      target: [seatX + b.center[0], b.center[1] - dy, b.center[2]],
     }
   }
 

@@ -419,6 +419,17 @@
         1.06,
         0.057
       ]
+    },
+    {
+      "id": "basic-smartboard",
+      "category": "board",
+      "anchor": "wall",
+      "model": "/models/items/school/basic-smartboard.glb",
+      "size": [
+        1.36,
+        0.82,
+        0.043
+      ]
     }
   ]
 }

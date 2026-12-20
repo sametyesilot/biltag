@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { isSmartboard } from './cameraStore.ts'
 import { useFrame } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import * as THREE from 'three'
@@ -54,7 +55,7 @@ export function InteractiveItem({
   const { mode } = useCameraMode()
   // Laptop her görünümde tıklanır: üstünde çalışmak için kamerayı ona yaklaştırır.
   const interactive =
-    shouldEnableItemInteraction(mode, isOwnSeat) || (isOwnSeat && item.id.includes('laptop') && mode !== 'laptop')
+    shouldEnableItemInteraction(mode, isOwnSeat) || (isOwnSeat && item.id.includes('laptop') && mode !== 'laptop') || (isOwnSeat && isSmartboard(item.id) && mode !== 'board')
 
   const [hovered, setHovered] = useState(false)
   const [popping, setPopping] = useState(false)
