@@ -8,6 +8,8 @@ import { spokenForm } from './spoken.mjs'
 const MODEL = process.env.ELEVENLABS_MODEL || 'eleven_flash_v2_5'
 const VOICE = process.env.ELEVENLABS_VOICE_ID || 'XrExE9yKIg1WjnnlVkGX' // Matilda (Amerikan, kadın)
 const FORMAT = 'mp3_22050_32'
+/** Mia'nın kayıtları canlı cümleleriyle (server/ttsApi.ts) art arda çalınır; kalite aynı olmalı. */
+const MIA_FORMAT = 'mp3_44100_64'
 const CREDITS_PER_CHAR = 0.5
 const PARALLEL = 3
 
@@ -42,13 +44,13 @@ mkdirSync(outDir, { recursive: true })
 let stopReason = null
 let done = 0
 
-async function synthesize({ key, text, spoken }) {
+async function synthesize({ key, text, spoken, group }) {
   for (let attempt = 0; attempt < 5 && !stopReason; attempt += 1) {
     let res
     let body
     try {
       res = await fetch(
-        `https://api.elevenlabs.io/v1/text-to-speech/${VOICE}?output_format=${FORMAT}`,
+        `https://api.elevenlabs.io/v1/text-to-speech/${VOICE}?output_format=${group === 'mia' ? MIA_FORMAT : FORMAT}`,
         {
           method: 'POST',
           headers: { 'xi-api-key': apiKey, 'content-type': 'application/json' },

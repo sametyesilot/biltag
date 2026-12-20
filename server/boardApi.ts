@@ -49,11 +49,13 @@ export function boardApi(): Plugin {
       body: JSON.stringify({
         model: env.BOARD_MODEL?.trim() || env.OPENROUTER_MODEL?.trim() || DEFAULT_MODEL,
         messages: [
-          { role: 'system', content: boardSystem(level) },
+          { role: 'system', content: boardSystem(level, history) },
           { role: 'user', content: boardPrompt(history) },
         ],
         response_format: { type: 'json_object' },
-        max_tokens: 300,
+        max_tokens: 600,
+        // Açık kalırsa düşünme sınırı doldurup cevabı boş bırakabiliyor.
+        reasoning: { enabled: false },
         temperature: 0.7,
       }),
       signal: AbortSignal.timeout(25_000),

@@ -142,7 +142,7 @@ export function BoardScreen({ level, onClose }: Props) {
       </div>
 
       {/* kontroller */}
-      <div className="pointer-events-auto flex w-full max-w-4xl items-center gap-1.5 rounded-full bg-black/60 p-1.5 shadow-lg backdrop-blur">
+      <div className="pointer-events-auto flex w-full max-w-4xl flex-wrap items-center gap-1.5 rounded-3xl bg-black/60 p-1.5 md:flex-nowrap md:rounded-full shadow-lg backdrop-blur">
         <span className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] ${phase === 'listening' ? 'bg-[#2fa37a]' : 'bg-white/10'}`}>Mia · {level} · {PHASE_TR[phase]}</span>
         {canListen() && (
           <>
@@ -175,7 +175,7 @@ export function BoardScreen({ level, onClose }: Props) {
           <Subtitles className="size-4" /> Yazı
         </button>
         <form
-          className="flex min-w-0 flex-1 gap-1.5"
+          className="flex min-w-48 flex-1 gap-1.5"
           onSubmit={(e) => {
             e.preventDefault()
             const text = typed

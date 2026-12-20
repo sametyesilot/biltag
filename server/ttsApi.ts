@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { loadEnv, type Plugin } from 'vite'
 
@@ -6,6 +8,8 @@ const VOICE = 'XrExE9yKIg1WjnnlVkGX' // Matilda, scripts/voice/generate.mjs ile 
 const MODEL = 'eleven_flash_v2_5'
 const MAX_CHARS = 400
 const DAILY_LIMIT = 500
+/** Aynı cümle ikinci kez kredi harcamasın. Git'e girmez. */
+const CACHE = 'node_modules/.cache/edulife-tts'
 
 export function ttsApi(): Plugin {
   let count = 0
@@ -25,7 +29,6 @@ export function ttsApi(): Plugin {
       day = today
       count = 0
     }
-    if (count >= DAILY_LIMIT) return fail(429, 'daily-limit')
     let body = ''
     for await (const chunk of req) body += chunk
     let text = ''
@@ -35,8 +38,16 @@ export function ttsApi(): Plugin {
       return fail(400, 'bad-json')
     }
     if (!text) return fail(400, 'empty')
-    count += 1
     const voice = env.ELEVENLABS_VOICE_ID?.trim() || VOICE
+    const file = `${CACHE}/${createHash('sha256').update(`${voice} ${MODEL} ${text}`).digest('hex').slice(0, 32)}.mp3`
+    const play = (audio: Buffer) => {
+      res.setHeader('content-type', 'audio/mpeg')
+      res.end(audio)
+    }
+    const saved = await readFile(file).catch(() => null)
+    if (saved) return play(saved)
+    if (count >= DAILY_LIMIT) return fail(429, 'daily-limit')
+    count += 1
     const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_64`, {
       method: 'POST',
       headers: { 'xi-api-key': key, 'content-type': 'application/json' },
@@ -44,8 +55,9 @@ export function ttsApi(): Plugin {
       signal: AbortSignal.timeout(20_000),
     }).catch(() => null)
     if (!r?.ok) return fail(502, 'tts-failed')
-    res.setHeader('content-type', 'audio/mpeg')
-    res.end(Buffer.from(await r.arrayBuffer()))
+    const audio = Buffer.from(await r.arrayBuffer())
+    await mkdir(CACHE, { recursive: true }).then(() => writeFile(file, audio)).catch(() => {})
+    play(audio)
   }
   return {
     name: 'edulife-tts-api',

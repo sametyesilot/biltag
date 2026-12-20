@@ -1,5 +1,6 @@
 // Uygulamanın sesli okuduğu İngilizce metinleri öncelik sırasıyla toplar.
 import { readFileSync, readdirSync } from 'node:fs'
+import { QUESTIONS, REACTIONS, STARTS } from '../../src/ai/boardLines.ts'
 import { blankOut } from '../../src/ui/randomScenario.ts'
 import { voiceKey } from '../../src/ui/voiceKey.ts'
 
@@ -24,6 +25,7 @@ export function collectTexts({ advanced = false } = {}) {
 
   // Kredi biterse en çok dinlenenler hazır olsun diye sıra önemlidir.
   const groups = {
+    mia: [...Object.values(STARTS).flat().map((s) => s.en), ...REACTIONS, ...Object.values(QUESTIONS).flat()],
     'dinleme görevleri': tasks.map((t) => t.audioText),
     'eşya ve kelimeler': [
       ...areas.flatMap((a) => [...a.items, ...a.vocabulary]).map((x) => x.nameEn ?? x.en),
