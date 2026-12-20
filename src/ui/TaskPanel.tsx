@@ -16,6 +16,7 @@ import { useHint } from '@/multiplayer/safety'
 import { appActions, useAppStore } from './appStore'
 import { accessibilityActions } from './accessibility'
 import { TaskHints } from './TaskHints'
+import { missedWord } from './taskWord'
 import { SpeakingTask } from './SpeakingTask'
 import { canListen } from './speechInput'
 import { taskHints } from './hintSteps.ts'
@@ -355,7 +356,7 @@ export function TaskPanel({
       setFeedback({ ok: true, text: explanation || t('task.correct') })
       grantReward(reward)
     } else {
-      payForMistake(String(originalIdx), taskType)
+      payForMistake(String(originalIdx), taskType, missedWord(activeTask, areaDef))
       setFeedback({ ok: false, text: t('task.tryAgain') })
     }
   }

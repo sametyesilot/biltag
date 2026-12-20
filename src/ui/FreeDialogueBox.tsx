@@ -49,6 +49,11 @@ export function FreeDialogueBox({
     }
   }, [ai.grade, completed, onComplete, task.reward])
 
+  const list = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    list.current?.scrollTo({ top: list.current.scrollHeight })
+  }, [ai.history])
+
   const showFreeInput = ai.mode === 'ai' && !preferScripted
 
   async function handleSubmit(e: React.FormEvent) {
@@ -101,7 +106,7 @@ export function FreeDialogueBox({
         )}
       </div>
 
-      <div className="flex max-h-52 flex-col gap-2 overflow-y-auto" aria-live="polite">
+      <div ref={list} className="flex max-h-52 flex-col gap-2 overflow-y-auto" aria-live="polite">
         {ai.history.map((entry, idx) => (
           <div key={idx} className={`flex items-start gap-1 ${entry.role === 'user' ? 'justify-end' : ''}`}>
             <p

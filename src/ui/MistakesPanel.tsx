@@ -13,6 +13,7 @@ import {
 import { recordTaskResult, useAdaptiveUser, useAuth, useUserStats } from '@/firebase'
 import type { ReviewCard } from '@/game/adaptive'
 import { getAllAreas } from './contentLoader'
+import { withLevelWords } from './randomScenarioLoader'
 import { accessibilityActions, useAccessibility } from './accessibility'
 import { chip, cta } from './PageHeader'
 import {
@@ -40,7 +41,17 @@ export function MistakesPanel({ open, onClose }: MistakesPanelProps) {
   const adaptive = useAdaptiveUser()
   const stats = useUserStats()
   const { reducedMotion } = useAccessibility()
-  const areas = useMemo(() => getAllAreas(), [])
+  const [areas, setAreas] = useState(getAllAreas)
+
+  // Most practised words are in the level lists; without them a word has no Turkish here.
+  useEffect(() => {
+    if (!open) return
+    let alive = true
+    void withLevelWords(getAllAreas()).then((full) => alive && setAreas(full))
+    return () => {
+      alive = false
+    }
+  }, [open])
 
   const [filter, setFilter] = useState<FilterTab>('all')
   const [localQueueOverride, setLocalQueueOverride] = useState<ReviewCard[] | null>(null)

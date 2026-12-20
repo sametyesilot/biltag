@@ -221,7 +221,9 @@ export function SkillsPage() {
                 const r = (Math.max(10, axis.score ?? 0) / 100) * radius
                 const px = cx + Math.cos(angle) * r
                 const py = cy + Math.sin(angle) * r
-                const lx = cx + Math.cos(angle) * (radius + 22)
+                // Labels at the sides start next to the corner instead of covering it.
+                const side = Math.round(Math.cos(angle))
+                const lx = cx + side * (radius + 10)
                 const ly = cy + Math.sin(angle) * (radius + 18)
                 return (
                   <g key={axis.key}>
@@ -229,7 +231,7 @@ export function SkillsPage() {
                     <text
                       x={lx}
                       y={ly}
-                      textAnchor="middle"
+                      textAnchor={side > 0 ? 'start' : side < 0 ? 'end' : 'middle'}
                       dominantBaseline="middle"
                       fill="#e2e8f0"
                       fontSize="11"

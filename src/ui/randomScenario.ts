@@ -242,6 +242,7 @@ function makeVocabEnToTrTask(
     options: shuffled.options,
     answer: shuffled.answer,
     explanation: `"${target.en}" = ${target.tr}.${exampleNote}`,
+    word: target.en,
     reward: BASE_REWARDS.choice,
   }
 }
@@ -265,6 +266,7 @@ function makeVocabTrToEnTask(
     options: shuffled.options,
     answer: shuffled.answer,
     explanation: `${target.tr} → "${target.en}".${exampleNote}`,
+    word: target.en,
     reward: BASE_REWARDS.choice,
   }
 }

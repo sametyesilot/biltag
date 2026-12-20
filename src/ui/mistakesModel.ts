@@ -47,6 +47,8 @@ export interface ReviewAnswerOutcome {
 }
 
 interface TermMeta {
+  /** As written in the content; saved terms are lower case. */
+  en: string
   tr: string
   example?: string
   areaId: AreaId
@@ -64,6 +66,7 @@ function buildTermIndex(areas: readonly AreaDef[]): Map<string, TermMeta> {
       const key = normalizeTerm(v.en)
       if (!key || !v.tr.trim() || index.has(key)) continue
       index.set(key, {
+        en: v.en.trim(),
         tr: v.tr.trim(),
         example: v.example?.trim() || undefined,
         areaId: area.id,
@@ -74,6 +77,7 @@ function buildTermIndex(areas: readonly AreaDef[]): Map<string, TermMeta> {
       const key = normalizeTerm(item.nameEn)
       if (!key || !item.nameTr.trim() || index.has(key)) continue
       index.set(key, {
+        en: item.nameEn.trim(),
         tr: item.nameTr.trim(),
         areaId: area.id,
         areaName: area.name,
@@ -83,6 +87,7 @@ function buildTermIndex(areas: readonly AreaDef[]): Map<string, TermMeta> {
       const key = normalizeTerm(phrase.en)
       if (!key || !phrase.tr.trim() || index.has(key)) continue
       index.set(key, {
+        en: phrase.en.trim(),
         tr: phrase.tr.trim(),
         areaId: area.id,
         areaName: area.name,
@@ -114,7 +119,7 @@ export function buildMistakeEntries(
     const meta = metaIndex.get(key)
     entries.set(key, {
       key,
-      term: card.term.trim(),
+      term: meta?.en ?? card.term.trim(),
       status: card.dueAt <= now ? 'due' : 'scheduled',
       step: card.step,
       dueAt: card.dueAt,
@@ -142,7 +147,7 @@ export function buildMistakeEntries(
 
     entries.set(key, {
       key,
-      term: wrong.word.trim(),
+      term: meta?.en ?? wrong.word.trim(),
       status,
       step,
       dueAt: wrong.nextReviewAt,
@@ -182,7 +187,11 @@ export function buildReviewPracticeTask(
     const seen = new Set<string>([entry.tr.trim().toLowerCase()])
     const distractors: string[] = []
     const pool: string[] = []
-    for (const area of areas) {
+    // A phrase among single words would give itself away.
+    const phrases = areas.flatMap((area) => area.phrases)
+    const isPhrase = phrases.some((phrase) => normalizeTerm(phrase.en) === entry.key)
+    if (isPhrase) pool.push(...phrases.map((phrase) => phrase.tr.trim()).filter(Boolean))
+    else for (const area of areas) {
       for (const v of area.vocabulary) {
         if (v.tr.trim()) pool.push(v.tr.trim())
       }

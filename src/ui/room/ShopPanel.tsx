@@ -6,6 +6,7 @@ import { isItemUnlocked } from '@/game/economy'
 import { appActions, useAppStore } from '../appStore'
 import { useI18n } from '../i18n'
 import { ShopItemPreview } from '../ShopItemPreview'
+import { slotName } from '../slotName'
 import { PRIMARY, Panel, SECONDARY, Segmented } from './kit'
 
 interface ShopPanelProps {
@@ -41,12 +42,6 @@ function formatEffectBadge(effect: NonNullable<ItemDef['effect']>): string {
 }
 
 const capital = (text: string) => text.charAt(0).toLocaleUpperCase('tr') + text.slice(1)
-
-/** `counter-right` → `Counter right`: slot adları İngilizce kalır, teknik yazımı kalkar. */
-function slotLabel(id: string): string {
-  const text = id.replace(/-/g, ' ')
-  return text.charAt(0).toUpperCase() + text.slice(1)
-}
 
 function PriceTag({
   item,
@@ -265,7 +260,7 @@ export function ShopPanel({
                   onClick={() => void once(() => handlePlaceInSlot(placingItem, slot.id))}
                   className={`${SECONDARY} flex-col items-start gap-0 py-2 text-start`}
                 >
-                  {slotLabel(slot.id)}
+                  {slotName(slot.id)}
                   {occupiedItem && (
                     <span className="text-xs font-normal text-white/75">
                       {occupiedItem.id === placingItem.id ? 'Şu an burada' : `${occupiedItem.nameTr} kalkar`}

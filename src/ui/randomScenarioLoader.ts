@@ -1,4 +1,4 @@
-import type { AreaId, DuelDef, DuelRound } from '@/types'
+import type { AreaDef, AreaId, DuelDef, DuelRound } from '@/types'
 import type { LevelVocabWord } from './randomScenario'
 
 const vocabLoaders = import.meta.glob<{ default: { areaId: string; words: LevelVocabWord[] } }>(
@@ -21,6 +21,11 @@ export async function loadAreaRandomPool(areaId: AreaId): Promise<{
     loadDuelRounds(areaId),
   ])
   return { levelWords, duelRounds }
+}
+
+/** The areas with their level lists (A1-C2) added to the words. */
+export async function withLevelWords(areas: readonly AreaDef[]): Promise<AreaDef[]> {
+  return Promise.all(areas.map(async (area) => ({ ...area, vocabulary: [...area.vocabulary, ...(await loadVocabWords(area.id))] })))
 }
 
 async function loadVocabWords(areaId: AreaId): Promise<LevelVocabWord[]> {

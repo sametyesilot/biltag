@@ -29,9 +29,10 @@ export interface ScenarioDef {
 export type TaskDef =
   | { type: 'dialogue'; prompt: string; successCriteria: string[]; reward: Reward;
       script: { npc: string; choices: { text: string; correct: boolean; feedback: string }[] }[] }  // Faz 1: hazır dallı diyalog
-  | { type: 'choice'; question: string; options: string[]; answer: number; explanation: string; reward: Reward }
+  /** `word`: the English word a generated question asks about. */
+  | { type: 'choice'; question: string; options: string[]; answer: number; explanation: string; word?: string; reward: Reward }
   | { type: 'objectName'; itemId: string; answer: string[]; reward: Reward }
-  | { type: 'listening'; audioText: string; question: string; options: string[]; answer: number; reward: Reward }
+  | { type: 'listening'; audioText: string; question: string; options: string[]; answer: number; word?: string; reward: Reward }
   /** `sentenceTr` and `hint` (Turkish) feed the step-by-step hints; `hint` must not contain the answer. */
   | { type: 'fillBlank'; sentence: string; sentenceTr?: string; hint?: string; answer: string[]; reward: Reward }
   /** Say the sentence aloud. Only generated tasks use it, and only where the browser can listen. */
