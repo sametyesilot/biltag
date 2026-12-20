@@ -15,7 +15,7 @@ const env = import.meta.env ?? {}
 const SERVICE_URL = env.VITE_BILGE_API_URL?.replace(/\/$/, '')
 
 /** Hugging Face Space (Gradio) adresi mi? Öyleyse Gradio API'siyle çağrılır. */
-const IS_GRADIO = /\.hf\.space$/.test(SERVICE_URL ?? '')
+const IS_GRADIO = (SERVICE_URL ?? '').endsWith('.hf.space')
 
 async function idToken(): Promise<string> {
   const header = await authHeader()
