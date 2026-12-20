@@ -12,6 +12,7 @@ import type { AreaDef, DuelRound, Reward, ScenarioDef, TaskDef, UserArea } from 
 import { applyBonuses, explainReward, MAX_AREA_TOKEN_BOOST } from '@/game/economy'
 import { HINT_COST, WRONG_ANSWER_COST, coinsLost } from '@/game/earnings'
 import { checkAnswer, normalizeAnswer } from '@/game/tasks'
+import { bilgeAccepts } from '@/ai/bilgeCheck'
 import { useHint } from '@/multiplayer/safety'
 import { appActions, useAppStore } from './appStore'
 import { accessibilityActions } from './accessibility'
@@ -124,6 +125,7 @@ export function TaskPanel({
 
   // FillBlank / ObjectName state
   const [textInput, setTextInput] = useState('')
+  const [checking, setChecking] = useState(false)
 
   const activeScenario: ScenarioDef | undefined =
     mode === 'random' ? randomScenario : scenarios[scenarioIdx]
@@ -361,12 +363,22 @@ export function TaskPanel({
     }
   }
 
-  function handleTextSubmit(accepted: string[], reward: Reward, taskType: TaskDef['type']) {
-    if (taskCompleted || !activeTask) return
-    const matched = checkAnswer(activeTask, textInput)
+  async function handleTextSubmit(accepted: string[], reward: Reward, taskType: TaskDef['type']) {
+    if (taskCompleted || !activeTask || checking) return
+    let matched = checkAnswer(activeTask, textInput)
+    let bySense = false
+    if (!matched) {
+      setChecking(true)
+      bySense = await bilgeAccepts(textInput, accepted)
+      setChecking(false)
+      matched = bySense
+    }
     appActions.recordTaskOutcome(taskType, matched)
     if (matched) {
-      setFeedback({ ok: true, text: `Doğru! ("${accepted[0]}")` })
+      setFeedback({
+        ok: true,
+        text: bySense ? `Anlam olarak doğru (Bilge). Beklenen: "${accepted[0]}"` : `Doğru! ("${accepted[0]}")`,
+      })
       grantReward(reward)
     } else {
       payForMistake(normalizeAnswer(textInput), taskType, accepted[0])
@@ -643,7 +655,7 @@ export function TaskPanel({
                     />
                     <button
                       type="submit"
-                      disabled={taskCompleted || !textInput.trim()}
+                      disabled={taskCompleted || checking || !textInput.trim()}
                       className={`${PRIMARY} shrink-0`}
                     >
                       Kontrol et
@@ -698,7 +710,7 @@ export function TaskPanel({
                     />
                     <button
                       type="submit"
-                      disabled={taskCompleted || !textInput.trim()}
+                      disabled={taskCompleted || checking || !textInput.trim()}
                       className={`${PRIMARY} shrink-0`}
                     >
                       Gönder
